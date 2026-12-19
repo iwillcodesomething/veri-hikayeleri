@@ -21,6 +21,8 @@ Her karar: tarih, karar, gerekçe. Yeni kararlar en üste eklenir.
 
 **Rakam doğrulama zorunlu ve kapı.** Anlatımda ve ekranda geçen her rakam bir "iddia"ya bağlanmak zorunda; iddia veriden yeniden hesaplanır ve yuvarlama toleransı içinde değilse üretim durur. Bu kurulumda doğrulayıcı üç gerçek hatamı yakaladı (Çin'in 2010 sıralaması, "pay her yıl arttı" iddiası — 1962'de küçük bir düşüş var — ve birkaç sıralama tahmini). Sınırı: eşleşme rakam metni üzerinden yapılıyor; aynı rakam iki farklı anlamda geçerse ikisini de aynı iddia karşılar. Sözcükle yazılan sayılar ("üç yıl") otomatik kontrol edilmez; yazarken bu yüzden önemli her rakam rakamla yazılır.
 
+**Kare kare insan kontrolü hâlâ gerekli.** Render sonrası her bölümden bir kare (`onizleme-kareler.jpg`) incelendi. Bu kontrolde otomatik doğrulamanın yakalayamadığı bir anlatım hatası çıktı: Pilot 1'de "listedeki Pakistan" deniyordu ama Pakistan 11. olduğu için ilk 10'luk grafikte görünmüyordu. Grafik 11 ülkeye çıkarıldı ve kalite kapısına "vurgulanan her ülke grafikte görünüyor" kontrolü eklendi. Ayrıca altyazı-konuşma senkronu artık her render'da sessizlik analiziyle ölçülüyor (pilotlarda en kötü sapma ~34 ms).
+
 **Paket teslimi: GitHub Release.** Actions bütçesi özel depolarda dolu; render bu oturumda yapıldı, CI'ya dayanılmadı. Paketler bu özel deponun Release'ine yüklendi.
 
 **Yapay zekâ bildirimi: gerekmiyor.** Gerçekçi olmayan grafik animasyon + yapay zekâ destekli senaryo + gerçek bir kişiyi taklit etmeyen sentetik anlatıcı sesi. Açıklama metninde yine de dürüstçe yazıyor.
