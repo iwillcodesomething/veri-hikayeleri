@@ -14,7 +14,7 @@ Onaylı yol haritasının tamamı: Claude Doc "YouTube kanalı yol haritası: ya
 ## Hafta 1–2 — pilotlar
 - [x] Pilot 1 (güneş) uzun video + 3 Shorts, paket
 - [x] Pilot 2 (kentleşme) uzun video + 3 Shorts, paket
-- [ ] **Ekrem:** pilotları izleyip onaylamak, yüklemek (rehber: paket içindeki `YUKLEME.md`)
+- [ ] **Ekrem:** pilotları izleyip onaylamak, yüklemek (paketler: `paketler` dalı; rehber: paket içindeki `YUKLEME.md`)
 - [ ] Kanal adı seçilince bitiş ekranına ad eklenip yeniden render
 
 ## Hafta 3–12 — düzenli üretim

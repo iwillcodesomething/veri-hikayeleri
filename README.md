@@ -11,7 +11,7 @@ Yapay zekâ videoyu, başlığı, açıklamayı, altyazıyı ve küçük resimle
 | Üretim hattı | V0 hazır (bu depo) |
 | Pilot 1 | *Solar Just Passed Wind. Nuclear Is Next.* — uzun video + 3 Shorts |
 | Pilot 2 | *The Year Humanity Became Urban* — uzun video + 3 Shorts |
-| Paketler | Bu deponun GitHub Release'inde (`pilotlar-v0`) |
+| Paketler | `paketler` dalında (tam 1080p paketler) + Google Drive'da "YouTube pilotlar v0" klasörü (Shorts, 720p önizlemeler, metinler) |
 | Kanal adı | Öneriler: `docs/KANAL-KIMLIGI.md` (önerim: **Plot Twist Data**) |
 | Sonraki 10 konu | `docs/KONULAR.md` |
 

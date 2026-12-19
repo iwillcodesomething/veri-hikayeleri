@@ -23,7 +23,7 @@ Her karar: tarih, karar, gerekçe. Yeni kararlar en üste eklenir.
 
 **Kare kare insan kontrolü hâlâ gerekli.** Render sonrası her bölümden bir kare (`onizleme-kareler.jpg`) incelendi. Bu kontrolde otomatik doğrulamanın yakalayamadığı bir anlatım hatası çıktı: Pilot 1'de "listedeki Pakistan" deniyordu ama Pakistan 11. olduğu için ilk 10'luk grafikte görünmüyordu. Grafik 11 ülkeye çıkarıldı ve kalite kapısına "vurgulanan her ülke grafikte görünüyor" kontrolü eklendi. Ayrıca altyazı-konuşma senkronu artık her render'da sessizlik analiziyle ölçülüyor (pilotlarda en kötü sapma ~34 ms).
 
-**Paket teslimi: GitHub Release.** Actions bütçesi özel depolarda dolu; render bu oturumda yapıldı, CI'ya dayanılmadı. Paketler bu özel deponun Release'ine yüklendi.
+**Paket teslimi: `paketler` dalı + Google Drive.** Actions bütçesi özel depolarda dolu; render bu oturumda yapıldı, CI'ya dayanılmadı. Yol haritasındaki birinci yol (GitHub Release) bu oturum türünde platform tarafından kapalı ("Creating, editing, or deleting releases is not permitted for this session type"). İkinci yol Google Drive denendi: bağlayıcı dosya başına ~7 MB sınırı koyuyor, 1080p uzun videolar (18–19 MB) sığmıyor. Sonuç: tam paketler (1080p) bu deponun ayrı `paketler` dalında; Drive'daki size özel "YouTube pilotlar v0" klasöründe 6 Short (yayın kalitesi), uzun videoların 720p önizlemesi, paket metinleri/küçük resimleri ve kanal kimliği var. İleride Release açılırsa `paketler` dalı silinebilir.
 
 **Yapay zekâ bildirimi: gerekmiyor.** Gerçekçi olmayan grafik animasyon + yapay zekâ destekli senaryo + gerçek bir kişiyi taklit etmeyen sentetik anlatıcı sesi. Açıklama metninde yine de dürüstçe yazıyor.
 

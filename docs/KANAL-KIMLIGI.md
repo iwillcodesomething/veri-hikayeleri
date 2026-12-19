@@ -1,6 +1,6 @@
 # Kanal adı ve görsel kimlik önerileri
 
-Logo (800×800) ve kapak (2560×1440, ortadaki 1546×423 alan her cihazda görünür) görselleri kodla üretildi: `python -m hat kimlik` → `build/kimlik/`. Release'te `kanal-kimligi.zip` olarak teslim edildi.
+Logo (800×800) ve kapak (2560×1440, ortadaki 1546×423 alan her cihazda görünür) görselleri kodla üretildi: `python -m hat kimlik` → `build/kimlik/`. `paketler` dalında ve Drive'da `kanal-kimligi.zip` olarak teslim edildi.
 
 | # | Ad | Slogan | Logo fikri | Artı | Eksi |
 |---|---|---|---|---|---|
