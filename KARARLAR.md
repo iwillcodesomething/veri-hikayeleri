@@ -1,0 +1,28 @@
+# Kararlar
+
+Her karar: tarih, karar, gerekçe. Yeni kararlar en üste eklenir.
+
+## 2026-12-19 — Hafta 0 kurulumu
+
+**Depo adı geçici: `veri-hikayeleri` (özel).** Kanal adı seçilince yeniden adlandırılabilir (GitHub eski adı yönlendirir).
+
+**Veri yalnızca resmi GitHub depolarından.** Bu bulut oturumu ourworldindata.org, api.worldbank.org ve huggingface.co adreslerine erişemiyor. Aynı veriler yayıncıların kendi GitHub depolarından alındı:
+- Our World in Data enerji veri seti: `github.com/owid/energy-data` (CC BY 4.0). Depo arşivlendi; son güncelleme 27 Nisan 2026, Ember 2026 elektrik verisini (2025 yılı) içeriyor. Yeni sürüm OWID kataloğunda; erişim açılırsa oraya geçilir (sütun adları değişti, eşleme dosyası var).
+- Dünya Bankası WDI kentleşme verisi: Gapminder Systema Globalis (`github.com/open-numbers/...`, CC BY 4.0). Kaynak alanında "World Development Indicators, World Bank" yazıyor.
+- Her indirmede adres, SHA-256, boyut ve tarih `data/manifest.json`'a yazılır; kullanılan sütunlar `data/extracts/` altında depoya girer.
+
+**Ses: Kokoro-82M, kokoro-onnx üzerinden.** Lisans doğrulaması: model ağırlıkları Apache-2.0 (hexgrad/kokoro deposundaki LICENSE ve README: "Apache-licensed weights, can be deployed anywhere from production environments to personal projects"); ONNX paketi kokoro-onnx MIT lisanslı. Ticari kullanım (para kazanan YouTube kanalı) serbest. Model dosyaları kokoro-onnx'in GitHub sürümünden indirilir (Hugging Face erişilemediği için). Seslendirme için espeak-ng (GPL-3) yalnızca ayrı bir araç olarak kullanılıyor; üretilen sesin lisansını etkilemez. Ses: `af_heart` (Kokoro'nun en yüksek puanlı İngilizce sesi).
+
+**Animasyon: Manim yerine matplotlib.** Manim LaTeX, Cairo ve Pango ister; matplotlib tek pip paketiyle aynı işi görüyor ve her kareyi veriden çiziyor. Kareler doğrudan ffmpeg'e akıtılıyor (ara dosya yok), sahneler 4 çekirdekte paralel render ediliyor.
+
+**Font: Inter / Inter Display (SIL OFL).** Sistemde yüklü değilse DejaVu Sans'a düşer; görünüm için Inter yüklenmeli.
+
+**Müzik yok (V0).** Telif riski sıfır olsun diye videoda müzik yok. İsterseniz Studio düzenleyicisinde YouTube Ses Kitaplığı'ndan ekleyebilirsiniz (yükleme rehberinde adım var).
+
+**Rakam doğrulama zorunlu ve kapı.** Anlatımda ve ekranda geçen her rakam bir "iddia"ya bağlanmak zorunda; iddia veriden yeniden hesaplanır ve yuvarlama toleransı içinde değilse üretim durur. Bu kurulumda doğrulayıcı üç gerçek hatamı yakaladı (Çin'in 2010 sıralaması, "pay her yıl arttı" iddiası — 1962'de küçük bir düşüş var — ve birkaç sıralama tahmini). Sınırı: eşleşme rakam metni üzerinden yapılıyor; aynı rakam iki farklı anlamda geçerse ikisini de aynı iddia karşılar. Sözcükle yazılan sayılar ("üç yıl") otomatik kontrol edilmez; yazarken bu yüzden önemli her rakam rakamla yazılır.
+
+**Paket teslimi: GitHub Release.** Actions bütçesi özel depolarda dolu; render bu oturumda yapıldı, CI'ya dayanılmadı. Paketler bu özel deponun Release'ine yüklendi.
+
+**Yapay zekâ bildirimi: gerekmiyor.** Gerçekçi olmayan grafik animasyon + yapay zekâ destekli senaryo + gerçek bir kişiyi taklit etmeyen sentetik anlatıcı sesi. Açıklama metninde yine de dürüstçe yazıyor.
+
+**Pilot konuları.** Pilot 1 güneş enerjisi (2025'te ilk kez rüzgârı geçti), Pilot 2 kentleşme (2007 dönüm noktası). İki farklı tema ve iki farklı anlatı yapısı seçildi; kalite kapısı yapı benzerliğini 0.38 ölçtü (sınır 0.60), metin örtüşmesi 0.

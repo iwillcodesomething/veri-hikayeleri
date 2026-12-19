@@ -1,0 +1,46 @@
+{
+  "files": {
+    "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv": {
+      "dataset": "owid_energy",
+      "sha256": "266f2e2baad7975351bc9bb4aa061d22b1da9fe4c47d51d2ac6071e01e171f76",
+      "bytes": 9229369,
+      "fetched_at": "2026-12-19T21:06:09Z"
+    },
+    "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-codebook.csv": {
+      "dataset": "owid_energy",
+      "sha256": "3cc9b7db0d921496e2988568ce3aee5ed41f50431dd234a0663b5f0a4b2e32bb",
+      "bytes": 45793,
+      "fetched_at": "2026-12-19T21:06:09Z"
+    },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--systema_globalis/master/countries-etc-datapoints/ddf--datapoints--urban_population_percent_of_total--by--geo--time.csv": {
+      "dataset": "gapminder_urban",
+      "sha256": "6f95ff663ff9acb4fb4af5b5be3f74901b147a87190b06310fbbc17340f91d78",
+      "bytes": 246909,
+      "fetched_at": "2026-12-19T21:06:10Z"
+    },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--systema_globalis/master/countries-etc-datapoints/ddf--datapoints--urban_population--by--geo--time.csv": {
+      "dataset": "gapminder_urban",
+      "sha256": "989be367b5a2f8a1b1bde054b991d8f48ba875cfc82360ed37cced91be3699c7",
+      "bytes": 231908,
+      "fetched_at": "2026-12-19T21:06:10Z"
+    },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--systema_globalis/master/global-regions-datapoints/ddf--datapoints--urban_population_percent_of_total--by--global--time.csv": {
+      "dataset": "gapminder_urban",
+      "sha256": "58a5bc3a3ecf4ef9183b7c209c130cf825c717f73559639f28b119a24e83c6d6",
+      "bytes": 1334,
+      "fetched_at": "2026-12-19T21:06:10Z"
+    },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--systema_globalis/master/global-regions-datapoints/ddf--datapoints--urban_population--by--global--time.csv": {
+      "dataset": "gapminder_urban",
+      "sha256": "2db88f119fbc968ccfaf668f75b7da85cd015501b882105972bd7889b0ee72b9",
+      "bytes": 1459,
+      "fetched_at": "2026-12-19T21:06:10Z"
+    },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--systema_globalis/master/ddf--entities--geo--country.csv": {
+      "dataset": "gapminder_urban",
+      "sha256": "eb9428941f8a2d7b6ce10feada30d723f8b5284fcb47e566128851a1637a4e35",
+      "bytes": 52934,
+      "fetched_at": "2026-12-19T21:06:10Z"
+    }
+  }
+}

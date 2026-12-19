@@ -1,0 +1,790 @@
+# Pilot 1 — Güneş rüzgârı geçti: sıradaki nükleer mi?
+# Anlatı yapısı: "yarış" (bir yarışmacının rakiplerini tek tek geçmesi).
+id: p01-solar
+voice: af_heart
+speed: 1.0
+datasets: [owid_energy]
+disclosure:
+  realistic_synthetic_people: false
+  real_person_likeness_or_voice: false
+  altered_real_events: false
+  realistic_synthetic_scenes: false
+
+title_options:
+  - "Solar Just Passed Wind. Nuclear Is Next."
+  - "The Year Solar Overtook Wind"
+  - "How Solar Caught Up With Wind in Just 10 Years"
+tags: [solar power, solar energy, renewable energy, electricity, energy transition, wind power, nuclear power,
+       data visualization, data story, Our World in Data, Ember, energy data, Pakistan solar, China solar]
+hashtags: ["#solar", "#energy", "#dataviz"]
+
+claims:
+  # --- world, 2025 ---
+  solar_share_2025: {dataset: owid_energy, entity: World, year: 2025, column: solar_share_elec, shown: "8.7"}
+  wind_share_2025: {dataset: owid_energy, entity: World, year: 2025, column: wind_share_elec, shown: "8.5"}
+  nuclear_share_2025: {dataset: owid_energy, entity: World, year: 2025, column: nuclear_share_elec, shown: "8.8"}
+  coal_share_2025: {dataset: owid_energy, entity: World, year: 2025, column: coal_share_elec, shown: "33"}
+  gas_share_2025: {dataset: owid_energy, entity: World, year: 2025, column: gas_share_elec, shown: "22"}
+  hydro_share_2025: {dataset: owid_energy, entity: World, year: 2025, column: hydro_share_elec, shown: "14"}
+  solar_first_over_wind:
+    kind: first_year
+    from: 1990
+    vars:
+      s: {dataset: owid_energy, entity: World, column: solar_share_elec}
+      w: {dataset: owid_energy, entity: World, column: wind_share_elec}
+    cond: "s > w"
+    shown: "2025"
+  # --- growth ---
+  solar_twh_2000: {dataset: owid_energy, entity: World, year: 2000, column: solar_electricity, shown: "1"}
+  solar_twh_2015: {dataset: owid_energy, entity: World, year: 2015, column: solar_electricity, shown: "256"}
+  solar_twh_2022: {dataset: owid_energy, entity: World, year: 2022, column: solar_electricity, shown: "1,333"}
+  solar_twh_2025: {dataset: owid_energy, entity: World, year: 2025, column: solar_electricity, shown: "2,779"}
+  solar_growth_x_2000_2025:
+    kind: derived
+    expr: "b / a"
+    vars:
+      a: {dataset: owid_energy, entity: World, year: 2000, column: solar_electricity}
+      b: {dataset: owid_energy, entity: World, year: 2025, column: solar_electricity}
+    shown: "2,700"
+    floor: true
+  solar_cagr_10y:
+    kind: derived
+    expr: "((b / a) ** (1 / 10) - 1) * 100"
+    vars:
+      a: {dataset: owid_energy, entity: World, year: 2015, column: solar_electricity}
+      b: {dataset: owid_energy, entity: World, year: 2025, column: solar_electricity}
+    shown: "27"
+  solar_doubling_years:
+    kind: derived
+    expr: "log(2) / log((b / a) ** (1 / 10))"
+    vars:
+      a: {dataset: owid_energy, entity: World, year: 2015, column: solar_electricity}
+      b: {dataset: owid_energy, entity: World, year: 2025, column: solar_electricity}
+    shown: "3"
+    approx: true
+  # --- the race: 1% to today ---
+  solar_first_1pct:
+    kind: first_year
+    vars: {s: {dataset: owid_energy, entity: World, column: solar_share_elec}}
+    cond: "s >= 1"
+    shown: "2015"
+  wind_first_1pct:
+    kind: first_year
+    vars: {w: {dataset: owid_energy, entity: World, column: wind_share_elec}}
+    cond: "w >= 1"
+    shown: "2008"
+  wind_years_1pct_to_now:
+    kind: derived
+    expr: "2025 - y"
+    vars: {y: {claim: wind_first_1pct}}
+    shown: "17"
+  solar_years_1pct_to_now:
+    kind: derived
+    expr: "2025 - y"
+    vars: {y: {claim: solar_first_1pct}}
+    shown: "10"
+  # --- 2025 growth ---
+  demand_growth_2025:
+    kind: derived
+    expr: "b - a"
+    vars:
+      a: {dataset: owid_energy, entity: World, year: 2024, column: electricity_generation}
+      b: {dataset: owid_energy, entity: World, year: 2025, column: electricity_generation}
+    shown: "842"
+  solar_growth_2025:
+    kind: derived
+    expr: "b - a"
+    vars:
+      a: {dataset: owid_energy, entity: World, year: 2024, column: solar_electricity}
+      b: {dataset: owid_energy, entity: World, year: 2025, column: solar_electricity}
+    shown: "636"
+  solar_part_of_growth:
+    kind: derived
+    expr: "(b - a) / (d - c) * 100"
+    vars:
+      a: {dataset: owid_energy, entity: World, year: 2024, column: solar_electricity}
+      b: {dataset: owid_energy, entity: World, year: 2025, column: solar_electricity}
+      c: {dataset: owid_energy, entity: World, year: 2024, column: electricity_generation}
+      d: {dataset: owid_energy, entity: World, year: 2025, column: electricity_generation}
+    shown: "75"
+    approx: true
+  # --- countries ---
+  hungary_share_2025: {dataset: owid_energy, entity: Hungary, year: 2025, column: solar_share_elec, shown: "27"}
+  hungary_rank:
+    {kind: rank, dataset: owid_energy, year: 2025, column: solar_share_elec, entity: Hungary,
+     where: "electricity_generation > 5", shown: "1"}
+  countries_over_5twh:
+    {kind: count, dataset: owid_energy, year: 2025, where: "electricity_generation > 5", shown: "87"}
+  pakistan_share_2020: {dataset: owid_energy, entity: Pakistan, year: 2020, column: solar_share_elec, shown: "2.8"}
+  pakistan_share_2024: {dataset: owid_energy, entity: Pakistan, year: 2024, column: solar_share_elec, shown: "11"}
+  pakistan_share_2025: {dataset: owid_energy, entity: Pakistan, year: 2025, column: solar_share_elec, shown: "19"}
+  n_10pct_2015:
+    {kind: count, dataset: owid_energy, year: 2015, where: "electricity_generation > 5 and solar_share_elec >= 10", shown: "0"}
+  n_10pct_2025:
+    {kind: count, dataset: owid_energy, year: 2025, where: "electricity_generation > 5 and solar_share_elec >= 10", shown: "30"}
+  china_part_of_world_solar:
+    kind: derived
+    expr: "c / w * 100"
+    vars:
+      c: {dataset: owid_energy, entity: China, year: 2025, column: solar_electricity}
+      w: {dataset: owid_energy, entity: World, year: 2025, column: solar_electricity}
+    shown: "42"
+  china_share_2025: {dataset: owid_energy, entity: China, year: 2025, column: solar_share_elec, shown: "11"}
+  china_more_than_four_combined:
+    kind: assert
+    says: "China > US + India + Japan + Germany (solar TWh, 2025)"
+    expr: "c > u + i + j + g"
+    vars:
+      c: {dataset: owid_energy, entity: China, year: 2025, column: solar_electricity}
+      u: {dataset: owid_energy, entity: United States, year: 2025, column: solar_electricity}
+      i: {dataset: owid_energy, entity: India, year: 2025, column: solar_electricity}
+      j: {dataset: owid_energy, entity: Japan, year: 2025, column: solar_electricity}
+      g: {dataset: owid_energy, entity: Germany, year: 2025, column: solar_electricity}
+  pakistan_more_than_double_world:
+    kind: assert
+    says: "Pakistan solar share 2025 > 2 × world"
+    expr: "p > 2 * w"
+    vars:
+      p: {dataset: owid_energy, entity: Pakistan, year: 2025, column: solar_share_elec}
+      w: {dataset: owid_energy, entity: World, year: 2025, column: solar_share_elec}
+  pakistan_biggest_jump_large:
+    kind: change_rank
+    says: "Largest one-year rise in solar share among countries generating >100 TWh"
+    dataset: owid_energy
+    column: solar_share_elec
+    entity: Pakistan
+    year: 2025
+    where: "electricity_generation > 100"
+    shown: "1"
+  wind_years_vs_solar_start:
+    kind: assert
+    says: "Solar passed 1% seven years after wind"
+    expr: "s - w == 7"
+    vars: {s: {claim: solar_first_1pct}, w: {claim: wind_first_1pct}}
+  germany_2010: {dataset: owid_energy, entity: Germany, year: 2010, column: solar_electricity, shown: "12"}
+  china_rank_2010: {kind: rank, dataset: owid_energy, year: 2010, column: solar_electricity, entity: China, shown: "8"}
+  china_not_top5_2010:
+    kind: assert
+    says: "China outside the top five solar producers in 2010"
+    expr: "r > 5"
+    vars: {r: {claim: china_rank_2010}}
+  wind_growth_2025:
+    kind: derived
+    expr: "b - a"
+    vars:
+      a: {dataset: owid_energy, entity: World, year: 2024, column: wind_electricity}
+      b: {dataset: owid_energy, entity: World, year: 2025, column: wind_electricity}
+    shown: "204"
+  solar_more_than_india_total:
+    kind: assert
+    says: "World solar 2025 > India's total generation 2025"
+    expr: "s > i"
+    vars:
+      s: {dataset: owid_energy, entity: World, year: 2025, column: solar_electricity}
+      i: {dataset: owid_energy, entity: India, year: 2025, column: electricity_generation}
+  solar_almost_eu_total:
+    kind: assert
+    says: "World solar 2025 between 95% and 100% of EU-27 total generation"
+    expr: "s / e > 0.95 and s / e < 1"
+    vars:
+      s: {dataset: owid_energy, entity: World, year: 2025, column: solar_electricity}
+      e: {dataset: owid_energy, entity: "European Union (27)", year: 2025, column: electricity_generation}
+  coal_share_peak_year: {kind: peak_year, dataset: owid_energy, entity: World, column: coal_share_elec, from: 1990, shown: "2007"}
+  coal_share_2007: {dataset: owid_energy, entity: World, year: 2007, column: coal_share_elec, shown: "40.8"}
+  coal_twh_record_year: {kind: peak_year, dataset: owid_energy, entity: World, column: coal_electricity, from: 1990, shown: "2024"}
+  coal_2025_below_2024:
+    kind: assert
+    says: "Coal generation 2025 slightly below 2024 (less than 2% lower)"
+    expr: "b < a and b > a * 0.98"
+    vars:
+      a: {dataset: owid_energy, entity: World, year: 2024, column: coal_electricity}
+      b: {dataset: owid_energy, entity: World, year: 2025, column: coal_electricity}
+  low_carbon_2015: {dataset: owid_energy, entity: World, year: 2015, column: low_carbon_share_elec, shown: "33.5"}
+  low_carbon_2025: {dataset: owid_energy, entity: World, year: 2025, column: low_carbon_share_elec, shown: "42.6"}
+  low_carbon_gain_mostly_wind_solar:
+    kind: assert
+    says: "Wind + solar share gain 2015–2025 exceeds half of low-carbon share gain"
+    expr: "(ws2 + ss2 - ws1 - ss1) > 0.5 * (l2 - l1)"
+    vars:
+      ws1: {dataset: owid_energy, entity: World, year: 2015, column: wind_share_elec}
+      ss1: {dataset: owid_energy, entity: World, year: 2015, column: solar_share_elec}
+      ws2: {dataset: owid_energy, entity: World, year: 2025, column: wind_share_elec}
+      ss2: {dataset: owid_energy, entity: World, year: 2025, column: solar_share_elec}
+      l1: {dataset: owid_energy, entity: World, year: 2015, column: low_carbon_share_elec}
+      l2: {dataset: owid_energy, entity: World, year: 2025, column: low_carbon_share_elec}
+  lebanon_2024: {dataset: owid_energy, entity: Lebanon, year: 2024, column: solar_share_elec, shown: "30"}
+  lebanon_missing_2025: {kind: missing, says: "Lebanon has no 2025 figure", dataset: owid_energy, entity: Lebanon, year: 2025, column: solar_share_elec}
+  jordan_missing_2025: {kind: missing, says: "Jordan has no 2025 figure", dataset: owid_energy, entity: Jordan, year: 2025, column: solar_share_elec}
+  lebanon_above_hungary:
+    kind: assert
+    says: "Lebanon 2024 share > Hungary 2025 share"
+    expr: "l > h"
+    vars:
+      l: {dataset: owid_energy, entity: Lebanon, year: 2024, column: solar_share_elec}
+      h: {dataset: owid_energy, entity: Hungary, year: 2025, column: solar_share_elec}
+  china_solar_growth_2025:
+    kind: derived
+    expr: "b - a"
+    vars:
+      a: {dataset: owid_energy, entity: China, year: 2024, column: solar_electricity}
+      b: {dataset: owid_energy, entity: China, year: 2025, column: solar_electricity}
+    shown: "336"
+  rest_solar_growth_2025:
+    kind: derived
+    expr: "(wb - wa) - (cb - ca)"
+    vars:
+      wa: {dataset: owid_energy, entity: World, year: 2024, column: solar_electricity}
+      wb: {dataset: owid_energy, entity: World, year: 2025, column: solar_electricity}
+      ca: {dataset: owid_energy, entity: China, year: 2024, column: solar_electricity}
+      cb: {dataset: owid_energy, entity: China, year: 2025, column: solar_electricity}
+    shown: "300"
+  china_more_than_half_growth:
+    kind: assert
+    says: "China's 2025 solar growth > half of world solar growth"
+    expr: "c > 0.5 * w"
+    vars: {c: {claim: china_solar_growth_2025}, w: {claim: solar_growth_2025}}
+  turkey_share_2015: {dataset: owid_energy, entity: Turkey, year: 2015, column: solar_share_elec, shown: "0.1"}
+  turkey_share_2025: {dataset: owid_energy, entity: Turkey, year: 2025, column: solar_share_elec, shown: "10.5"}
+  # --- nuclear gap ---
+  nuclear_twh_2025: {dataset: owid_energy, entity: World, year: 2025, column: nuclear_electricity, shown: "2,812"}
+  nuclear_gap_2025:
+    kind: derived
+    expr: "n - s"
+    vars:
+      n: {dataset: owid_energy, entity: World, year: 2025, column: nuclear_electricity}
+      s: {dataset: owid_energy, entity: World, year: 2025, column: solar_electricity}
+    shown: "33"
+  # --- caveat: electricity is not all energy ---
+  elec_share_energy_2024: {dataset: owid_energy, entity: World, year: 2024, column: electricity_share_energy, shown: "20"}
+  solar_share_energy_2024: {dataset: owid_energy, entity: World, year: 2024, column: solar_share_energy, shown: "2.9"}
+
+thumbnail:
+  variants:
+    - {big: "Solar just passed wind", small: "World electricity, 2025", wrap: 11, size: 96,
+       chart: [{dataset: owid_energy, entity: World, column: wind_share_elec, start: 2005, color: wind},
+               {dataset: owid_energy, entity: World, column: solar_share_elec, start: 2005, color: solar}]}
+    - {claim: solar_share_2025, suffix: "%", color: solar, big: "and climbing", small: "Share of world electricity from solar", size: 80}
+    - {big: "Nuclear is next", small: "Solar vs nuclear, world electricity", wrap: 9, size: 104,
+       chart: [{dataset: owid_energy, entity: World, column: nuclear_electricity, start: 2005, color: nuclear},
+               {dataset: owid_energy, entity: World, column: solar_electricity, start: 2005, color: solar}]}
+
+long:
+  title: "Solar Just Passed Wind. Nuclear Is Next."
+  description: |
+    In 2025, for the first time, solar panels generated more of the world's electricity than wind turbines. We follow solar's climb with open data from Ember and Our World in Data: how fast it grew, which countries lead, how fast Pakistan jumped, and how close solar now is to nuclear power. We also look at what these numbers do not tell you.
+  segments:
+    - id: hook
+      role: hook
+      chapter: "Solar passes wind"
+      say: >-
+        In 2025, solar panels made more of the world's electricity than wind turbines. Solar: 8.7 percent.
+        Wind: 8.5 percent. It's the first time that has happened in data going back to 1990. And the next rival
+        on solar's list is barely ahead.
+      visual:
+        type: line
+        title: "Share of world electricity"
+        start: 2005
+        anim: 5
+        series:
+          - {dataset: owid_energy, entity: World, column: wind_share_elec, label: Wind, color: wind}
+          - {dataset: owid_energy, entity: World, column: solar_share_elec, label: Solar, color: solar}
+        yfmt: "{:.0f}%"
+        value_fmt: "{:.1f}%"
+
+    - id: question
+      role: question
+      say: >-
+        So how did a technology that barely registered twenty-five years ago catch up with wind? How fast is it
+        still growing? Which countries are pulling it forward? And who is next on its list? Let's answer each
+        of those with the data.
+      visual:
+        type: text
+        lines: ["How did solar catch up?", "How fast is it growing?", "Who is next?"]
+        emphasis: [0]
+        color: solar
+
+    - id: tiny-start
+      role: context
+      chapter: "From almost nothing"
+      say: >-
+        Start in 2000. That year, all the solar panels on Earth together produced about 1 terawatt-hour of
+        electricity. A terawatt-hour is a billion kilowatt-hours. Spread across the planet, it was a rounding error.
+      visual: {type: big_number, claim: solar_twh_2000, unit: "terawatt-hour", caption: "World solar electricity in 2000"}
+
+    - id: early-leaders
+      role: context
+      say: >-
+        Ten years later, in 2010, the leader was Germany, with about 12 terawatt-hours. Spain and Japan came next.
+        China, which dominates today, was not even in the top five. Keep that in mind, because the ranking is about
+        to flip completely.
+      visual:
+        type: bars
+        title: "Solar electricity generated in 2010"
+        subtitle: "Terawatt-hours"
+        items:
+          - {dataset: owid_energy, entity: Germany, year: 2010, column: solar_electricity, color: solar}
+          - {dataset: owid_energy, entity: Spain, year: 2010, column: solar_electricity}
+          - {dataset: owid_energy, entity: Japan, year: 2010, column: solar_electricity}
+          - {dataset: owid_energy, entity: Italy, year: 2010, column: solar_electricity}
+          - {dataset: owid_energy, entity: United States, year: 2010, column: solar_electricity}
+          - {dataset: owid_energy, entity: China, year: 2010, column: solar_electricity, color: red}
+        color: gray
+        value_fmt: "{:.1f}"
+
+    - id: log-climb
+      role: build
+      say: >-
+        By 2025, the same planet's panels produced 2,779 terawatt-hours. That is more than 2,700 times as much.
+        This chart uses a logarithmic scale, where each step up means ten times more. On a scale like this, a
+        steady, straight climb means the growth kept compounding year after year.
+      visual:
+        type: line
+        title: "World solar electricity"
+        subtitle: "Terawatt-hours per year, logarithmic scale"
+        start: 2000
+        log: true
+        series:
+          - {dataset: owid_energy, entity: World, column: solar_electricity, label: Solar, color: solar, fill: false}
+        yfmt: "{:,.0f}"
+        value_fmt: "{:,.0f} TWh"
+
+    - id: cagr
+      role: build
+      say: >-
+        Over the last ten years, solar output grew by about 27 percent a year on average. At that pace, output
+        doubles roughly every 3 years. Growth like that, kept up for a whole decade, is rare.
+      visual: {type: big_number, claim: solar_cagr_10y, suffix: "%", unit: "average yearly growth, 2015 to 2025", color: solar}
+
+    - id: doubled
+      role: build
+      say: >-
+        You can see it in a single recent stretch. In 2022, solar made 1,333 terawatt-hours. Three years later,
+        in 2025, it made 2,779. It more than doubled in three years.
+      visual:
+        type: compare
+        title: "World solar electricity, terawatt-hours"
+        items:
+          - {claim: solar_twh_2022, label: "2022", color: "#b07d12"}
+          - {claim: solar_twh_2025, label: "2025", color: solar}
+
+    - id: race-wind
+      role: turn
+      chapter: "The race with wind"
+      say: >-
+        Now the race. Wind first passed 1 percent of world electricity in 2008. It took 17 years to climb from
+        there to 8.5 percent. Solar first passed 1 percent in 2015, and it reached 8.7 percent in just 10 years.
+        It started seven years later, and it still got there first.
+      visual:
+        type: line
+        title: "Share of world electricity"
+        subtitle: "Labels mark the year each passed 1%"
+        start: 2000
+        anim: 9
+        series:
+          - {dataset: owid_energy, entity: World, column: wind_share_elec, label: Wind, color: wind}
+          - {dataset: owid_energy, entity: World, column: solar_share_elec, label: Solar, color: solar}
+        hlines: [{y: 1, label: "1%"}]
+        annotations:
+          - {year: 2008, series: 0, text: "Wind passes 1% (2008)", dx: -30, dy: 70}
+          - {year: 2015, series: 1, text: "Solar passes 1% (2015)", dx: 30, dy: 90, ha: left}
+        yfmt: "{:.0f}%"
+        value_fmt: "{:.1f}%"
+
+    - id: wind-not-failing
+      role: context
+      say: >-
+        This is not a story of wind failing. Wind turbines added 204 terawatt-hours of electricity in 2025 alone.
+        Solar simply added far more: 636. Both are growing. One is growing much faster.
+      visual:
+        type: compare
+        title: "Electricity added in 2025, terawatt-hours"
+        items:
+          - {claim: wind_growth_2025, label: "Wind", color: wind}
+          - {claim: solar_growth_2025, label: "Solar", color: solar}
+
+    - id: scale
+      role: build
+      say: >-
+        To get a feel for the size, 2,779 terawatt-hours is more electricity than all of India's power plants
+        generated in 2025, and almost as much as the entire European Union generated.
+      visual:
+        type: bars
+        title: "Electricity in 2025, terawatt-hours"
+        sort: false
+        items:
+          - {dataset: owid_energy, entity: World, year: 2025, column: solar_electricity, label: "World solar", color: solar}
+          - {dataset: owid_energy, entity: "European Union (27)", year: 2025, column: electricity_generation, label: "EU, all sources", color: gray}
+          - {dataset: owid_energy, entity: India, year: 2025, column: electricity_generation, label: "India, all sources", color: gray}
+        value_fmt: "{:,.0f}"
+
+    - id: mix
+      role: context
+      chapter: "Where solar stands"
+      say: >-
+        Let's keep this in proportion. Coal is still the world's biggest source of electricity, at 33 percent.
+        Gas makes 22 percent, and hydropower about 14. Solar's slice is still small. But look at how the picture
+        has changed since 2000.
+      visual:
+        type: stacked
+        title: "World electricity by source"
+        dataset: owid_energy
+        entity: World
+        start: 2000
+        series:
+          - {column: coal_share_elec, label: Coal, color: coal}
+          - {column: gas_share_elec, label: Gas, color: gas}
+          - {column: oil_share_elec, label: Oil, color: "#6c757d"}
+          - {column: hydro_share_elec, label: Hydro, color: hydro}
+          - {column: nuclear_share_elec, label: Nuclear, color: nuclear}
+          - {column: wind_share_elec, label: Wind, color: wind}
+          - {column: solar_share_elec, label: Solar, color: solar}
+        remainder: {label: Other, color: gray}
+
+    - id: coal-nuance
+      role: build
+      say: >-
+        Coal's share of world electricity peaked back in 2007, at 40.8 percent, and has fallen to 33 since. But a
+        falling share can hide a rising total. Because the world keeps using more electricity, coal generation
+        itself set a record in 2024, and in 2025 it dipped only slightly.
+      visual:
+        type: line
+        title: "World electricity from coal"
+        subtitle: "Terawatt-hours per year"
+        start: 2000
+        series:
+          - {dataset: owid_energy, entity: World, column: coal_electricity, label: Coal, color: coal}
+        annotations:
+          - {year: 2024, series: 0, text: "Record in 2024", dx: -60, dy: -70}
+        yfmt: "{:,.0f}"
+        value_fmt: "{:,.0f}"
+        ymin: 0
+
+    - id: low-carbon
+      role: build
+      say: >-
+        Now add up everything that does not burn fossil fuels: hydro, nuclear, wind, solar and other renewables.
+        In 2015 they made 33.5 percent of the world's electricity. In 2025, 42.6 percent. Most of that gain came
+        from wind and solar.
+      visual:
+        type: line
+        title: "Share of world electricity"
+        start: 2000
+        series:
+          - {dataset: owid_energy, entity: World, column: fossil_share_elec, label: Fossil fuels, color: coal}
+          - {dataset: owid_energy, entity: World, column: low_carbon_share_elec, label: Low-carbon, color: green}
+        yfmt: "{:.0f}%"
+        value_fmt: "{:.1f}%"
+        ymin: 0
+        ymax: 80
+
+    - id: growth-share
+      role: payoff
+      say: >-
+        And here is the number that matters most for the future. In 2025, the world generated 842 terawatt-hours
+        more electricity than the year before. Solar alone added 636. That means solar supplied roughly 75 percent
+        of all the growth in a single year.
+      visual:
+        type: compare
+        title: "Change from 2024 to 2025, terawatt-hours"
+        items:
+          - {claim: demand_growth_2025, label: "All new electricity", color: white}
+          - {claim: solar_growth_2025, label: "New solar electricity", color: solar}
+
+    - id: leaders
+      role: build
+      chapter: "The countries leading"
+      say: >-
+        Which countries lead? To keep the comparison fair, look only at countries that generate more than five
+        terawatt-hours a year. For 2025, the data covers 87 of them. At the top is Hungary, where about 27 percent
+        of electricity now comes from the sun. Chile, North Macedonia, Cyprus and Greece follow close behind.
+      visual:
+        type: bars
+        title: "Share of electricity from solar, 2025"
+        subtitle: "Countries generating more than 5 TWh a year"
+        top: {dataset: owid_energy, column: solar_share_elec, year: 2025, n: 10, where: "electricity_generation > 5"}
+        highlight: [Hungary, Pakistan]
+        color: solar
+        value_fmt: "{:.1f}%"
+
+    - id: coverage
+      role: caveat
+      say: >-
+        One honest footnote. Not every country has 2025 figures yet. Lebanon and Jordan, for example, are missing
+        from the 2025 data. In 2024, solar already made about 30 percent of Lebanon's electricity, more than
+        Hungary's share today. Rankings for the latest year can still change as data arrives.
+      visual:
+        type: text
+        lines: ["Latest-year rankings", "can still change", "Some countries have no 2025 figures yet"]
+        emphasis: [0]
+        color: solar
+        size: 50
+
+    - id: pakistan
+      role: turn
+      say: >-
+        One name on that list stands out. Pakistan. In 2020, solar made 2.8 percent of its electricity. By 2024,
+        it was 11 percent. And in 2025, about 19 percent. Among countries that generate more than 100
+        terawatt-hours a year, no other rise in a single year in this data was as big.
+      visual:
+        type: line
+        title: "Share of electricity from solar"
+        start: 2010
+        anim: 6
+        series:
+          - {dataset: owid_energy, entity: Pakistan, column: solar_share_elec, label: Pakistan, color: solar, width: 7}
+          - {dataset: owid_energy, entity: World, column: solar_share_elec, label: World, color: gray}
+        yfmt: "{:.0f}%"
+        value_fmt: "{:.1f}%"
+
+    - id: ten-percent-club
+      role: build
+      say: >-
+        Pakistan is part of a wider shift. In 2015, not a single country of that size got even a tenth of its
+        electricity from solar. By 2025, at least 30 did, and that count will only rise as the missing countries
+        are added.
+      visual:
+        type: compare
+        title: "Countries with 10%+ of electricity from solar"
+        subtitle: "Among countries generating more than 5 TWh a year"
+        items:
+          - {claim: n_10pct_2015, label: "2015", color: gray}
+          - {claim: n_10pct_2025, label: "2025", color: solar}
+
+    - id: many-paths
+      role: context
+      say: >-
+        The paths look different everywhere. Germany started early. Chile and Australia climbed steeply. Turkey went
+        from about 0.1 percent in 2015 to 10.5 percent in 2025. The United States and India are rising more slowly,
+        but from much larger systems.
+      visual:
+        type: multiples
+        title: "Share of electricity from solar, 2010 to 2025"
+        dataset: owid_energy
+        column: solar_share_elec
+        start: 2010
+        ymax: 30
+        color: solar
+        entities: [Germany, Chile, Australia, Turkey, United States, India]
+
+    - id: china
+      role: build
+      say: >-
+        In absolute terms, one country dominates. China alone generated about 42 percent of all the world's solar
+        electricity in 2025, far ahead of the United States and India.
+      visual:
+        type: bars
+        title: "Solar electricity generated in 2025"
+        subtitle: "Terawatt-hours"
+        items:
+          - {dataset: owid_energy, entity: China, year: 2025, column: solar_electricity, color: solar}
+          - {dataset: owid_energy, entity: United States, year: 2025, column: solar_electricity}
+          - {dataset: owid_energy, entity: India, year: 2025, column: solar_electricity}
+          - {dataset: owid_energy, entity: Japan, year: 2025, column: solar_electricity}
+          - {dataset: owid_energy, entity: Germany, year: 2025, column: solar_electricity}
+          - {dataset: owid_energy, entity: Brazil, year: 2025, column: solar_electricity}
+        color: gray
+        value_fmt: "{:,.0f}"
+
+    - id: china-dots
+      role: build
+      say: >-
+        Picture all of the world's solar electricity as 100 dots. China's share fills about 42 of them.
+        Everyone else, together, fills the rest.
+      visual: {type: dots, claim: china_part_of_world_solar, color: solar, caption: "China's share of world solar electricity, 2025"}
+
+    - id: china-growth
+      role: build
+      say: >-
+        China also drives the growth. Between 2024 and 2025, China's solar output rose by 336 terawatt-hours.
+        That is more than half of all the new solar electricity added anywhere on the planet that year. The rest
+        of the world combined added less than China alone.
+      visual:
+        type: compare
+        title: "New solar electricity, 2024 to 2025 (TWh)"
+        items:
+          - {claim: china_solar_growth_2025, label: "China", color: solar}
+          - {claim: rest_solar_growth_2025, label: "Rest of the world", color: gray}
+
+    - id: ladder
+      role: context
+      say: >-
+        Think of world electricity as a ladder. In 2025, coal stood at the top with 33 percent, then gas with 22,
+        then hydropower with 14. Just below them sit nuclear, solar and wind, all bunched together between 8.5 and
+        8.8 percent.
+      visual:
+        type: bars
+        title: "Share of world electricity, 2025"
+        items:
+          - {dataset: owid_energy, entity: World, year: 2025, column: coal_share_elec, label: Coal, color: coal}
+          - {dataset: owid_energy, entity: World, year: 2025, column: gas_share_elec, label: Gas, color: gas}
+          - {dataset: owid_energy, entity: World, year: 2025, column: hydro_share_elec, label: Hydro, color: hydro}
+          - {dataset: owid_energy, entity: World, year: 2025, column: nuclear_share_elec, label: Nuclear, color: nuclear}
+          - {dataset: owid_energy, entity: World, year: 2025, column: solar_share_elec, label: Solar, color: solar}
+          - {dataset: owid_energy, entity: World, year: 2025, column: wind_share_elec, label: Wind, color: wind}
+        value_fmt: "{:.1f}%"
+
+    - id: nuclear-next
+      role: question
+      chapter: "Is nuclear next?"
+      say: >-
+        So, who is next? Nuclear power. In 2025, the world's nuclear plants made 2,812 terawatt-hours. Solar made
+        2,779. The gap is just 33 terawatt-hours, about one percent.
+      visual:
+        type: line
+        title: "World electricity, terawatt-hours"
+        start: 2000
+        anim: 7
+        series:
+          - {dataset: owid_energy, entity: World, column: nuclear_electricity, label: Nuclear, color: nuclear}
+          - {dataset: owid_energy, entity: World, column: solar_electricity, label: Solar, color: solar}
+        yfmt: "{:,.0f}"
+        value_fmt: "{:,.0f}"
+
+    - id: projection
+      role: caveat
+      say: >-
+        If solar keeps adding electricity at anything like its 2025 pace, it would pass nuclear early in the next
+        year's figures. But that is a projection, not a measurement. Years can surprise, and the data will tell us
+        when the next annual numbers come out.
+      visual:
+        type: text
+        lines: ["A projection,", "not a measurement"]
+        emphasis: [0]
+        color: nuclear
+
+    - id: energy-caveat
+      role: caveat
+      chapter: "What the numbers don't say"
+      say: >-
+        There is another important limit. Everything so far is about electricity. But electricity is only about
+        20 percent of the world's primary energy. Most cars, heating and industry still burn fuels directly.
+        Measured against all primary energy, solar's share in 2024 was 2.9 percent.
+      visual:
+        type: compare
+        title: "Solar's share in 2024, two ways"
+        suffix: "%"
+        items:
+          - {dataset: owid_energy, entity: World, year: 2024, column: solar_share_elec, label: "of electricity", color: solar}
+          - {claim: solar_share_energy_2024, label: "of all primary energy", color: "#b07d12"}
+        value_fmt: "{:.1f}"
+
+    - id: night
+      role: caveat
+      say: >-
+        And the sun sets every evening. As solar grows, the hard question moves from building panels to storing
+        their power and moving it to where it is needed. The yearly totals in this video don't capture that.
+      visual:
+        type: text
+        lines: ["Yearly totals hide", "the daily challenge"]
+        emphasis: [1]
+        color: solar
+
+    - id: recap
+      role: payoff
+      chapter: "The big picture"
+      say: >-
+        Still, the direction is clear in the data. Twenty-five years ago, solar was a rounding error. In 2025, it
+        passed wind, supplied about three quarters of the world's new electricity, and pulled within one percent
+        of nuclear power.
+      visual:
+        type: title
+        kicker: "2025 in one line"
+        lines: ["Passed wind.", "Chasing nuclear."]
+        colors: [wind, nuclear]
+        bg_series: {dataset: owid_energy, entity: World, column: solar_share_elec, start: 2000, color: solar}
+
+    - id: close
+      role: close
+      say: >-
+        So here is a question for you. Which country do you think will be the first large one to get half of its
+        electricity from the sun? Hungary? Chile? Pakistan? Tell me in the comments. Every number in this video
+        comes from open data, every figure was checked against that data, and all the sources are listed in the
+        description.
+      visual: {type: endcard, question: "Who reaches 50% solar first?", hold: 8}
+
+shorts:
+  - id: short-1-passed-wind
+    title: "Solar just passed wind for the first time #shorts"
+    description: "For the first time in data going back to 1990, solar made more of the world's electricity than wind."
+    segments:
+      - id: s1a
+        role: hook
+        say: "For the first time in data going back to 1990, solar panels made more of the world's electricity than wind turbines. Watch the lines cross."
+        visual:
+          type: line
+          title: "Share of world electricity"
+          start: 2005
+          anim: 6
+          series:
+            - {dataset: owid_energy, entity: World, column: wind_share_elec, label: Wind, color: wind}
+            - {dataset: owid_energy, entity: World, column: solar_share_elec, label: Solar, color: solar}
+          yfmt: "{:.0f}%"
+          value_fmt: "{:.1f}%"
+      - id: s1b
+        role: build
+        say: "In 2025, solar reached 8.7 percent of world electricity. Wind reached 8.5 percent. Here's the wild part. Wind needed 17 years to climb there from 1 percent. Solar did it in just 10."
+        visual: {type: big_number, claim: solar_share_2025, suffix: "%", color: solar, caption: "Solar's share of world electricity in 2025"}
+      - id: s1c
+        role: payoff
+        say: "And the next rival on its list is nuclear power, which is now only about one percent ahead. Will solar pass it next? Follow for the full story, with every source in the description."
+        visual: {type: text, lines: ["Next up:", "nuclear"], emphasis: [1], color: nuclear}
+
+  - id: short-2-pakistan
+    title: "Pakistan's solar jump is unlike anything else in the data #shorts"
+    description: "Solar's share of Pakistan's electricity went from 2.8 percent in 2020 to about 19 percent in 2025."
+    segments:
+      - id: s2a
+        role: hook
+        say: "Pakistan just made one of the biggest solar jumps anywhere in the world's electricity data."
+        visual: {type: title, kicker: "Pakistan", lines: ["The fastest", "solar jump"], colors: [white, solar]}
+      - id: s2b
+        role: build
+        say: "In 2020, solar made 2.8 percent of Pakistan's electricity. By 2024, it was 11 percent. And in 2025, about 19 percent. Among countries that generate more than 100 terawatt-hours a year, no other one-year rise in this data was as big."
+        visual:
+          type: line
+          title: "Share of electricity from solar"
+          start: 2015
+          anim: 6
+          series:
+            - {dataset: owid_energy, entity: Pakistan, column: solar_share_elec, label: Pakistan, color: solar, width: 7}
+            - {dataset: owid_energy, entity: World, column: solar_share_elec, label: World, color: gray}
+          yfmt: "{:.0f}%"
+          value_fmt: "{:.0f}%"
+      - id: s2c
+        role: payoff
+        say: "That's more than double the world average of 8.7 percent. Which country should we look at next? Tell me in the comments."
+        visual: {type: compare, title: "Solar share of electricity, 2025", suffix: "%",
+                 items: [{claim: pakistan_share_2025, label: Pakistan, color: solar}, {claim: solar_share_2025, label: World, color: gray}]}
+
+  - id: short-3-china
+    title: "42% of the world's solar power comes from one country #shorts"
+    description: "China generated about 42 percent of the world's solar electricity in 2025."
+    segments:
+      - id: s3a
+        role: hook
+        say: "Out of every 100 units of solar electricity made on Earth in 2025, about 42 came from just one country."
+        visual: {type: dots, claim: china_part_of_world_solar, color: solar, caption: "China's share of world solar electricity, 2025"}
+      - id: s3b
+        role: build
+        say: "That country is China. It made more solar power in 2025 than the United States, India, Japan and Germany combined. And it added 336 terawatt-hours in a single year, more than the rest of the world put together."
+        visual:
+          type: bars
+          title: "Solar electricity, 2025 (TWh)"
+          items:
+            - {dataset: owid_energy, entity: China, year: 2025, column: solar_electricity, color: solar}
+            - {dataset: owid_energy, entity: United States, year: 2025, column: solar_electricity}
+            - {dataset: owid_energy, entity: India, year: 2025, column: solar_electricity}
+            - {dataset: owid_energy, entity: Japan, year: 2025, column: solar_electricity}
+            - {dataset: owid_energy, entity: Germany, year: 2025, column: solar_electricity}
+          color: gray
+          value_fmt: "{:,.0f}"
+      - id: s3c
+        role: payoff
+        say: "Even so, solar is still just 11 percent of China's own electricity. Its system is that big. The full story is in the long video."
+        visual: {type: big_number, claim: china_share_2025, suffix: "%", color: solar, caption: "Solar's share of China's electricity, 2025"}
+
+allowed_numbers:
+  "100": "illustration (100 dots, out of every 100) and the 100 TWh filter threshold"
+  "5": "filter threshold shown on screen (countries generating more than 5 TWh a year)"
+  "2010": "start year of the chart's axis range"
+  "50": "question to viewers: who reaches 50% first (not a data claim)"

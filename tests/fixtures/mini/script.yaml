@@ -1,0 +1,37 @@
+id: mini
+datasets: [owid_energy]
+voice: af_heart
+claims:
+  solar_2025: {dataset: owid_energy, entity: World, year: 2025, column: solar_share_elec, shown: "8.7"}
+  wind_2025: {dataset: owid_energy, entity: World, year: 2025, column: wind_share_elec, shown: "8.5"}
+  first_over: {kind: first_year, vars: {s: {dataset: owid_energy, entity: World, column: solar_share_elec}, w: {dataset: owid_energy, entity: World, column: wind_share_elec}}, cond: "s > w", from: 2010, shown: "2025"}
+long:
+  segments:
+    - id: a
+      role: hook
+      say: "In 2025, solar made 8.7 percent of the world's electricity."
+      visual: {type: big_number, claim: solar_2025, suffix: "%", caption: "Share of world electricity from solar, 2025"}
+    - id: b
+      role: turn
+      say: "Wind made 8.5 percent."
+      visual:
+        type: line
+        title: "Solar vs wind"
+        start: 2005
+        series:
+          - {dataset: owid_energy, entity: World, column: solar_share_elec, label: Solar, color: solar}
+          - {dataset: owid_energy, entity: World, column: wind_share_elec, label: Wind, color: wind}
+        yfmt: "{:.0f}%"
+        value_fmt: "{:.1f}%"
+shorts:
+  - id: mini-s1
+    title: "test"
+    segments:
+      - id: s
+        role: hook
+        say: "Solar passed wind in 2025."
+        visual:
+          type: bars
+          title: "Top solar"
+          top: {dataset: owid_energy, column: solar_share_elec, year: 2025, n: 5, where: "electricity_generation > 5"}
+          value_fmt: "{:.1f}%"
