@@ -52,8 +52,10 @@ def _mark(ax, kind: str, accent: str, scale: float = 1.0):
 def logo(c: dict, out: Path) -> Path:
     fig = plt.figure(figsize=(8, 8), dpi=100)
     fig.patch.set_facecolor(THEME["bg"])
-    ax = fig.add_axes([0.16, 0.16, 0.68, 0.68])
-    _mark(ax, c["mark"], c["accent"])
+    # YouTube crops the profile picture to a circle: keep the mark inside the
+    # central ~60% so nothing touches the edge of that circle.
+    ax = fig.add_axes([0.22, 0.22, 0.56, 0.56])
+    _mark(ax, c["mark"], c["accent"], scale=1.8)
     fig.savefig(out, dpi=100, facecolor=fig.get_facecolor())
     plt.close(fig)
     return out
@@ -84,6 +86,25 @@ def banner(c: dict, out: Path) -> Path:
     fig.savefig(out, dpi=100, facecolor=fig.get_facecolor())
     plt.close(fig)
     return out
+
+
+def export_for_youtube(c: dict, out_dir: Path) -> list[Path]:
+    """Upload-ready files for the chosen name: PNG and JPG, checked sizes."""
+    from PIL import Image
+    slug = c["name"].lower().replace(" ", "-")
+    made = []
+    b = banner(c, out_dir / f"{slug}-kapak-2560x1440.png")
+    lg = logo(c, out_dir / f"{slug}-profil-800x800.png")
+    for png in (b, lg):
+        im = Image.open(png).convert("RGB")
+        jpg = png.with_suffix(".jpg")
+        im.save(jpg, quality=92)
+        made += [png, jpg]
+    for f in made:
+        w, h = Image.open(f).size
+        assert (w, h) in {(2560, 1440), (800, 800)}, (f, w, h)
+        assert f.stat().st_size < 6_000_000, f
+    return made
 
 
 def build_brand(out_dir: Path | None = None) -> str:
