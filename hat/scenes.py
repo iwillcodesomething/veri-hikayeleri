@@ -69,7 +69,7 @@ class Layout:
             self.title_size = 40
             self.sub_xy = (0.06, 0.845)
             self.sub_wrap = 90
-            self.axes = [0.07, 0.13, 0.80, 0.64]
+            self.axes = [0.07, 0.13, 0.76, 0.64]
             self.source_xy = (0.06, 0.04)
             self.caption_xy = (0.5, 0.08)
             self.center = (0.5, 0.52)
@@ -237,7 +237,11 @@ class BigNumberScene(Scene):
             num = f"{v:,.{self.decimals}f}"
         cx, cy = self.L.center
         txt = f"{self.spec.get('prefix', '')}{num}{self.spec.get('suffix', '')}"
-        fig.text(cx, cy + 0.04, txt, ha="center", va="center", fontsize=self.L.pt(190 if not self.f.vertical else 150),
+        final_txt = f"{self.spec.get('prefix', '')}{self.final_text}{self.spec.get('suffix', '')}"
+        base = 190 if not self.f.vertical else 150
+        fit = 13 if not self.f.vertical else 7  # characters that fit at the base size
+        size = base * min(1.0, fit / max(len(final_txt), 1))
+        fig.text(cx, cy + 0.04, txt, ha="center", va="center", fontsize=self.L.pt(size),
                  fontweight="heavy", family=THEME["font_display"], color=color(self.spec.get("color")))
         if unit := self.spec.get("unit"):
             fig.text(cx, cy - 0.10 if not self.f.vertical else cy - 0.06, unit, ha="center", va="center",
@@ -385,6 +389,8 @@ class BarsScene(Scene):
                     items.append({"label": extra, "entity": extra, "value": v, "extra": True})
         for it in sp.get("items", []):
             v = data.value(it["dataset"], it["entity"], it["year"], it["column"]) / float(it.get("scale", 1))
+            if sp.get("rise_from") is not None:
+                v -= data.value(it["dataset"], it["entity"], sp["rise_from"], it["column"]) / float(it.get("scale", 1))
             items.append({"label": it.get("label", it["entity"]), "entity": it["entity"], "value": v, "color": it.get("color")})
             self.add_credit(it["dataset"])
         if sp.get("sort", True):
@@ -530,7 +536,8 @@ class DotsScene(Scene):
         size = 0.44 if not self.f.vertical else 0.52
         w = size * (self.f.height / self.f.width) if not self.f.vertical else size
         h = w * self.f.width / self.f.height
-        ax = fig.add_axes([cx - w / 2, cy - h / 2 + (0.02 if not self.f.vertical else 0.06), w, h])
+        lift = 0.02 if not self.f.vertical else 0.10
+        ax = fig.add_axes([cx - w / 2, cy - h / 2 + lift, w, h])
         ax.axis("off")
         ax.set_xlim(-0.6, cols - 0.4)
         ax.set_ylim(-0.6, cols - 0.4)
@@ -544,7 +551,7 @@ class DotsScene(Scene):
                 ax.add_patch(plt.Circle((c_, cols - 1 - r), 0.36, color=fill if on else THEME["grid"], alpha=1 if on else 0.7))
                 idx += 1
         if cap := sp.get("caption"):
-            fig.text(cx, cy - h / 2 - 0.02, "\n".join(textwrap.wrap(cap, 60 if not self.f.vertical else 28)), ha="center", va="top",
+            fig.text(cx, cy - h / 2 + lift - 0.02, "\n".join(textwrap.wrap(cap, 60 if not self.f.vertical else 30)), ha="center", va="top",
                      fontsize=self.L.pt(28 if not self.f.vertical else 34), color=THEME["text"], alpha=ease((t - 1) / 0.6))
 
 

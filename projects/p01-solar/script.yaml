@@ -129,6 +129,12 @@ claims:
       c: {dataset: owid_energy, entity: China, year: 2025, column: solar_electricity}
       w: {dataset: owid_energy, entity: World, year: 2025, column: solar_electricity}
     shown: "42"
+  pakistan_rank_2025: {kind: rank, dataset: owid_energy, year: 2025, column: solar_share_elec, entity: Pakistan, where: "electricity_generation > 5", shown: "11"}
+  pakistan_last_on_list:
+    kind: assert
+    says: "Pakistan is 11th, the last bar of the top-11 chart"
+    expr: "r == 11"
+    vars: {r: {claim: pakistan_rank_2025}}
   china_share_2025: {dataset: owid_energy, entity: China, year: 2025, column: solar_share_elec, shown: "11"}
   china_more_than_four_combined:
     kind: assert
@@ -501,7 +507,7 @@ long:
         type: bars
         title: "Share of electricity from solar, 2025"
         subtitle: "Countries generating more than 5 TWh a year"
-        top: {dataset: owid_energy, column: solar_share_elec, year: 2025, n: 10, where: "electricity_generation > 5"}
+        top: {dataset: owid_energy, column: solar_share_elec, year: 2025, n: 11, where: "electricity_generation > 5"}
         highlight: [Hungary, Pakistan]
         color: solar
         value_fmt: "{:.1f}%"
@@ -522,7 +528,7 @@ long:
     - id: pakistan
       role: turn
       say: >-
-        One name on that list stands out. Pakistan. In 2020, solar made 2.8 percent of its electricity. By 2024,
+        Now look at the last name on that list. Pakistan. In 2020, solar made 2.8 percent of its electricity. By 2024,
         it was 11 percent. And in 2025, about 19 percent. Among countries that generate more than 100
         terawatt-hours a year, no other rise in a single year in this data was as big.
       visual:

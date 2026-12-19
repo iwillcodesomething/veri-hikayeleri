@@ -112,6 +112,16 @@ def evaluate(claim: dict, claims: dict | None = None) -> float:
         if len(hit) == 0:
             raise data.DataError("varlık/yıl sıralamada yok")
         return float(hit[0] + 1)
+    if kind == "span_rank":
+        a = _country_rows(claim["dataset"], claim["start"]).set_index("entity")[claim["column"]]
+        b = _country_rows(claim["dataset"], claim["end"])
+        if claim.get("where"):
+            b = b[[bool(safe_eval(claim["where"], r.to_dict())) for _, r in b.iterrows()]]
+        b = b.set_index("entity")[claim["column"]]
+        d = (b - a.reindex(b.index)).dropna().sort_values(ascending=False)
+        if claim["entity"] not in d.index:
+            raise data.DataError(f"{claim['entity']} değişim sıralamasında yok")
+        return float(list(d.index).index(claim["entity"]) + 1)
     if kind == "monotonic":
         s = data.series(claim["dataset"], claim["entity"], claim["column"], claim.get("from"), claim.get("to"))
         d = s.diff().dropna()

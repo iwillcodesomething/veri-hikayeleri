@@ -97,6 +97,19 @@ def run_gate(project: Project, built: dict | None) -> Gate:
     unrecorded = [ds for ds in project.datasets if not any(v["dataset"] == ds for v in man.values())]
     g.add("1. Kaynak doğrulama", "İndirme kaydı (SHA-256) var", not unrecorded, ", ".join(unrecorded))
 
+    from .config import LONG, SHORT
+    from .scenes import make_scene
+    missing_hl = []
+    for piece in project.pieces():
+        for seg in piece.segments:
+            hl = seg.visual.get("highlight") or []
+            if seg.visual["type"] == "bars" and hl:
+                sc = make_scene(seg.visual, project, LONG if piece.kind == "long" else SHORT)
+                shown = {it["entity"] for it in sc.items}
+                missing_hl += [f"{piece.id}/{seg.id}: {e}" for e in hl if e not in shown]
+    g.add("1. Kaynak doğrulama", "Vurgulanan (anlatımda adı geçen) her ülke grafikte görünüyor", not missing_hl,
+          ", ".join(missing_hl))
+
     # 2. Repetition / templating
     long = project.long
     types = [s.visual["type"] for s in long.segments]

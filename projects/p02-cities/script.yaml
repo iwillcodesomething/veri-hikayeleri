@@ -185,6 +185,17 @@ claims:
       i2: {dataset: gapminder_urban, entity: India, year: 2024, column: urban_pop}
       w1: {dataset: gapminder_urban, entity: World, year: 1960, column: urban_pop}
       w2: {dataset: gapminder_urban, entity: World, year: 2024, column: urban_pop}
+  turkey_pct_1960: {dataset: gapminder_urban, entity: Turkey, year: 1960, column: urban_pct, shown: "23"}
+  turkey_rise:
+    kind: derived
+    expr: "b - a"
+    vars:
+      a: {dataset: gapminder_urban, entity: Turkey, year: 1960, column: urban_pct}
+      b: {dataset: gapminder_urban, entity: Turkey, year: 2024, column: urban_pct}
+    shown: "66"
+  turkey_rise_rank: {kind: span_rank, dataset: gapminder_urban, column: urban_pct, start: 1960, end: 2024, entity: Turkey, where: "total_pop > 2.0e+7", shown: "1"}
+  nepal_rise_rank: {kind: span_rank, dataset: gapminder_urban, column: urban_pct, start: 1960, end: 2024, entity: Nepal, where: "total_pop > 2.0e+7", shown: "2"}
+  angola_rise_rank: {kind: span_rank, dataset: gapminder_urban, column: urban_pct, start: 1960, end: 2024, entity: Angola, where: "total_pop > 2.0e+7", shown: "3"}
   japan_pct_2024: {dataset: gapminder_urban, entity: Japan, year: 2024, column: urban_pct, shown: "92"}
   germany_top_1960: {kind: rank, dataset: gapminder_urban, year: 1960, column: urban_pop, entity: Germany, shown: "6"}
   usa_urban_2024: {dataset: gapminder_urban, entity: USA, year: 2024, column: urban_pop, scale: 1.0e+6, shown: "273"}
@@ -234,7 +245,7 @@ long:
         just a slow and relentless climb.
       visual:
         type: line
-        title: "Share of the world's population living in urban areas"
+        title: "Share of people living in urban areas, world"
         start: 1960
         anim: 8
         series:
@@ -267,7 +278,7 @@ long:
         end of the story. It was a milestone in the middle of it.
       visual:
         type: compare
-        title: "Average yearly rise in the urban share (percentage points)"
+        title: "Average yearly rise in urban share (points)"
         value_fmt: "{:.2f}"
         items:
           - {claim: pace_1960_2007, label: "1960 to 2007", color: gray}
@@ -288,7 +299,7 @@ long:
         series:
           - {dataset: gapminder_urban, entity: World, column: urban_pop, label: Urban, color: city, scale: 1.0e+9, fill: true}
         yfmt: "{:.0f}"
-        value_fmt: "{:.2f} billion"
+        value_fmt: "{:.2f} bn"
         ymin: 0
 
     - id: bigger-than-world
@@ -392,6 +403,26 @@ long:
         ymin: 0
         ymax: 100
 
+    - id: turkey
+      role: build
+      say: >-
+        And the biggest change of all, among large countries, belongs to Turkey. In 1960, about 23 percent of people
+        in Turkey lived in urban areas. In 2024, 89 percent. That is a rise of 66 percentage points, more than any
+        other country in this data with over 20 million people. Nepal and Angola come next.
+      visual:
+        type: bars
+        title: "Biggest rise in urban share, 1960 to 2024"
+        subtitle: "Percentage points; countries with more than 20 million people"
+        items:
+          - {dataset: gapminder_urban, entity: Turkey, year: 2024, column: urban_pct, label: Turkey, color: city}
+          - {dataset: gapminder_urban, entity: Nepal, year: 2024, column: urban_pct, label: Nepal}
+          - {dataset: gapminder_urban, entity: Angola, year: 2024, column: urban_pct, label: Angola}
+          - {dataset: gapminder_urban, entity: South Korea, year: 2024, column: urban_pct, label: South Korea}
+          - {dataset: gapminder_urban, entity: Saudi Arabia, year: 2024, column: urban_pct, label: Saudi Arabia}
+        color: gray
+        value_fmt: "{:.0f}"
+        rise_from: 1960
+
     - id: china
       role: build
       say: >-
@@ -421,7 +452,7 @@ long:
         subtitle: "Millions of people"
         top: {dataset: gapminder_urban, column: urban_pop, year: 1960, n: 8, scale: 1.0e+6,
               labels: {USA: "United States", UK: "United Kingdom"}}
-        color: gray
+        color: city
         highlight: [Germany, UK]
         value_fmt: "{:,.0f}"
 
@@ -437,7 +468,7 @@ long:
         subtitle: "Millions of people"
         top: {dataset: gapminder_urban, column: urban_pop, year: 2024, n: 8, scale: 1.0e+6,
               labels: {USA: "United States"}}
-        color: gray
+        color: city
         highlight: [Indonesia, Nigeria]
         value_fmt: "{:,.0f}"
 
@@ -493,7 +524,8 @@ long:
         by Turkey at 89 percent.
       visual:
         type: bars
-        title: "Most urban countries with more than 20 million people, 2024"
+        title: "Most urban large countries, 2024"
+        subtitle: "Countries with more than 20 million people"
         top: {dataset: gapminder_urban, column: urban_pct, year: 2024, n: 6, where: "total_pop > 2.0e+7"}
         color: city
         highlight: [Argentina, Japan, Turkey]
