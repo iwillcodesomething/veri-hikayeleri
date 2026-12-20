@@ -43,6 +43,11 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("topluluk", help="V6: topluluk gönderisi, anket ve sabit yorum taslakları (gönderilmez)")
     p.add_argument("proje")
     sub.add_parser("tazele", help="V8: yayımlanmış videoların rakamlarını güncel veriyle karşılaştır, güncelleme taslağı")
+    p = sub.add_parser("kes", help="V9: uzun videodan 5–6 Short kes + haftalık yayın planı (hiçbir şey yüklenmez)")
+    p.add_argument("proje")
+    p.add_argument("--dizin", required=True, help="paket klasörü (uzun-video.mp4 + uzun-video-altyazi.en.srt)")
+    p.add_argument("--adet", type=int, default=6)
+    p.add_argument("--zaman", help="uzun videonun yayın zamanı (TR), ör. 2026-12-25T02:00; plan tarihleri için")
     sub.add_parser("beceriler", help="gizli mizah-duygu beceri deposunu .beceriler/ altına al (git'e girmez)")
     from .yayin.cli import add_parsers, run
     add_parsers(sub)
@@ -97,6 +102,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "tazele":
         from .tazele import calistir as tazele
         return tazele()
+    if args.cmd == "kes":
+        from .kes import calistir as kes
+        return kes(args.proje, args.dizin, args.adet, args.zaman)
     if args.cmd == "beceriler":
         from .viral import getir
         return getir()

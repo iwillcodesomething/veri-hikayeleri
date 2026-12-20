@@ -59,6 +59,19 @@ Süre: uzun video ~20–30 dk render (4 çekirdek), her Short ~2 dk.
 - `topluluk.md` (V6: `python -m hat topluluk <id>`; yarın gönderisi, anket + cevap, sabit yorum; teslime girer, Ekrem Studio'da yapıştırır)
 - `varyantlar/kucuk-resim-A|B|C.png`, `basliklar.txt`, `TEST-COMPARE.md` (V2; teslime girer: Ekrem Studio'da Test & Compare açar)
 
+## V9: ek Short'lar ve haftalık plan
+
+Teslim klasörü hazır olunca (uzun video + İngilizce SRT oradayken):
+
+```
+python -m hat kes <yeni-id> --dizin /mnt/project-files/youtube/<YYYY-MM-DD>-<konu> --zaman <uzun videonun yayın zamanı>
+```
+
+Uzun videodan rakamla/soruyla açılan 5–6 parça (25–55 sn) 1080×1920'ye kesilir (`short-k<n>-…`), aynı klasöre
+`haftalik-plan.md` yazılır (uzun video önce, Short'lar günde bir, TR 02:00). Plan ve dosyalar Ekrem'e verilir; zamanlama
+yalnız onun "yayınla" onayından sonra planın içindeki tek komutla yapılır. 2 = 5'ten az parça çıktı (senaryoda rakamlı
+bölüm açılışı az).
+
 ## Teslim
 
 Dosyaları `/mnt/project-files/youtube/<YYYY-MM-DD>-<konu>/` altına kopyala, ~10 sn sonra var olduklarını kontrol et;
