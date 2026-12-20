@@ -18,6 +18,7 @@ AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
 API = "https://www.googleapis.com/youtube/v3"
 UPLOAD = "https://www.googleapis.com/upload/youtube/v3"
 ANALYTICS = "https://youtubeanalytics.googleapis.com/v2/reports"
+TOKENINFO = "https://oauth2.googleapis.com/tokeninfo"
 
 # youtube.force-ssl: yükleme, küçük resim, altyazı ve okuma (videos.insert, thumbnails.set,
 # captions.insert, channels/playlistItems/videos.list). yt-analytics.readonly: izlenme raporu.
@@ -148,6 +149,14 @@ class Client:
                 continue
             raise ApiError(r.status, r.body, where or f"{method} {url.split('?')[0]}")
         raise ApiError(r.status, r.body, where)
+
+    def granted_scopes(self) -> set[str]:
+        """Token'a gerçekten verilen izinler (Google tokeninfo)."""
+        tok = self.token()
+        r = self.transport.request("GET", TOKENINFO + "?" + urllib.parse.urlencode({"access_token": tok}), {}, None)
+        if r.status != 200:
+            raise ApiError(r.status, r.body, "tokeninfo")
+        return set(r.json().get("scope", "").split())
 
     def get(self, url: str, params: dict, where: str = "") -> dict:
         return self.call("GET", url, params=params, where=where).json()

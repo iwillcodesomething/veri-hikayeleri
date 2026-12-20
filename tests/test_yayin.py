@@ -55,7 +55,10 @@ def pkg(tmp_path):
 class FakeGoogle(google.Transport):
     """Token, sürdürülebilir yükleme, küçük resim, altyazı, okuma ve Analytics uç noktaları."""
 
-    def __init__(self, existing=None, fail_chunk_once=False, thumb_status=200, token_status=200):
+    def __init__(self, existing=None, fail_chunk_once=False, thumb_status=200, token_status=200,
+                 scopes=google.SCOPES, analytics_enabled=True):
+        self.scopes = scopes
+        self.analytics_enabled = analytics_enabled
         self.calls = []
         self.uploads = {}  # oturum → {"body", "data", "total"}
         self.videos = {}
@@ -76,6 +79,9 @@ class FakeGoogle(google.Transport):
             if self.token_status != 200:
                 return self._json(self.token_status, {"error": "invalid_grant"})
             return self._json(200, {"access_token": "erisim", "expires_in": 3600})
+        if url.startswith(google.TOKENINFO):
+            assert q["access_token"] == "erisim"
+            return self._json(200, {"scope": " ".join(self.scopes)})
         assert headers.get("Authorization") == "Bearer erisim"
         path = u.path
         if path.endswith("/upload/youtube/v3/videos") and method == "POST":
@@ -130,6 +136,10 @@ class FakeGoogle(google.Transport):
                  "contentDetails": {"duration": "PT19S"}, "statistics": {"viewCount": "2500"},
                  "status": {"privacyStatus": "public"}}]})
         if url.startswith(google.ANALYTICS):
+            if not self.analytics_enabled:
+                return self._json(403, {"error": {"errors": [{"reason": "accessNotConfigured"}], "message": "off"}})
+            if "dimensions" not in q:
+                return self._json(200, {"columnHeaders": [{"name": "views"}], "rows": [[10]]})
             if q.get("dimensions") == "video":
                 return self._json(200, {"columnHeaders": [{"name": n} for n in ("video",) + rapor.METRICS],
                                         "rows": [["a1", 800, 2400, 180, 37.0, 5, 20, 2, 1],
@@ -445,3 +455,27 @@ def test_token_tool_builds_pkce_url():
     q = dict(urllib.parse.parse_qsl(urllib.parse.urlparse(url).query))
     assert q["access_type"] == "offline" and q["prompt"] == "consent" and q["code_challenge_method"] == "S256"
     assert set(q["scope"].split()) == set(google.SCOPES)
+
+
+def test_dry_run_checks_access_when_secrets_present(pkg, monkeypatch, capsys):
+    import hat.yayin.cli as ycli
+    for n in google.ENV_NAMES:
+        monkeypatch.setenv(n, "x")
+    fake = FakeGoogle()
+    monkeypatch.setattr(ycli, "_client", lambda: client(fake))
+    assert _cli(["yayinla", str(pkg), "--zaman", "2099-01-01T02:00"]) == 0
+    out = capsys.readouterr().out
+    assert "Kanal: Curvelore" in out and "Analiz API: erişilebilir" in out and "YOK" not in out
+    assert not fake.uploads and all(m == "GET" or u == google.TOKEN_URL for m, u, _, _ in fake.calls)
+
+
+def test_dry_run_reports_missing_scope_and_disabled_analytics(pkg, monkeypatch, capsys):
+    import hat.yayin.cli as ycli
+    for n in google.ENV_NAMES:
+        monkeypatch.setenv(n, "x")
+    monkeypatch.setattr(ycli, "_client", lambda: client(FakeGoogle(analytics_enabled=False)))
+    assert _cli(["yayinla", str(pkg)]) == 3
+    assert "Analytics API Google Cloud projesinde etkin değil" in capsys.readouterr().out
+    monkeypatch.setattr(ycli, "_client", lambda: client(FakeGoogle(scopes=google.SCOPES[1:])))
+    assert _cli(["yayinla", str(pkg)]) == 3
+    assert "'yükleme/küçük resim/altyazı' izni verilmemiş" in capsys.readouterr().out
