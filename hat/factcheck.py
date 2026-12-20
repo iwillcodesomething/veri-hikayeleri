@@ -57,7 +57,7 @@ def _country_rows(dataset: str, year: int) -> pd.DataFrame:
     df = df[df.year == int(year)]
     if "iso_code" in df.columns:  # OWID: aggregates have no ISO code
         df = df[df.iso_code.notna() & ~df.iso_code.astype(str).str.startswith("OWID")]
-    return df[df.entity != "World"]
+    return df[~df.entity.isin(data.aggregates(dataset))]
 
 
 def evaluate(claim: dict, claims: dict | None = None) -> float:
@@ -92,7 +92,14 @@ def evaluate(claim: dict, claims: dict | None = None) -> float:
         df = _country_rows(claim["dataset"], claim["year"])
         if claim.get("where"):
             df = df[[bool(safe_eval(claim["where"], r.to_dict())) for _, r in df.fillna(float("nan")).iterrows()]]
-        df = df.dropna(subset=[claim["column"]]).sort_values(claim["column"], ascending=False).reset_index(drop=True)
+        df = df.dropna(subset=[claim["column"]]).sort_values(claim["column"], ascending=bool(claim.get("ascending", False)),
+                                                            kind="stable").reset_index(drop=True)
+        if claim.get("strict"):  # rank 1 only if no other entity ties with the same value
+            v = df.loc[df.entity == claim["entity"], claim["column"]]
+            if len(v):
+                better = df[claim["column"]] < v.iloc[0] if claim.get("ascending") else df[claim["column"]] > v.iloc[0]
+                ties = (df[claim["column"]] == v.iloc[0]) & (df.entity != claim["entity"])
+                return float(better.sum() + ties.sum() + 1)
         hit = df.index[df.entity == claim["entity"]]
         if len(hit) == 0:
             raise data.DataError(f"{claim['entity']} sıralamada yok")
@@ -137,6 +144,25 @@ def evaluate(claim: dict, claims: dict | None = None) -> float:
         for k, v in claim["vars"].items():
             env[k] = evaluate(claims[v["claim"]], claims) if "claim" in v else _query(v)
         return 1.0 if safe_eval(claim["expr"], env) else 0.0
+    if kind == "count_peaked":
+        # entities whose maximum (between from and to) falls in or before `year`
+        df = data.table(claim["dataset"])
+        df = df[~df.entity.isin(data.aggregates(claim["dataset"]))]
+        df = df[(df.year >= claim.get("from", -10**9)) & (df.year <= claim.get("to", 10**9))].dropna(subset=[claim["column"]])
+        if claim.get("where"):
+            df = df[[bool(safe_eval(claim["where"], r.to_dict())) for _, r in df.iterrows()]]
+        peaks = df.loc[df.groupby("entity")[claim["column"]].idxmax(), "year"]
+        return float((peaks <= int(claim["year"])).sum())
+    if kind == "count_pair":
+        # entities for which cond(a, b) holds, a = value in year a, b = value in year b
+        a = _country_rows(claim["dataset"], claim["a"])
+        b = _country_rows(claim["dataset"], claim["b"])
+        if claim.get("where"):
+            b = b[[bool(safe_eval(claim["where"], r.to_dict())) for _, r in b.iterrows()]]
+        a = a.set_index("entity")[claim["column"]]
+        b = b.set_index("entity")[claim["column"]]
+        both = [e for e in b.index if e in a.index and pd.notna(a[e]) and pd.notna(b[e])]
+        return float(sum(bool(safe_eval(claim["cond"], {"a": a[e], "b": b[e]})) for e in both))
     if kind == "count":
         df = _country_rows(claim["dataset"], claim["year"])
         return float(sum(bool(safe_eval(claim["where"], r.to_dict())) for _, r in df.iterrows()))

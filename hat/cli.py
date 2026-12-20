@@ -23,7 +23,11 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("kalite", help="kalite kapısını çalıştır")
     p.add_argument("proje")
     sub.add_parser("kimlik", help="kanal adı / logo / kapak önerilerini üret")
+    from .yayin.cli import add_parsers, run
+    add_parsers(sub)
     args = ap.parse_args(argv)
+    if getattr(args, "yayin_cmd", None):
+        return run(args)
 
     if args.cmd == "veri":
         from .data import fetch
@@ -44,10 +48,17 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "kalite":
         from .quality import run_gate
         from .script import load_project
+        if load_project(args.proje).v2:
+            print("V2 projelerinde kalite kapısı üretimle birlikte çalışır: python -m hat uret", args.proje)
+            return 0
         gate = run_gate(load_project(args.proje), built=None)
         print(gate.markdown())
         return 0 if gate.ok else 1
     if args.cmd == "uret":
+        from .script import load_project
+        if load_project(args.proje).v2:
+            from .v2.build import build_project_v2
+            return build_project_v2(args.proje, draft=args.taslak, only=args.yalniz)
         from .build import build_project
         return build_project(args.proje, only=args.yalniz, draft=args.taslak)
     if args.cmd == "kimlik":

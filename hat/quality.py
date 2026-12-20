@@ -63,7 +63,9 @@ def other_projects(project: Project) -> list[Project]:
         if d.parent.resolve() == project.path.resolve():
             continue
         try:
-            out.append(load_project(d.parent))
+            p = load_project(d.parent)
+            if p.long is not None:  # V2 Shorts-only projects have no long video to compare
+                out.append(p)
         except Exception:  # noqa: BLE001 - a broken sibling should not block this gate
             continue
     return out

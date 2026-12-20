@@ -11,6 +11,8 @@ from . import config
 
 ROLES = ["hook", "question", "context", "build", "turn", "payoff", "caveat", "close"]
 VISUAL_TYPES = {"title", "big_number", "line", "bars", "compare", "stacked", "dots", "text", "multiples", "endcard"}
+# Format V2 (hat/v2/beats.py)
+VISUAL_TYPES_V2 = {"people", "counter", "globe", "rank", "line", "slam", "endcard", "map", "shares", "milestones"}
 NUMBER_RE = re.compile(r"(?<![A-Za-z])\d[\d,]*(?:\.\d+)?")
 SENTENCE_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9“\"'])")
 
@@ -48,7 +50,7 @@ class Project:
     path: Path
     raw: dict
     claims: dict
-    long: Piece
+    long: Piece | None
     shorts: list[Piece] = field(default_factory=list)
 
     @property
@@ -64,10 +66,14 @@ class Project:
         return float(self.raw.get("speed", 1.0))
 
     def pieces(self) -> list[Piece]:
-        return [self.long, *self.shorts]
+        return [p for p in (self.long, *self.shorts) if p is not None]
+
+    @property
+    def v2(self) -> bool:
+        return str(self.raw.get("format", "v1")) == "v2"
 
 
-def _segments(items: list[dict], where: str) -> list[Segment]:
+def _segments(items: list[dict], where: str, v2: bool = False) -> list[Segment]:
     segs = []
     seen = set()
     for i, s in enumerate(items):
@@ -79,7 +85,7 @@ def _segments(items: list[dict], where: str) -> list[Segment]:
         if role not in ROLES:
             raise ScriptError(f"{where}/{sid}: bilinmeyen rol {role}")
         vis = s.get("visual") or {"type": "text", "lines": []}
-        if vis.get("type") not in VISUAL_TYPES:
+        if vis.get("type") not in (VISUAL_TYPES_V2 if v2 else VISUAL_TYPES):
             raise ScriptError(f"{where}/{sid}: bilinmeyen görsel türü {vis.get('type')}")
         say = " ".join((s.get("say") or "").split())
         if not say:
@@ -95,15 +101,21 @@ def load_project(name: str | Path) -> Project:
     script = path / "script.yaml" if path.is_dir() else path
     with open(script, encoding="utf-8") as fh:
         raw = yaml.safe_load(fh)
-    for key in ("id", "datasets", "claims", "long"):
+    v2 = str(raw.get("format", "v1")) == "v2"
+    required = ("id", "datasets", "claims") if v2 else ("id", "datasets", "claims", "long")
+    for key in required:
         if key not in raw:
             raise ScriptError(f"{script}: '{key}' alanı eksik")
-    long = Piece(raw["id"], "long", _segments(raw["long"]["segments"], "long"),
-                 title=raw["long"].get("title", ""), description=raw["long"].get("description", ""))
+    if v2 and not raw.get("long") and not raw.get("shorts"):
+        raise ScriptError(f"{script}: V2 projede en az bir Short ya da uzun video olmalı")
+    long = None
+    if raw.get("long"):
+        long = Piece(raw["id"], "long", _segments(raw["long"]["segments"], "long", v2),
+                     title=raw["long"].get("title", ""), description=raw["long"].get("description", ""))
     shorts = []
     for i, sh in enumerate(raw.get("shorts", []), start=1):
         sid = sh.get("id", f"short-{i}")
-        shorts.append(Piece(sid, "short", _segments(sh["segments"], sid), title=sh.get("title", ""),
+        shorts.append(Piece(sid, "short", _segments(sh["segments"], sid, v2), title=sh.get("title", ""),
                             description=sh.get("description", ""), hook_text=sh.get("hook_text", "")))
     return Project(raw["id"], script.parent, raw, raw["claims"], long, shorts)
 
@@ -114,7 +126,7 @@ def visual_strings(vis: dict) -> list[str]:
 
     def walk(obj, key=""):
         if isinstance(obj, str):
-            if key in {"title", "subtitle", "caption", "text", "label", "kicker", "prefix", "suffix", "note", "big", "small", "unit", "question"} or key == "lines":
+            if key in {"title", "subtitle", "caption", "text", "label", "kicker", "prefix", "suffix", "note", "big", "small", "unit", "question", "sub", "end_label", "button"} or key == "lines":
                 out.append(obj)
         elif isinstance(obj, dict):
             for k, v in obj.items():

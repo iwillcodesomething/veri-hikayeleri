@@ -96,9 +96,14 @@ def build_extract(dataset_id: str, spec: dict, paths: dict[str, Path]) -> pd.Dat
         return df.sort_values(["entity", "year"]).reset_index(drop=True)
     if kind == "ddf":
         names_part = next(p for p in spec["parts"] if p.get("role") == "names")
-        names = pd.read_csv(paths[names_part["url"]])[[names_part["key"], names_part["name"]]]
-        names = dict(zip(names[names_part["key"]], names[names_part["name"]]))
+        names_df = pd.read_csv(paths[names_part["url"]])
+        names = dict(zip(names_df[names_part["key"]], names_df[names_part["name"]]))
         names.update(spec.get("global_names", {}))
+        # Optional constant per-entity attributes (e.g. UN membership), mapped by display name.
+        ent_cols = {as_: dict(zip(names_df[names_part["name"]], names_df[src].map(
+            lambda v: 1.0 if str(v).upper() == "TRUE" else (0.0 if str(v).upper() == "FALSE" else v))))
+            if src in names_df.columns else {}
+            for as_, src in (names_part.get("entity_columns") or {}).items()}
         frames: dict[str, list[pd.DataFrame]] = {}
         for p in spec["parts"]:
             if p.get("role"):
@@ -120,6 +125,12 @@ def build_extract(dataset_id: str, spec: dict, paths: dict[str, Path]) -> pd.Dat
         for d in spec.get("derived_columns", []):
             # Documented, reproducible arithmetic on the source columns (e.g. rural = total - urban).
             merged[d["as"]] = merged.eval(d["expr"])
+        for as_, mapping in ent_cols.items():
+            merged[as_] = merged.entity.map(mapping)
+        if spec.get("min_year"):
+            merged = merged[merged.year >= spec["min_year"]]
+        if spec.get("max_year"):
+            merged = merged[merged.year <= spec["max_year"]]
         return merged.sort_values(["entity", "year"]).reset_index(drop=True)
     raise ValueError(f"{dataset_id}: bilinmeyen tür {kind}")
 
@@ -182,6 +193,12 @@ def series(dataset_id: str, entity: str, column: str, start: int | None = None, 
     if s.empty:
         raise DataError(f"{dataset_id}: {entity} {column} serisi boş")
     return s.astype(float)
+
+
+def aggregates(dataset_id: str) -> set[str]:
+    """Display names of aggregate rows (World, continents) for a dataset."""
+    spec = load_sources().get(dataset_id, {})
+    return set((spec.get("global_names") or {}).values()) | {"World"}
 
 
 @dataclass

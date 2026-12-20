@@ -1,0 +1,53 @@
+# Haftalık, salt okunur izlenme raporu. Sonuç `raporlar` dalına yazılır (son.md her zaman en yenisi).
+# Pazartesi 08:00 İstanbul (05:00 UTC). Zamanlanmış çalışma yalnız varsayılan dalda (main) tanımlıysa olur.
+name: Izlenme raporu
+
+on:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+    inputs:
+      gun:
+        description: "Kaç günlük dönem"
+        required: false
+        default: "28"
+
+concurrency:
+  group: izlenme-raporu
+  cancel-in-progress: false
+
+permissions:
+  contents: write  # yalnız raporlar dalına yazılır
+
+jobs:
+  rapor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Raporu al
+        env:
+          GUN: ${{ inputs.gun || '28' }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          [[ "$GUN" =~ ^[0-9]{1,3}$ ]] || { echo "Geçersiz gün: $GUN"; exit 1; }
+          python3 -m hat rapor --gun "$GUN" --cikti "$RUNNER_TEMP/raporlar"
+          cat "$RUNNER_TEMP/raporlar/son.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: raporlar dalına yaz
+        run: |
+          if git fetch -q --depth=1 origin refs/heads/raporlar; then
+            git worktree add -q "$RUNNER_TEMP/dal" FETCH_HEAD
+          else
+            git worktree add -q --detach "$RUNNER_TEMP/dal" HEAD
+            (cd "$RUNNER_TEMP/dal" && git checkout -q --orphan raporlar-yeni && git rm -rqf .)
+          fi
+          cp "$RUNNER_TEMP"/raporlar/* "$RUNNER_TEMP/dal/"
+          cd "$RUNNER_TEMP/dal"
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "İzlenme raporu $(date -u +%F)" || exit 0
+          git push -q origin HEAD:refs/heads/raporlar

@@ -1,0 +1,1141 @@
+# Format V2 — uzun video + 3 Short: "The Day Earth Stops Growing"
+# Yapı: sonuç önce (zirve 10.29 milyar, 2084) → nasıl geldik → doğumlar neden düşüyor → yine de neden büyüyoruz
+#       → büyüme nerede → kim şimdiden küçülüyor → ne kadar emin olabiliriz. Her bölüm rakam ya da soruyla açılır.
+id: v2-earth-peak
+format: v2
+voice: am_puck
+speed: 1.12          # Shorts
+long_speed: 1.0      # uzun video: aynı ses, biraz daha sakin tempo
+datasets: [gapminder_fasttrack]
+music: {bpm: 96, seed: 8}
+music_db: -19
+caption_emphasis: [peak, fall, billion, half, faster, africa, shrinking, smaller]
+disclosure:
+  realistic_synthetic_people: false
+  real_person_likeness_or_voice: false
+  altered_real_events: false
+  realistic_synthetic_scenes: false
+
+title_options:
+  - "The Day Earth Stops Growing"
+  - "Humanity Peaks in 2084. Then It Shrinks."
+  - "10.29 Billion: The Last Big Number"
+tags: [world population, population peak, "2084", UN World Population Prospects, demographics, birth rate,
+       fertility rate, population decline, Africa population, China population, data visualization, data story]
+hashtags: ["#population", "#demographics", "#dataviz"]
+
+thumbnail_long:
+  t: 30
+  visual:
+    type: line
+    title: "World population, billions (UN projection)"
+    start: 1800
+    end: 2084
+    ymin: 0
+    ymax: 11.5
+    yticks: [0, 4, 8]
+    xticks: [1800, 1900, 2000, 2084]
+    value_fmt: "{:.2f}"
+    series: [{dataset: gapminder_fasttrack, entity: World, column: pop, scale: 1.0e+9, color: yellow, proj_from: 2024}]
+  overlay:
+    - {text: "EARTH STOPS", x: 0.30, y: 0.30, size: 120, w: 0.55, color: text}
+    - {text: "GROWING", x: 0.30, y: 0.47, size: 150, w: 0.55, color: red}
+thumbnail:
+  beat: s1a
+  lines: ["THE DAY EARTH", "STOPS GROWING"]
+
+title_basis:
+  "Earth Stops Growing": [w_peak_year, w_falls_after_peak, w_never_fell]
+  "Peaks in 2084": [w_peak_year]
+  "Then It Shrinks": [w_falls_after_peak]
+  "1 in 3": [africa_share_2100, africa_more_than_third]
+  "billion every 12 years": [gap_7_8, last_gaps_11_12]
+
+allowed_numbers:
+  "2.1": "Yerine koyma doğurganlığı (düşük ölüm oranlı ülkeler için standart demografik eşik)"
+  "2026": "İçinde bulunduğumuz yıl (izleyicinin yaşı hesabı)"
+  "3": "'1 in 3' kesri; africa_more_than_third iddiasıyla doğrulanır"
+  "1": "'1 in 3' ve '1 billion' ifadelerindeki sayma sözcüğü (b1 iddiası yılı doğrular)"
+  "2": "'2 billion' (b2 iddiası yılı doğrular)"
+  "4": "'4 billion' (b4)"
+  "5": "'5 billion' (b5)"
+  "6": "'6 billion' (b6)"
+  "7": "'7 billion' (b7)"
+  "8": "'8 billion' (b8)"
+  "9": "'9 billion' (b9)"
+  "10": "'10 billion' (b10)"
+
+claims:
+  # --- zirve
+  w_pop_2024: {dataset: gapminder_fasttrack, entity: World, year: 2024, column: pop, scale: 1.0e+9, shown: "8.16"}
+  w_peak_year: {kind: peak_year, dataset: gapminder_fasttrack, entity: World, column: pop, from: 1800, shown: "2084"}
+  w_peak_pop: {dataset: gapminder_fasttrack, entity: World, year: 2084, column: pop, scale: 1.0e+9, shown: "10.29"}
+  w_pop_2100: {dataset: gapminder_fasttrack, entity: World, year: 2100, column: pop, scale: 1.0e+9, shown: "10.18"}
+  w_never_fell: {kind: monotonic, dataset: gapminder_fasttrack, entity: World, column: pop, from: 1800, to: 2084,
+                 says: "World population rose every year from 1800 to 2084 in the data"}
+  w_falls_after_peak:
+    kind: assert
+    says: "World population in 2100 is below the 2084 peak"
+    expr: "b < a"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: World, year: 2084, column: pop}
+      b: {dataset: gapminder_fasttrack, entity: World, year: 2100, column: pop}
+  age_at_peak: {kind: derived, expr: "y - 2026", vars: {y: {claim: w_peak_year}}, shown: "58"}
+  w_peak_gain:
+    kind: derived
+    expr: "(p - n) / 1.0e+9"
+    vars:
+      p: {dataset: gapminder_fasttrack, entity: World, year: 2084, column: pop}
+      n: {dataset: gapminder_fasttrack, entity: World, year: 2024, column: pop}
+    shown: "2.1"
+  # --- milyarlar
+  b1: {kind: first_year, from: 1800, vars: {p: {dataset: gapminder_fasttrack, entity: World, column: pop}}, cond: "p >= 1.0e+9", shown: "1805"}
+  b2: {kind: first_year, from: 1800, vars: {p: {dataset: gapminder_fasttrack, entity: World, column: pop}}, cond: "p >= 2.0e+9", shown: "1927"}
+  b3: {kind: first_year, from: 1800, vars: {p: {dataset: gapminder_fasttrack, entity: World, column: pop}}, cond: "p >= 3.0e+9", shown: "1960"}
+  b4: {kind: first_year, from: 1800, vars: {p: {dataset: gapminder_fasttrack, entity: World, column: pop}}, cond: "p >= 4.0e+9", shown: "1975"}
+  b5: {kind: first_year, from: 1800, vars: {p: {dataset: gapminder_fasttrack, entity: World, column: pop}}, cond: "p >= 5.0e+9", shown: "1987"}
+  b6: {kind: first_year, from: 1800, vars: {p: {dataset: gapminder_fasttrack, entity: World, column: pop}}, cond: "p >= 6.0e+9", shown: "1998"}
+  b7: {kind: first_year, from: 1800, vars: {p: {dataset: gapminder_fasttrack, entity: World, column: pop}}, cond: "p >= 7.0e+9", shown: "2010"}
+  b8: {kind: first_year, from: 1800, vars: {p: {dataset: gapminder_fasttrack, entity: World, column: pop}}, cond: "p >= 8.0e+9", shown: "2022"}
+  b9: {kind: first_year, from: 1800, vars: {p: {dataset: gapminder_fasttrack, entity: World, column: pop}}, cond: "p >= 9.0e+9", shown: "2037"}
+  b10: {kind: first_year, from: 1800, vars: {p: {dataset: gapminder_fasttrack, entity: World, column: pop}}, cond: "p >= 1.0e+10", shown: "2061"}
+  never_11b:
+    kind: assert
+    says: "World population never reaches 11 billion in the projection"
+    expr: "p < 1.1e+10"
+    vars: {p: {dataset: gapminder_fasttrack, entity: World, year: 2084, column: pop}}
+  gap_1_2: {kind: derived, expr: "b - a", vars: {a: {claim: b1}, b: {claim: b2}}, shown: "122"}
+  gap_7_8: {kind: derived, expr: "b - a", vars: {a: {claim: b7}, b: {claim: b8}}, shown: "12"}
+  gap_9_10: {kind: derived, expr: "b - a", vars: {a: {claim: b9}, b: {claim: b10}}, shown: "24"}
+  last_gaps_11_12:
+    kind: assert
+    says: "Gaps 5→6, 6→7, 7→8 billion are all 11–12 years ('roughly every 12 years')"
+    expr: "b6 - b5 >= 11 and b6 - b5 <= 12 and b7 - b6 >= 11 and b7 - b6 <= 12 and b8 - b7 >= 11 and b8 - b7 <= 12"
+    vars: {b5: {claim: b5}, b6: {claim: b6}, b7: {claim: b7}, b8: {claim: b8}}
+  added_2024:
+    kind: derived
+    expr: "(b - a) / 1.0e+6"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: World, year: 2023, column: pop}
+      b: {dataset: gapminder_fasttrack, entity: World, year: 2024, column: pop}
+    shown: "70"
+  added_per_day_2024:
+    kind: derived
+    expr: "(b - a) / 366"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: World, year: 2023, column: pop}
+      b: {dataset: gapminder_fasttrack, entity: World, year: 2024, column: pop}
+    approx: true
+    approx_pct: 1
+    shown: "192,000"
+  added_2050:
+    kind: derived
+    expr: "(b - a) / 1.0e+6"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: World, year: 2049, column: pop}
+      b: {dataset: gapminder_fasttrack, entity: World, year: 2050, column: pop}
+    shown: "42"
+  added_2070:
+    kind: derived
+    expr: "(b - a) / 1.0e+6"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: World, year: 2069, column: pop}
+      b: {dataset: gapminder_fasttrack, entity: World, year: 2070, column: pop}
+    shown: "15"
+  added_2083_about_1:
+    kind: derived
+    expr: "(b - a) / 1.0e+6"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: World, year: 2082, column: pop}
+      b: {dataset: gapminder_fasttrack, entity: World, year: 2083, column: pop}
+    shown: "1.0"
+  # --- doğurganlık
+  w_tfr_peak_year: {kind: peak_year, dataset: gapminder_fasttrack, entity: World, column: tfr, from: 1950, to: 2023, shown: "1963"}
+  w_tfr_1963: {dataset: gapminder_fasttrack, entity: World, year: 1963, column: tfr, shown: "5.4"}
+  w_tfr_2023: {dataset: gapminder_fasttrack, entity: World, year: 2023, column: tfr, shown: "2.2"}
+  w_tfr_halved:
+    kind: assert
+    says: "World fertility 2023 is less than half the 1963 level"
+    expr: "b / a < 0.5"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: World, year: 1963, column: tfr}
+      b: {dataset: gapminder_fasttrack, entity: World, year: 2023, column: tfr}
+  years_since_tfr_peak: {kind: derived, expr: "2023 - y", vars: {y: {claim: w_tfr_peak_year}}, shown: "60"}
+  w_tfr_below_repl: {kind: first_year, from: 1950, vars: {f: {dataset: gapminder_fasttrack, entity: World, column: tfr}}, cond: "f < 2.1", shown: "2033"}
+  w_tfr_2100: {dataset: gapminder_fasttrack, entity: World, year: 2100, column: tfr, shown: "1.8"}
+  n_below_repl_2023: {kind: count, dataset: gapminder_fasttrack, year: 2023, where: "un_state > 0 and tfr < 2.1", shown: "99"}
+  n_countries_2023: {kind: count, dataset: gapminder_fasttrack, year: 2023, where: "un_state > 0 and tfr > 0", shown: "195"}
+  kor_tfr_2023: {dataset: gapminder_fasttrack, entity: South Korea, year: 2023, column: tfr, shown: "0.72"}
+  # --- yaşam süresi
+  w_lex_1800: {dataset: gapminder_fasttrack, entity: World, year: 1800, column: lex, shown: "31"}
+  w_lex_1950: {dataset: gapminder_fasttrack, entity: World, year: 1950, column: lex, shown: "52"}
+  w_lex_2023: {dataset: gapminder_fasttrack, entity: World, year: 2023, column: lex, shown: "74"}
+  w_lex_2100: {dataset: gapminder_fasttrack, entity: World, year: 2100, column: lex, shown: "82.5"}
+  # --- bölgeler
+  africa_share_1950:
+    kind: derived
+    expr: "a / w * 100"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: Africa, year: 1950, column: pop}
+      w: {dataset: gapminder_fasttrack, entity: World, year: 1950, column: pop}
+    shown: "9"
+  africa_share_2024:
+    kind: derived
+    expr: "a / w * 100"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: Africa, year: 2024, column: pop}
+      w: {dataset: gapminder_fasttrack, entity: World, year: 2024, column: pop}
+    shown: "18.5"
+  africa_share_2100:
+    kind: derived
+    expr: "a / w * 100"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: Africa, year: 2100, column: pop}
+      w: {dataset: gapminder_fasttrack, entity: World, year: 2100, column: pop}
+    shown: "37"
+  africa_more_than_third:
+    kind: assert
+    says: "Africa's share in 2100 is above one third"
+    expr: "a / w > 1 / 3"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: Africa, year: 2100, column: pop}
+      w: {dataset: gapminder_fasttrack, entity: World, year: 2100, column: pop}
+  africa_pop_2024: {dataset: gapminder_fasttrack, entity: Africa, year: 2024, column: pop, scale: 1.0e+9, shown: "1.5"}
+  africa_pop_2100: {dataset: gapminder_fasttrack, entity: Africa, year: 2100, column: pop, scale: 1.0e+9, shown: "3.8"}
+  europe_share_1950:
+    kind: derived
+    expr: "e / w * 100"
+    vars:
+      e: {dataset: gapminder_fasttrack, entity: Europe, year: 1950, column: pop}
+      w: {dataset: gapminder_fasttrack, entity: World, year: 1950, column: pop}
+    shown: "23"
+  europe_share_2100:
+    kind: derived
+    expr: "e / w * 100"
+    vars:
+      e: {dataset: gapminder_fasttrack, entity: Europe, year: 2100, column: pop}
+      w: {dataset: gapminder_fasttrack, entity: World, year: 2100, column: pop}
+    shown: "6.6"
+  asia_share_2024:
+    kind: derived
+    expr: "a / w * 100"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: Asia, year: 2024, column: pop}
+      w: {dataset: gapminder_fasttrack, entity: World, year: 2024, column: pop}
+    shown: "58"
+  asia_share_2100:
+    kind: derived
+    expr: "a / w * 100"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: Asia, year: 2100, column: pop}
+      w: {dataset: gapminder_fasttrack, entity: World, year: 2100, column: pop}
+    shown: "45"
+  three_pass_usa:
+    kind: assert
+    says: "Pakistan, Nigeria and DR Congo each above the USA in 2100"
+    expr: "p > u and n > u and c > u"
+    vars:
+      p: {dataset: gapminder_fasttrack, entity: Pakistan, year: 2100, column: pop}
+      n: {dataset: gapminder_fasttrack, entity: Nigeria, year: 2100, column: pop}
+      c: {dataset: gapminder_fasttrack, entity: "Congo, Dem. Rep.", year: 2100, column: pop}
+      u: {dataset: gapminder_fasttrack, entity: USA, year: 2100, column: pop}
+  nigeria_doubles:
+    kind: assert
+    says: "Nigeria 2100 more than twice its 2024 population"
+    expr: "b / a > 2"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: Nigeria, year: 2024, column: pop}
+      b: {dataset: gapminder_fasttrack, entity: Nigeria, year: 2100, column: pop}
+  angola_x:
+    kind: derived
+    expr: "b / a"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: Angola, year: 2024, column: pop}
+      b: {dataset: gapminder_fasttrack, entity: Angola, year: 2100, column: pop}
+    shown: "4"
+  angola_nearly_quadruples:
+    kind: assert
+    says: "Angola 2100 / 2024 between 3.8 and 4.0 ('nearly quadruple')"
+    expr: "b / a > 3.8 and b / a < 4.0"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: Angola, year: 2024, column: pop}
+      b: {dataset: gapminder_fasttrack, entity: Angola, year: 2100, column: pop}
+  five_below_repl:
+    kind: assert
+    says: "India, Brazil, Mexico, Iran, Vietnam and the USA all below 2.1 in 2023"
+    expr: "a < 2.1 and b < 2.1 and c < 2.1 and d < 2.1 and e < 2.1 and f < 2.1"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: India, year: 2023, column: tfr}
+      b: {dataset: gapminder_fasttrack, entity: Brazil, year: 2023, column: tfr}
+      c: {dataset: gapminder_fasttrack, entity: Mexico, year: 2023, column: tfr}
+      d: {dataset: gapminder_fasttrack, entity: Iran, year: 2023, column: tfr}
+      e: {dataset: gapminder_fasttrack, entity: Vietnam, year: 2023, column: tfr}
+      f: {dataset: gapminder_fasttrack, entity: USA, year: 2023, column: tfr}
+  kor_pop_drop_pct:
+    kind: derived
+    expr: "(1 - b / a) * 100"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: South Korea, year: 2024, column: pop}
+      b: {dataset: gapminder_fasttrack, entity: South Korea, year: 2100, column: pop}
+    shown: "58"
+  more_than_france:
+    kind: assert
+    says: "World growth in 2024 exceeds France's 2024 population"
+    expr: "(b - a) > f"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: World, year: 2023, column: pop}
+      b: {dataset: gapminder_fasttrack, entity: World, year: 2024, column: pop}
+      f: {dataset: gapminder_fasttrack, entity: France, year: 2024, column: pop}
+  china_drop:
+    kind: derived
+    expr: "(a - b) / 1.0e+6"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: China, year: 2021, column: pop}
+      b: {dataset: gapminder_fasttrack, entity: China, year: 2100, column: pop}
+    approx: true
+    approx_pct: 1
+    shown: "790"
+  lex_more_than_double:
+    kind: assert
+    says: "World life expectancy 2023 more than twice 1800"
+    expr: "b / a > 2"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: World, year: 1800, column: lex}
+      b: {dataset: gapminder_fasttrack, entity: World, year: 2023, column: lex}
+  europe_below_africa_1950:
+    kind: assert
+    says: "Europe's 2100 share is below Africa's 1950 share"
+    expr: "e2 / w2 < a1 / w1"
+    vars:
+      e2: {dataset: gapminder_fasttrack, entity: Europe, year: 2100, column: pop}
+      w2: {dataset: gapminder_fasttrack, entity: World, year: 2100, column: pop}
+      a1: {dataset: gapminder_fasttrack, entity: Africa, year: 1950, column: pop}
+      w1: {dataset: gapminder_fasttrack, entity: World, year: 1950, column: pop}
+  germany_peak_year: {kind: peak_year, dataset: gapminder_fasttrack, entity: Germany, column: pop, from: 1950, shown: "2024"}
+  brazil_peak_year: {kind: peak_year, dataset: gapminder_fasttrack, entity: Brazil, column: pop, from: 1950, shown: "2042"}
+  indonesia_peak_year: {kind: peak_year, dataset: gapminder_fasttrack, entity: Indonesia, column: pop, from: 1950, shown: "2058"}
+  bangladesh_peak_year: {kind: peak_year, dataset: gapminder_fasttrack, entity: Bangladesh, column: pop, from: 1950, shown: "2071"}
+  usa_2024: {dataset: gapminder_fasttrack, entity: USA, year: 2024, column: pop, scale: 1.0e+6, shown: "345"}
+  usa_2100: {dataset: gapminder_fasttrack, entity: USA, year: 2100, column: pop, scale: 1.0e+6, shown: "421"}
+  usa_still_growing: {kind: monotonic, dataset: gapminder_fasttrack, entity: USA, column: pop, from: 2024, to: 2100,
+                      says: "USA population rises every year from 2024 to 2100 (UN medium projection)"}
+  more_than_4_in_10:
+    kind: assert
+    says: "81 of 194 is more than 40%"
+    expr: "n / t > 0.4"
+    vars: {n: {claim: n_smaller_2100}, t: {claim: n_countries_2100}}
+  pakistan_passes_usa: {kind: first_year, from: 2024, vars: {p: {dataset: gapminder_fasttrack, entity: Pakistan, column: pop}, u: {dataset: gapminder_fasttrack, entity: USA, column: pop}}, cond: "p > u", shown: "2053"}
+  nigeria_passes_usa: {kind: first_year, from: 2024, vars: {p: {dataset: gapminder_fasttrack, entity: Nigeria, column: pop}, u: {dataset: gapminder_fasttrack, entity: USA, column: pop}}, cond: "p > u", shown: "2057"}
+  drc_passes_usa: {kind: first_year, from: 2024, vars: {p: {dataset: gapminder_fasttrack, entity: "Congo, Dem. Rep.", column: pop}, u: {dataset: gapminder_fasttrack, entity: USA, column: pop}}, cond: "p > u", shown: "2097"}
+  europe_peak_year: {kind: peak_year, dataset: gapminder_fasttrack, entity: Europe, column: pop, from: 1950, shown: "2020"}
+  asia_peak_year: {kind: peak_year, dataset: gapminder_fasttrack, entity: Asia, column: pop, from: 1950, shown: "2054"}
+  asia_peak_pop: {dataset: gapminder_fasttrack, entity: Asia, year: 2054, column: pop, scale: 1.0e+9, shown: "5.24"}
+  americas_peak_year: {kind: peak_year, dataset: gapminder_fasttrack, entity: The Americas, column: pop, from: 1950, shown: "2060"}
+  africa_peak_year: {kind: peak_year, dataset: gapminder_fasttrack, entity: Africa, column: pop, from: 1950, shown: "2100"}
+  w_after_peak_drop:
+    kind: derived
+    expr: "(a - b) / 1.0e+6"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: World, year: 2084, column: pop}
+      b: {dataset: gapminder_fasttrack, entity: World, year: 2100, column: pop}
+    shown: "109"
+  # --- iki ülke
+  china_1950: {dataset: gapminder_fasttrack, entity: China, year: 1950, column: pop, scale: 1.0e+6, shown: "544"}
+  india_1950: {dataset: gapminder_fasttrack, entity: India, year: 1950, column: pop, scale: 1.0e+6, shown: "346"}
+  india_peak_pop: {dataset: gapminder_fasttrack, entity: India, year: 2061, column: pop, scale: 1.0e+9, shown: "1.7"}
+  india_twice_china_2100:
+    kind: assert
+    says: "India 2100 more than twice China 2100"
+    expr: "i / c > 2"
+    vars:
+      i: {dataset: gapminder_fasttrack, entity: India, year: 2100, column: pop}
+      c: {dataset: gapminder_fasttrack, entity: China, year: 2100, column: pop}
+  japan_1950: {dataset: gapminder_fasttrack, entity: Japan, year: 1950, column: pop, scale: 1.0e+6, shown: "86"}
+  nigeria_1950: {dataset: gapminder_fasttrack, entity: Nigeria, year: 1950, column: pop, scale: 1.0e+6, shown: "37"}
+  nigeria_passes_japan: {kind: first_year, from: 1950, vars: {n: {dataset: gapminder_fasttrack, entity: Nigeria, column: pop}, j: {dataset: gapminder_fasttrack, entity: Japan, column: pop}}, cond: "n > j", shown: "2001"}
+  nigeria_2024: {dataset: gapminder_fasttrack, entity: Nigeria, year: 2024, column: pop, scale: 1.0e+6, shown: "233"}
+  japan_2024: {dataset: gapminder_fasttrack, entity: Japan, year: 2024, column: pop, scale: 1.0e+6, shown: "124"}
+  nigeria_2100: {dataset: gapminder_fasttrack, entity: Nigeria, year: 2100, column: pop, scale: 1.0e+6, shown: "477"}
+  japan_2100: {dataset: gapminder_fasttrack, entity: Japan, year: 2100, column: pop, scale: 1.0e+6, shown: "77"}
+  six_to_one:
+    kind: derived
+    expr: "n / j"
+    vars:
+      n: {dataset: gapminder_fasttrack, entity: Nigeria, year: 2100, column: pop}
+      j: {dataset: gapminder_fasttrack, entity: Japan, year: 2100, column: pop}
+    shown: "6"
+  # --- doğurganlık ve yaşam uçları
+  n_tfr_above_6: {kind: count, dataset: gapminder_fasttrack, year: 2023, where: "un_state > 0 and tfr > 6", shown: "5"}
+  n_tfr_below_15: {kind: count, dataset: gapminder_fasttrack, year: 2023, where: "un_state > 0 and tfr < 1.5", shown: "48"}
+  somalia_tfr: {dataset: gapminder_fasttrack, entity: Somalia, year: 2023, column: tfr, shown: "6.1"}
+  somalia_highest: {kind: rank, dataset: gapminder_fasttrack, entity: Somalia, year: 2023, column: tfr, strict: true, where: "un_state > 0", shown: "1"}
+  tfr_gap_x:
+    kind: derived
+    expr: "s / k"
+    vars:
+      s: {dataset: gapminder_fasttrack, entity: Somalia, year: 2023, column: tfr}
+      k: {dataset: gapminder_fasttrack, entity: South Korea, year: 2023, column: tfr}
+    floor: true
+    shown: "8"
+  lex_sgp: {dataset: gapminder_fasttrack, entity: Singapore, year: 2023, column: lex, shown: "85.4"}
+  lex_caf: {dataset: gapminder_fasttrack, entity: Central African Republic, year: 2023, column: lex, shown: "55"}
+  lex_sgp_top: {kind: rank, dataset: gapminder_fasttrack, entity: Singapore, year: 2023, column: lex, strict: true, where: "un_state > 0", shown: "1"}
+  lex_caf_bottom: {kind: rank, dataset: gapminder_fasttrack, entity: Central African Republic, year: 2023, column: lex, ascending: true, strict: true, where: "un_state > 0", shown: "1"}
+  lex_gap:
+    kind: derived
+    expr: "a - b"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: Singapore, year: 2023, column: lex}
+      b: {dataset: gapminder_fasttrack, entity: Central African Republic, year: 2023, column: lex}
+    shown: "30"
+  # --- küçülenler
+  n_peaked_by_2024: {kind: count_peaked, dataset: gapminder_fasttrack, column: pop, from: 1950, to: 2100, year: 2024, where: "un_state > 0", shown: "43"}
+  n_smaller_2100: {kind: count_pair, dataset: gapminder_fasttrack, column: pop, a: 2024, b: 2100, where: "un_state > 0", cond: "b < a", shown: "81"}
+  n_countries_2100: {kind: count, dataset: gapminder_fasttrack, year: 2100, where: "un_state > 0 and pop > 0", shown: "194"}
+  china_peak_year: {kind: peak_year, dataset: gapminder_fasttrack, entity: China, column: pop, from: 1950, shown: "2021"}
+  china_peak_pop: {dataset: gapminder_fasttrack, entity: China, year: 2021, column: pop, scale: 1.0e+9, shown: "1.43"}
+  china_pop_2100: {dataset: gapminder_fasttrack, entity: China, year: 2100, column: pop, scale: 1.0e+6, shown: "633"}
+  china_less_than_half:
+    kind: assert
+    says: "China 2100 below half of its 2021 peak"
+    expr: "b / a < 0.5"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: China, year: 2021, column: pop}
+      b: {dataset: gapminder_fasttrack, entity: China, year: 2100, column: pop}
+  russia_peak_year: {kind: peak_year, dataset: gapminder_fasttrack, entity: Russia, column: pop, from: 1950, shown: "1991"}
+  japan_peak_year: {kind: peak_year, dataset: gapminder_fasttrack, entity: Japan, column: pop, from: 1950, shown: "2009"}
+  italy_peak_year: {kind: peak_year, dataset: gapminder_fasttrack, entity: Italy, column: pop, from: 1950, shown: "2014"}
+  india_peak_year: {kind: peak_year, dataset: gapminder_fasttrack, entity: India, column: pop, from: 1950, shown: "2061"}
+  india_passed_china: {kind: first_year, from: 1950, vars: {i: {dataset: gapminder_fasttrack, entity: India, column: pop}, c: {dataset: gapminder_fasttrack, entity: China, column: pop}}, cond: "i > c", shown: "2022"}
+
+long:
+  title: "The Day Earth Stops Growing"
+  description: |
+    Every year since at least 1800, there have been more people on Earth than the year before. The UN's latest projection says that streak ends in 2084, at 10.29 billion people. This video follows the numbers: how we got here, why birth rates are falling, why we are still growing anyway, where the growth is, and which countries are already shrinking.
+
+    All figures are the UN World Population Prospects 2024 estimates and medium-variant projections. Projections are not predictions: the UN also publishes higher and lower paths. Figures before 1950 are historical estimates.
+  segments:
+    # ---------- 1. The peak
+    - id: e01
+      role: hook
+      chapter: "The peak"
+      say: "Humanity will peak at 10.29 billion people. Then it starts to fall. For the first time since at least 1800."
+      visual: {hold: 0.4, type: counter, value: {claim: w_peak_pop}, from: 8.16, suffix: " billion", kicker: "THE UN PROJECTS A PEAK OF",
+               label: "people, in 2084", color: yellow, anim: 1.0}
+    - id: e02
+      role: question
+      say: "Every single year since 1800, there have been more of us than the year before. The UN projects that streak ends in 2084. Today we are 8.16 billion."
+      visual:
+        type: line
+        title: "World population, billions"
+        start: 1800
+        end: 2100
+        anim: 9
+        ymin: 0
+        ymax: 11.5
+        yticks: [0, 4, 8]
+        xticks: [1800, 1900, 2000, 2100]
+        value_fmt: "{:.2f}"
+        series: [{dataset: gapminder_fasttrack, entity: World, column: pop, scale: 1.0e+9, color: yellow, proj_from: 2024}]
+    - id: e03
+      role: context
+      say: "If you were born in 2026, you would be 58 when it happens. That is between now and then, about 2.1 billion more people."
+      visual: {hold: 0.5, type: counter, value: {claim: age_at_peak}, from: 0, suffix: "", kicker: "BORN IN 2026? IN 2084 YOU'LL BE",
+               label: "years old", color: cyan, anim: 0.9}
+    - id: e04
+      role: context
+      say: "This isn't a sudden collapse. It's a slow turn, and it has already started. So how did we get here? And where is it heading?"
+      visual: {hold: 0.5, type: slam, lines: ["NOT A COLLAPSE.", "A TURN."], colors: [text, yellow], sizes: [150, 210], times: [0.1, 1.2]}
+    # ---------- 2. How we got here
+    - id: e05
+      role: build
+      chapter: "A billion every 12 years"
+      say: "How did we get to 8 billion so fast? Start here. 1 billion people. That is where we stood around 1805. After all of human history. The second billion took another 122 years."
+      visual:
+        type: milestones
+        title: "World population milestones"
+        start: 1790
+        end: 2075
+        anim: 2.0
+        items:
+          - {label: "1B", year: {claim: b1}}
+          - {label: "2B", year: {claim: b2}}
+    - id: e05b
+      role: context
+      say: "Why so slow for so long? Because most children did not live long enough to have children of their own. In 1800, life expectancy at birth was about 31 years. When survival improved, families stayed large for a while. That gap between births and deaths is what made the twentieth century explode."
+      visual:
+        type: line
+        title: "World population, billions"
+        start: 1800
+        end: 1960
+        anim: 10
+        ymin: 0
+        ymax: 3.5
+        yticks: [0, 1, 2, 3]
+        xticks: [1800, 1900, 1960]
+        value_fmt: "{:.2f}"
+        series: [{dataset: gapminder_fasttrack, entity: World, column: pop, scale: 1.0e+9, color: yellow}]
+    - id: e06
+      role: build
+      say: "Then the gaps collapsed. 3 billion in 1960. 4 billion in 1975. 5 billion in 1987. 6 billion in 1998."
+      visual:
+        type: milestones
+        title: "World population milestones"
+        start: 1790
+        end: 2075
+        anim: 6.5
+        items:
+          - {label: "1B", year: {claim: b1}}
+          - {label: "2B", year: {claim: b2}}
+          - {label: "3B", year: {claim: b3}}
+          - {label: "4B", year: {claim: b4}}
+          - {label: "5B", year: {claim: b5}}
+          - {label: "6B", year: {claim: b6}}
+    - id: e07
+      role: build
+      say: "Since then, a new billion has arrived roughly every 12 years. 7 billion in 2010. 8 billion in 2022."
+      visual: {type: slam, lines: ["A BILLION MORE", "EVERY 12 YEARS"], colors: [text, yellow], sizes: [150, 150], times: [0.1, 0.9]}
+    - id: e08
+      role: turn
+      say: "The UN expects 9 billion in 2037. And 10 billion in 2061. But the gap is already stretching. That tenth billion takes 24 years. And there is no eleventh."
+      visual:
+        type: milestones
+        title: "World population milestones (2037 and 2061: UN projection)"
+        start: 1790
+        end: 2075
+        anim: 2.4
+        items:
+          - {label: "1B", year: {claim: b1}}
+          - {label: "2B", year: {claim: b2}}
+          - {label: "3B", year: {claim: b3}}
+          - {label: "4B", year: {claim: b4}}
+          - {label: "5B", year: {claim: b5}}
+          - {label: "6B", year: {claim: b6}}
+          - {label: "7B", year: {claim: b7}}
+          - {label: "8B", year: {claim: b8}}
+          - {label: "9B", year: {claim: b9}, color: orange}
+          - {label: "10B", year: {claim: b10}, color: red}
+    - id: e09
+      role: build
+      say: "Look at it year by year. In 2024, the world grew by 70 million people. That's more than the whole population of France, in a single year. About 192,000 a day."
+      visual: {hold: 0.5, type: counter, value: {claim: added_2024}, from: 0, prefix: "+", suffix: " million", kicker: "WORLD POPULATION GROWTH IN 2024",
+               label: "people in one year", color: yellow, anim: 0.9}
+    - id: e10
+      role: turn
+      say: "By 2050, yearly growth drops to 42 million. By 2070, 15 million. By 2083, about 1.0 million. Then it reaches zero."
+      visual:
+        type: slam
+        title: "People added per year (UN projection)"
+        lines: ["2024: +70M", "2050: +42M", "2070: +15M", "2083: +1.0M"]
+        colors: [yellow, orange, red, red]
+        sizes: [130, 130, 130, 130]
+        times: [0.1, 1.0, 2.4, 3.6]
+    # ---------- 3. Why births are falling
+    - id: e11
+      role: context
+      chapter: "Why births are falling"
+      say: "In 1963, the average woman on Earth had 5.4 children. Today, it's 2.2."
+      visual:
+        type: line
+        title: "World: children per woman"
+        start: 1950
+        end: 2023
+        anim: 3.2
+        ymin: 0
+        ymax: 6.2
+        yticks: [0, 2, 4, 6]
+        xticks: [1950, 1963, 1990, 2023]
+        value_fmt: "{:.2f}"
+        series: [{dataset: gapminder_fasttrack, entity: World, column: tfr, color: cyan}]
+    - id: e12
+      role: build
+      say: "That's less than half in 60 years. A population needs about 2.1 children per woman. That's just to replace itself."
+      visual:
+        type: line
+        title: "World: children per woman"
+        start: 1950
+        end: 2023
+        static: true
+        ymin: 0
+        ymax: 6.2
+        yticks: [0, 2, 4, 6]
+        xticks: [1950, 1963, 1990, 2023]
+        value_fmt: "{:.2f}"
+        series: [{dataset: gapminder_fasttrack, entity: World, column: tfr, color: cyan}]
+        hlines: [{y: 2.1, label: "2.1 = replacement", color: green, at: 2.2}]
+    - id: e13
+      role: turn
+      say: "The UN expects the whole world to cross that line in 2033. And to reach 1.8 by 2100."
+      visual:
+        type: line
+        title: "World: children per woman, UN projection"
+        start: 1950
+        end: 2100
+        reveal_from: 2023
+        anim: 3.0
+        ymin: 0
+        ymax: 6.2
+        yticks: [0, 2, 4, 6]
+        xticks: [1950, 2023, 2033, 2100]
+        value_fmt: "{:.1f}"
+        series: [{dataset: gapminder_fasttrack, entity: World, column: tfr, color: cyan, proj_from: 2023}]
+        hlines: [{y: 2.1, label: "2.1", color: green, at: 0.2, side: left}]
+    - id: e14
+      role: payoff
+      say: "In many places, it already has. Look at 2023. 99 of 195 countries were below 2.1. That's more than half of them."
+      visual:
+        type: map
+        title: "Children per woman, 2023"
+        dataset: gapminder_fasttrack
+        column: tfr
+        year: 2023
+        anim: 1.6
+        bins: [0, 1.5, 2.1, 3, 5, 10]
+        colors: [red, orange, dim, cyan, purple]
+        legend: ["under 1.5", "1.5–2.1", "2.1–3", "3–5", "5+"]
+    - id: e14b
+      role: build
+      say: "And it's not just rich countries. India, Brazil, Mexico, Iran and Vietnam: all below 2.1. So is the United States."
+      visual:
+        type: rank
+        title: "Children per woman, 2023"
+        dataset: gapminder_fasttrack
+        column: tfr
+        year: 2023
+        items: [{entity: India}, {entity: Mexico}, {entity: Vietnam}, {entity: Iran}, {entity: Brazil}, {entity: USA, label: "United States"}]
+        highlight: [India]
+        color: cyan
+        value_fmt: "{:.2f}"
+        vmax: 2.6
+    - id: e15
+      role: build
+      say: "The lowest of all is South Korea, at just 0.72. We made a whole video about what that means."
+      visual: {hold: 0.4, hold: 0.6, hold: 0.8, type: globe, iso: KOR, from: [40, 20], zoom: 1.8, anim: 2.0, value: {claim: kor_tfr_2023},
+               label: "SOUTH KOREA", title: "Children per woman, 2023"}
+    - id: e15b
+      role: build
+      say: "At the other end, 5 countries still have more than 6 children per woman. Somalia is the highest, at 6.1."
+      visual:
+        type: rank
+        title: "Highest birth rates, 2023 (children per woman)"
+        dataset: gapminder_fasttrack
+        column: tfr
+        year: 2023
+        auto: {where: "un_state > 0", ascending: false, n: 5}
+        extra: [World, South Korea]
+        labels: {"Congo, Dem. Rep.": "DR Congo", "Central African Republic": "C. African Rep.", World: "World average"}
+        highlight: [Somalia]
+        color: purple
+        value_fmt: "{:.2f}"
+        vmax: 7
+    - id: e15c
+      role: build
+      say: "That's more than 8 times South Korea. And 48 countries are already below 1.5 children per woman."
+      visual: {type: counter, value: {claim: n_tfr_below_15}, from: 0, kicker: "IN 2023", label: "countries below 1.5 children per woman",
+               color: red, anim: 0.9}
+    # ---------- 4. Why we're still growing
+    - id: e16
+      role: question
+      chapter: "Why we're still growing"
+      say: "So if families are shrinking, why is the world still growing? Two reasons. We live much longer. And there are a lot of young parents."
+      visual: {type: slam, lines: ["FEWER BABIES.", "MORE PEOPLE?"], colors: [text, yellow], sizes: [170, 170], times: [0.1, 1.3]}
+    - id: e17
+      role: build
+      say: "In 1800, life expectancy at birth was about 31 years. By 1950, it was 52. Today, it's 74. More than double."
+      visual:
+        type: line
+        title: "World: life expectancy at birth, years"
+        start: 1800
+        end: 2023
+        anim: 5.0
+        ymin: 0
+        ymax: 90
+        yticks: [0, 30, 60, 90]
+        xticks: [1800, 1900, 1950, 2023]
+        value_fmt: "{:.0f}"
+        series: [{dataset: gapminder_fasttrack, entity: World, column: lex, color: green}]
+    - id: e18
+      role: build
+      say: "The UN projects 82.5 years by 2100. When people live longer, the total keeps rising even as births fall."
+      visual:
+        type: line
+        title: "World: life expectancy, UN projection"
+        start: 1800
+        end: 2100
+        reveal_from: 2023
+        anim: 2.5
+        ymin: 0
+        ymax: 90
+        yticks: [0, 30, 60, 90]
+        xticks: [1800, 1900, 2023, 2100]
+        value_fmt: "{:.1f}"
+        series: [{dataset: gapminder_fasttrack, entity: World, column: lex, color: green, proj_from: 2023}]
+    - id: e18b
+      role: build
+      say: "But where you are born still matters enormously. In Singapore, it's 85.4 years. That's the highest of any country."
+      visual:
+        type: rank
+        title: "Life expectancy at birth, 2023 (years)"
+        dataset: gapminder_fasttrack
+        column: lex
+        year: 2023
+        items: [{entity: Singapore}, {entity: Switzerland}, {entity: Japan}, {entity: World, label: "World average"}, {entity: Chad}, {entity: Central African Republic, label: "C. African Rep."}]
+        highlight: [Singapore, Central African Republic]
+        color: green
+        value_fmt: "{:.1f}"
+        vmax: 95
+    - id: e18c
+      role: build
+      say: "In the Central African Republic, the lowest, it's 55. A gap of 30 years, just from where you start life."
+      visual: {hold: 0.5, type: counter, value: {claim: lex_gap}, from: 0, suffix: " years", kicker: "SINGAPORE VS CENTRAL AFRICAN REPUBLIC",
+               label: "difference in life expectancy, 2023", color: green, anim: 1.0}
+    - id: e19
+      role: build
+      say: "The second reason is momentum. The huge generations born decades ago are now having children of their own. Smaller families, but many more parents."
+      visual: {type: slam, lines: ["MOMENTUM", "SMALLER FAMILIES,", "MORE PARENTS"], colors: [yellow, text, text], sizes: [200, 120, 120], times: [0.1, 2.4, 3.4]}
+    # ---------- 5. Where the growth is
+    - id: e20
+      role: context
+      chapter: "Where the growth is"
+      say: "So where do the next 2.1 billion people come from? Mostly one continent. By 2100, more than 1 in 3 people will live in Africa. In 1950, it was 9 percent. Today, 18.5 percent. By 2100, the UN projects 37 percent."
+      visual:
+        type: shares
+        title: "Share of world population"
+        dataset: gapminder_fasttrack
+        years: [1950, 2024, 2100]
+        parts:
+          - {entity: Africa, label: Africa, color: orange}
+          - {entity: Asia, label: Asia, color: cyan}
+          - {entity: Europe, label: Europe, color: purple}
+          - {entity: The Americas, label: Americas, color: green}
+    - id: e21
+      role: build
+      say: "That means about 1.5 billion Africans today. By 2100, 3.8 billion. Asia stays the biggest. But its share falls from 58 to 45 percent."
+      visual: {hold: 0.6, type: counter, value: {claim: africa_pop_2100}, from: 1.5, suffix: " billion", kicker: "AFRICA IN 2100 (UN PROJECTION)",
+               label: "people, up from 1.5 billion today", color: orange, anim: 1.0}
+    - id: e22
+      role: turn
+      say: "Europe goes the other way. 23 percent of humanity lived in Europe in 1950. By 2100, it's projected to be 6.6 percent. That's smaller than Africa's share was in 1950."
+      visual: {type: counter, value: {claim: europe_share_2100}, from: 23, suffix: "%", kicker: "EUROPE'S SHARE OF HUMANITY, 2100",
+               label: "down from 23% in 1950", color: purple, anim: 1.2}
+    - id: e23
+      role: payoff
+      say: "Here is every country's projected change by 2100. Red is growing. Blue is shrinking. Look how much of the map is blue."
+      visual:
+        type: map
+        title: "Projected population change, 2024 → 2100"
+        dataset: gapminder_fasttrack
+        column: pop
+        change: [2024, 2100]
+        anim: 1.8
+        bins: [-100, -25, 0, 50, 100, 10000]
+        colors: [blue, cyan, yellow, orange, red]
+        legend: ["shrinks 25%+", "shrinks", "grows", "grows 50%+", "doubles+"]
+        labels:
+          - {entity: Nigeria}
+          - {entity: Angola, dy: -1}
+          - {entity: China}
+          - {entity: Japan, dx: 4}
+          - {entity: Brazil}
+    - id: e24
+      role: build
+      say: "By 2100, three countries are projected to pass the United States. Pakistan, Nigeria and DR Congo."
+      visual:
+        type: rank
+        title: "Most populous countries in 2100 (UN projection), millions"
+        dataset: gapminder_fasttrack
+        column: pop
+        year: 2100
+        items: [{entity: India}, {entity: China}, {entity: Pakistan}, {entity: Nigeria}, {entity: "Congo, Dem. Rep.", label: "DR Congo"}, {entity: USA, label: "United States"}]
+        highlight: [Pakistan, Nigeria, "Congo, Dem. Rep."]
+        value_fmt: "{:,.0f}"
+        scale: 1.0e+6
+    - id: e25
+      role: build
+      say: "Nigeria is expected to more than double. Angola's population could nearly quadruple."
+      visual: {hold: 1.2, type: counter, value: {claim: angola_x}, from: 1, prefix: "×", kicker: "ANGOLA, 2024 → 2100 (UN PROJECTION)",
+               label: "population growth", color: red, anim: 1.0}
+    - id: e25b
+      role: build
+      say: "Pakistan passes the United States around 2053. Nigeria around 2057. DR Congo around 2097."
+      visual:
+        type: milestones
+        title: "Year each country passes the United States (UN projection)"
+        start: 2040
+        end: 2105
+        anim: 4.5
+        gaps: false
+        items:
+          - {label: "Pakistan", year: {claim: pakistan_passes_usa}, color: orange}
+          - {label: "Nigeria", year: {claim: nigeria_passes_usa}, color: orange}
+          - {label: "DR Congo", year: {claim: drc_passes_usa}, color: red}
+    - id: e25c
+      role: turn
+      say: "Whole continents peak one after another. Europe already did, in 2020. Asia is expected to peak in 2054. At 5.24 billion people. The Americas in 2060. Africa is still growing when the projection ends, in 2100."
+      visual:
+        type: milestones
+        title: "Year each continent peaks (UN projection)"
+        start: 2010
+        end: 2108
+        anim: 9.0
+        gaps: false
+        items:
+          - {label: "Europe", year: {claim: europe_peak_year}, color: purple}
+          - {label: "Asia", year: {claim: asia_peak_year}, color: cyan}
+          - {label: "Americas", year: {claim: americas_peak_year}, color: green}
+          - {label: "Africa: still growing", year: {claim: africa_peak_year}, color: orange}
+    # ---------- India and China, Nigeria and Japan
+    - id: e25d
+      role: context
+      chapter: "Two giants, two futures"
+      say: "What does this look like for two giants? In 1950, China had 544 million people. India had 346 million. For decades, China stayed ahead."
+      visual:
+        type: line
+        title: "Population, millions"
+        start: 1950
+        end: 2021
+        anim: 3.5
+        ymin: 0
+        ymax: 1800
+        yticks: [0, 500, 1000, 1500]
+        xticks: [1950, 1990, 2021]
+        value_fmt: "{:,.0f}"
+        series:
+          - {dataset: gapminder_fasttrack, entity: China, column: pop, scale: 1.0e+6, color: red, label: China}
+          - {dataset: gapminder_fasttrack, entity: India, column: pop, scale: 1.0e+6, color: orange, label: India}
+    - id: e25e
+      role: turn
+      say: "In 2022, India passed China. India keeps growing until 2061. It reaches about 1.7 billion. By 2100, India is more than twice China's size."
+      visual:
+        type: line
+        title: "Population, millions (from 2024: UN projection)"
+        start: 1950
+        end: 2100
+        reveal_from: 2021
+        anim: 7.0
+        ymin: 0
+        ymax: 1800
+        yticks: [0, 500, 1000, 1500]
+        xticks: [1950, 2022, 2061, 2100]
+        value_fmt: "{:,.0f}"
+        series:
+          - {dataset: gapminder_fasttrack, entity: China, column: pop, scale: 1.0e+6, color: red, label: China, proj_from: 2024}
+          - {dataset: gapminder_fasttrack, entity: India, column: pop, scale: 1.0e+6, color: orange, label: India, proj_from: 2024}
+    - id: e25f
+      role: build
+      say: "Or compare Nigeria and Japan. In 1950, Japan had 86 million people. Nigeria had 37 million. Nigeria passed Japan in 2001."
+      visual:
+        type: line
+        title: "Population, millions"
+        start: 1950
+        end: 2024
+        anim: 5.5
+        ymin: 0
+        ymax: 520
+        yticks: [0, 100, 200, 300, 400, 500]
+        xticks: [1950, 2001, 2024]
+        value_fmt: "{:,.0f}"
+        series:
+          - {dataset: gapminder_fasttrack, entity: Japan, column: pop, scale: 1.0e+6, color: purple, label: Japan}
+          - {dataset: gapminder_fasttrack, entity: Nigeria, column: pop, scale: 1.0e+6, color: green, label: Nigeria}
+    - id: e25g
+      role: payoff
+      say: "Today, there are 233 million Nigerians. And 124 million Japanese. By 2100? 477 million Nigerians. And 77 million Japanese. That's about 6 to 1."
+      visual:
+        type: line
+        title: "Population, millions (from 2024: UN projection)"
+        start: 1950
+        end: 2100
+        reveal_from: 2024
+        anim: 7.5
+        ymin: 0
+        ymax: 520
+        yticks: [0, 100, 200, 300, 400, 500]
+        xticks: [1950, 2024, 2100]
+        value_fmt: "{:,.0f}"
+        series:
+          - {dataset: gapminder_fasttrack, entity: Japan, column: pop, scale: 1.0e+6, color: purple, label: Japan, proj_from: 2024}
+          - {dataset: gapminder_fasttrack, entity: Nigeria, column: pop, scale: 1.0e+6, color: green, label: Nigeria, proj_from: 2024}
+    # ---------- 6. Already shrinking
+    - id: e26
+      role: context
+      chapter: "Countries already shrinking"
+      say: "Is anywhere already shrinking? Yes. 43 countries have already passed their peak population. China is the biggest of them."
+      visual: {hold: 0.6, type: counter, value: {claim: n_peaked_by_2024}, from: 0, kicker: "BY 2024", label: "countries already past their peak",
+               color: cyan, anim: 0.9}
+    - id: e27
+      role: build
+      say: "China peaked in 2021, at 1.43 billion people. By 2100, the UN projects 633 million. Less than half. A drop of about 790 million people."
+      visual:
+        type: line
+        title: "China: population, millions"
+        ticker: true
+        suffix: "M"
+        start: 1950
+        end: 2100
+        reveal_from: 2000
+        anim: 4.5
+        ymin: 0
+        ymax: 1600
+        yticks: [0, 500, 1000, 1500]
+        xticks: [1950, 2021, 2100]
+        value_fmt: "{:,.0f}"
+        series: [{dataset: gapminder_fasttrack, entity: China, column: pop, scale: 1.0e+6, color: red, proj_from: 2024}]
+    - id: e28
+      role: build
+      say: "Russia peaked in 1991. Japan in 2009. Italy in 2014. India passed China in 2022. It is expected to peak in 2061. The world follows in 2084."
+      visual:
+        type: milestones
+        title: "Year of peak population (later years: UN projection)"
+        start: 1985
+        end: 2090
+        anim: 7.5
+        gaps: false
+        items:
+          - {label: "Russia", year: {claim: russia_peak_year}, color: purple}
+          - {label: "Japan", year: {claim: japan_peak_year}, color: purple}
+          - {label: "Italy", year: {claim: italy_peak_year}, color: purple}
+          - {label: "China", year: {claim: china_peak_year}, color: red}
+          - {label: "India", year: {claim: india_peak_year}, color: orange}
+          - {label: "World", year: {claim: w_peak_year}, color: yellow}
+    - id: e28b
+      role: build
+      say: "And South Korea, from our last video? It is projected to lose 58 percent by 2100."
+      visual: {hold: 0.6, type: globe, iso: KOR, from: [100, 30], zoom: 1.6, anim: 1.6, value: {claim: kor_pop_drop_pct}, prefix: "−", suffix: "%",
+               label: "SOUTH KOREA BY 2100", title: "Projected population change, 2024 → 2100"}
+    - id: e29
+      role: payoff
+      say: "Add it all up: 81 of 194 countries. All projected to have fewer people in 2100 than today. That's more than 4 in 10."
+      visual: {hold: 0.6, type: counter, value: {claim: n_smaller_2100}, from: 0, suffix: " of 194", kicker: "BY 2100 (UN PROJECTION)",
+               label: "countries smaller than today", color: blue, anim: 1.0}
+    - id: e29b
+      role: build
+      say: "And after 2084, the whole world shrinks, slowly at first. By 2100, it's 109 million people below the peak."
+      visual: {type: counter, value: {claim: w_after_peak_drop}, from: 0, prefix: "−", suffix: " million", kicker: "2084 → 2100 (UN PROJECTION)",
+               label: "people below the peak", color: blue, anim: 1.1}
+    - id: e29c
+      role: context
+      chapter: "Who peaks next"
+      say: "Which big countries peak next? Germany is at its peak right now, in 2024. Brazil follows around 2042. Indonesia around 2058. Bangladesh around 2071."
+      visual:
+        type: milestones
+        title: "Year of peak population (UN projection)"
+        start: 2015
+        end: 2080
+        anim: 8.0
+        gaps: false
+        items:
+          - {label: "Germany", year: {claim: germany_peak_year}, color: purple}
+          - {label: "Brazil", year: {claim: brazil_peak_year}, color: green}
+          - {label: "Indonesia", year: {claim: indonesia_peak_year}, color: cyan}
+          - {label: "Bangladesh", year: {claim: bangladesh_peak_year}, color: orange}
+    - id: e29d
+      role: build
+      say: "The United States, though, keeps growing all the way to 2100. From 345 million people today to 421 million."
+      visual:
+        type: line
+        title: "United States: population, millions (from 2024: UN projection)"
+        ticker: true
+        suffix: "M"
+        start: 1950
+        end: 2100
+        reveal_from: 2024
+        anim: 5.0
+        ymin: 0
+        ymax: 480
+        yticks: [0, 100, 200, 300, 400]
+        xticks: [1950, 2024, 2100]
+        value_fmt: "{:,.0f}"
+        series: [{dataset: gapminder_fasttrack, entity: USA, column: pop, scale: 1.0e+6, color: cyan, proj_from: 2024}]
+    # ---------- 7. How sure is this?
+    - id: e30
+      role: question
+      chapter: "How sure is this?"
+      say: "So how sure can we be? This is the UN's medium projection, its central estimate. The UN also publishes higher and lower paths."
+      visual: {type: slam, lines: ["A PROJECTION,", "NOT A PROPHECY"], colors: [text, yellow], sizes: [160, 160], times: [0.1, 1.2]}
+    - id: e31
+      role: caveat
+      say: "If birth rates fall faster, the peak comes sooner and lower. If they recover, it comes later and higher. But the direction is the same."
+      visual:
+        type: line
+        title: "World population, billions (medium projection)"
+        start: 1950
+        end: 2100
+        static: true
+        ymin: 0
+        ymax: 11.5
+        yticks: [0, 4, 8]
+        xticks: [1950, 2024, 2084, 2100]
+        value_fmt: "{:.2f}"
+        end_label: "10.18"
+        series: [{dataset: gapminder_fasttrack, entity: World, column: pop, scale: 1.0e+9, color: yellow, proj_from: 2024}]
+    - id: e31b
+      role: caveat
+      say: "What could change the path? Three things: birth rates, lifespans and migration. Migration moves people between countries. But it doesn't change the world total."
+      visual: {type: slam, lines: ["BIRTHS", "LIFESPANS", "MIGRATION"], colors: [cyan, green, purple], sizes: [180, 180, 180], times: [0.1, 1.4, 2.3]}
+    - id: e32
+      role: close
+      say: "The age of fast growth is ending. Over the next 60 years, we go from 8.16 to 10.29 billion. Then, the curve bends down."
+      visual: {hold: 0.8, type: counter, value: {claim: w_peak_pop}, from: 8.16, suffix: " billion", kicker: "PEAK, 2084", label: "and then the curve bends down",
+               color: yellow, anim: 2.5}
+    - id: e32b
+      role: close
+      say: "So, three numbers to remember. 8.16 billion people today. 10.29 billion at the peak, in 2084. And 2.1, the line more than half of all countries are already below."
+      visual: {type: slam, lines: ["8.16B TODAY", "10.29B PEAK", "2.1 LINE"], colors: [text, yellow, green], sizes: [150, 150, 150], times: [0.1, 2.2, 4.6]}
+    - id: e33
+      role: close
+      say: "So what happens to a world that stops growing? That's a story for another video. Follow Curvelore for the stories behind the curves."
+      visual: {type: endcard, text: "Data: UN World Population Prospects 2024", hide_source: true}
+
+shorts:
+  - id: short-1-peak
+    title: "The day Earth stops growing: 10.29 billion in 2084 #shorts"
+    description: "The UN projects world population peaks in 2084 at 10.29 billion, then starts to fall. Every year since at least 1800, there were more people than the year before."
+    segments:
+      - id: s1a
+        role: hook
+        say: "Earth's population will peak at 10.29 billion."
+        visual: {type: counter, value: {claim: w_peak_pop}, from: 8.16, suffix: "B", kicker: "THE UN PROJECTS A PEAK OF",
+                 label: "people", color: yellow, anim: 1.0, size: 300}
+      - id: s1b
+        role: build
+        say: "Every year since 1800, there have been more of us."
+        visual:
+          type: line
+          title: "World population, billions"
+          start: 1800
+          end: 2024
+          anim: 2.6
+          ymin: 0
+          ymax: 11.5
+          yticks: [0, 4, 8]
+          xticks: [1800, 1900, 2024]
+          value_fmt: "{:.2f}"
+          series: [{dataset: gapminder_fasttrack, entity: World, column: pop, scale: 1.0e+9, color: yellow}]
+      - id: s1c
+        role: turn
+        say: "The UN projects that streak ends in 2084."
+        visual:
+          type: line
+          title: "World population, UN projection"
+          start: 1800
+          end: 2100
+          reveal_from: 2024
+          anim: 2.2
+          ymin: 0
+          ymax: 11.5
+          yticks: [0, 4, 8]
+          xticks: [1800, 2024, 2084]
+          value_fmt: "{:.2f}"
+          series: [{dataset: gapminder_fasttrack, entity: World, column: pop, scale: 1.0e+9, color: yellow, proj_from: 2024}]
+      - id: s1d
+        role: payoff
+        say: "Born in 2026? You'll be 58."
+        visual: {type: counter, value: {claim: age_at_peak}, from: 0, kicker: "YOUR AGE IN 2084", label: "years old", color: cyan, anim: 0.7}
+      - id: s1e
+        role: caveat
+        say: "Then, for the first time in our data, the number of humans starts to fall."
+        visual: {type: slam, lines: ["THEN IT", "FALLS"], colors: [text, red], sizes: [170, 260], times: [0.1, 0.9]}
+      - id: s1f
+        role: close
+        say: "Follow Curvelore for the full story."
+        visual: {type: endcard, text: "Full video on the channel", hide_source: true}
+
+  - id: short-2-billions
+    cover_lines: ["A BILLION MORE", "EVERY 12 YEARS"]
+    title: "A billion more people every 12 years, until now #shorts"
+    description: "World population reached 1 billion around 1805 and 2 billion in 1927. Since 1987, a new billion arrived roughly every 12 years. The UN projects the tenth billion takes 24 years, and there is no eleventh."
+    segments:
+      - id: s2a
+        role: hook
+        say: "1 billion people took all of history. The next billion took 122 years."
+        visual: {type: counter, value: {claim: gap_1_2}, from: 0, suffix: " years", kicker: "FROM 1 TO 2 BILLION", label: "1805 → 1927",
+                 color: yellow, anim: 0.9, size: 260}
+      - id: s2b
+        role: build
+        say: "Then the gaps collapsed. 1960. 1975. 1987."
+        visual:
+          type: milestones
+          title: "World population milestones"
+          start: 1790
+          end: 2030
+          anim: 2.4
+          items:
+            - {label: "1B", year: {claim: b1}}
+            - {label: "2B", year: {claim: b2}}
+            - {label: "3B", year: {claim: b3}}
+            - {label: "4B", year: {claim: b4}}
+            - {label: "5B", year: {claim: b5}}
+      - id: s2b2
+        role: build
+        say: "1998. 2010. 2022."
+        visual:
+          type: milestones
+          title: "World population milestones"
+          start: 1790
+          end: 2030
+          anim: 1.8
+          items:
+            - {label: "5B", year: {claim: b5}}
+            - {label: "6B", year: {claim: b6}}
+            - {label: "7B", year: {claim: b7}}
+            - {label: "8B", year: {claim: b8}}
+      - id: s2c
+        role: turn
+        say: "A billion more every 12 years."
+        visual: {type: slam, lines: ["+1 BILLION", "EVERY 12 YEARS"], colors: [yellow, text], sizes: [210, 140], times: [0.05, 0.7]}
+      - id: s2d
+        role: payoff
+        say: "But the tenth billion takes 24 years. And there's no eleventh."
+        visual: {type: counter, value: {claim: gap_9_10}, from: 12, suffix: " years", kicker: "9 → 10 BILLION (UN PROJECTION)",
+                 label: "and no eleventh billion", color: red, anim: 0.9, size: 260}
+      - id: s2e
+        role: close
+        say: "Follow Curvelore for the stories behind the curves."
+        visual: {type: endcard, text: "Data: UN World Population Prospects 2024", hide_source: true}
+
+  - id: short-3-africa
+    cover_lines: ["1 IN 3 HUMANS", "WILL LIVE IN AFRICA"]
+    title: "By 2100, more than 1 in 3 people will live in Africa #shorts"
+    description: "UN projections: Africa's share of world population rises from 9% in 1950 and 18.5% today to 37% in 2100. Pakistan, Nigeria and DR Congo are each projected to have more people than the United States."
+    segments:
+      - id: s3a
+        role: hook
+        say: "By 2100, more than 1 in 3 humans will live in Africa."
+        visual: {type: counter, value: {claim: africa_share_2100}, from: 9, suffix: "%", kicker: "AFRICA'S SHARE OF HUMANITY, 2100",
+                 label: "UN projection", color: orange, anim: 1.0, size: 330}
+      - id: s3b
+        role: build
+        say: "In 1950, it was 9 percent. Today, 18.5."
+        visual:
+          type: shares
+          title: "Share of world population"
+          dataset: gapminder_fasttrack
+          years: [1950, 2024, 2100]
+          parts:
+            - {entity: Africa, label: Africa, color: orange}
+            - {entity: Asia, label: Asia, color: cyan}
+            - {entity: Europe, label: Europe, color: purple}
+            - {entity: The Americas, label: Americas, color: green}
+      - id: s3c
+        role: turn
+        say: "Pakistan, Nigeria and DR Congo will each pass the United States."
+        visual:
+          type: rank
+          title: "Population in 2100, millions (UN)"
+          dataset: gapminder_fasttrack
+          column: pop
+          year: 2100
+          items: [{entity: Pakistan}, {entity: Nigeria}, {entity: "Congo, Dem. Rep.", label: "DR Congo"}, {entity: USA, label: "United States"}]
+          highlight: [USA]
+          value_fmt: "{:,.0f}"
+          scale: 1.0e+6
+      - id: s3d
+        role: payoff
+        say: "Europe? From 23 percent in 1950 to 6.6."
+        visual: {type: counter, value: {claim: europe_share_2100}, from: 23, suffix: "%", kicker: "EUROPE'S SHARE, 2100",
+                 label: "down from 23% in 1950", color: purple, anim: 0.9}
+      - id: s3e
+        role: close
+        say: "Follow Curvelore for the stories behind the curves."
+        visual: {type: endcard, text: "Data: UN World Population Prospects 2024", hide_source: true}

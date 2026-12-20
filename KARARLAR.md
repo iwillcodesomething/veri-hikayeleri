@@ -32,3 +32,21 @@ Kanal "Plot Twist Data" adıyla açılmıştı; aynı adlı başka kanallar oldu
 **Yapay zekâ bildirimi: gerekmiyor.** Gerçekçi olmayan grafik animasyon + yapay zekâ destekli senaryo + gerçek bir kişiyi taklit etmeyen sentetik anlatıcı sesi. Açıklama metninde yine de dürüstçe yazıyor.
 
 **Pilot konuları.** Pilot 1 güneş enerjisi (2025'te ilk kez rüzgârı geçti), Pilot 2 kentleşme (2007 dönüm noktası). İki farklı tema ve iki farklı anlatı yapısı seçildi; kalite kapısı yapı benzerliğini 0.38 ölçtü (sınır 0.60), metin örtüşmesi 0.
+
+## Format V2 (2026-12-20)
+
+- **Neden yeni motor (Pillow) ve matplotlib değil:** Dikey ekranda dev yazı, kişi ikonları, dönen küre, kamera sarsıntısı ve kelime altyazısı gerekiyordu. Pillow ile kare başına 10–150 ms (küre ~500 ms), çizgiler 2× örneklenip küçültülerek pürüzsüz. matplotlib V1 için kaldı.
+- **Ses:** `am_puck` (Kokoro, yerel). 10 sesle aynı cümlede perde değişkenliği ölçüldü; `am_puck` 6,1 yarım ton ile en canlısı (af_heart 4,8). Dış TTS API'si kullanılmadı.
+- **Müzik:** İndirilen "telifsiz" müzik yerine kodla üretilen müzik seçildi: lisans belirsizliği ve Content ID eşleşmesi riski sıfır; çıktı CC0. Konuşma sırasında otomatik kısılır.
+- **Veri:** Gapminder Fast Track (UN WPP 2024 tahmin + orta senaryo projeksiyon, CC BY 4.0), GitHub kopyası; ourworldindata.org bu oturumdan erişilemiyor. Varlık dosyasındaki `un_state` alanı kesite eklendi: "en düşük ülke" iddiaları bölgeleri (Hong Kong 0,72) dışarıda bırakır.
+- **Harita:** Natural Earth 1:50m (kamu malı), koordinatlar 2 ondalığa yuvarlanıp `data/geo/` altına konuldu (1,4 MB).
+- **Kapı eklemeleri:** kanca ≤ 2,5 sn, çekim ≤ 5,5 sn, ≥ 5 görsel türü, başlık dayanağı (`title_basis`), `rank strict` (eşitlikte 1. sayılmaz), dar sessizlik penceresiyle senkron ölçümü.
+
+## Yayın aracı (kanal-yonetimi dalı)
+
+- **Resmi YouTube Data API v3 + Analytics API, OAuth.** Ücretsiz; kanal sahibinin hesabında tek seferlik izin. Studio'yu taklit eden tarayıcı otomasyonu kırılgan ve YouTube şartlarına aykırı olacağı için seçilmedi.
+- **Bağımlılık yok (urllib).** GitHub Actions'ta kurulum adımı gerekmez; testler sahte bir Google ile ağsız çalışır.
+- **Varsayılan deneme modu.** Gerçek yükleme `--gercek` (iş akışında `gercek` kutusu) ister; zaman ya da gizlilik verilmeden gerçek yükleme reddedilir; zamanlı yüklemeler `private` + `publishAt` ile gider.
+- **Çift yükleme koruması.** `yayin-sonucu.json` ve kanalın son 50 yüklemesindeki başlıklar denetlenir.
+- **Büyük dosyalar parçalı dalda.** GitHub 100 MB'lik dosya sınırı ve LFS'in düşük ücretsiz kotası yüzünden paketler `paket/<ad>` dalına 95 MB parçalarla, SHA-256 bildirimiyle konur; ana dal büyümez, dal yayından sonra silinebilir.
+- **Denetim başvurusu yok.** 2 Kasım 2026'dan beri doğrulanmamış API projelerinin yüklemeleri "özel" kilitlenmiyor (YouTube Data API değişiklik geçmişi).
