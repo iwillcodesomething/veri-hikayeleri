@@ -66,6 +66,8 @@ python -m hat rapor --gun 28                                      # salt okunur 
 python -m hat radar                                               # V3: konu radarı (yayın takvimi + veri deposu değişikliği)
 python -m hat varyant <id>                                        # V2: 3 başlık + 3 küçük resim (Test & Compare)
 python -m hat ceviri <id> --dizin <paket>                         # V5: çeviri rakam kapısı, es/pt altyazı + yerel başlık/açıklama
+python -m hat topluluk <id>                                       # V6: topluluk gönderisi, anket, sabit yorum taslakları
+python -m hat yorumlar                                            # V6: yorumlar (salt okunur) + cevap taslakları
 python -m hat duzen [--gercek]                                    # V4: oynatma listeleri, Short→uzun bağlantıları, sabit yorum (varsayılan deneme)
 python -m hat tutma --gun 28                                      # V1: izlenme eğrisi, düşüş noktaları, senaryo kuralları
 ```

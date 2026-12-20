@@ -40,6 +40,8 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("ceviri", help="V5: çeviri rakam kapısı + çeviri altyazıları + yerelleştirilmiş başlık/açıklama")
     p.add_argument("proje")
     p.add_argument("--dizin", help="paket klasörü (İngilizce SRT'lerin olduğu yer); varsayılan build/<id>/")
+    p = sub.add_parser("topluluk", help="V6: topluluk gönderisi, anket ve sabit yorum taslakları (gönderilmez)")
+    p.add_argument("proje")
     sub.add_parser("beceriler", help="gizli mizah-duygu beceri deposunu .beceriler/ altına al (git'e girmez)")
     from .yayin.cli import add_parsers, run
     add_parsers(sub)
@@ -88,6 +90,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "ceviri":
         from .ceviri import calistir as ceviri
         return ceviri(args.proje, args.dizin)
+    if args.cmd == "topluluk":
+        from .topluluk import calistir as topluluk
+        return topluluk(args.proje)
     if args.cmd == "beceriler":
         from .viral import getir
         return getir()
