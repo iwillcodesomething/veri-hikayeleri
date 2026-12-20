@@ -60,3 +60,43 @@ datasets:
     derived_columns:
       - {as: total_pop, expr: "urban_pop / (urban_pct / 100)"}
       - {as: rural_pop, expr: "total_pop - urban_pop"}
+
+  gapminder_fasttrack:
+    title: "Gapminder Fast Track: fertility, population (UN WPP 2024 incl. projections), life expectancy"
+    publisher: "Gapminder (fertility and population from UN World Population Prospects 2024)"
+    homepage: "https://github.com/open-numbers/ddf--gapminder--fasttrack"
+    license: "CC BY 4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    credit: "UN World Population Prospects 2024 (estimates and medium-variant projections); compiled by Gapminder"
+    credit_short: "UN WPP 2024 via Gapminder (CC BY 4.0)"
+    kind: ddf
+    parts:
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/countries_etc_datapoints/ddf--datapoints--children_per_woman_total_fertility--by--country--time.csv"
+        key: country
+        value: children_per_woman_total_fertility
+        as: tfr
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/countries_etc_datapoints/ddf--datapoints--pop--by--country--time.csv"
+        key: country
+        value: pop
+        as: pop
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/countries_etc_datapoints/ddf--datapoints--lex--by--country--time.csv"
+        key: country
+        value: lex
+        as: lex
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/global_regions_datapoints/ddf--datapoints--children_per_woman_total_fertility--by--global--time.csv"
+        key: global
+        value: children_per_woman_total_fertility
+        as: tfr
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/global_regions_datapoints/ddf--datapoints--pop--by--global--time.csv"
+        key: global
+        value: pop
+        as: pop
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/ddf--entities--geo--country.csv"
+        role: names
+        key: country
+        name: name
+        # Sabit varlık özelliği: BM üyesi mi (Hong Kong, Tayvan gibi bölgeleri "ülke" sıralamasından ayırmak için)
+        entity_columns: {un_state: un_state}
+    global_names: {world: World}
+    min_year: 1950
+    max_year: 2100

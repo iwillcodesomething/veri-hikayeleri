@@ -92,7 +92,14 @@ def evaluate(claim: dict, claims: dict | None = None) -> float:
         df = _country_rows(claim["dataset"], claim["year"])
         if claim.get("where"):
             df = df[[bool(safe_eval(claim["where"], r.to_dict())) for _, r in df.fillna(float("nan")).iterrows()]]
-        df = df.dropna(subset=[claim["column"]]).sort_values(claim["column"], ascending=False).reset_index(drop=True)
+        df = df.dropna(subset=[claim["column"]]).sort_values(claim["column"], ascending=bool(claim.get("ascending", False)),
+                                                            kind="stable").reset_index(drop=True)
+        if claim.get("strict"):  # rank 1 only if no other entity ties with the same value
+            v = df.loc[df.entity == claim["entity"], claim["column"]]
+            if len(v):
+                better = df[claim["column"]] < v.iloc[0] if claim.get("ascending") else df[claim["column"]] > v.iloc[0]
+                ties = (df[claim["column"]] == v.iloc[0]) & (df.entity != claim["entity"])
+                return float(better.sum() + ties.sum() + 1)
         hit = df.index[df.entity == claim["entity"]]
         if len(hit) == 0:
             raise data.DataError(f"{claim['entity']} sıralamada yok")

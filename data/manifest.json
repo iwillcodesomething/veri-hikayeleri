@@ -41,6 +41,42 @@
       "sha256": "eb9428941f8a2d7b6ce10feada30d723f8b5284fcb47e566128851a1637a4e35",
       "bytes": 52934,
       "fetched_at": "2026-12-19T21:06:10Z"
+    },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/countries_etc_datapoints/ddf--datapoints--children_per_woman_total_fertility--by--country--time.csv": {
+      "dataset": "gapminder_fasttrack",
+      "sha256": "0062e845671a178bb3d41be89dd62f20a7e33cc26efe284f432c435a7fd92a5a",
+      "bytes": 820668,
+      "fetched_at": "2026-12-20T10:07:21Z"
+    },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/countries_etc_datapoints/ddf--datapoints--pop--by--country--time.csv": {
+      "dataset": "gapminder_fasttrack",
+      "sha256": "87e96a3555f00437e1fcd85c715f8be029de64ac100d2c32085f97d25aa4f491",
+      "bytes": 994825,
+      "fetched_at": "2026-12-20T10:07:22Z"
+    },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/countries_etc_datapoints/ddf--datapoints--lex--by--country--time.csv": {
+      "dataset": "gapminder_fasttrack",
+      "sha256": "c1223d486d43908bb1a8c1a55e5108f222159614edc3f951d53eb6afefa2484b",
+      "bytes": 827323,
+      "fetched_at": "2026-12-20T10:07:22Z"
+    },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/global_regions_datapoints/ddf--datapoints--children_per_woman_total_fertility--by--global--time.csv": {
+      "dataset": "gapminder_fasttrack",
+      "sha256": "8db7f414b6c52a9cecaf47f85f05cf166a0b34b7e03daf0ca3c890feca45ca8c",
+      "bytes": 4813,
+      "fetched_at": "2026-12-20T10:07:22Z"
+    },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/global_regions_datapoints/ddf--datapoints--pop--by--global--time.csv": {
+      "dataset": "gapminder_fasttrack",
+      "sha256": "84e8705bedd41cc2bf56e338e2b40784c33f6117a08fcb4a4cac440d2ee58122",
+      "bytes": 6679,
+      "fetched_at": "2026-12-20T10:07:22Z"
+    },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/ddf--entities--geo--country.csv": {
+      "dataset": "gapminder_fasttrack",
+      "sha256": "0b24dc8a3bc6c35991f695fb8ede4c4bb1c63af822554b7683fb1f510c1654da",
+      "bytes": 52934,
+      "fetched_at": "2026-12-20T10:07:22Z"
     }
   }
 }

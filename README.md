@@ -13,7 +13,8 @@ Yapay zekâ videoyu, başlığı, açıklamayı, altyazıyı ve küçük resimle
 | Pilot 2 | *The Year Humanity Became Urban* — uzun video + 3 Shorts |
 | Paketler | `paketler` dalında (tam 1080p paketler) + Google Drive'da "YouTube pilotlar v0" klasörü (Shorts, 720p önizlemeler, metinler) |
 | Kanal adı | **Curvelore** (`data/channel.yaml`, `docs/KANAL-KIMLIGI.md`) |
-| Sonraki 10 konu | `docs/KONULAR.md` |
+| Format V2 | **Shorts hazır**: sert kesmeler, kelime kelime altyazı, dönen dünya / insan ızgarası / sayaçlar, kodla üretilen müzik (CC0). Kurallar: `docs/FORMAT-V2.md`. Deneme: `projects/v2-korea` |
+| Sonraki 12 konu | `docs/KONULAR.md` (V2 tonu); eski liste `docs/KONULAR-V1.md` |
 
 ## Hat nasıl çalışır
 
@@ -44,7 +45,18 @@ python -m hat kimlik                   # kanal adı logo/kapak önerileri → bu
 
 Çıktı: `build/<id>/paket-<id>.zip` → içinde `YUKLEME.md` adım adım yükleme rehberi.
 
+## Format V2 (Shorts)
+
+```
+python -m hat uret v2-korea --taslak   # 540×960 önizleme, ~1 dk
+python -m hat uret v2-korea            # 1080×1920 + kapak + kalite kapısı + yükleme metni, ~2-3 dk
+```
+
+Senaryoda `format: v2` olan projeler `hat/v2/` motoruyla üretilir. Uzun videolar şimdilik V1 hattıyla üretilir.
+
 ## Belgeler
+
+- `docs/FORMAT-V2.md` — kanca, tempo, görsel dil, ses/müzik lisansı, başlık kuralları
 
 - `KARARLAR.md` — her teknik kararın gerekçesi (veri kaynakları, ses lisansı, neden matplotlib, vb.)
 - `YOL-HARITASI.md` — onaylı yol haritasının uygulama durumu
@@ -55,4 +67,4 @@ python -m hat kimlik                   # kanal adı logo/kapak önerileri → bu
 
 ## Lisanslar
 
-Kod: özel depo. Veriler: Our World in Data / Ember (CC BY 4.0), Dünya Bankası WDI via Gapminder (CC BY 4.0) — her videonun açıklamasında kaynak gösterilir. Ses modeli: Kokoro-82M (Apache-2.0), kokoro-onnx (MIT). Font: Inter (SIL OFL).
+Kod: özel depo. Veriler: Our World in Data / Ember (CC BY 4.0), Dünya Bankası WDI via Gapminder (CC BY 4.0) — her videonun açıklamasında kaynak gösterilir. Ses modeli: Kokoro-82M (Apache-2.0), kokoro-onnx (MIT). Font: Inter (SIL OFL). Harita sınırları: Natural Earth (kamu malı). V2 müzik ve efektleri: bu depodaki kodla üretilir, CC0 1.0. V2 nüfus verisi: UN WPP 2024 via Gapminder (CC BY 4.0).
