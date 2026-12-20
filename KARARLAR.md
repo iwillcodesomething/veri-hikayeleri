@@ -2,6 +2,10 @@
 
 Her karar: tarih, karar, gerekçe. Yeni kararlar en üste eklenir.
 
+## 2026-12-20 — Kanal adı Curvelore
+
+Kanal "Plot Twist Data" adıyla açılmıştı; aynı adlı başka kanallar olduğu için ad Curvelore oldu (Ekrem'in seçimi). Görsel dil korunarak yeni kapak ve profil üretildi. Kanal adı artık tek yerde, `data/channel.yaml` içinde; bitiş ekranı ve açıklamalardaki kanal satırı oradan okunur. Yayınlanmış iki pilot ve Shorts'ta kanal adı geçmiyor, yeniden yüklemeye gerek yok.
+
 ## 2026-12-19 — Hafta 0 kurulumu
 
 **Depo adı geçici: `veri-hikayeleri` (özel).** Kanal adı seçilince yeniden adlandırılabilir (GitHub eski adı yönlendirir).

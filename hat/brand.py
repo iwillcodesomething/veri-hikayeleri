@@ -14,7 +14,20 @@ from matplotlib.patches import Circle, FancyBboxPatch  # noqa: E402
 
 from .config import BUILD_DIR, COLORS, THEME  # noqa: E402
 
+def channel() -> dict:
+    """The channel's chosen identity (data/channel.yaml)."""
+    import yaml
+
+    from .config import DATA_DIR
+    with open(DATA_DIR / "channel.yaml", encoding="utf-8") as fh:
+        return yaml.safe_load(fh)
+
+
+# Chosen identity first. The crossing-lines mark is kept from the original
+# "Plot Twist Data" proposal so the channel's look stays the same.
 CANDIDATES = [
+    {"name": "Curvelore", "short": "C", "tagline": "The stories behind the curves",
+     "accent": COLORS["solar"], "mark": "twist"},
     {"name": "Plot Twist Data", "short": "PT", "tagline": "The surprising stories inside open data",
      "accent": COLORS["solar"], "mark": "twist"},
     {"name": "The Long Curve", "short": "LC", "tagline": "How the world changes, one chart at a time",

@@ -49,6 +49,9 @@ def description(project, piece, chs) -> str:
     parts.append("How this video was made: the script was written with AI assistance and checked line by line "
                  "against the data above; the narration is a synthetic voice (Kokoro TTS); all charts are generated "
                  "with code from the open data. No footage, music or images from other creators are used.")
+    from .brand import channel
+    ch = channel()
+    parts.append(f"{ch['name']}: {ch['tagline'].lower()}. A new data story every week.")
     tags = project.raw.get("hashtags")
     if tags:
         parts.append(" ".join(tags))

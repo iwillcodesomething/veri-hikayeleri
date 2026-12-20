@@ -633,7 +633,10 @@ class MultiplesScene(Scene):
 class EndcardScene(Scene):
     def draw_content(self, fig, t, dur):
         cx, cy = self.L.center
-        name = self.project.raw.get("channel_name", "")
+        name = self.project.raw.get("channel_name")
+        if name is None:
+            from .brand import channel
+            name = channel().get("name", "")
         fig.text(cx, cy + 0.18, self.spec.get("question", ""), ha="center", va="center",
                  fontsize=self.L.pt(44), fontweight="bold", family=THEME["font_display"], alpha=ease(t / 0.6),
                  wrap=True)

@@ -1,4 +1,14 @@
-# Kanal adı ve görsel kimlik önerileri
+# Kanal kimliği
+
+**Güncel ad: Curvelore** (2026-12-20). Kanal önce "Plot Twist Data" adıyla açıldı; aynı adlı başka kanallar olduğu için Ekrem adı Curvelore yaptı. Görsel dil (koyu lacivert zemin, kesişen sarı-mavi çizgi işareti, Inter yazı) aynı kaldı.
+
+- Slogan: *The stories behind the curves*
+- Kanal açıklaması ve ad: `data/channel.yaml` (bitiş ekranı ve video açıklamaları buradan okur)
+- Kapak 2560×1440 ve profil 800×800: `python -m hat kimlik` ya da `hat.brand.export_for_youtube`
+- Tanıtıcı şimdilik @plottwistdata-h3w; YouTube izin verdiğinde değiştirilecek.
+
+## İlk öneriler (2026-12-19)
+
 
 Logo (800×800) ve kapak (2560×1440, ortadaki 1546×423 alan her cihazda görünür) görselleri kodla üretildi: `python -m hat kimlik` → `build/kimlik/`. `paketler` dalında ve Drive'da `kanal-kimligi.zip` olarak teslim edildi.
 
