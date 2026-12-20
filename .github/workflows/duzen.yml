@@ -1,0 +1,34 @@
+# V4: oynatma listelerini kur / eksik uzun videoları ekle. Varsayılan deneme; gercek=true yalnız Ekrem'in onayıyla.
+name: Kanal düzeni
+
+on:
+  workflow_dispatch:
+    inputs:
+      gercek:
+        description: "Oynatma listelerini GERÇEKTEN kur ve videoları ekle"
+        type: boolean
+        default: false
+
+concurrency:
+  group: kanal-duzeni
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  duzen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Plan ve (istenirse) uygulama
+        env:
+          GERCEK: ${{ inputs.gercek }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          if [ "$GERCEK" = "true" ]; then FLAG=--gercek; else FLAG=; fi
+          python3 -m hat duzen --cikti "$RUNNER_TEMP/duzen" $FLAG
+          cat "$RUNNER_TEMP/duzen/kanal-duzeni.md" >> "$GITHUB_STEP_SUMMARY"

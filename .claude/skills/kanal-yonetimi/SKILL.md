@@ -54,3 +54,16 @@ gh api "repos/iwillcodesomething/veri-hikayeleri/contents/yayin-sonucu.json?ref=
 
 Uyarı varsa (küçük resim, altyazı) Ekrem'e tek satırda bildir. Tüm videolar zamanlandıktan bir hafta sonra paket dalı
 silinebilir (`gh api -X DELETE repos/iwillcodesomething/veri-hikayeleri/git/refs/heads/paket/<ad>`), bunu da Ekrem'e sorarak yap.
+
+## 5. Kanal düzeni (V4)
+
+Haftalık rapor `raporlar` dalına `kanal-duzeni.md` da yazar (deneme): eksik oynatma listeleri, listeye girmemiş uzun
+videolar, uzun videoya bağlantısı olmayan Short'lar, her uzun video için bitiş ekranı/kart adımı ve sabit yorum metni.
+Listeleri kurmak kanala yazmaktır: yalnız Ekrem'in o plan için "uygula" onayıyla "Kanal düzeni" iş akışı `gercek=true`:
+
+```
+gh api -X POST repos/iwillcodesomething/veri-hikayeleri/actions/workflows/duzen.yml/dispatches -f ref=main -f 'inputs[gercek]=true'
+```
+
+Sabit yorum, bitiş ekranı ve kartlar API'de yok: metni Ekrem'e kod bloğunda ver, Studio'da kendisi ekler.
+

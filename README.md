@@ -65,6 +65,7 @@ python -m hat paket-gonder <paket-klasörü>                        # 95 MB par�
 python -m hat rapor --gun 28                                      # salt okunur izlenme raporu
 python -m hat radar                                               # V3: konu radarı (yayın takvimi + veri deposu değişikliği)
 python -m hat varyant <id>                                        # V2: 3 başlık + 3 küçük resim (Test & Compare)
+python -m hat duzen [--gercek]                                    # V4: oynatma listeleri, Short→uzun bağlantıları, sabit yorum (varsayılan deneme)
 python -m hat tutma --gun 28                                      # V1: izlenme eğrisi, düşüş noktaları, senaryo kuralları
 ```
 
