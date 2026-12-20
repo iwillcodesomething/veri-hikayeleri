@@ -9,3 +9,17 @@
 5. **Teknik** — uzun video 8–12 dk, 1920×1080, ses −14 LUFS ±1.5, altyazı süreyi aşmıyor, bölümler YouTube kurallarına uygun (≥3, ilk 0:00, her biri ≥10 sn); Shorts 1080×1920 ve 15–60 sn; küçük resimler 1280×720 ve < 2 MB.
 
 İnsan kontrolü (ben yaptım, her video için yapılmalı): `onizleme-kareler.jpg` her bölümden bir kare; ayrıca rastgele karelerde yazı çakışması, kesilen etiket ve boş sahne kontrolü.
+
+## Format V3 ekleri (`hat/ozgunluk.py`, `format: v3` projelerde)
+
+5. **Format V3 — senaryo ve izlenme süresi** — konu ailesi; `angle.thesis` + `counterpoint`; ≥ 2 "take" (biri ikinci
+   yarıda); çekince zorunlu; açık döngü (söz ilk %20'de, cevap son üçte birde); ≥ 6 bölüm, hiçbiri 2,5 dk'dan uzun değil;
+   uzun video 9–16 dk; son kart ≥ 8 sn; anlatıcı uzman/kişi gibi konuşmuyor; başlıkta en fazla 1 abartı kelimesi, büyük
+   harfle bağırma yok; Short'lar uzun videoya yönlendiriyor; para/sağlık konusunda "tavsiye değildir" satırı ve Ekrem'in
+   ses girişi (uyarı düzeyinde).
+6. **Özgünlük — önceki videolarla** (kayıt: `HAT_OZGUNLUK`, varsayılan `data/ozgunluk-kaydi.json`) — metin 6-gram
+   örtüşmesi < 0,03; çekim dizisi < 0,60; açılış cümlesi yeni; başlık benzerliği < 0,70; küçük resim/kapak dHash ≥ 12/64;
+   başlık ve küçük resim kalıbı son 2 uzun videodan, kanca türü ve tema bir önceki uzun videodan farklı; aynı projedeki
+   Short kapakları birbirinden ≥ 8/64 farklı. Kapı geçerse video kayda eklenir.
+
+Render öncesi yalnız senaryo ve benzerlik: `python -m hat ozgunluk <proje>`.

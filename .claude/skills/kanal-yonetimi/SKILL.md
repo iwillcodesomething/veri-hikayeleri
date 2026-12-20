@@ -30,8 +30,8 @@ python -m hat yayinla /mnt/project-files/youtube/<tarih>-<konu> --zaman <YYYY-MM
 python -m hat paket-gonder /mnt/project-files/youtube/<tarih>-<konu>                          # → paket/<tarih>-<konu>
 ```
 
-Deneme hata verirse düzelt, yeniden üret. Varsayılan takvim (FORMAT-V2 §9): ilk Short `--zaman`'da, uzun video 48 saat
-sonra, kalan Short'lar günde bir. ABD akşamı için TR 02:00–04:00 iyi saatlerdir.
+Deneme hata verirse düzelt, yeniden üret. Format V3 takvimi (FORMAT-V3 §2): önce uzun video `--zaman`'da, 3 Short
+sonraki günlere birer birer; böylece Short açıklamasındaki "Full story" bağlantısı yayın anında çalışır. ABD akşamı için TR 02:00–04:00 iyi saatlerdir.
 
 ## 3. Ekrem'e sun
 

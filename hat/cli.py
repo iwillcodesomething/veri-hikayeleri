@@ -23,6 +23,12 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("kalite", help="kalite kapısını çalıştır")
     p.add_argument("proje")
     sub.add_parser("kimlik", help="kanal adı / logo / kapak önerilerini üret")
+    p = sub.add_parser("ozgunluk", help="Format V3: senaryoyu önceki videolarla karşılaştır (render öncesi)")
+    p.add_argument("proje")
+    p = sub.add_parser("ozgunluk-kaydet", help="bir projenin videolarını özgünlük kaydına ekle (küçük resimlerle)")
+    p.add_argument("proje")
+    p.add_argument("--kucuk-resim", action="append", default=[], metavar="PARCA=DOSYA",
+                   help="ör. v2-korea=/yol/kapak.png; verilmezse build/<id>/ altındaki dosyalar aranır")
     from .yayin.cli import add_parsers, run
     add_parsers(sub)
     args = ap.parse_args(argv)
@@ -49,7 +55,7 @@ def main(argv: list[str] | None = None) -> int:
         from .quality import run_gate
         from .script import load_project
         if load_project(args.proje).v2:
-            print("V2 projelerinde kalite kapısı üretimle birlikte çalışır: python -m hat uret", args.proje)
+            print("V2/V3 projelerinde kalite kapısı üretimle birlikte çalışır: python -m hat uret", args.proje)
             return 0
         gate = run_gate(load_project(args.proje), built=None)
         print(gate.markdown())
@@ -61,6 +67,29 @@ def main(argv: list[str] | None = None) -> int:
             return build_project_v2(args.proje, draft=args.taslak, only=args.yalniz)
         from .build import build_project
         return build_project(args.proje, only=args.yalniz, draft=args.taslak)
+    if args.cmd == "ozgunluk":
+        from .ozgunluk import content_checks, registry_checks
+        from .quality import Gate
+        from .script import load_project
+        project = load_project(args.proje)
+        g = Gate()
+        if project.v3:
+            content_checks(g, project)
+        registry_checks(g, project)
+        print(g.markdown())
+        return 0 if g.ok else 2
+    if args.cmd == "ozgunluk-kaydet":
+        from .ozgunluk import register
+        from .script import load_project
+        project = load_project(args.proje)
+        out = config.BUILD_DIR / project.id
+        thumbs = {p.id: (out / ("kucuk-resim.png" if p.kind == "long" else f"{p.id}-kapak.png"))
+                  for p in project.pieces()}
+        for kv in args.kucuk_resim:
+            k, _, v = kv.partition("=")
+            thumbs[k] = v
+        print(register(project, thumbs))
+        return 0
     if args.cmd == "kimlik":
         from .brand import build_brand
         print(build_brand())

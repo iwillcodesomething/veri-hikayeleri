@@ -125,7 +125,8 @@ def publish(client: Client, entries: list[Entry], result_path: Path, synthetic: 
     done = res.setdefault("videolar", {})
     on_channel = recent_uploads(client)
     long_id = next((v["id"] for v in done.values() if v.get("tur") == "long"), None)
-    for e in entries:
+    # Uzun video önce yüklenir ki her Short açıklamasına "Full story" bağlantısı girebilsin (FORMAT-V3 §2).
+    for e in sorted(entries, key=lambda e: e.item.kind != "long"):
         it = e.item
         if it.key in done:
             log(f"{it.key}: daha önce yüklenmiş ({done[it.key]['id']}), atlandı")

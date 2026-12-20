@@ -47,7 +47,11 @@ def description(project, piece, chs=None) -> str:
     from ..brand import channel
     from ..package import sources_block
     ch = channel()
-    parts = [piece.description.strip(),
+    v3 = ""
+    if getattr(project, "v3", False):
+        from ..ozgunluk import describe_v3
+        v3 = describe_v3(project)
+    parts = [piece.description.strip(), v3,
              ("Chapters\n" + "\n".join(f"{mmss(t)} {name}" for t, name in chs)) if chs else "",
              "Sources (every number in this video is computed from these open datasets; figures are rounded)\n"
              + sources_block(project),
@@ -57,6 +61,13 @@ def description(project, piece, chs=None) -> str:
              f"{ch['name']}: {ch['tagline'].lower()}.",
              " ".join(project.raw.get("hashtags", []))]
     return "\n\n".join(p for p in parts if p) + "\n"
+
+
+def built_thumbs(project, built: dict) -> dict:
+    th = {sh["id"]: sh.get("cover") for sh in built.get("shorts", [])}
+    if built.get("long"):
+        th[project.long.id] = built["long"].get("thumb")
+    return th
 
 
 def run_gate_v2(project, built: dict) -> Gate:
@@ -138,7 +149,8 @@ def run_gate_v2(project, built: dict) -> Gate:
         grp = "3. Teknik — uzun video"
         g.add(grp, "1920×1080, sesli", (lg["width"], lg["height"]) == (1920, 1080) and lg["audio"],
               f"{lg['width']}×{lg['height']}")
-        g.add(grp, "Süre 8–12 dk", LONG_MIN <= lg["duration"] <= LONG_MAX, f"{lg['duration'] / 60:.1f} dk")
+        if not project.v3:  # V3 has its own, longer window (hat/ozgunluk.long_timing_checks)
+            g.add(grp, "Süre 8–12 dk", LONG_MIN <= lg["duration"] <= LONG_MAX, f"{lg['duration'] / 60:.1f} dk")
         g.add(grp, "Ses yüksekliği −14 LUFS (±1.5)", abs(lg["lufs"] + 14) <= 1.5, f"{lg['lufs']:.1f} LUFS")
         g.add(grp, "Altyazı/anlatım senkronu ≤ 0.25 sn", lg["sync"] <= 0.25, f"{lg['sync'] * 1000:.0f} ms")
         from PIL import Image
@@ -146,6 +158,14 @@ def run_gate_v2(project, built: dict) -> Gate:
         g.add(grp, "Küçük resim 1280×720, < 2 MB", th.exists() and Image.open(th).size == (1280, 720)
               and th.stat().st_size < 2_000_000, th.name)
         g.add(grp, "Başlık ≤ 100 karakter", len(piece.title) <= 100, f"{len(piece.title)} karakter")
+    if project.v3:
+        from .. import ozgunluk
+        ozgunluk.content_checks(g, project)
+        if lg:
+            ozgunluk.long_timing_checks(g, project, lg)
+        thumbs = built_thumbs(project, built)
+        ozgunluk.registry_checks(g, project, thumbs)
+        ozgunluk.internal_checks(g, project, thumbs)
     g.add("4. Lisans ve bildirim", "Müzik ve efektlerin lisansı kayıtlı", True, audio.LICENSE)
     need, why = disclosure_decision(project)
     g.add("4. Lisans ve bildirim", "Yapay zekâ bildirimi kararı", True, why)
@@ -155,6 +175,10 @@ def run_gate_v2(project, built: dict) -> Gate:
 def build_project_v2(name: str, draft: bool = False, only: str | None = None) -> int:
     t0 = time.time()
     project = load_project(name)
+    if project.v3 and project.long is not None:
+        from ..ozgunluk import apply_voice_intro
+        if apply_voice_intro(project, project.long):
+            print("Ekrem'in ses girişi eklendi (kancadan sonra)")
     rep = check_project(project)
     print(rep.markdown())
     if not rep.ok:
@@ -217,5 +241,8 @@ def build_project_v2(name: str, draft: bool = False, only: str | None = None) ->
         txt = (f"BAŞLIK\n{piece.title}\n\nAÇIKLAMA\n{description(project, piece)}\nETİKETLER\n"
                f"{', '.join(str(t) for t in project.raw.get('tags', []))}\n")
         (out / f"{piece.id}-yukleme-metni.txt").write_text(txt, encoding="utf-8")
+    if project.v3 and gate.ok and not draft and only is None:
+        from ..ozgunluk import register
+        print("Özgünlük kaydı güncellendi:", register(project, built_thumbs(project, built)))
     print(f"süre: {(time.time() - t0) / 60:.1f} dk")
     return 0 if gate.ok else 2

@@ -224,6 +224,11 @@ def test_schedule_v2_and_together(pkg):
     assert plan["uzun-video"].publish_at == start + dt.timedelta(hours=48)
     assert plan["short-2-billions"].publish_at == start + dt.timedelta(hours=72)
     assert all(e.privacy == "private" for e in plan.values())
+    v3 = {e.item.key: e.publish_at for e in paket.schedule(items, start, "v3")}
+    longs = [i.key for i in items if i.kind == "long"]
+    shorts = [i.key for i in items if i.kind == "short"]
+    assert all(v3[k] == start for k in longs)
+    assert sorted(v3[k] for k in shorts) == [start + dt.timedelta(days=n) for n in range(1, len(shorts) + 1)]
     together = paket.schedule(items, start, "birlikte")
     assert {e.publish_at for e in together} == {start}
     unscheduled = paket.schedule(items, None, privacy="unlisted")
@@ -361,6 +366,8 @@ def test_report_collect_and_markdown(tmp_path):
     md = rapor.render_markdown(data)
     assert "Curvelore" in md and "net +13" in md and "tıklanma oranı" in md
     assert "En iyi tutan Short" in md
+    # YPP: only the long video's minutes count (a1: 2400 min = 40 h), Shorts (b2) do not
+    assert data["ypp"]["uzun_saat"] == pytest.approx(40.0) and "40.0 / 4000" in md
     paths = rapor.write_report(data, tmp_path)
     assert (tmp_path / "son.md").read_text() == md and paths[2].suffix == ".json"
 

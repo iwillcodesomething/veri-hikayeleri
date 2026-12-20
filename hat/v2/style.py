@@ -35,6 +35,32 @@ C = {
     "black": (0, 0, 0),
 }
 
+_BASE = dict(C)
+
+# Format V3 "looks": each video picks one, and the gate keeps two long videos in a row from sharing it, so the
+# channel does not read as one template stamped out again and again (YouTube "inauthentic content" rule).
+# Only the background and the accent change; yellow stays the colour of numbers, text stays white.
+LOOKS: dict[str, dict[str, tuple]] = {
+    "gece": {},  # V2 look: navy night, red accent
+    "murekkep": {"bg_top": (4, 16, 18), "bg_bottom": (8, 38, 44), "red": (255, 122, 69), "ocean": (6, 30, 36),
+                 "land": (36, 62, 66), "cyan": (120, 240, 220)},
+    "bordo": {"bg_top": (20, 6, 12), "bg_bottom": (46, 12, 26), "red": (64, 220, 255), "ocean": (30, 10, 22),
+              "land": (70, 40, 56), "cyan": (255, 150, 190)},
+    "grafit": {"bg_top": (12, 12, 12), "bg_bottom": (34, 34, 36), "red": (255, 92, 160), "ocean": (22, 22, 26),
+               "land": (60, 60, 66), "green": (170, 255, 90)},
+    "gunes": {"bg_top": (24, 14, 4), "bg_bottom": (52, 30, 8), "red": (255, 70, 70), "ocean": (34, 22, 10),
+              "land": (78, 58, 34), "cyan": (110, 200, 255)},
+}
+
+
+def apply_look(name: str | None) -> str:
+    """Set the palette for this process. Unknown names fall back to the V2 look."""
+    name = name if name in LOOKS else "gece"
+    C.clear()
+    C.update(_BASE)
+    C.update(LOOKS[name])
+    return name
+
 
 def col(name: str | tuple | None, default: str = "yellow") -> tuple:
     if name is None:
