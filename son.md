@@ -35,4 +35,4 @@ Abone: **2** (dönemde net +0) · Dönem izlenmesi: **0** · Toplam izlenme: 349
 - Gösterim ve tıklanma oranı (CTR), Shorts'ta "kaydırmak yerine izleyenler": yalnız YouTube Studio'da.
 - Veriler 2-3 gün gecikmeli; son iki gün rapora girmez.
 
-_Oluşturma: 2026-12-20T22:11:00Z_
+_Oluşturma: 2026-12-20T22:14:45Z_

@@ -8,4 +8,4 @@ Salt okunur. Eğri: izlenme başına o anda izleyen oranı; göreli = aynı uzun
 
 ## Videolar
 
-_Oluşturma: 2026-12-20T22:11:02Z_
+_Oluşturma: 2026-12-20T22:14:48Z_
