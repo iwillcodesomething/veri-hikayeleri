@@ -33,6 +33,13 @@ def add_parsers(sub) -> None:
     p.add_argument("--cikti", default="build/raporlar")
     p.set_defaults(yayin_cmd="rapor")
 
+    p = sub.add_parser("tutma", help="V1: salt okunur izlenme eğrisi analizi ve bir sonraki senaryo için kurallar")
+    p.add_argument("--gun", type=int, default=28)
+    p.add_argument("--cikti", default="build/raporlar")
+    p.add_argument("--en-cok", type=int, default=12, help="en çok izlenen kaç video incelensin")
+    p.add_argument("--paket", action="append", default=[], help="SRT ile tam zaman eşlemesi için paket klasörü")
+    p.set_defaults(yayin_cmd="tutma")
+
     p = sub.add_parser("paket-bol", help="paketi 95 MB parçalara böl (GitHub 100 MB sınırı)")
     p.add_argument("dizin")
     p.add_argument("cikti")
@@ -165,7 +172,24 @@ def _rapor(args) -> int:
     return 0
 
 
+def _tutma(args) -> int:
+    from .google import ApiError, MissingCredentials
+    from . import tutma
+    from ..config import PROJECTS_DIR
+    try:
+        data = tutma.collect(_client(), days=args.gun, top_videos=args.en_cok, projects_dir=PROJECTS_DIR,
+                             packages=[Path(p) for p in args.paket])
+    except (ApiError, MissingCredentials) as err:
+        print("EĞRİ ALINAMADI:", err)
+        return 3
+    for p in tutma.write(data, Path(args.cikti)):
+        print(p)
+    return 0
+
+
 def run(args) -> int:
+    if args.yayin_cmd == "tutma":
+        return _tutma(args)
     if args.yayin_cmd == "yayinla":
         return _yayinla(args)
     if args.yayin_cmd == "rapor":

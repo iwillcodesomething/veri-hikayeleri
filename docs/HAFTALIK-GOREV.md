@@ -17,6 +17,8 @@ python -m hat beceriler             # gizli iwillcodesomething/mizah-duygu (main
                                     # Oturumda depo bağlı değilse önce ekle; alınamazsa uyarı verir, üretim devam eder.
 
 # 0. İzlenme raporunu oku: raporlar dalında son.md (en üstte 4.000 saat ilerlemesi); kurallar docs/OLCUM-VE-KONU-SECIMI.md
+#    + raporlar dalında tutma-kurallari.md (V1, izlenme eğrisinden çıkan kurallar): senaryoyu bu kurallara göre yaz;
+#      dosya yoksa ya da "Henüz eğri verisi yok" diyorsa FORMAT-V3 yeter.
 # 1. docs/KONULAR.md'den sıradaki konuyu seç (yapılanlar: v2-korea, v2-earth-peak). Satırdaki kanca türü / küçük resim
 #    kalıbı / temayı kullan; rapor bir aileyi öne çıkarıyorsa o aileden sıradakini al.
 #    Veri "eklenecek" ise önce data/sources.yaml'a ekle (Systema Globalis, CC BY 4.0) ve: python -m hat veri <veri-seti>
