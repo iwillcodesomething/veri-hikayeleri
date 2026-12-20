@@ -36,6 +36,7 @@ class Video:
     description: str
     privacy: str
     family: str | None = None
+    project: str | None = None
 
 
 @dataclass
@@ -54,15 +55,29 @@ def families_from_registry(registry: list[dict]) -> dict[str, str]:
     return {_norm(e["title"]): e.get("family", "other") for e in registry if e.get("title")}
 
 
+def _registry_entry(title: str, registry: list[dict]) -> dict | None:
+    """Başlıkla kayıt satırı; Studio'da başlık sonradan değiştiyse en benzer satır (≥ 0,6)."""
+    import difflib
+    key = _norm(title)
+    best, score = None, 0.0
+    for e in registry:
+        if not e.get("title"):
+            continue
+        r = 1.0 if _norm(e["title"]) == key else difflib.SequenceMatcher(None, _norm(e["title"]), key).ratio()
+        if r > score:
+            best, score = e, r
+    return best if score >= 0.6 else None
+
+
 def read_channel(client, registry: list[dict]) -> tuple[list[Video], list[dict]]:
     _, vids = channel_videos(client)
-    fam = families_from_registry(registry)
     out = []
     for v in vids:
         dur = iso_duration(v["contentDetails"].get("duration", ""))
+        e = _registry_entry(v["snippet"]["title"], registry) or {}
         out.append(Video(v["id"], v["snippet"]["title"], "short" if 0 < dur <= SHORT_MAX_SEC else "long",
                          v["snippet"].get("description", ""), v.get("status", {}).get("privacyStatus", ""),
-                         fam.get(_norm(v["snippet"]["title"]))))
+                         e.get("family"), e.get("project")))
     pls = client.get(f"{API}/playlists", {"part": "snippet,contentDetails", "mine": "true", "maxResults": 50},
                      where="playlists.list").get("items", [])
     lists = []
@@ -109,9 +124,12 @@ def make_plan(videos: list[Video], lists: list[dict]) -> Plan:
             continue
         linked = {m.group(2) for m in LINK_RE.finditer(v.description)}
         if not linked & long_ids:
+            # önce aynı projenin uzun videosu, yoksa aynı ailedeki; ikisi de yoksa öneri yok (yanlış bağlantı verme)
+            own = [x for x in longs if x.project and x.project == v.project]
             same = [x for x in longs if x.family and x.family == v.family]
-            plan.short_links.append({"video_id": v.id, "title": v.title,
-                                     "oneri": same[0].id if same else (longs[0].id if longs else None)})
+            pick = own or same
+            plan.short_links.append({"video_id": v.id, "title": v.title, "oneri": pick[0].id if pick else None,
+                                     "neden": "aynı proje" if own else ("aynı aile" if same else None)})
     return plan
 
 
@@ -160,9 +178,12 @@ def render_markdown(plan: Plan, videos: list[Video], comments: dict[str, str]) -
     if not plan.short_links:
         lines.append("- Her Short açıklamasında bir uzun video bağlantısı var.")
     for s in plan.short_links:
-        tip = f"https://youtu.be/{s['oneri']}" if s["oneri"] else "(uzun video yok)"
-        lines.append(f"- \"{s['title']}\": açıklamada uzun video bağlantısı yok. Önerilen satır: `Full story: {tip}` "
-                     "(Studio'da açıklamaya ve \"İlgili video\" alanına).")
+        if not s["oneri"]:
+            lines.append(f"- \"{s['title']}\": açıklamada uzun video bağlantısı yok; eşleşen uzun video bulunamadı, "
+                         "elle seç.")
+            continue
+        lines.append(f"- \"{s['title']}\": açıklamada uzun video bağlantısı yok. Önerilen satır ({s['neden']}): "
+                     f"`Full story: https://youtu.be/{s['oneri']}` (Studio'da açıklamaya ve \"İlgili video\" alanına).")
     lines += ["", "## Bitiş ekranı, kartlar ve sabit yorum (Studio, elle)", ""]
     for v in videos:
         if v.kind != "long":
