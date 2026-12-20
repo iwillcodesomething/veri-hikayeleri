@@ -13,6 +13,8 @@ python3 -m venv venv && . venv/bin/activate && pip install -r requirements.txt
 python -m hat model                 # Kokoro ses modeli (~350 MB)
 export HAT_OZGUNLUK=/mnt/project-files/youtube/ozgunluk-kaydi.json   # önceki tüm videoların parmak izi (ortak klasör)
 test -f "$HAT_OZGUNLUK" || cp data/ozgunluk-kaydi.json "$HAT_OZGUNLUK"
+python -m hat beceriler             # gizli iwillcodesomething/mizah-duygu (main) → .beceriler/ (git'e girmez).
+                                    # Oturumda depo bağlı değilse önce ekle; alınamazsa uyarı verir, üretim devam eder.
 
 # 0. İzlenme raporunu oku: raporlar dalında son.md (en üstte 4.000 saat ilerlemesi); kurallar docs/OLCUM-VE-KONU-SECIMI.md
 # 1. docs/KONULAR.md'den sıradaki konuyu seç (yapılanlar: v2-korea, v2-earth-peak). Satırdaki kanca türü / küçük resim
@@ -23,8 +25,12 @@ test -f "$HAT_OZGUNLUK" || cp data/ozgunluk-kaydi.json "$HAT_OZGUNLUK"
 #    en az 2 "Our read:" (role: take) ve 1 caveat; open_loop; son kart ≥ 8 sn; Short kapanış kartı
 #    "Full story: link below" / "WATCH". voice_intro.say yaz (Ekrem için 1–2 cümle, rakamsız). Ses dosyası
 #    /mnt/project-files/youtube/ses/<yeni-id>/ altında varsa voice_intro.file ile ver; yoksa video girişsiz üretilir.
+#    Başlık, kanca, Short metinleri, küçük resim yazısı ve "Our read" yazılırken .claude/skills/curvelore-metin/SKILL.md
+#    uygulanır (.beceriler/ altındaki viral-ortak + mizah-duygu, FORMAT-V3 §9). Becerilerden metin bu depoya kopyalanmaz.
 python -m hat dogrula <yeni-id>      # her rakam veriyle eşleşmeli
 python -m hat ozgunluk <yeni-id>     # V3 kuralları + önceki videolarla benzerlik; ❌ varsa senaryoyu değiştir
+python -m hat viral <yeni-id>        # viral-ortak: başlık/açıklama/etiket + satış dili (danışma, build/<id>/viral-kontrol.md);
+                                     # "geliştirilebilir" satırlarını V3'ü bozmadan düzelt; beceri deposu yoksa atlar
 python -m hat uret <yeni-id> --taslak   # hızlı önizleme (isteğe bağlı)
 python -m hat uret <yeni-id>         # son çıktı + kalite kapısı (0 = geçti, 2 = kaldı); geçerse özgünlük kaydı güncellenir
 ```
@@ -38,6 +44,7 @@ Süre: uzun video ~20–30 dk render (4 çekirdek), her Short ~2 dk.
 - `uzun-video.srt`, `short-*.srt`
 - `uzun-video-yukleme-metni.txt`, `short-*-yukleme-metni.txt` (başlık, açıklama + "Our take", bölümler, kaynaklar, etiketler)
 - `kalite-kapisi.md`, `onizleme-kareler.jpg`
+- `viral-kontrol.md` (danışma; teslim dosyalarına girmez)
 
 ## Teslim
 

@@ -174,3 +174,19 @@ python -m hat ozgunluk-kaydet <id> --kucuk-resim <parça>=<png>   # elle kayıt 
 Haftalık izlenme raporu (`raporlar` dalı, `son.md`) artık en üstte **son 12 aydaki uzun video izlenme saatini ve aboneyi
 eşiğe göre** gösterir (tahmini; kesin sayı Studio → Kazanç). Karar kuralları `docs/OLCUM-VE-KONU-SECIMI.md`'de; V3'te
 konu ailesi seçiminde ağırlık **uzun videonun ortalama izleme süresi**ne verilir.
+
+## 9. Metin becerileri: viral-ortak ve mizah-duygu
+
+İki beceri gizli `iwillcodesomething/mizah-duygu` deposundadır ve bu açık depoya kopyalanmaz. Üretim oturumu başta
+`python -m hat beceriler` ile depoyu (main) `.beceriler/` altına alır (`.gitignore`'da). Veri hikâyesine uyarlama
+`.claude/skills/curvelore-metin/SKILL.md`'dedir. **Başlık, kanca, Short metinleri, küçük resim yazısı ve "Our read"
+yazılırken bu uyarlama uygulanır.** Depo erişilemezse uyarı verilir ve üretim becerisiz devam eder.
+
+Öncelik: bu belgedeki ve FORMAT-V2'deki kurallar her zaman önce gelir. Her iddia veriyle desteklenir, şok tuzağı ve
+abartı yok, siyaset ve finans/sağlık tavsiyesi yok, benzerlik kapısı geçilir. Becerilerden alınanlar:
+
+- **viral-ortak:** önce içerik mekanizması, sonra üst veri (açıklama, etiket, başlık yazımı).
+  `python -m hat viral <id>` kontrol eder; **kapı değildir**, render'ı durdurmaz.
+- **mizah-duygu:** espri uydurulmaz, bulucu mod bu kanalda kullanılmaz. Alınan: ciddi ve içten anlatıcı, sonucu
+  açıklamamak, kalıbı tekrarlamamak, hassas konularda sade dil. `hat viral` satış dilini işaretler.
+- Becerilerden okunan metin, sayı ve örnekler bu depoya yazılmaz.

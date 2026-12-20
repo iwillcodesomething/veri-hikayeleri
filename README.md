@@ -74,6 +74,7 @@ python -m hat rapor --gun 28                                      # salt okunur 
 
 - `docs/FORMAT-V2.md` — kanca, tempo, görsel dil, ses/müzik lisansı, başlık kuralları
 - `docs/FORMAT-V3.md` — para kazanma: YPP kuralları (kaynaklı), uzun video, özgünlük kapısı, ses yuvası
+- `.claude/skills/curvelore-metin/SKILL.md` — gizli mizah-duygu deposundaki becerilerin (çalışma anında `python -m hat beceriler`) başlık, kanca, Short ve "Our read" metinlerine uyarlaması (`python -m hat viral <id>`)
 
 - `KARARLAR.md` — her teknik kararın gerekçesi (veri kaynakları, ses lisansı, neden matplotlib, vb.)
 - `YOL-HARITASI.md` — onaylı yol haritasının uygulama durumu

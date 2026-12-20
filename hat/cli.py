@@ -29,6 +29,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("proje")
     p.add_argument("--kucuk-resim", action="append", default=[], metavar="PARCA=DOSYA",
                    help="ör. v2-korea=/yol/kapak.png; verilmezse build/<id>/ altındaki dosyalar aranır")
+    p = sub.add_parser("viral", help="viral-ortak + mizah-duygu becerileriyle başlık/açıklama/etiket ve anlatım kontrolü (danışma)")
+    p.add_argument("proje")
+    sub.add_parser("beceriler", help="gizli mizah-duygu beceri deposunu .beceriler/ altına al (git'e girmez)")
     from .yayin.cli import add_parsers, run
     add_parsers(sub)
     args = ap.parse_args(argv)
@@ -67,6 +70,12 @@ def main(argv: list[str] | None = None) -> int:
             return build_project_v2(args.proje, draft=args.taslak, only=args.yalniz)
         from .build import build_project
         return build_project(args.proje, only=args.yalniz, draft=args.taslak)
+    if args.cmd == "beceriler":
+        from .viral import getir
+        return getir()
+    if args.cmd == "viral":
+        from .viral import calistir
+        return calistir(args.proje)
     if args.cmd == "ozgunluk":
         from .ozgunluk import content_checks, registry_checks
         from .quality import Gate
