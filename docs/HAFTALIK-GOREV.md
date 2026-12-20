@@ -11,7 +11,8 @@ python3 -m venv venv && . venv/bin/activate && pip install -r requirements.txt
 python -m hat model                 # Kokoro ses modeli (~350 MB)
 python -m hat veri                  # açık veriyi indir; kesitler depoda olduğu için yalnız yeni veri seti eklenince gerekir
 
-# 1. docs/KONULAR.md'den sıradaki konuyu seç (yapılanlar: v2-korea (deneme), v2-earth-peak)
+# 0. İzlenme raporunu oku (kurulum bittiyse): raporlar dalında son.md; kurallar docs/OLCUM-VE-KONU-SECIMI.md
+# 1. docs/KONULAR.md'den sıradaki konuyu seç (rapor bir konu ailesini öne çıkarıyorsa ona öncelik ver) (yapılanlar: v2-korea (deneme), v2-earth-peak)
 # 2. projects/<yeni-id>/script.yaml yaz: format: v2, long (bölümlü, ~1.300+ kelime, 8+ dk) + shorts (3 adet)
 #    Şablon: projects/v2-earth-peak/script.yaml. Kurallar: docs/FORMAT-V2.md
 python -m hat dogrula <yeni-id>      # her rakam veriyle eşleşmeli; eşleşmezse senaryoyu düzelt
@@ -31,7 +32,17 @@ Süre: uzun video ~15–25 dk render (4 çekirdek), her Short ~2 dk.
 
 ## Teslim
 
-Dosyaları `/mnt/project-files/youtube/<YYYY-MM-DD>-<konu>/` altına kopyala, ~10 sn sonra var olduklarını kontrol et; kanala dosyaları ek olarak, başlık/açıklama/etiketleri kopyalanabilir kod bloklarında ver. YouTube'a yükleme, hesap girişi ve para harcama yok; yükleme kanal sahibinde.
+Dosyaları `/mnt/project-files/youtube/<YYYY-MM-DD>-<konu>/` altına kopyala, ~10 sn sonra var olduklarını kontrol et; kanala dosyaları ek olarak, başlık/açıklama/etiketleri kopyalanabilir kod bloklarında ver.
+
+Yayın aracı kuruluysa (`docs/YAYIN-KURULUM.md`) ayrıca:
+
+```
+python -m hat yayinla /mnt/project-files/youtube/<YYYY-MM-DD>-<konu> --zaman <ilk yayın, TR saati>   # deneme
+python -m hat paket-gonder /mnt/project-files/youtube/<YYYY-MM-DD>-<konu>                           # paket/<ad> dalı
+```
+
+ve yayın takvimini Ekrem'e sor. Yükleme yalnız onun "yayınla" onayından sonra, sohbetteki oturum tarafından başlatılır
+(`.claude/skills/kanal-yonetimi/SKILL.md`). Zamanlanmış görev kendisi yükleme başlatmaz; hesap girişi ve para harcama yok.
 
 ## Kalite kapısı kalırsa
 

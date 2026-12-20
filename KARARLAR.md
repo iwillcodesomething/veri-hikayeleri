@@ -41,3 +41,12 @@ Kanal "Plot Twist Data" adıyla açılmıştı; aynı adlı başka kanallar oldu
 - **Veri:** Gapminder Fast Track (UN WPP 2024 tahmin + orta senaryo projeksiyon, CC BY 4.0), GitHub kopyası; ourworldindata.org bu oturumdan erişilemiyor. Varlık dosyasındaki `un_state` alanı kesite eklendi: "en düşük ülke" iddiaları bölgeleri (Hong Kong 0,72) dışarıda bırakır.
 - **Harita:** Natural Earth 1:50m (kamu malı), koordinatlar 2 ondalığa yuvarlanıp `data/geo/` altına konuldu (1,4 MB).
 - **Kapı eklemeleri:** kanca ≤ 2,5 sn, çekim ≤ 5,5 sn, ≥ 5 görsel türü, başlık dayanağı (`title_basis`), `rank strict` (eşitlikte 1. sayılmaz), dar sessizlik penceresiyle senkron ölçümü.
+
+## Yayın aracı (kanal-yonetimi dalı)
+
+- **Resmi YouTube Data API v3 + Analytics API, OAuth.** Ücretsiz; kanal sahibinin hesabında tek seferlik izin. Studio'yu taklit eden tarayıcı otomasyonu kırılgan ve YouTube şartlarına aykırı olacağı için seçilmedi.
+- **Bağımlılık yok (urllib).** GitHub Actions'ta kurulum adımı gerekmez; testler sahte bir Google ile ağsız çalışır.
+- **Varsayılan deneme modu.** Gerçek yükleme `--gercek` (iş akışında `gercek` kutusu) ister; zaman ya da gizlilik verilmeden gerçek yükleme reddedilir; zamanlı yüklemeler `private` + `publishAt` ile gider.
+- **Çift yükleme koruması.** `yayin-sonucu.json` ve kanalın son 50 yüklemesindeki başlıklar denetlenir.
+- **Büyük dosyalar parçalı dalda.** GitHub 100 MB'lik dosya sınırı ve LFS'in düşük ücretsiz kotası yüzünden paketler `paket/<ad>` dalına 95 MB parçalarla, SHA-256 bildirimiyle konur; ana dal büyümez, dal yayından sonra silinebilir.
+- **Denetim başvurusu yok.** 2 Kasım 2026'dan beri doğrulanmamış API projelerinin yüklemeleri "özel" kilitlenmiyor (YouTube Data API değişiklik geçmişi).
