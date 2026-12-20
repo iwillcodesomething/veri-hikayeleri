@@ -30,6 +30,9 @@ class Ctx:
             self.src_y = 0.787 * h
         else:
             self.zone = (0, int(0.15 * h), w, int(0.87 * h))
+            if (getattr(project, "raw", None) or {}).get("burn_captions"):
+                # burned-in captions (portfolio pieces) need the bottom band free
+                self.zone = (0, int(0.14 * h), w, int(0.79 * h))
             self.title_y = 0.085 * h
             self.cap_y = 0.875 * h
             self.src_y = 0.955 * h
@@ -277,13 +280,13 @@ class Globe(Beat):
             ring.blit(canvas)
             label = s.get("label")
             if label:
-                ly = cy + R * 0.62 if not ctx.vertical else min(cy + R * 0.78, y1 - 40 * u)
+                ly = min(cy + R * 0.62, y1 - 50 * u) if not ctx.vertical else min(cy + R * 0.78, y1 - 40 * u)
                 ls = fit_size(label, "black", ctx.W * 0.86, 96 * u)
                 text(canvas, label, ctx.W / 2, ly, "black", ls, "text", stroke=int(8 * u), alpha=glow_a,
                      scale=0.9 + 0.1 * back_out((t - an * 0.7) / 0.25))
             if "value" in s:
                 v = f"{s.get('prefix', '')}{ctx.shown(s['value'])}{s.get('suffix', '')}"
-                vy = cy - R * 0.62
+                vy = max(cy - R * 0.62, y0 + 110 * u)  # zoomed globes must keep the number on screen
                 text(canvas, v, ctx.W / 2, vy, "black", 200 * u, s.get("value_color", "yellow"), stroke=int(10 * u),
                      glow=int(16 * u), alpha=glow_a, scale=back_out((t - an * 0.75) / 0.28))
 
@@ -503,8 +506,14 @@ class Endcard(Beat):
         if s.get("text"):
             ts = fit_size(s["text"], "xbold", ctx.W * 0.86, 64 * u)
             text(canvas, s["text"], ctx.W / 2, cy - 230 * u, "xbold", ts, "muted", alpha=clamp(t / 0.2))
-        text(canvas, ch["name"], ctx.W / 2, cy - 40 * u, "black", 170 * u, "text", scale=back_out(t / 0.25))
-        text(canvas, ch["tagline"], ctx.W / 2, cy + 70 * u, "semi", 48 * u, "muted", alpha=clamp((t - 0.15) / 0.2))
+        # Portfolio pieces (Fiverr samples) carry their own words instead of the channel's name.
+        name, tagline = s.get("name", ch["name"]), s.get("tagline", ch["tagline"])
+        ns = fit_size(name, "black", ctx.W * 0.88, 170 * u)
+        text(canvas, name, ctx.W / 2, cy - 40 * u, "black", ns, "text", scale=back_out(t / 0.25))
+        tgs = fit_size(tagline, "semi", ctx.W * 0.88, 48 * u)
+        text(canvas, tagline, ctx.W / 2, cy + 70 * u, "semi", tgs, "muted", alpha=clamp((t - 0.15) / 0.2))
+        if s.get("button") == "":
+            return
         pulse = 1 + 0.05 * math.sin(t * 7)
         bw, bh = 420 * u * pulse, 110 * u * pulse
         by = cy + 220 * u
@@ -613,9 +622,16 @@ class Shares(Beat):
         colm = s.get("column", "pop")
         self.rows = []
         for y in s["years"]:
-            tot = data.value(ds, total, int(y), colm)
-            parts = [(pt.get("label", pt["entity"]), col(pt.get("color", "cyan")),
-                      data.value(ds, pt["entity"], int(y), colm) / tot * 100) for pt in s["parts"]]
+            tot = data.value(ds, total, int(y), colm) if colm else 1.0
+            parts = []
+            for pt in s["parts"]:
+                if pt.get("rest"):  # whatever the listed parts leave of 100%
+                    v = 100 - sum(x[2] for x in parts)
+                elif pt.get("share_column"):  # a column that is already a % of the total
+                    v = data.value(ds, pt.get("entity", total), int(y), pt["share_column"])
+                else:
+                    v = data.value(ds, pt["entity"], int(y), colm) / tot * 100
+                parts.append((pt.get("label", pt.get("entity", "")), col(pt.get("color", "cyan")), v))
             self.rows.append((str(y), parts))
 
     def draw(self, canvas, t, dur):
@@ -630,10 +646,11 @@ class Shares(Beat):
         # legend
         names = [lbl for lbl, _, _ in self.rows[0][1]]
         colors = [c for _, c, _ in self.rows[0][1]]
-        lx = ctx.W / 2 - len(names) * 260 * u / 2
+        step = float(s.get("legend_step", 260)) * u
+        lx = ctx.W / 2 - len(names) * step / 2
         for i, (nm, c) in enumerate(zip(names, colors)):
-            rounded(canvas, (lx + i * 260 * u, y0 + 22 * u, lx + i * 260 * u + 30 * u, y0 + 52 * u), 6 * u, c)
-            text(canvas, nm, lx + i * 260 * u + 42 * u, y0 + 37 * u, "bold", 34 * u, "text", anchor="lm")
+            rounded(canvas, (lx + i * step, y0 + 22 * u, lx + i * step + 30 * u, y0 + 52 * u), 6 * u, c)
+            text(canvas, nm, lx + i * step + 42 * u, y0 + 37 * u, "bold", 34 * u, "text", anchor="lm")
         for k, (yr, parts) in enumerate(self.rows):
             p = ease_out((t - 0.15 - 0.45 * k) / 0.6)
             if p <= 0:

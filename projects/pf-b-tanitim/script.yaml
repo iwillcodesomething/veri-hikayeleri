@@ -1,0 +1,193 @@
+# Fiverr portföy örneği B — ilan videosu (yatay, ≤75 sn, sesli; Fiverr ilan videosu kuralları).
+# Hizmeti tanıtır: her görsel türünden bir örnek, gerçek açık veriyle. Kanal adı yok.
+id: pf-b-tanitim
+format: v2
+portfolio: true
+gig_video: true        # Fiverr ilan videosu: yatay, ≤ 75 sn
+burn_captions: true
+look: gece
+voice: am_puck
+speed: 1.05
+long_speed: 1.05
+datasets: [owid_energy, gapminder_fasttrack]
+music: {bpm: 100, seed: 21}
+music_db: -19
+caption_emphasis: [eightfold, story, seconds, checked, Fiverr]
+disclosure:
+  realistic_synthetic_people: false
+  real_person_likeness_or_voice: false
+  altered_real_events: false
+  realistic_synthetic_scenes: false
+tags: [animated data visualization, data video]
+hashtags: []
+
+title_basis:
+  "Your data, animated": [solar_2025]
+
+gig_cover:
+  t: 9
+  visual:
+    type: line
+    title: "Solar share of world electricity, %"
+    start: 2010
+    end: 2025
+    ymin: 0
+    ymax: 10
+    yticks: [0, 5, 10]
+    xticks: [2010, 2025]
+    value_fmt: "{:.1f}%"
+    series: [{dataset: owid_energy, entity: World, column: solar_share_elec, color: yellow}]
+  overlay:
+    - {text: "YOUR DATA", x: 0.34, y: 0.30, size: 120, w: 0.56, color: text}
+    - {text: "ANIMATED", x: 0.34, y: 0.47, size: 140, w: 0.56, color: red}
+
+allowed_numbers:
+  "60": "Harita lejant eşiği"
+  "100": "Örnek grup büyüklüğü (100 kişi)"
+  "1": "'1B' etiketi: 1 milyar (m1 yılı doğrular)"
+  "2": "'2B' etiketi (m2)"
+  "4": "'4B' etiketi (m4)"
+  "8": "'8B' etiketi (m8)"
+  "70": "Harita lejant eşiği"
+  "80": "Harita lejant eşiği"
+
+claims:
+  germany_solar: {dataset: owid_energy, entity: Germany, year: 2025, column: solar_share_elec, shown: "17.9"}
+  asia_per_100:
+    kind: derived
+    expr: "a / w * 100"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: Asia, year: 2025, column: pop}
+      w: {dataset: gapminder_fasttrack, entity: World, year: 2025, column: pop}
+    shown: "58"
+  m1: {kind: first_year, from: 1800, vars: {p: {dataset: gapminder_fasttrack, entity: World, column: pop}}, cond: "p >= 1.0e+9", shown: "1805"}
+  m2: {kind: first_year, from: 1800, vars: {p: {dataset: gapminder_fasttrack, entity: World, column: pop}}, cond: "p >= 2.0e+9", shown: "1927"}
+  m4: {kind: first_year, from: 1800, vars: {p: {dataset: gapminder_fasttrack, entity: World, column: pop}}, cond: "p >= 4.0e+9", shown: "1975"}
+  m8: {kind: first_year, from: 1800, vars: {p: {dataset: gapminder_fasttrack, entity: World, column: pop}}, cond: "p >= 8.0e+9", shown: "2022"}
+  solar_2025: {dataset: owid_energy, entity: World, year: 2025, column: solar_share_elec, shown: "8.7"}
+  solar_2015: {dataset: owid_energy, entity: World, year: 2015, column: solar_share_elec, shown: "1.1"}
+  eightfold:
+    kind: assert
+    says: "Solar share 2025 is about eight times its 2015 level (7.9–8.5×)"
+    expr: "b / a > 7.9 and b / a < 8.5"
+    vars:
+      a: {dataset: owid_energy, entity: World, year: 2015, column: solar_share_elec}
+      b: {dataset: owid_energy, entity: World, year: 2025, column: solar_share_elec}
+  germany_top:
+    kind: assert
+    says: "Germany has the highest solar share among China, US, India, Japan, Brazil, Germany in 2025"
+    expr: "g > c and g > u and g > i and g > j and g > b"
+    vars:
+      g: {dataset: owid_energy, entity: Germany, year: 2025, column: solar_share_elec}
+      c: {dataset: owid_energy, entity: China, year: 2025, column: solar_share_elec}
+      u: {dataset: owid_energy, entity: United States, year: 2025, column: solar_share_elec}
+      i: {dataset: owid_energy, entity: India, year: 2025, column: solar_share_elec}
+      j: {dataset: owid_energy, entity: Japan, year: 2025, column: solar_share_elec}
+      b: {dataset: owid_energy, entity: Brazil, year: 2025, column: solar_share_elec}
+
+long:
+  title: "Your data, animated: sample reel"
+  description: "Fiverr gig video. Data: Ember and Energy Institute via Our World in Data; UN World Population Prospects via Gapminder."
+  segments:
+    - id: b01
+      role: hook
+      say: "Solar now makes 8.7 percent of the world's electricity. Ten years ago, just 1.1."
+      visual: {hold: 0.2, type: counter, value: {claim: solar_2025}, from: 1.1, suffix: "%", anim: 1.0,
+               kicker: "SOLAR SHARE OF WORLD ELECTRICITY, 2025", sub: "2015: 1.1%", color: yellow}
+    - id: b02
+      role: build
+      say: "That's an eightfold jump. One chart tells it in seconds."
+      visual:
+        type: line
+        title: "Solar share of world electricity, %"
+        start: 2010
+        end: 2025
+        anim: 3.6
+        ymin: 0
+        ymax: 10
+        yticks: [0, 5, 10]
+        xticks: [2010, 2025]
+        value_fmt: "{:.1f}%"
+        series: [{dataset: owid_energy, entity: World, column: solar_share_elec, color: yellow}]
+    - id: b03
+      role: turn
+      say: "Your data has stories like this. We find them, and turn them into video."
+      visual: {type: slam, lines: ["YOUR DATA", "HAS A STORY"], colors: [text, yellow], sizes: [190, 210], times: [0.1, 1.0]}
+    - id: b04
+      role: build
+      say: "Rankings race in. Among these six big economies, Germany leads on solar."
+      visual:
+        type: rank
+        title: "Solar share of electricity, 2025 (%)"
+        dataset: owid_energy
+        column: solar_share_elec
+        year: 2025
+        items: [{entity: Germany}, {entity: Brazil}, {entity: China}, {entity: Japan}, {entity: India}, {entity: United States}]
+        highlight: [Germany]
+        color: cyan
+        value_fmt: "{:.1f}"
+        vmax: 20
+    - id: b04b
+      role: build
+      say: "Zoom into any country. Germany gets 17.9 percent of its power from the sun."
+      visual: {type: globe, iso: DEU, from: [-40, 30], zoom: 1.7, anim: 1.6, value: {claim: germany_solar}, suffix: "%",
+               label: "GERMANY · SOLAR, 2025", credit: [owid_energy]}
+    - id: b05
+      role: build
+      say: "Maps fill in, country by country. Here, how long people live."
+      visual:
+        type: map
+        title: "Life expectancy at birth, 2025"
+        dataset: gapminder_fasttrack
+        column: lex
+        year: 2025
+        anim: 1.6
+        bins: [40, 60, 70, 80, 95]
+        colors: [red, orange, cyan, green]
+        legend: ["under 60", "60–70", "70–80", "80+"]
+    - id: b06
+      role: build
+      say: "Shares shift over the years. This is the world's power mix."
+      visual:
+        type: shares
+        title: "World electricity by source, % of generation"
+        dataset: owid_energy
+        column: null
+        years: [2015, 2025]
+        legend_step: 235
+        parts:
+          - {share_column: coal_share_elec, label: Coal, color: dim}
+          - {share_column: gas_share_elec, label: Gas, color: orange}
+          - {share_column: hydro_share_elec, label: Hydro, color: blue}
+          - {share_column: nuclear_share_elec, label: Nuclear, color: purple}
+          - {share_column: wind_share_elec, label: Wind, color: cyan}
+          - {share_column: solar_share_elec, label: Solar, color: yellow}
+          - {rest: true, label: Other, color: muted}
+    - id: b06b
+      role: build
+      say: "Turn percentages into people. Of every 100 people on Earth, 58 live in Asia."
+      visual: {type: people, total: 100, from: 100, to: {claim: asia_per_100}, prefix: "100 → ", label: "live in Asia",
+               delay: 0.3, anim: 1.4, color: cyan, end_color: cyan}
+    - id: b06c
+      role: build
+      say: "Timelines pop, milestone by milestone. The first billion came in 1805. The eighth, in 2022."
+      visual:
+        type: milestones
+        title: "World population milestones"
+        start: 1790
+        end: 2035
+        anim: 2.6
+        items:
+          - {label: "1B", year: {claim: m1}}
+          - {label: "2B", year: {claim: m2}}
+          - {label: "4B", year: {claim: m4}}
+          - {label: "8B", year: {claim: m8}}
+    - id: b07
+      role: context
+      say: "Script, voiceover, animation and captions. Every number checked against its source."
+      visual: {type: slam, lines: ["SCRIPT", "VOICEOVER", "ANIMATION", "CAPTIONS"], colors: [text, cyan, yellow, green],
+               sizes: [120, 120, 120, 120], times: [0.1, 0.6, 1.1, 1.6]}
+    - id: b08
+      role: close
+      say: "Send your data. Get a video like this. Only on Fiverr."
+      visual: {type: endcard, name: "YOUR DATA, ANIMATED", tagline: "Animated data videos, exclusively on Fiverr", button: "ORDER NOW"}

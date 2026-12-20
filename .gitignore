@@ -6,3 +6,9 @@ __pycache__/
 .venv/
 venv/
 models/
+
+# Fiverr siparişleri: müşteri verisi asla depoya girmez (depo herkese açık)
+data/sources.local.yaml
+data/manifest.local.json
+data/extracts/musteri-*
+projects/musteri-*/

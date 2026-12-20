@@ -22,6 +22,7 @@ INTRO_WORDS = re.compile(r"^(hi|hey|hello|welcome|today|in this video|let's|so,?
 MAX_BEAT = 5.5      # seconds: no shot longer than this (cut every 2–5 s)
 HOOK_PAYOFF = 2.5   # seconds: the hook's number must be on screen by then
 MAX_SHORT = 60.0
+PORTFOLIO_MAX = 75.0  # Fiverr gig video: landscape, at most 75 s (help.fiverr.com article 360010451657)
 LONG_MIN, LONG_MAX = 8 * 60.0, 12 * 60.0
 
 
@@ -132,10 +133,20 @@ def run_gate_v2(project, built: dict) -> Gate:
         g.add(grp, f"Her çekim ≤ {MAX_BEAT} sn (son kart hariç)", max(shots) <= MAX_BEAT,
               f"en uzun {max(shots):.1f} sn, ortanca {statistics.median(shots):.1f} sn, {len(lg['shots'])} çekim")
         chs = lg["chapters"]
+        portfolio = bool(project.raw.get("portfolio"))
+        if project.raw.get("gig_video"):
+            g.add(grp, f"İlan videosu: süre ≤ {PORTFOLIO_MAX:.0f} sn (Fiverr sınırı)",
+                  lg["duration"] <= PORTFOLIO_MAX, f"{lg['duration']:.1f} sn")
+        if portfolio:
+            g.add(grp, "Portföy: kanal adı yok (kapanış kartı kendi metnini taşıyor)",
+                  piece.segments[-1].visual.get("type") == "endcard" and "name" in piece.segments[-1].visual,
+                  piece.segments[-1].visual.get("name", "kanal adı!"))
         short_ch = [n for (a, n), (b, _) in zip(chs, chs[1:] + [(lg["duration"], "")]) if b - a < 10]
-        g.add(grp, "Bölümler: en az 5, ilki 0:00, her biri ≥ 10 sn", len(chs) >= 5 and chs[0][0] == 0 and not short_ch,
-              f"{len(chs)} bölüm" + (f"; kısa: {short_ch}" if short_ch else ""))
-        weak = [s.id for s in piece.segments if s.chapter and s is not first
+        if not portfolio:  # a 60 s sample has no chapters
+            g.add(grp, "Bölümler: en az 5, ilki 0:00, her biri ≥ 10 sn",
+                  len(chs) >= 5 and chs[0][0] == 0 and not short_ch,
+                  f"{len(chs)} bölüm" + (f"; kısa: {short_ch}" if short_ch else ""))
+        weak = [] if portfolio else [s.id for s in piece.segments if s.chapter and s is not first
                 and not (re.search(r"\d", s.sentences()[0]) or s.sentences()[0].rstrip().endswith("?"))]
         g.add(grp, "Her bölüm yeniden kancayla açılıyor (ilk cümlede rakam ya da soru)", not weak,
               ", ".join(weak) if weak else "")
@@ -149,14 +160,15 @@ def run_gate_v2(project, built: dict) -> Gate:
         grp = "3. Teknik — uzun video"
         g.add(grp, "1920×1080, sesli", (lg["width"], lg["height"]) == (1920, 1080) and lg["audio"],
               f"{lg['width']}×{lg['height']}")
-        if not project.v3:  # V3 has its own, longer window (hat/ozgunluk.long_timing_checks)
+        if not project.v3 and not portfolio:  # V3 has its own, longer window (hat/ozgunluk.long_timing_checks)
             g.add(grp, "Süre 8–12 dk", LONG_MIN <= lg["duration"] <= LONG_MAX, f"{lg['duration'] / 60:.1f} dk")
         g.add(grp, "Ses yüksekliği −14 LUFS (±1.5)", abs(lg["lufs"] + 14) <= 1.5, f"{lg['lufs']:.1f} LUFS")
         g.add(grp, "Altyazı/anlatım senkronu ≤ 0.25 sn", lg["sync"] <= 0.25, f"{lg['sync'] * 1000:.0f} ms")
         from PIL import Image
         th = Path(lg["thumb"])
-        g.add(grp, "Küçük resim 1280×720, < 2 MB", th.exists() and Image.open(th).size == (1280, 720)
-              and th.stat().st_size < 2_000_000, th.name)
+        if not portfolio:  # portfolio pieces get a Fiverr gig image instead (gig_cover)
+            g.add(grp, "Küçük resim 1280×720, < 2 MB", th.exists() and Image.open(th).size == (1280, 720)
+                  and th.stat().st_size < 2_000_000, th.name)
         g.add(grp, "Başlık ≤ 100 karakter", len(piece.title) <= 100, f"{len(piece.title)} karakter")
     if project.v3:
         from .. import ozgunluk
@@ -190,7 +202,8 @@ def build_project_v2(name: str, draft: bool = False, only: str | None = None) ->
     sheet = []
     if project.long is not None and only in (None, "long"):
         piece = project.long
-        r = render_piece(project, piece, LONG, out / "render", draft=draft)
+        r = render_piece(project, piece, LONG, out / "render", draft=draft,
+                         captions=project.raw.get("burn_captions"))
         lines = [ln for seg in r.timings for ln in seg.lines]
         info = _info(r.video, srt(lines))
         info["shots"] = r.shot_durations
@@ -202,6 +215,11 @@ def build_project_v2(name: str, draft: bool = False, only: str | None = None) ->
         from ..config import THUMB
         still(project, th.get("visual", seg.visual), THUMB, float(th.get("t", 9.0)), 9.0, thumb, th.get("overlay", []))
         info["thumb"] = str(thumb)
+        gc = project.raw.get("gig_cover")
+        if gc:  # Fiverr gig image: 1280×769 recommended (help.fiverr.com article 360010451397)
+            from ..config import VideoFormat
+            still(project, gc["visual"], VideoFormat("gig", 1280, 769), float(gc.get("t", 9.0)), 9.0,
+                  out / "fiverr-kapak-1280x769.png", gc.get("overlay", []))
         built["long"] = info
         sheet.append((r.video, [tm.start + 0.7 * (tm.end - tm.start) for tm in r.timings]))
         print(f"uzun video: {info['duration'] / 60:.1f} dk, {len(r.shot_durations)} çekim, {info['lufs']:.1f} LUFS")
@@ -234,13 +252,15 @@ def build_project_v2(name: str, draft: bool = False, only: str | None = None) ->
         txt = (f"BAŞLIK\n{piece.title}\n\nYEDEK BAŞLIKLAR\n" + "\n".join(titles[1:]) +
                f"\n\nAÇIKLAMA\n{description(project, piece, built['long']['chapters'])}\nETİKETLER\n"
                f"{', '.join(str(t) for t in project.raw.get('tags', []))}\n")
-        (out / "uzun-video-yukleme-metni.txt").write_text(txt, encoding="utf-8")
+        if not project.raw.get("portfolio"):  # portfolio texts live in the Fiverr listing, not YouTube
+            (out / "uzun-video-yukleme-metni.txt").write_text(txt, encoding="utf-8")
     for info in built["shorts"]:
         piece = next(p for p in project.shorts if p.id == info["id"])
         (out / f"{piece.id}.srt").write_text(info["srt"], encoding="utf-8")
         txt = (f"BAŞLIK\n{piece.title}\n\nAÇIKLAMA\n{description(project, piece)}\nETİKETLER\n"
                f"{', '.join(str(t) for t in project.raw.get('tags', []))}\n")
-        (out / f"{piece.id}-yukleme-metni.txt").write_text(txt, encoding="utf-8")
+        if not project.raw.get("portfolio"):
+            (out / f"{piece.id}-yukleme-metni.txt").write_text(txt, encoding="utf-8")
     if project.v3 and gate.ok and not draft and only is None:
         from ..ozgunluk import register
         print("Özgünlük kaydı güncellendi:", register(project, built_thumbs(project, built)))

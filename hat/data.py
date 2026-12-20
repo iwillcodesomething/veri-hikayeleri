@@ -21,9 +21,19 @@ import yaml
 from . import config
 
 
-def load_sources(path: Path = config.SOURCES_FILE) -> dict:
+# Client data for Fiverr orders stays out of git (this repository is public): it lives in these two
+# git-ignored files and in data/extracts/musteri-*.csv, written by tools/musteri_verisi.py.
+LOCAL_SOURCES = config.DATA_DIR / "sources.local.yaml"
+LOCAL_MANIFEST = config.DATA_DIR / "manifest.local.json"
+
+
+def load_sources(path: Path = config.SOURCES_FILE, include_local: bool = True) -> dict:
     with open(path, encoding="utf-8") as fh:
-        return yaml.safe_load(fh)["datasets"]
+        out = yaml.safe_load(fh)["datasets"]
+    if include_local and path == config.SOURCES_FILE and LOCAL_SOURCES.exists():
+        with open(LOCAL_SOURCES, encoding="utf-8") as fh:
+            out.update((yaml.safe_load(fh) or {}).get("datasets", {}))
+    return out
 
 
 def _cache_path(url: str) -> Path:
@@ -40,10 +50,13 @@ def _sha256(path: Path) -> str:
     return h.hexdigest()
 
 
-def load_manifest() -> dict:
+def load_manifest(include_local: bool = True) -> dict:
+    man = {"files": {}}
     if config.MANIFEST_FILE.exists():
-        return json.loads(config.MANIFEST_FILE.read_text(encoding="utf-8"))
-    return {"files": {}}
+        man = json.loads(config.MANIFEST_FILE.read_text(encoding="utf-8"))
+    if include_local and LOCAL_MANIFEST.exists():
+        man["files"].update(json.loads(LOCAL_MANIFEST.read_text(encoding="utf-8")).get("files", {}))
+    return man
 
 
 def save_manifest(manifest: dict) -> None:
@@ -136,8 +149,8 @@ def build_extract(dataset_id: str, spec: dict, paths: dict[str, Path]) -> pd.Dat
 
 
 def fetch(dataset_ids: list[str] | None = None, force: bool = False) -> list[str]:
-    sources = load_sources()
-    manifest = load_manifest()
+    sources = load_sources(include_local=False)
+    manifest = load_manifest(include_local=False)
     warnings: list[str] = []
     config.EXTRACTS_DIR.mkdir(parents=True, exist_ok=True)
     for ds_id, spec in sources.items():

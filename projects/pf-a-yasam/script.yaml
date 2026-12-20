@@ -1,0 +1,187 @@
+# Fiverr portföy örneği A — dikey sosyal medya videosu (30–45 sn).
+# Kanal adı/logosu yok: kapanış kartında müşterinin markasının gireceği yer gösteriliyor.
+id: pf-a-yasam
+format: v2
+portfolio: true
+look: murekkep
+voice: af_heart
+speed: 1.0
+datasets: [gapminder_fasttrack]
+music: {bpm: 104, seed: 11}
+music_db: -18
+caption_emphasis: [longer, years, months, gap, Singapore, Korea]
+disclosure:
+  realistic_synthetic_people: false
+  real_person_likeness_or_voice: false
+  altered_real_events: false
+  realistic_synthetic_scenes: false
+tags: [life expectancy, data visualization]
+hashtags: []
+
+thumbnail:
+  beat: a01
+  lines: ["+22 YEARS", "OF LIFE"]
+
+title_basis:
+  "22 years": [w_gain]
+
+allowed_numbers:
+  "75": "1950 ile 2025 arasındaki yıl sayısı (2025 − 1950)"
+  "60": "Harita lejant eşiği"
+  "90": "Grafik ekseni üst sınırı"
+  "70": "Harita lejant eşiği"
+  "80": "Harita lejant eşiği"
+
+claims:
+  w_lex_2025: {dataset: gapminder_fasttrack, entity: World, year: 2025, column: lex, shown: "74"}
+  w_lex_1950: {dataset: gapminder_fasttrack, entity: World, year: 1950, column: lex, shown: "52"}
+  w_gain:
+    kind: derived
+    expr: "b - a"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: World, year: 1950, column: lex}
+      b: {dataset: gapminder_fasttrack, entity: World, year: 2025, column: lex}
+    shown: "22"
+  months_per_year:
+    kind: derived
+    expr: "(b - a) / 75 * 12"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: World, year: 1950, column: lex}
+      b: {dataset: gapminder_fasttrack, entity: World, year: 2025, column: lex}
+    shown: "3.6"
+  kor_lex_1950: {dataset: gapminder_fasttrack, entity: South Korea, year: 1950, column: lex, shown: "36"}
+  kor_lex_2025: {dataset: gapminder_fasttrack, entity: South Korea, year: 2025, column: lex, shown: "84"}
+  india_china_30:
+    kind: assert
+    says: "India and China each gained more than 30 years of life expectancy, 1950 → 2025"
+    expr: "i2 - i1 > 30 and c2 - c1 > 30"
+    vars:
+      i1: {dataset: gapminder_fasttrack, entity: India, year: 1950, column: lex}
+      i2: {dataset: gapminder_fasttrack, entity: India, year: 2025, column: lex}
+      c1: {dataset: gapminder_fasttrack, entity: China, year: 1950, column: lex}
+      c2: {dataset: gapminder_fasttrack, entity: China, year: 2025, column: lex}
+  sgp_lex_2025: {dataset: gapminder_fasttrack, entity: Singapore, year: 2025, column: lex, shown: "85.7"}
+  sgp_first:
+    kind: rank
+    dataset: gapminder_fasttrack
+    entity: Singapore
+    year: 2025
+    column: lex
+    ascending: false
+    strict: true
+    where: "un_state > 0 and lex > 0"
+    shown: "1"
+  car_lex_2025: {dataset: gapminder_fasttrack, entity: Central African Republic, year: 2025, column: lex, shown: "55"}
+  car_last:
+    kind: rank
+    dataset: gapminder_fasttrack
+    entity: Central African Republic
+    year: 2025
+    column: lex
+    ascending: true
+    strict: true
+    where: "un_state > 0 and lex > 0"
+    shown: "1"
+  lex_gap:
+    kind: derived
+    expr: "s - c"
+    vars:
+      s: {dataset: gapminder_fasttrack, entity: Singapore, year: 2025, column: lex}
+      c: {dataset: gapminder_fasttrack, entity: Central African Republic, year: 2025, column: lex}
+    shown: "30"
+
+shorts:
+  - id: ornek-a-dikey
+    title: "We live 22 years longer than in 1950"
+    description: "Portfolio sample: vertical data story for social media. Data: UN World Population Prospects via Gapminder."
+    segments:
+      - id: a01
+        role: hook
+        say: "Babies born today can expect to live 74 years."
+        visual: {type: counter, value: {claim: w_lex_2025}, from: 30, anim: 0.9, kicker: "WORLD LIFE EXPECTANCY, 2025",
+                 label: "years", color: yellow}
+      - id: a02
+        role: build
+        say: "In 1950, it was just 52."
+        visual:
+          type: line
+          title: "World life expectancy at birth"
+          start: 1950
+          end: 2025
+          anim: 2.0
+          ymin: 40
+          ymax: 80
+          yticks: [40, 60, 80]
+          xticks: [1950, 2025]
+          value_fmt: "{:.0f}"
+          series: [{dataset: gapminder_fasttrack, entity: World, column: lex, color: yellow}]
+      - id: a03
+        role: build
+        say: "That's 22 extra years of life."
+        visual: {type: counter, value: {claim: w_gain}, from: 0, prefix: "+", suffix: " years", anim: 0.8,
+                 kicker: "1950 → 2025", color: green}
+      - id: a04
+        role: build
+        say: "About 3.6 months added, every single year."
+        visual: {type: slam, lines: ["+3.6 MONTHS", "EVERY YEAR"], colors: [green, text], sizes: [190, 150], times: [0.1, 0.9]}
+      - id: a05
+        role: turn
+        say: "South Korea went from 36 to 84."
+        visual: {type: globe, iso: KOR, from: [60, 20], zoom: 1.9, anim: 1.5, value: {claim: kor_lex_2025}, prefix: "36 → ",
+                 label: "SOUTH KOREA · 1950 → 2025"}
+      - id: a05b
+        role: build
+        say: "India and China each gained more than 30 years."
+        visual:
+          type: line
+          title: "Life expectancy at birth"
+          start: 1950
+          end: 2025
+          anim: 2.2
+          ymin: 30
+          ymax: 90
+          yticks: [30, 60, 90]
+          xticks: [1950, 2025]
+          value_fmt: "{:.0f}"
+          series:
+            - {dataset: gapminder_fasttrack, entity: China, column: lex, color: cyan, label: "China"}
+            - {dataset: gapminder_fasttrack, entity: India, column: lex, color: orange, label: "India"}
+      - id: a06
+        role: context
+        say: "Today, Singapore leads, at 85.7."
+        visual:
+          type: rank
+          title: "Highest life expectancy, 2025"
+          dataset: gapminder_fasttrack
+          column: lex
+          year: 2025
+          auto: {where: "un_state > 0 and lex > 0", ascending: false, n: 5}
+          highlight: [Singapore]
+          color: cyan
+          value_fmt: "{:.1f}"
+          vmax: 90
+      - id: a07
+        role: context
+        say: "The lowest is the Central African Republic, at 55."
+        visual:
+          type: map
+          title: "Life expectancy at birth, 2025"
+          dataset: gapminder_fasttrack
+          column: lex
+          year: 2025
+          anim: 1.4
+          bins: [40, 60, 70, 80, 95]
+          colors: [red, orange, cyan, green]
+          legend: ["under 60", "60–70", "70–80", "80+"]
+      - id: a07a
+        role: turn
+        say: "Same planet. A 30 year gap."
+        visual: {type: slam, lines: ["SAME PLANET.", "30-YEAR GAP."], colors: [text, red], sizes: [170, 170], times: [0.1, 0.9]}
+      - id: a07b
+        role: turn
+        say: "Longer lives everywhere. But not equal ones."
+        visual: {type: slam, lines: ["LONGER LIVES.", "NOT EQUAL ONES."], colors: [green, text], sizes: [160, 160], times: [0.1, 1.2]}
+      - id: a08
+        role: close
+        say: "Your brand and call to action go right here."
+        visual: {type: endcard, name: "YOUR BRAND", tagline: "Your logo and call to action go here", button: "FOLLOW"}

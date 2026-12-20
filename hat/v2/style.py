@@ -53,8 +53,18 @@ LOOKS: dict[str, dict[str, tuple]] = {
 }
 
 
-def apply_look(name: str | None) -> str:
-    """Set the palette for this process. Unknown names fall back to the V2 look."""
+def apply_look(name: str | dict | None) -> str:
+    """Set the palette for this process. Unknown names fall back to the V2 look.
+    A dict is a client's own palette (Fiverr orders): {base: gece, bg_top: "#0b1f3a", red: "#ff6a00", …}."""
+    if isinstance(name, dict):
+        custom = dict(name)
+        base = custom.pop("base", "gece")
+        apply_look(base)
+        for k, v in custom.items():
+            if isinstance(v, str) and v.startswith("#"):
+                h = v.lstrip("#")
+                C[k] = tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+        return "ozel"
     name = name if name in LOOKS else "gece"
     C.clear()
     C.update(_BASE)

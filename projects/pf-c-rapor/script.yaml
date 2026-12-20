@@ -1,0 +1,208 @@
+# Fiverr portföy örneği C — şirket / rapor tarzı sektör özeti (yatay, ~60 sn).
+# Sakin İngiliz anlatıcı, grafit tema, alçak müzik. Kanal adı yok: kapanışta müşteri şirketinin yeri.
+id: pf-c-rapor
+format: v2
+portfolio: true
+burn_captions: true
+look: grafit
+voice: bf_emma
+speed: 1.0
+long_speed: 1.0
+datasets: [owid_energy]
+music: {bpm: 88, seed: 5}
+music_db: -24
+caption_emphasis: [low-carbon, coal, solar, wind, China]
+disclosure:
+  realistic_synthetic_people: false
+  real_person_likeness_or_voice: false
+  altered_real_events: false
+  realistic_synthetic_scenes: false
+tags: [power sector, electricity, data visualization]
+hashtags: []
+
+title_basis:
+  "Global power sector 2025": [lc_2025, gen_2025]
+
+gig_cover:
+  t: 9
+  visual:
+    type: shares
+    title: "World electricity by source, % of generation"
+    dataset: owid_energy
+    column: null
+    years: [2015, 2025]
+    legend_step: 205
+    parts:
+      - {share_column: coal_share_elec, label: Coal, color: dim}
+      - {share_column: gas_share_elec, label: Gas, color: orange}
+      - {share_column: hydro_share_elec, label: Hydro, color: blue}
+      - {share_column: nuclear_share_elec, label: Nuclear, color: purple}
+      - {share_column: wind_share_elec, label: Wind, color: cyan}
+      - {share_column: solar_share_elec, label: Solar, color: yellow}
+      - {rest: true, label: Other, color: muted}
+  overlay:
+    - {text: "REPORTS, ANIMATED", x: 0.5, y: 0.87, size: 110, w: 0.8, color: text}
+
+allowed_numbers:
+  "60": "'below 60 percent' eşiği; fossil_below_60 iddiasıyla doğrulanır"
+
+claims:
+  lc_2025: {dataset: owid_energy, entity: World, year: 2025, column: low_carbon_share_elec, shown: "42.6"}
+  lc_2015: {dataset: owid_energy, entity: World, year: 2015, column: low_carbon_share_elec, shown: "33.5"}
+  fossil_below_60:
+    kind: assert
+    says: "Fossil share of world electricity 2025 is below 60%"
+    expr: "f < 60"
+    vars: {f: {dataset: owid_energy, entity: World, year: 2025, column: fossil_share_elec}}
+  gen_2025: {dataset: owid_energy, entity: World, year: 2025, column: electricity_generation, shown: "31,772"}
+  gen_growth:
+    kind: derived
+    expr: "(b / a - 1) * 100"
+    vars:
+      a: {dataset: owid_energy, entity: World, year: 2024, column: electricity_generation}
+      b: {dataset: owid_energy, entity: World, year: 2025, column: electricity_generation}
+    shown: "2.7"
+  coal_2025: {dataset: owid_energy, entity: World, year: 2025, column: coal_share_elec, shown: "33"}
+  coal_largest:
+    kind: assert
+    says: "Coal is the largest single source of world electricity in 2025"
+    expr: "c > g and c > h and c > n and c > w and c > s"
+    vars:
+      c: {dataset: owid_energy, entity: World, year: 2025, column: coal_share_elec}
+      g: {dataset: owid_energy, entity: World, year: 2025, column: gas_share_elec}
+      h: {dataset: owid_energy, entity: World, year: 2025, column: hydro_share_elec}
+      n: {dataset: owid_energy, entity: World, year: 2025, column: nuclear_share_elec}
+      w: {dataset: owid_energy, entity: World, year: 2025, column: wind_share_elec}
+      s: {dataset: owid_energy, entity: World, year: 2025, column: solar_share_elec}
+  sw_2025:
+    kind: derived
+    expr: "s + w"
+    vars:
+      s: {dataset: owid_energy, entity: World, year: 2025, column: solar_share_elec}
+      w: {dataset: owid_energy, entity: World, year: 2025, column: wind_share_elec}
+    shown: "17.3"
+  solar_growth:
+    kind: derived
+    expr: "(b / a - 1) * 100"
+    vars:
+      a: {dataset: owid_energy, entity: World, year: 2024, column: solar_electricity}
+      b: {dataset: owid_energy, entity: World, year: 2025, column: solar_electricity}
+    shown: "30"
+  solar_fastest:
+    kind: assert
+    says: "Solar generation grew faster 2024→2025 than wind, hydro, nuclear, gas and coal"
+    expr: "s2 / s1 > w2 / w1 and s2 / s1 > h2 / h1 and s2 / s1 > n2 / n1 and s2 / s1 > g2 / g1 and s2 / s1 > c2 / c1"
+    vars:
+      s1: {dataset: owid_energy, entity: World, year: 2024, column: solar_electricity}
+      s2: {dataset: owid_energy, entity: World, year: 2025, column: solar_electricity}
+      w1: {dataset: owid_energy, entity: World, year: 2024, column: wind_electricity}
+      w2: {dataset: owid_energy, entity: World, year: 2025, column: wind_electricity}
+      h1: {dataset: owid_energy, entity: World, year: 2024, column: hydro_electricity}
+      h2: {dataset: owid_energy, entity: World, year: 2025, column: hydro_electricity}
+      n1: {dataset: owid_energy, entity: World, year: 2024, column: nuclear_electricity}
+      n2: {dataset: owid_energy, entity: World, year: 2025, column: nuclear_electricity}
+      g1: {dataset: owid_energy, entity: World, year: 2024, column: gas_electricity}
+      g2: {dataset: owid_energy, entity: World, year: 2025, column: gas_electricity}
+      c1: {dataset: owid_energy, entity: World, year: 2024, column: coal_electricity}
+      c2: {dataset: owid_energy, entity: World, year: 2025, column: coal_electricity}
+  china_solar: {dataset: owid_energy, entity: China, year: 2025, column: solar_share_elec, shown: "11.1"}
+  russia_solar: {dataset: owid_energy, entity: Russia, year: 2025, column: solar_share_elec, shown: "0.2"}
+  top5_producers:
+    kind: assert
+    says: "China, US, India, Russia, Japan are the five largest generators in 2025 (each above Brazil, the 6th)"
+    expr: "c > b and u > b and i > b and r > b and j > b"
+    vars:
+      c: {dataset: owid_energy, entity: China, year: 2025, column: electricity_generation}
+      u: {dataset: owid_energy, entity: United States, year: 2025, column: electricity_generation}
+      i: {dataset: owid_energy, entity: India, year: 2025, column: electricity_generation}
+      r: {dataset: owid_energy, entity: Russia, year: 2025, column: electricity_generation}
+      j: {dataset: owid_energy, entity: Japan, year: 2025, column: electricity_generation}
+      b: {dataset: owid_energy, entity: Brazil, year: 2025, column: electricity_generation}
+  china_leads_top5:
+    kind: assert
+    says: "China has the highest solar share among the five largest generators"
+    expr: "c > u and c > i and c > r and c > j"
+    vars:
+      c: {dataset: owid_energy, entity: China, year: 2025, column: solar_share_elec}
+      u: {dataset: owid_energy, entity: United States, year: 2025, column: solar_share_elec}
+      i: {dataset: owid_energy, entity: India, year: 2025, column: solar_share_elec}
+      r: {dataset: owid_energy, entity: Russia, year: 2025, column: solar_share_elec}
+      j: {dataset: owid_energy, entity: Japan, year: 2025, column: solar_share_elec}
+
+long:
+  title: "Global power sector 2025: a one-minute brief"
+  description: "Portfolio sample: corporate sector brief. Data: Ember and Energy Institute via Our World in Data."
+  segments:
+    - id: c01
+      role: hook
+      say: "42.6 percent. That is the low-carbon share of the world's electricity in 2025."
+      visual: {hold: 0.2, type: counter, value: {claim: lc_2025}, from: 33.5, suffix: "%", anim: 1.0,
+               kicker: "GLOBAL POWER SECTOR · 2025", label: "low-carbon share of electricity", color: green}
+    - id: c02
+      role: build
+      say: "That is up from 33.5 percent in 2015. Fossil fuels fell below 60 percent."
+      visual:
+        type: line
+        title: "Share of world electricity, %"
+        start: 2015
+        end: 2025
+        anim: 4.0
+        ymin: 0
+        ymax: 80
+        yticks: [0, 40, 80]
+        xticks: [2015, 2025]
+        value_fmt: "{:.1f}%"
+        series:
+          - {dataset: owid_energy, entity: World, column: fossil_share_elec, color: orange, label: "Fossil"}
+          - {dataset: owid_energy, entity: World, column: low_carbon_share_elec, color: green, label: "Low-carbon"}
+    - id: c03
+      role: build
+      say: "Total generation reached 31,772 terawatt hours. That is 2.7 percent more than in 2024."
+      visual: {type: counter, value: {claim: gen_2025}, from: 30000, suffix: " TWh", anim: 1.0,
+               kicker: "WORLD ELECTRICITY GENERATION, 2025", sub: "+2.7% vs 2024", color: yellow}
+    - id: c04
+      role: context
+      say: "Coal is still the largest single source, at 33 percent. Solar and wind together supplied 17.3 percent."
+      visual:
+        type: shares
+        title: "World electricity by source, % of generation"
+        dataset: owid_energy
+        column: null
+        years: [2015, 2025]
+        legend_step: 235
+        parts:
+          - {share_column: coal_share_elec, label: Coal, color: dim}
+          - {share_column: gas_share_elec, label: Gas, color: orange}
+          - {share_column: hydro_share_elec, label: Hydro, color: blue}
+          - {share_column: nuclear_share_elec, label: Nuclear, color: purple}
+          - {share_column: wind_share_elec, label: Wind, color: cyan}
+          - {share_column: solar_share_elec, label: Solar, color: yellow}
+          - {rest: true, label: Other, color: muted}
+    - id: c05
+      role: build
+      say: "Solar output grew 30 percent in a single year, the fastest of any source."
+      visual: {type: counter, value: {claim: solar_growth}, from: 0, prefix: "+", suffix: "%", anim: 0.9,
+               kicker: "SOLAR GENERATION, 2024 → 2025", label: "fastest-growing source", color: yellow}
+    - id: c06
+      role: build
+      say: "Among the five largest producers, China leads on solar. Its share is 11.1 percent. Russia is at 0.2."
+      visual:
+        type: rank
+        title: "Solar share of electricity, 2025 (%): largest producers"
+        dataset: owid_energy
+        column: solar_share_elec
+        year: 2025
+        items: [{entity: China}, {entity: Japan}, {entity: India}, {entity: United States}, {entity: Russia}]
+        highlight: [China]
+        color: cyan
+        value_fmt: "{:.1f}"
+        vmax: 14
+    - id: c07
+      role: close
+      say: "Three takeaways. Low-carbon is rising. Solar grows fastest. Coal still leads."
+      visual: {type: slam, lines: ["LOW-CARBON: 42.6%", "SOLAR: +30% IN A YEAR", "COAL: STILL THE LARGEST"],
+               colors: [green, yellow, text], sizes: [120, 120, 120], times: [0.6, 1.8, 3.0]}
+    - id: c08
+      role: close
+      say: "Your company's brief, ready for the next report."
+      visual: {type: endcard, name: "YOUR COMPANY", tagline: "Annual reports · investor updates · sector briefs", button: ""}
