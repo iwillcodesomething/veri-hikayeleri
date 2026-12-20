@@ -33,6 +33,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("proje")
     p = sub.add_parser("varyant", help="V2: uzun video için 3 başlık + 3 küçük resim (Studio Test & Compare)")
     p.add_argument("proje")
+    p = sub.add_parser("radar", help="V3: konu radarı (yayın takvimi, veri deposu değişikliği, aile ağırlığı)")
+    p.add_argument("--tarih", help="bu tarihe göre (YYYY-MM-DD); varsayılan bugün")
+    p.add_argument("--cevrimdisi", action="store_true", help="veri depolarına bakma")
+    p.add_argument("--kaydetme", action="store_true", help="data/radar-durum.json'u güncelleme")
     sub.add_parser("beceriler", help="gizli mizah-duygu beceri deposunu .beceriler/ altına al (git'e girmez)")
     from .yayin.cli import add_parsers, run
     add_parsers(sub)
@@ -75,6 +79,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "varyant":
         from .varyant import calistir
         return calistir(args.proje)
+    if args.cmd == "radar":
+        from .radar import calistir as radar
+        return radar(args.tarih, args.cevrimdisi, not args.kaydetme)
     if args.cmd == "beceriler":
         from .viral import getir
         return getir()

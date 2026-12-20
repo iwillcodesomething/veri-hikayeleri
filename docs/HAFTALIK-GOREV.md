@@ -19,7 +19,10 @@ python -m hat beceriler             # gizli iwillcodesomething/mizah-duygu (main
 # 0. İzlenme raporunu oku: raporlar dalında son.md (en üstte 4.000 saat ilerlemesi); kurallar docs/OLCUM-VE-KONU-SECIMI.md
 #    + raporlar dalında tutma-kurallari.md (V1, izlenme eğrisinden çıkan kurallar): senaryoyu bu kurallara göre yaz;
 #      dosya yoksa ya da "Henüz eğri verisi yok" diyorsa FORMAT-V3 yeter.
-# 1. docs/KONULAR.md'den sıradaki konuyu seç (yapılanlar: v2-korea, v2-earth-peak). Satırdaki kanca türü / küçük resim
+export HAT_RADAR_DURUM=/mnt/project-files/youtube/radar-durum.json   # V3: veri deposu durumunun ortak kopyası
+python -m hat radar                 # V3: build/radar.md — yaklaşan yayın/gün, değişen veri deposu, aile ağırlığı
+# 1. Konuyu radar.md'nin ilk sırasından seç (gerekçe tabloda). Radarın önerdiği yeni aday KONULAR.md'de yoksa ekle.
+#    Radar yoksa: docs/KONULAR.md'den sıradaki konuyu seç (yapılanlar: v2-korea, v2-earth-peak). Satırdaki kanca türü / küçük resim
 #    kalıbı / temayı kullan; rapor bir aileyi öne çıkarıyorsa o aileden sıradakini al.
 #    Veri "eklenecek" ise önce data/sources.yaml'a ekle (Systema Globalis, CC BY 4.0) ve: python -m hat veri <veri-seti>
 # 2. projects/<yeni-id>/script.yaml yaz: format: v3 (şablon FORMAT-V3 §6, örnek görseller projects/v2-earth-peak).

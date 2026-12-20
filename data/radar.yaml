@@ -1,0 +1,55 @@
+# V3 konu radarı (hat/radar.py). API yok: yalnız bu takvim ve veri depolarının son değişikliği (git ls-remote).
+# Aylar geçmiş yılların yayın aylarıdır (yaklaşık); kesin tarih yayın kuruluşunun kendi sayfasında duyurulur.
+# Uluslararası günler BM'nin sabit günleridir. Siyaset ve bireysel tavsiye konusu eklenmez.
+
+aile_agirligi: {health: 3, money: 3, work: 3, tech: 3, energy: 2, population: 1, other: 1}
+
+yayinlar:
+  - {ad: "ILO World Employment and Social Outlook: Trends", ay: [1], aile: work,
+     fikir: "Where unemployment fell fastest in a decade"}
+  - {ad: "World Happiness Report", ay: [3], gun: 20, aile: other,
+     fikir: "Do richer countries report more life satisfaction?"}
+  - {ad: "IMF World Economic Outlook", ay: [4, 10], aile: money,
+     fikir: "The economies that grew fastest since 2000"}
+  - {ad: "Ember Global Electricity Review", ay: [4], aile: energy, veri: owid_energy,
+     fikir: "The year clean power passed fossil in one more country"}
+  - {ad: "WHO World Health Statistics", ay: [5], aile: health, veri: gapminder_fasttrack,
+     fikir: "Where life expectancy grew most since 2000"}
+  - {ad: "Energy Institute Statistical Review of World Energy", ay: [6], aile: energy, veri: owid_energy,
+     fikir: "Who still burns the most coal per person"}
+  - {ad: "OECD Health Statistics", ay: [7], aile: health,
+     fikir: "Health spending per person vs years lived"}
+  - {ad: "UN World Population Prospects", ay: [7], yillar: "cift", aile: population, veri: gapminder_fasttrack,
+     fikir: "What changed in the UN's new population forecast"}
+  - {ad: "World Bank income group update", ay: [7], gun: 1, aile: money,
+     fikir: "Countries that moved up an income group"}
+  - {ad: "ITU Facts and Figures", ay: [11], aile: tech,
+     fikir: "The last third of humanity still offline"}
+  - {ad: "Global Carbon Budget", ay: [11], aile: energy, veri: owid_energy,
+     fikir: "Emissions per person: the countries falling fastest"}
+
+gunler:
+  - {ad: "New Year (resolutions)", ay: 1, gun: 1, aile: health, fikir: "Which countries quit smoking fastest?"}
+  - {ad: "International Women's Day", ay: 3, gun: 8, aile: work, fikir: "Where women's paid work grew most"}
+  - {ad: "International Day of Happiness", ay: 3, gun: 20, aile: other, fikir: "Money and happiness: what the curve shows"}
+  - {ad: "World Water Day", ay: 3, gun: 22, aile: health, fikir: "Clean water at home: 1 in 4 still without it"}
+  - {ad: "World Health Day", ay: 4, gun: 7, aile: health, fikir: "How long would you live if born elsewhere?"}
+  - {ad: "International Mother Earth Day", ay: 4, gun: 22, aile: energy, fikir: "The country that went solar overnight"}
+  - {ad: "World Telecommunication and Information Society Day", ay: 5, gun: 17, aile: tech,
+     fikir: "More phones than people: where it happened first"}
+  - {ad: "World No Tobacco Day", ay: 5, gun: 31, aile: health, fikir: "Which countries quit smoking fastest?"}
+  - {ad: "World Environment Day", ay: 6, gun: 5, aile: energy, fikir: "Emissions per person, then and now"}
+  - {ad: "World Population Day", ay: 7, gun: 11, aile: population, fikir: "99 of 195 countries stopped replacing themselves"}
+  - {ad: "International Youth Day", ay: 8, gun: 12, aile: work, fikir: "The countries running out of young workers"}
+  - {ad: "International Literacy Day", ay: 9, gun: 8, aile: tech, fikir: "Reading the world: literacy from 1900 to now"}
+  - {ad: "International Day of Older Persons", ay: 10, gun: 1, aile: money, fikir: "Where grandparents outnumber kids"}
+  - {ad: "World Food Day", ay: 10, gun: 16, aile: health, fikir: "Calories per person: the end of famine?"}
+  - {ad: "World Cities Day", ay: 10, gun: 31, aile: population, fikir: "The year humanity became urban, revisited"}
+  - {ad: "Black Friday season", ay: 11, gun: 27, aile: money, fikir: "Where your salary makes you rich"}
+
+# Değişimi izlenen açık veri depoları (git ls-remote ile son commit; değişiklik = yeni veri olabilir).
+depolar:
+  owid_energy: https://github.com/owid/energy-data
+  gapminder_fasttrack: https://github.com/open-numbers/ddf--gapminder--fasttrack
+  gapminder_urban: https://github.com/open-numbers/ddf--gapminder--systema_globalis
+  owid_co2: https://github.com/owid/co2-data
