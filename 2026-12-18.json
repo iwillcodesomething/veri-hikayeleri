@@ -1,12 +1,20 @@
 {
-  "olusturma_utc": "2026-12-20T17:27:18Z",
+  "ypp": {
+    "uzun_saat": 0.0,
+    "saat_esik": 4000,
+    "abone": 2,
+    "abone_esik": 1000,
+    "saat_yuzde": 0.0,
+    "abone_yuzde": 0.2
+  },
+  "olusturma_utc": "2026-12-20T22:11:00Z",
   "donem": [
     "2026-11-21",
     "2026-12-18"
   ],
   "kanal": {
     "ad": "Curvelore",
-    "abone": 1,
+    "abone": 2,
     "toplam_izlenme": 349,
     "video_sayisi": 8
   },
@@ -172,6 +180,12 @@
       "views": 0,
       "subscribersGained": 0,
       "subscribersLost": 0
+    },
+    {
+      "day": "2026-12-18",
+      "views": 0,
+      "subscribersGained": 0,
+      "subscribersLost": 0
     }
   ],
   "videolar": [
@@ -273,7 +287,7 @@
       "yayin_zamani": null,
       "tur": "short",
       "sure_sn": 31,
-      "toplam_izlenme": 4,
+      "toplam_izlenme": 6,
       "views": 0,
       "estimatedMinutesWatched": 0,
       "averageViewDuration": 0,
@@ -291,7 +305,7 @@
       "yayin_zamani": null,
       "tur": "short",
       "sure_sn": 34,
-      "toplam_izlenme": 2,
+      "toplam_izlenme": 4,
       "views": 0,
       "estimatedMinutesWatched": 0,
       "averageViewDuration": 0,
@@ -309,7 +323,7 @@
       "yayin_zamani": null,
       "tur": "short",
       "sure_sn": 37,
-      "toplam_izlenme": 0,
+      "toplam_izlenme": 1,
       "views": 0,
       "estimatedMinutesWatched": 0,
       "averageViewDuration": 0,
@@ -327,7 +341,7 @@
       "yayin_zamani": null,
       "tur": "short",
       "sure_sn": 35,
-      "toplam_izlenme": 314,
+      "toplam_izlenme": 323,
       "views": 0,
       "estimatedMinutesWatched": 0,
       "averageViewDuration": 0,
@@ -345,7 +359,7 @@
       "yayin_zamani": null,
       "tur": "short",
       "sure_sn": 35,
-      "toplam_izlenme": 81,
+      "toplam_izlenme": 76,
       "views": 0,
       "estimatedMinutesWatched": 0,
       "averageViewDuration": 0,
@@ -381,7 +395,7 @@
       "yayin_zamani": null,
       "tur": "long",
       "sure_sn": 487,
-      "toplam_izlenme": 5,
+      "toplam_izlenme": 6,
       "views": 0,
       "estimatedMinutesWatched": 0,
       "averageViewDuration": 0,
@@ -399,7 +413,7 @@
       "yayin_zamani": null,
       "tur": "long",
       "sure_sn": 504,
-      "toplam_izlenme": 0,
+      "toplam_izlenme": 1,
       "views": 0,
       "estimatedMinutesWatched": 0,
       "averageViewDuration": 0,

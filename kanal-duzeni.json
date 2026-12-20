@@ -1,0 +1,72 @@
+{
+ "create": [
+  {
+   "family": "population",
+   "title": "People and population, in data",
+   "description": "Births, cities and ageing: how humanity is changing shape.\n\n[curvelore:population]"
+  },
+  {
+   "family": "energy",
+   "title": "The energy transition, in data",
+   "description": "Solar, wind, coal and nuclear: who makes power and how it is changing.\n\n[curvelore:energy]"
+  }
+ ],
+ "add": [
+  {
+   "family": "population",
+   "playlist_id": null,
+   "video_id": "FFLgXHLtjtQ",
+   "title": "The Day Earth Stops Growing"
+  },
+  {
+   "family": "population",
+   "playlist_id": null,
+   "video_id": "WsGSRIEBJVY",
+   "title": "The Year Humanity Became Urban"
+  },
+  {
+   "family": "energy",
+   "playlist_id": null,
+   "video_id": "IpHkXKfqcAc",
+   "title": "Solar Just Passed Wind. Nuclear Is Next."
+  }
+ ],
+ "short_links": [
+  {
+   "video_id": "cX5itbSLqT8",
+   "title": "South Korea is disappearing: 100 people, 13 grandchildren #shorts",
+   "oneri": "FFLgXHLtjtQ"
+  },
+  {
+   "video_id": "O2FtNdfhGnc",
+   "title": "Cities won, but the countryside is at a record high #Shorts",
+   "oneri": "FFLgXHLtjtQ"
+  },
+  {
+   "video_id": "y1-oC5QJJC0",
+   "title": "Today's cities hold more people than the whole world in 1960 #Shorts",
+   "oneri": "FFLgXHLtjtQ"
+  },
+  {
+   "video_id": "sPCrLSA6uO8",
+   "title": "The year most people started living in cities #Shorts",
+   "oneri": "FFLgXHLtjtQ"
+  },
+  {
+   "video_id": "R7dnssJPUH0",
+   "title": "42% of the world's solar power comes from one country #Shorts",
+   "oneri": "IpHkXKfqcAc"
+  },
+  {
+   "video_id": "yrg5y4yE5bc",
+   "title": "Pakistan's solar jump: 2.8% to 19% in five years #Shorts",
+   "oneri": "FFLgXHLtjtQ"
+  },
+  {
+   "video_id": "roYz1rw9BBY",
+   "title": "Solar just passed wind for the first time #Shorts",
+   "oneri": "IpHkXKfqcAc"
+  }
+ ],
+ "unknown": []
+}
