@@ -12,7 +12,7 @@ from . import config
 ROLES = ["hook", "question", "context", "build", "turn", "payoff", "caveat", "close"]
 VISUAL_TYPES = {"title", "big_number", "line", "bars", "compare", "stacked", "dots", "text", "multiples", "endcard"}
 # Format V2 (hat/v2/beats.py)
-VISUAL_TYPES_V2 = {"people", "counter", "globe", "rank", "line", "slam", "endcard"}
+VISUAL_TYPES_V2 = {"people", "counter", "globe", "rank", "line", "slam", "endcard", "map", "shares", "milestones"}
 NUMBER_RE = re.compile(r"(?<![A-Za-z])\d[\d,]*(?:\.\d+)?")
 SENTENCE_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9“\"'])")
 

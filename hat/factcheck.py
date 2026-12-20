@@ -57,7 +57,7 @@ def _country_rows(dataset: str, year: int) -> pd.DataFrame:
     df = df[df.year == int(year)]
     if "iso_code" in df.columns:  # OWID: aggregates have no ISO code
         df = df[df.iso_code.notna() & ~df.iso_code.astype(str).str.startswith("OWID")]
-    return df[df.entity != "World"]
+    return df[~df.entity.isin(data.aggregates(dataset))]
 
 
 def evaluate(claim: dict, claims: dict | None = None) -> float:
@@ -144,6 +144,25 @@ def evaluate(claim: dict, claims: dict | None = None) -> float:
         for k, v in claim["vars"].items():
             env[k] = evaluate(claims[v["claim"]], claims) if "claim" in v else _query(v)
         return 1.0 if safe_eval(claim["expr"], env) else 0.0
+    if kind == "count_peaked":
+        # entities whose maximum (between from and to) falls in or before `year`
+        df = data.table(claim["dataset"])
+        df = df[~df.entity.isin(data.aggregates(claim["dataset"]))]
+        df = df[(df.year >= claim.get("from", -10**9)) & (df.year <= claim.get("to", 10**9))].dropna(subset=[claim["column"]])
+        if claim.get("where"):
+            df = df[[bool(safe_eval(claim["where"], r.to_dict())) for _, r in df.iterrows()]]
+        peaks = df.loc[df.groupby("entity")[claim["column"]].idxmax(), "year"]
+        return float((peaks <= int(claim["year"])).sum())
+    if kind == "count_pair":
+        # entities for which cond(a, b) holds, a = value in year a, b = value in year b
+        a = _country_rows(claim["dataset"], claim["a"])
+        b = _country_rows(claim["dataset"], claim["b"])
+        if claim.get("where"):
+            b = b[[bool(safe_eval(claim["where"], r.to_dict())) for _, r in b.iterrows()]]
+        a = a.set_index("entity")[claim["column"]]
+        b = b.set_index("entity")[claim["column"]]
+        both = [e for e in b.index if e in a.index and pd.notna(a[e]) and pd.notna(b[e])]
+        return float(sum(bool(safe_eval(claim["cond"], {"a": a[e], "b": b[e]})) for e in both))
     if kind == "count":
         df = _country_rows(claim["dataset"], claim["year"])
         return float(sum(bool(safe_eval(claim["where"], r.to_dict())) for _, r in df.iterrows()))

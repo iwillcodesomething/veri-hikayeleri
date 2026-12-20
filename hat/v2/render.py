@@ -27,6 +27,11 @@ PRE_CUT = 0.06   # the picture cuts this much before the new line starts
 TAIL = 1.1
 
 
+# Long videos: every new sentence inside a segment is a new shot of the same scene,
+# framed differently (zoom, offset as fractions of the frame). Hard cut, no flash.
+FRAMINGS = [(1.07, -0.02, 0.012), (1.10, 0.022, 0.016), (1.04, 0.0, -0.01), (1.08, -0.012, 0.018)]
+
+
 @dataclass
 class RenderedV2:
     video: Path
@@ -34,6 +39,7 @@ class RenderedV2:
     timings: list[SegmentAudio]
     duration: float
     beat_durations: list[float]
+    shot_durations: list[float]
 
 
 def narrate(piece, voice: str, speed: float) -> tuple[np.ndarray, list[SegmentAudio]]:
@@ -83,11 +89,20 @@ def _render_beat(job: dict) -> str:
          job["out"]], stdin=subprocess.PIPE)
     n, dur = job["frames"], job["frames"] / config.FPS
     src = ("Data: " + "; ".join(beat.credits)) if beat.credits and not job["visual"].get("hide_source") else ""
+    cuts = job.get("cuts", [])
     for i in range(n):
         t = i / config.FPS
         canvas = bg.copy()
         beat.draw(canvas, t, dur)
-        sc, dx, dy = beat.camera(t, dur)
+        k = sum(1 for c in cuts if c <= t)
+        if k:
+            tc = t - cuts[k - 1]
+            nxt = cuts[k] if k < len(cuts) else dur
+            sc, dx, dy = beat.camera(tc, nxt - cuts[k - 1])
+            z, fx, fy = FRAMINGS[(k - 1 + job["index"]) % len(FRAMINGS)]
+            sc, dx, dy = sc * z, dx + fx * W, dy + fy * H
+        else:
+            sc, dx, dy = beat.camera(t, cuts[0] if cuts else dur)
         sc = max(sc, 1.0)
         if abs(sc - 1) > 1e-3:
             cw, ch = W / sc, H / sc
@@ -99,7 +114,7 @@ def _render_beat(job: dict) -> str:
         if src:
             text(canvas, src, W / 2, ctx.src_y, "semi", fit_size(src, "semi", W * 0.9, 30 * ctx.u), "muted",
                  alpha=0.85)
-        if job["index"] > 0 and t < 0.1:
+        if job["index"] > 0 and t < 0.1 and job.get("flash", True):
             flash = Image.new("RGBA", (W, H), (255, 255, 255, int(255 * 0.20 * (1 - t / 0.1))))
             canvas.alpha_composite(flash)
         proc.stdin.write(canvas.convert("RGB").tobytes())
@@ -131,10 +146,12 @@ def sfx_events(piece, timings, project) -> list[tuple[float, str]]:
 
 
 def render_piece(project, piece, f: VideoFormat, out_dir: Path, draft: bool = False,
-                 workers: int | None = None) -> RenderedV2:
+                 workers: int | None = None, captions: bool | None = None) -> RenderedV2:
     from .captions import words_for
     out_dir.mkdir(parents=True, exist_ok=True)
     voice, speed = project.voice, project.speed
+    if not f.vertical:
+        speed = float(project.raw.get("long_speed", speed))
     track, timings = narrate(piece, voice, speed)
     duration = len(track) / config.AUDIO_RATE
     narr = out_dir / f"{piece.id}.narration.wav"
@@ -156,24 +173,35 @@ def render_piece(project, piece, f: VideoFormat, out_dir: Path, draft: bool = Fa
     lines = [ln for seg in timings for ln in seg.lines]
     emph = set(project.raw.get("caption_emphasis", []))
     words = [(w.text, w.start, w.end, w.emph) for w in words_for(lines, emph)]
+    if captions is None:
+        captions = f.vertical  # long videos ship an SRT instead of burned-in captions
+    if not captions:
+        words = []
+    subcuts = not f.vertical
     W, H = (f.width // 2, f.height // 2) if draft else (f.width, f.height)
     tmp = Path(tempfile.mkdtemp(prefix=f"v2-{piece.id}-", dir=out_dir))
-    jobs, durs = [], []
+    jobs, durs, shots = [], [], []
     for k, (seg, tm) in enumerate(zip(piece.segments, timings)):
         f0 = round(tm.start * config.FPS)
         f1 = round(tm.end * config.FPS)
         durs.append((f1 - f0) / config.FPS)
         t0 = f0 / config.FPS
         wk = [w for w in words if w[1] < t0 + (f1 - f0) / config.FPS + 1 and w[2] > t0 - 1]
+        cuts = []
+        if subcuts:
+            cuts = [round(ln.start - PRE_CUT - t0, 3) for ln in tm.lines[1:] if ln.start - PRE_CUT - t0 > 0.8]
+        edges = [0.0, *cuts, durs[-1]]
+        shots += [b - a for a, b in zip(edges, edges[1:])]
         jobs.append({"size": (W, H), "draft": draft, "visual": seg.visual, "project": project, "frames": f1 - f0,
-                     "t0": t0, "words": wk, "index": k, "out": str(tmp / f"{k:03d}.mp4")})
+                     "t0": t0, "words": wk, "index": k, "cuts": cuts, "flash": not subcuts,
+                     "out": str(tmp / f"{k:03d}.mp4")})
     cache = out_dir / "segcache-v2"
     cache.mkdir(exist_ok=True)
     code_sig = "".join(f"{p.name}:{p.stat().st_mtime_ns}" for p in sorted(Path(__file__).parent.glob("*.py")))
     data_sig = "".join(f"{p.name}:{p.stat().st_mtime_ns}" for p in sorted(config.EXTRACTS_DIR.glob("*.csv")))
     todo = []
     for j in jobs:
-        key = json.dumps({k: j[k] for k in ("size", "draft", "visual", "frames", "t0", "words", "index")} |
+        key = json.dumps({k: j[k] for k in ("size", "draft", "visual", "frames", "t0", "words", "index", "cuts")} |
                          {"claims": project.claims, "c": code_sig, "d": data_sig}, sort_keys=True, default=str)
         cached = cache / (hashlib.sha1(key.encode()).hexdigest() + ".mp4")
         if cached.exists() and cached.stat().st_size > 1000:
@@ -196,7 +224,7 @@ def render_piece(project, piece, f: VideoFormat, out_dir: Path, draft: bool = Fa
                     "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest",
                     "-movflags", "+faststart", str(final)], check=True)
     shutil.rmtree(tmp, ignore_errors=True)
-    return RenderedV2(final, narr, timings, duration, durs)
+    return RenderedV2(final, narr, timings, duration, durs, shots)
 
 
 def still(project, visual: dict, f: VideoFormat, t: float, dur: float, out: Path, overlay: list[dict] | None = None):
@@ -210,8 +238,8 @@ def still(project, visual: dict, f: VideoFormat, t: float, dur: float, out: Path
     canvas = background(f.width, f.height).convert("RGBA")
     beat.draw(canvas, t, dur)
     for o in overlay or []:
-        size = fit_size(o["text"], "black", f.width * 0.9, float(o.get("size", 120)) * ctx.u)
-        text(canvas, o["text"], f.width / 2, float(o["y"]) * f.height, "black", size, o.get("color", "text"),
-             stroke=int(10 * ctx.u))
+        size = fit_size(o["text"], "black", f.width * float(o.get("w", 0.9)), float(o.get("size", 120)) * ctx.u)
+        text(canvas, o["text"], float(o.get("x", 0.5)) * f.width, float(o["y"]) * f.height, "black", size,
+             o.get("color", "text"), stroke=int(10 * ctx.u))
     canvas.convert("RGB").save(out)
     return out

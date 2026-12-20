@@ -102,6 +102,7 @@ def build_extract(dataset_id: str, spec: dict, paths: dict[str, Path]) -> pd.Dat
         # Optional constant per-entity attributes (e.g. UN membership), mapped by display name.
         ent_cols = {as_: dict(zip(names_df[names_part["name"]], names_df[src].map(
             lambda v: 1.0 if str(v).upper() == "TRUE" else (0.0 if str(v).upper() == "FALSE" else v))))
+            if src in names_df.columns else {}
             for as_, src in (names_part.get("entity_columns") or {}).items()}
         frames: dict[str, list[pd.DataFrame]] = {}
         for p in spec["parts"]:
@@ -192,6 +193,12 @@ def series(dataset_id: str, entity: str, column: str, start: int | None = None, 
     if s.empty:
         raise DataError(f"{dataset_id}: {entity} {column} serisi boş")
     return s.astype(float)
+
+
+def aggregates(dataset_id: str) -> set[str]:
+    """Display names of aggregate rows (World, continents) for a dataset."""
+    spec = load_sources().get(dataset_id, {})
+    return set((spec.get("global_names") or {}).values()) | {"World"}
 
 
 @dataclass

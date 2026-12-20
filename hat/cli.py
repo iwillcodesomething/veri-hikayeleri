@@ -54,7 +54,7 @@ def main(argv: list[str] | None = None) -> int:
         from .script import load_project
         if load_project(args.proje).v2:
             from .v2.build import build_project_v2
-            return build_project_v2(args.proje, draft=args.taslak)
+            return build_project_v2(args.proje, draft=args.taslak, only=args.yalniz)
         from .build import build_project
         return build_project(args.proje, only=args.yalniz, draft=args.taslak)
     if args.cmd == "kimlik":

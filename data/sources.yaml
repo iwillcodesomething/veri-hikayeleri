@@ -91,12 +91,22 @@ datasets:
         key: global
         value: pop
         as: pop
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/global_regions_datapoints/ddf--datapoints--lex--by--global--time.csv"
+        key: global
+        value: lex
+        as: lex
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/global_regions_datapoints/ddf--datapoints--pop--by--world_4region--time.csv"
+        key: world_4region
+        value: pop
+        as: pop
       - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/ddf--entities--geo--country.csv"
         role: names
         key: country
         name: name
-        # Sabit varlık özelliği: BM üyesi mi (Hong Kong, Tayvan gibi bölgeleri "ülke" sıralamasından ayırmak için)
-        entity_columns: {un_state: un_state}
-    global_names: {world: World}
-    min_year: 1950
+        # Sabit varlık özellikleri: BM üyesi mi (Hong Kong, Tayvan gibi bölgeleri "ülke" sıralamasından ayırmak için)
+        # ve ISO3 kodu (harita boyamak için)
+        entity_columns: {un_state: un_state, iso3: iso3166_1_alpha3}
+    # Toplamlar (ülke sıralamalarına ve sayımlarına girmez)
+    global_names: {world: World, africa: Africa, americas: The Americas, asia: Asia, europe: Europe}
+    min_year: 1800
     max_year: 2100

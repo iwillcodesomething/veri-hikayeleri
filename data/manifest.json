@@ -77,6 +77,18 @@
       "sha256": "0b24dc8a3bc6c35991f695fb8ede4c4bb1c63af822554b7683fb1f510c1654da",
       "bytes": 52934,
       "fetched_at": "2026-12-20T10:07:22Z"
+    },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/global_regions_datapoints/ddf--datapoints--lex--by--global--time.csv": {
+      "dataset": "gapminder_fasttrack",
+      "sha256": "654ce0ef98f382f82c6dc8ec9b8e6091ad1df09a22068137f63a42054fd4258b",
+      "bytes": 6007,
+      "fetched_at": "2026-12-20T10:30:18Z"
+    },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/global_regions_datapoints/ddf--datapoints--pop--by--world_4region--time.csv": {
+      "dataset": "gapminder_fasttrack",
+      "sha256": "b77b8e9549eb4998e64cd640f897339bde9cd7d7b6240f60ef5702ec6f50dccd",
+      "bytes": 26755,
+      "fetched_at": "2026-12-20T10:30:18Z"
     }
   }
 }

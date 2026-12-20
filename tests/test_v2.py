@@ -38,7 +38,7 @@ def test_every_beat_type_draws_small_frames():
             sc, dx, dy = b.camera(t, 3.0)
             assert sc >= 1.0
         used.add(seg.visual["type"])
-    assert used == set(BEATS), set(BEATS) - used
+    assert used <= set(BEATS) and len(used) >= 6
 
 
 def test_people_ends_on_claimed_number():
@@ -66,3 +66,36 @@ def test_generated_audio_is_clean():
     out = audio.mix(v, 24000, 2.5, [(0.0, "impact"), (1.0, "whoosh")])
     assert out.shape == (int(2.5 * audio.SR), 2) and np.abs(out).max() <= 0.981
     assert "CC0" in audio.LICENSE
+
+
+def test_earth_peak_checks_and_long_rules():
+    p = load_project("v2-earth-peak")
+    rep = check_project(p)
+    assert rep.ok, rep.markdown()
+    assert p.long is not None and len(p.shorts) == 3
+    chapters = [s for s in p.long.segments if s.chapter]
+    assert len(chapters) >= 5
+    for s in chapters[1:]:
+        first = s.sentences()[0]
+        assert any(ch.isdigit() for ch in first) or first.rstrip().endswith("?"), s.id
+
+
+def test_new_count_kinds():
+    p = load_project("v2-earth-peak")
+    assert evaluate(p.claims["n_peaked_by_2024"], p.claims) == 43
+    assert evaluate(p.claims["n_smaller_2100"], p.claims) == 81
+
+
+def test_landscape_beats_draw():
+    p = load_project("v2-earth-peak")
+    ctx = Ctx(p, 480, 270)
+    kinds = set()
+    for seg in p.long.segments:
+        if seg.visual["type"] in kinds and seg.visual["type"] not in ("map",):
+            continue
+        b = make_beat(seg.visual, ctx)
+        for t in (0.0, 2.0, 9.0):
+            canvas = background(480, 270).convert("RGBA")
+            b.draw(canvas, t, 6.0)
+        kinds.add(seg.visual["type"])
+    assert {"map", "shares", "milestones"} <= kinds

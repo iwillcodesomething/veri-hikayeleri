@@ -52,7 +52,7 @@ Tasarım kuralları:
 - Görsel bölge dikey ekranın %15,5–%62,5'i; altyazı %70,5'te; alttaki %20 YouTube arayüzüne bırakılır (başlık, kanal adı, düğmeler).
 - Yazı boyları: ana rakam 230–330 px, altyazı 92 px, etiket 64–70 px (1080 px genişlik). V1'de grafik başlığı 50 px'ti ve grafik ekranın ~%16'sını kaplıyordu; V2'de grafik genişliğin %75'ini kaplar.
 - Renk: koyu zemin, tek vurgu rengi kırmızı (kötü haber / hedef ülke), sarı (rakam), yeşil (eşik / iyi). Bir karede en fazla 3 renk.
-- Aynı görsel tür art arda en fazla 4 kez (yalnız tek bir animasyonun devamıysa, ör. 100 → 36 → 13 → 5). En az 5 farklı tür.
+- Aynı görsel tür art arda en fazla 4 kez (yalnız tek bir animasyonun devamıysa, ör. 100 → 36 → 13 → 5). En az 5 farklı tür (30 sn altındaki Short'larda 4).
 
 ## 5. Altyazı
 
@@ -101,7 +101,27 @@ python -m hat uret v2-korea        # 1080×1920 son çıktı + kapak + kapı + y
 
 Çıktılar: `build/<id>/render/<short>.mp4`, `<short>-kapak.png`, `<short>-yukleme-metni.txt`, `<short>.srt`, `kalite-kapisi.md`, `onizleme-kareler.jpg`.
 
-## 11. Durum
+## 11. Uzun video (8–12 dk)
 
-- **Shorts V2:** hazır (deneme: `v2-korea`, kapı geçti).
-- **Uzun video V2:** henüz yok. Görsel motor yatay formatı da çiziyor (`Ctx` yatay yerleşim içerir) ama uzun videonun bölüm yapısı, 8–12 dk tempo kuralları ve yatay kapı kontrolleri yazılmadı. O zamana kadar uzun videolar V1 hattıyla üretilir; haftalık rutin önce V2 Short'u, sonra V1 uzun videoyu üretmelidir.
+Aynı ses, müzik, görsel dil ve kalite kapısı; tempo uzun izlemeye göre ayarlı.
+
+- **Kanca:** İlk cümlede videonun vardığı rakam, 2,5 sn içinde ekranda (ör. `10.29 billion`). Giriş konuşması yok.
+- **Her cümle yeni çekim.** Bir sahne (grafik, harita) birkaç cümle sürebilir ama her yeni cümlede sert kesme olur: kamera başka bir çerçeveye (yakın, sola/sağa kaymış, geniş) atlar. Kapı en uzun çekimi ölçer (≤ 5,5 sn). Uzun cümleler bölünür.
+- **Sahne değişiminde** whoosh + flaş yok (Short'lara göre daha sakin), yalnız snap zoom; bölüm içinde sahne değişimi yaklaşık her 2–4 cümlede bir.
+- **Bölümler:** En az 5, ilki 0:00, her biri ≥ 10 sn (YouTube bölüm kuralları). Her bölümün ilk cümlesi **yeniden kanca**dır: bir rakam ya da soru ("Is anywhere already shrinking? Yes. 43 countries…"). Kapı kontrol eder.
+- **Görsel çeşitliliği:** En az 6 tür; aynı tür art arda en fazla 4.
+- **Uzun videoya özel görseller:** `map` (dünya haritası, ülkeler değere göre doğudan batıya dolar, lejant), `shares` (kıtaların dünya nüfusundaki payı, yıl yıl), `milestones` (zaman çizelgesi; milyarlar, zirve yılları).
+- **Altyazı:** Uzun videoda ekrana yakılmaz; SRT dosyası paketle gelir (Studio'da yüklenir). Short'larda yakılır.
+- **Anlatım hızı:** `long_speed` (varsayılan Short hızıyla aynı); deneme videosunda 1.0, Short'larda 1.12.
+- **Kapı (uzun):** süre 8–12 dk, 1920×1080, −14 LUFS, senkron ≤ 0,25 sn, küçük resim 1280×720 < 2 MB, başlık ≤ 100 karakter, bölüm ve yeniden kanca kontrolleri.
+
+Örnek proje: `projects/v2-earth-peak` (1 uzun video + 3 Short, tek senaryo dosyası).
+
+## 12. Haftalık üretim (zamanlanmış görev)
+
+Bkz. `docs/HAFTALIK-GOREV.md`.
+
+## 13. Durum
+
+- **Shorts V2:** hazır (`v2-korea`, `v2-earth-peak`).
+- **Uzun video V2:** hazır (`v2-earth-peak`).
