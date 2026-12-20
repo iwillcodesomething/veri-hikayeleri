@@ -53,6 +53,38 @@ def _client():
     return Client(Credentials.from_env())
 
 
+def check_access(client) -> list[str]:
+    """Salt okunur erişim denetimi: token, kanal ve izinler. Sorun listesi döner."""
+    from .google import API, ANALYTICS, SCOPES
+    import datetime as _dt
+    problems = []
+    scopes = client.granted_scopes()
+    names = {SCOPES[0]: "yükleme/küçük resim/altyazı", SCOPES[1]: "izlenme analizi"}
+    for sc in SCOPES:
+        print(f"İzin: {names[sc]}: {'var' if sc in scopes else 'YOK'}")
+        if sc not in scopes:
+            problems.append(f"'{names[sc]}' izni verilmemiş (refresh token yeniden alınmalı, YAYIN-KURULUM.md adım 5)")
+    ch = client.get(f"{API}/channels", {"part": "snippet,statistics", "mine": "true"}, where="channels.list")
+    if ch.get("items"):
+        it = ch["items"][0]
+        print(f"Kanal: {it['snippet']['title']} (abone {it.get('statistics', {}).get('subscriberCount', '?')}, "
+              f"video {it.get('statistics', {}).get('videoCount', '?')})")
+    else:
+        problems.append("Bu hesapta YouTube kanalı yok (izin yanlış hesapla verilmiş olabilir)")
+    if SCOPES[1] in scopes:
+        from .google import ApiError
+        today = _dt.date.today()
+        try:
+            client.get(ANALYTICS, {"ids": "channel==MINE", "startDate": (today - _dt.timedelta(days=7)).isoformat(),
+                                   "endDate": today.isoformat(), "metrics": "views"}, where="reports.query")
+            print("Analiz API: erişilebilir")
+        except ApiError as err:
+            msg = ("YouTube Analytics API Google Cloud projesinde etkin değil (Kitaplık → YouTube Analytics API → "
+                   "Etkinleştir)") if err.reason == "accessNotConfigured" else f"Analiz API hatası: {err}"
+            problems.append(msg)
+    return problems
+
+
 def _yayinla(args) -> int:
     from . import paket
     folder = Path(args.dizin)
@@ -89,6 +121,18 @@ def _yayinla(args) -> int:
         sample = paket.video_body(entries[0].item, entries[0], args.sentetik) if entries else {}
         print("\nİlk öğe için YouTube'a gidecek bilgi (örnek):")
         print(json.dumps(sample, ensure_ascii=False, indent=2)[:3000])
+        import os
+        from .google import ENV_NAMES, ApiError
+        if all(os.environ.get(n) for n in ENV_NAMES):
+            print("\nErişim denetimi (salt okunur):")
+            try:
+                problems = check_access(_client())
+            except (ApiError, RuntimeError) as err:
+                problems = [str(err)]
+            for p in problems:
+                print("HATA:", p)
+            if problems:
+                return 3
         print("\nDeneme bitti. Gerçek yükleme için --gercek ekleyin.")
         return 0
 
