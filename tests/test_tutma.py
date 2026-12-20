@@ -125,3 +125,12 @@ def test_cli_without_credentials(monkeypatch, tmp_path, capsys):
     ns = argparse.Namespace(yayin_cmd="tutma", gun=28, cikti=str(tmp_path), en_cok=5, paket=[])
     assert run(ns) == 3
     assert "EĞRİ ALINAMADI" in capsys.readouterr().out
+
+
+def test_timeline_same_opening_twice_stays_in_order():
+    segs = [{"id": "a", "say": "In 1800, life expectancy was low."}, {"id": "b", "say": "Other words here."},
+            {"id": "c", "say": "In 1800, life expectancy at birth again."}]
+    srt = ("1\n00:00:01,000 --> 00:00:02,000\nIn 1800, life expectancy was low.\n\n"
+           "2\n00:00:04,000 --> 00:00:05,000\nOther words here.\n\n"
+           "3\n00:00:08,000 --> 00:00:09,000\nIn 1800, life expectancy at birth again.\n")
+    assert [s.start for s in tutma.timeline_from_segments(segs, 10, srt)] == [1.0, 4.0, 8.0]

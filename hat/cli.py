@@ -37,6 +37,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--tarih", help="bu tarihe göre (YYYY-MM-DD); varsayılan bugün")
     p.add_argument("--cevrimdisi", action="store_true", help="veri depolarına bakma")
     p.add_argument("--kaydetme", action="store_true", help="data/radar-durum.json'u güncelleme")
+    p = sub.add_parser("ceviri", help="V5: çeviri rakam kapısı + çeviri altyazıları + yerelleştirilmiş başlık/açıklama")
+    p.add_argument("proje")
+    p.add_argument("--dizin", help="paket klasörü (İngilizce SRT'lerin olduğu yer); varsayılan build/<id>/")
     sub.add_parser("beceriler", help="gizli mizah-duygu beceri deposunu .beceriler/ altına al (git'e girmez)")
     from .yayin.cli import add_parsers, run
     add_parsers(sub)
@@ -82,6 +85,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "radar":
         from .radar import calistir as radar
         return radar(args.tarih, args.cevrimdisi, not args.kaydetme)
+    if args.cmd == "ceviri":
+        from .ceviri import calistir as ceviri
+        return ceviri(args.proje, args.dizin)
     if args.cmd == "beceriler":
         from .viral import getir
         return getir()

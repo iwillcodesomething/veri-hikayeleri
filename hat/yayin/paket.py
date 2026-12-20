@@ -44,6 +44,8 @@ class Item:
     description: str
     tags: list[str]
     info: dict = field(default_factory=dict)  # ffprobe: süre, en, boy
+    extra_srts: dict = field(default_factory=dict)     # V5: dil → çeviri altyazısı (<anahtar>-altyazi.<dil>.srt)
+    localizations: dict = field(default_factory=dict)  # V5: dil → {title, description} (<anahtar>-yerel.json)
 
 
 @dataclass
@@ -114,6 +116,13 @@ def discover(folder: Path, use_probe: bool = True) -> list[Item]:
         video = _first(cands)
         item = Item(key=key, kind=kind, video=video, thumb=_first(thumbs),
                     srt=_first([folder / f"{key}-altyazi.en.srt", folder / f"{key}.srt"]), **meta)
+        for extra in sorted(folder.glob(f"{key}-altyazi.*.srt")):
+            lang = extra.name[len(key) + len("-altyazi."):-len(".srt")]
+            if lang and lang != "en" and re.fullmatch(r"[a-z]{2}(-[A-Z]{2})?", lang):
+                item.extra_srts[lang] = extra
+        loc = folder / f"{key}-yerel.json"
+        if loc.is_file():
+            item.localizations = json.loads(loc.read_text(encoding="utf-8"))
         if video and use_probe:
             item.info = probe(video)
         items.append(item)
@@ -179,6 +188,13 @@ def validate(items: list[Item]) -> tuple[list[str], list[str]]:
                 errors.append(f"{p} altyazı dosyasında zaman satırı yok")
             if it.srt.stat().st_size > CAPTION_MAX:
                 errors.append(f"{p} altyazı 20 MB'den büyük")
+        for lang, path in it.extra_srts.items():
+            if not SRT_TIME.search(path.read_text(encoding="utf-8", errors="replace")):
+                errors.append(f"{p} {lang} altyazısında zaman satırı yok")
+        for lang, loc in it.localizations.items():
+            t = loc.get("title", "")
+            if not t or len(t) > TITLE_MAX or "<" in t or ">" in t:
+                errors.append(f"{p} {lang} yerel başlığı boş, {TITLE_MAX} karakterden uzun ya da '<'/'>' içeriyor")
         if it.info:
             w, h, d = it.info.get("width", 0), it.info.get("height", 0), it.info.get("duration", 0)
             if it.kind == "short" and (h <= w or d > SHORT_MAX_SEC):
@@ -261,7 +277,7 @@ def video_body(item: Item, entry: Entry, synthetic: bool = False, long_video_id:
     }
     if entry.publish_at:
         status["publishAt"] = entry.publish_at.strftime("%Y-%m-%dT%H:%M:%SZ")
-    return {
+    body = {
         "snippet": {
             "title": item.title,
             "description": desc[:DESCRIPTION_MAX],
@@ -272,6 +288,23 @@ def video_body(item: Item, entry: Entry, synthetic: bool = False, long_video_id:
         },
         "status": status,
     }
+    if item.localizations:
+        body["localizations"] = localized(item.localizations, body["snippet"]["description"])
+    return body
+
+
+def localized(locs: dict, en_description: str) -> dict:
+    """V5: yerel başlık + yerel açıklama; altına İngilizce açıklama (bölümler, kaynaklar, yöntem) eklenir."""
+    out = {}
+    for lang, loc in locs.items():
+        desc = (loc.get("description") or "").strip()
+        full = f"{desc}\n\n—\n\n{en_description}" if desc else en_description
+        out[lang] = {"title": loc["title"][:TITLE_MAX], "description": full[:DESCRIPTION_MAX]}
+    return out
+
+
+def upload_parts(body: dict) -> str:
+    return "snippet,status" + (",localizations" if body.get("localizations") else "")
 
 
 def describe_plan(entries: list[Entry]) -> str:
@@ -283,5 +316,7 @@ def describe_plan(entries: list[Entry]) -> str:
         dur = f", {it.info['duration']:.0f} sn" if it.info.get("duration") else ""
         lines.append(f"- {it.key} ({'uzun' if it.kind == 'long' else 'Short'}{dur}, {size}): \"{it.title}\" "
                      f"→ {e.privacy}, {when}; küçük resim: {it.thumb.name if it.thumb else '-'}; "
-                     f"altyazı: {it.srt.name if it.srt else '-'}")
+                     f"altyazı: {it.srt.name if it.srt else '-'}"
+                     + (f" + {', '.join(sorted(it.extra_srts))}" if it.extra_srts else "")
+                     + (f"; yerel başlık: {', '.join(sorted(it.localizations))}" if it.localizations else ""))
     return "\n".join(lines)

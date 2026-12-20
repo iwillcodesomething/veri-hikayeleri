@@ -38,6 +38,10 @@ python -m hat viral <yeni-id>        # viral-ortak: başlık/açıklama/etiket +
                                      # "geliştirilebilir" satırlarını V3'ü bozmadan düzelt; beceri deposu yoksa atlar
 python -m hat uret <yeni-id> --taslak   # hızlı önizleme (isteğe bağlı)
 python -m hat uret <yeni-id>         # son çıktı + kalite kapısı (0 = geçti, 2 = kaldı); geçerse özgünlük kaydı güncellenir
+# V5 (isteğe bağlı, önerilir): projects/<yeni-id>/translations/es.yaml yaz (başlık, açıklama, her bölüm; rakamlar
+#    İngilizceyle aynı, ondalık virgül). Çıktılar teslim klasörüne kopyalandıktan sonra:
+#    python -m hat ceviri <yeni-id> --dizin /mnt/project-files/youtube/<YYYY-MM-DD>-<konu>
+#    → <anahtar>-altyazi.es.srt + <anahtar>-yerel.json; yayın aracı bunları kendisi yükler. ❌ = rakam tutmuyor, düzelt.
 python -m hat varyant <yeni-id>      # V2: 3 başlık + 3 küçük resim (build/<id>/varyantlar/, Studio Test & Compare);
                                      # 2 = uyarı (title_options < 3 ya da farklı küçük resim çıkmadı) → senaryoya ekle
 ```

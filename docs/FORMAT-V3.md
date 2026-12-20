@@ -196,3 +196,12 @@ abartı yok, siyaset ve finans/sağlık tavsiyesi yok, benzerlik kapısı geçil
 Senaryoya `title_options` ile en az 3 başlık yazılır; isteğe bağlı `thumbnail_variants: [{pattern, beat | visual, t, overlay}]` ile
 B ve C küçük resimleri elle seçilebilir (yoksa `python -m hat varyant` uzun videonun farklı türdeki sahnelerinden kendisi seçer).
 Varyantlar birbirinden ve önceki küçük resimlerden dHash ile en az 12 bit farklıdır.
+
+## Ek: çok dilli altyazı ve meta (V5 yol haritası)
+
+Çeviri `projects/<id>/translations/<dil>.yaml` dosyasına üretim oturumu tarafından yazılır (harici çeviri API'si yok).
+Her bölümdeki rakamlar İngilizceyle aynı olmalı (ondalık virgül, binlik nokta; "1" sayma sözcüğü serbest); tutmayan dil
+için dosya üretilmez. Yayın aracı `<anahtar>-altyazi.<dil>.srt` dosyalarını ek altyazı olarak, `<anahtar>-yerel.json`
+dosyasını `localizations` olarak yükler (yerel açıklamanın altına İngilizce açıklama, bölümler ve kaynaklarla eklenir).
+Dublaj (ayrı ses kanalı) herkese açık API'de olmadığı için yapılmaz. İlk örnek: `projects/v2-earth-peak/translations/`.
+
