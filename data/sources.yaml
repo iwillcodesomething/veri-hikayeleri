@@ -1,0 +1,112 @@
+# Açık lisanslı veri kaynakları. Her veri seti indirildiğinde data/manifest.json
+# içine adres, SHA-256, boyut ve indirme tarihi yazılır; videolarda kullanılan
+# sütunlar data/extracts/ altına küçük bir kesit olarak kaydedilir ve depoya
+# girer. Hat yalnızca bu kesitlerle çalışır (çevrimdışı tekrarlanabilir).
+datasets:
+  owid_energy:
+    title: "Energy dataset (legacy release, last updated 27 Apr 2026)"
+    publisher: "Our World in Data"
+    homepage: "https://github.com/owid/energy-data"
+    license: "CC BY 4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    credit: "Ember (2026); Energy Institute - Statistical Review of World Energy (2025); processed by Our World in Data"
+    credit_short: "Ember & Energy Institute via Our World in Data (CC BY 4.0)"
+    kind: owid_csv
+    min_year: 1990
+    parts:
+      - url: "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+        columns: [iso_code, population, electricity_generation, solar_electricity, wind_electricity,
+                  coal_electricity, gas_electricity, nuclear_electricity, hydro_electricity,
+                  solar_share_elec, wind_share_elec, coal_share_elec, gas_share_elec,
+                  nuclear_share_elec, hydro_share_elec, renewables_share_elec, oil_share_elec,
+                  other_renewables_share_elec, fossil_share_elec, low_carbon_share_elec,
+                  electricity_share_energy, solar_share_energy]
+      - url: "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-codebook.csv"
+        role: codebook
+
+  gapminder_urban:
+    title: "Systema Globalis: urban population"
+    publisher: "Gapminder (data from World Bank, World Development Indicators)"
+    homepage: "https://github.com/open-numbers/ddf--gapminder--systema_globalis"
+    license: "CC BY 4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    credit: "World Bank, World Development Indicators (UN World Urbanization Prospects ratios); compiled by Gapminder"
+    credit_short: "World Bank WDI via Gapminder (CC BY 4.0)"
+    kind: ddf
+    parts:
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--systema_globalis/master/countries-etc-datapoints/ddf--datapoints--urban_population_percent_of_total--by--geo--time.csv"
+        key: geo
+        value: urban_population_percent_of_total
+        as: urban_pct
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--systema_globalis/master/countries-etc-datapoints/ddf--datapoints--urban_population--by--geo--time.csv"
+        key: geo
+        value: urban_population
+        as: urban_pop
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--systema_globalis/master/global-regions-datapoints/ddf--datapoints--urban_population_percent_of_total--by--global--time.csv"
+        key: global
+        value: urban_population_percent_of_total
+        as: urban_pct
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--systema_globalis/master/global-regions-datapoints/ddf--datapoints--urban_population--by--global--time.csv"
+        key: global
+        value: urban_population
+        as: urban_pop
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--systema_globalis/master/ddf--entities--geo--country.csv"
+        role: names
+        key: country
+        name: name
+    global_names: {world: World}
+    # Hesaplanan sütunlar (kaynakta yok, aynı kaynaktan türetilir):
+    # toplam nüfus = kentli nüfus / (kentli oranı / 100); kırsal = toplam - kentli
+    derived_columns:
+      - {as: total_pop, expr: "urban_pop / (urban_pct / 100)"}
+      - {as: rural_pop, expr: "total_pop - urban_pop"}
+
+  gapminder_fasttrack:
+    title: "Gapminder Fast Track: fertility, population (UN WPP 2024 incl. projections), life expectancy"
+    publisher: "Gapminder (fertility and population from UN World Population Prospects 2024)"
+    homepage: "https://github.com/open-numbers/ddf--gapminder--fasttrack"
+    license: "CC BY 4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    credit: "UN World Population Prospects 2024 (estimates and medium-variant projections); compiled by Gapminder"
+    credit_short: "UN WPP 2024 via Gapminder (CC BY 4.0)"
+    kind: ddf
+    parts:
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/countries_etc_datapoints/ddf--datapoints--children_per_woman_total_fertility--by--country--time.csv"
+        key: country
+        value: children_per_woman_total_fertility
+        as: tfr
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/countries_etc_datapoints/ddf--datapoints--pop--by--country--time.csv"
+        key: country
+        value: pop
+        as: pop
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/countries_etc_datapoints/ddf--datapoints--lex--by--country--time.csv"
+        key: country
+        value: lex
+        as: lex
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/global_regions_datapoints/ddf--datapoints--children_per_woman_total_fertility--by--global--time.csv"
+        key: global
+        value: children_per_woman_total_fertility
+        as: tfr
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/global_regions_datapoints/ddf--datapoints--pop--by--global--time.csv"
+        key: global
+        value: pop
+        as: pop
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/global_regions_datapoints/ddf--datapoints--lex--by--global--time.csv"
+        key: global
+        value: lex
+        as: lex
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/global_regions_datapoints/ddf--datapoints--pop--by--world_4region--time.csv"
+        key: world_4region
+        value: pop
+        as: pop
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/ddf--entities--geo--country.csv"
+        role: names
+        key: country
+        name: name
+        # Sabit varlık özellikleri: BM üyesi mi (Hong Kong, Tayvan gibi bölgeleri "ülke" sıralamasından ayırmak için)
+        # ve ISO3 kodu (harita boyamak için)
+        entity_columns: {un_state: un_state, iso3: iso3166_1_alpha3}
+    # Toplamlar (ülke sıralamalarına ve sayımlarına girmez)
+    global_names: {world: World, africa: Africa, americas: The Americas, asia: Asia, europe: Europe}
+    min_year: 1800
+    max_year: 2100

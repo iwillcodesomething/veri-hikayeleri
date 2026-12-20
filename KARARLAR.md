@@ -1,0 +1,52 @@
+# Kararlar
+
+Her karar: tarih, karar, gerekçe. Yeni kararlar en üste eklenir.
+
+## 2026-12-20 — Kanal adı Curvelore
+
+Kanal "Plot Twist Data" adıyla açılmıştı; aynı adlı başka kanallar olduğu için ad Curvelore oldu (Ekrem'in seçimi). Görsel dil korunarak yeni kapak ve profil üretildi. Kanal adı artık tek yerde, `data/channel.yaml` içinde; bitiş ekranı ve açıklamalardaki kanal satırı oradan okunur. Yayınlanmış iki pilot ve Shorts'ta kanal adı geçmiyor, yeniden yüklemeye gerek yok.
+
+## 2026-12-19 — Hafta 0 kurulumu
+
+**Depo adı geçici: `veri-hikayeleri` (özel).** Kanal adı seçilince yeniden adlandırılabilir (GitHub eski adı yönlendirir).
+
+**Veri yalnızca resmi GitHub depolarından.** Bu bulut oturumu ourworldindata.org, api.worldbank.org ve huggingface.co adreslerine erişemiyor. Aynı veriler yayıncıların kendi GitHub depolarından alındı:
+- Our World in Data enerji veri seti: `github.com/owid/energy-data` (CC BY 4.0). Depo arşivlendi; son güncelleme 27 Nisan 2026, Ember 2026 elektrik verisini (2025 yılı) içeriyor. Yeni sürüm OWID kataloğunda; erişim açılırsa oraya geçilir (sütun adları değişti, eşleme dosyası var).
+- Dünya Bankası WDI kentleşme verisi: Gapminder Systema Globalis (`github.com/open-numbers/...`, CC BY 4.0). Kaynak alanında "World Development Indicators, World Bank" yazıyor.
+- Her indirmede adres, SHA-256, boyut ve tarih `data/manifest.json`'a yazılır; kullanılan sütunlar `data/extracts/` altında depoya girer.
+
+**Ses: Kokoro-82M, kokoro-onnx üzerinden.** Lisans doğrulaması: model ağırlıkları Apache-2.0 (hexgrad/kokoro deposundaki LICENSE ve README: "Apache-licensed weights, can be deployed anywhere from production environments to personal projects"); ONNX paketi kokoro-onnx MIT lisanslı. Ticari kullanım (para kazanan YouTube kanalı) serbest. Model dosyaları kokoro-onnx'in GitHub sürümünden indirilir (Hugging Face erişilemediği için). Seslendirme için espeak-ng (GPL-3) yalnızca ayrı bir araç olarak kullanılıyor; üretilen sesin lisansını etkilemez. Ses: `af_heart` (Kokoro'nun en yüksek puanlı İngilizce sesi).
+
+**Animasyon: Manim yerine matplotlib.** Manim LaTeX, Cairo ve Pango ister; matplotlib tek pip paketiyle aynı işi görüyor ve her kareyi veriden çiziyor. Kareler doğrudan ffmpeg'e akıtılıyor (ara dosya yok), sahneler 4 çekirdekte paralel render ediliyor.
+
+**Font: Inter / Inter Display (SIL OFL).** Sistemde yüklü değilse DejaVu Sans'a düşer; görünüm için Inter yüklenmeli.
+
+**Müzik yok (V0).** Telif riski sıfır olsun diye videoda müzik yok. İsterseniz Studio düzenleyicisinde YouTube Ses Kitaplığı'ndan ekleyebilirsiniz (yükleme rehberinde adım var).
+
+**Rakam doğrulama zorunlu ve kapı.** Anlatımda ve ekranda geçen her rakam bir "iddia"ya bağlanmak zorunda; iddia veriden yeniden hesaplanır ve yuvarlama toleransı içinde değilse üretim durur. Bu kurulumda doğrulayıcı üç gerçek hatamı yakaladı (Çin'in 2010 sıralaması, "pay her yıl arttı" iddiası — 1962'de küçük bir düşüş var — ve birkaç sıralama tahmini). Sınırı: eşleşme rakam metni üzerinden yapılıyor; aynı rakam iki farklı anlamda geçerse ikisini de aynı iddia karşılar. Sözcükle yazılan sayılar ("üç yıl") otomatik kontrol edilmez; yazarken bu yüzden önemli her rakam rakamla yazılır.
+
+**Kare kare insan kontrolü hâlâ gerekli.** Render sonrası her bölümden bir kare (`onizleme-kareler.jpg`) incelendi. Bu kontrolde otomatik doğrulamanın yakalayamadığı bir anlatım hatası çıktı: Pilot 1'de "listedeki Pakistan" deniyordu ama Pakistan 11. olduğu için ilk 10'luk grafikte görünmüyordu. Grafik 11 ülkeye çıkarıldı ve kalite kapısına "vurgulanan her ülke grafikte görünüyor" kontrolü eklendi. Ayrıca altyazı-konuşma senkronu artık her render'da sessizlik analiziyle ölçülüyor (pilotlarda en kötü sapma ~34 ms).
+
+**Paket teslimi: `paketler` dalı + Google Drive.** Actions bütçesi özel depolarda dolu; render bu oturumda yapıldı, CI'ya dayanılmadı. Yol haritasındaki birinci yol (GitHub Release) bu oturum türünde platform tarafından kapalı ("Creating, editing, or deleting releases is not permitted for this session type"). İkinci yol Google Drive denendi: bağlayıcı dosya başına ~7 MB sınırı koyuyor, 1080p uzun videolar (18–19 MB) sığmıyor. Sonuç: tam paketler (1080p) bu deponun ayrı `paketler` dalında; Drive'daki size özel "YouTube pilotlar v0" klasöründe 6 Short (yayın kalitesi), uzun videoların 720p önizlemesi, paket metinleri/küçük resimleri ve kanal kimliği var. İleride Release açılırsa `paketler` dalı silinebilir.
+
+**Yapay zekâ bildirimi: gerekmiyor.** Gerçekçi olmayan grafik animasyon + yapay zekâ destekli senaryo + gerçek bir kişiyi taklit etmeyen sentetik anlatıcı sesi. Açıklama metninde yine de dürüstçe yazıyor.
+
+**Pilot konuları.** Pilot 1 güneş enerjisi (2025'te ilk kez rüzgârı geçti), Pilot 2 kentleşme (2007 dönüm noktası). İki farklı tema ve iki farklı anlatı yapısı seçildi; kalite kapısı yapı benzerliğini 0.38 ölçtü (sınır 0.60), metin örtüşmesi 0.
+
+## Format V2 (2026-12-20)
+
+- **Neden yeni motor (Pillow) ve matplotlib değil:** Dikey ekranda dev yazı, kişi ikonları, dönen küre, kamera sarsıntısı ve kelime altyazısı gerekiyordu. Pillow ile kare başına 10–150 ms (küre ~500 ms), çizgiler 2× örneklenip küçültülerek pürüzsüz. matplotlib V1 için kaldı.
+- **Ses:** `am_puck` (Kokoro, yerel). 10 sesle aynı cümlede perde değişkenliği ölçüldü; `am_puck` 6,1 yarım ton ile en canlısı (af_heart 4,8). Dış TTS API'si kullanılmadı.
+- **Müzik:** İndirilen "telifsiz" müzik yerine kodla üretilen müzik seçildi: lisans belirsizliği ve Content ID eşleşmesi riski sıfır; çıktı CC0. Konuşma sırasında otomatik kısılır.
+- **Veri:** Gapminder Fast Track (UN WPP 2024 tahmin + orta senaryo projeksiyon, CC BY 4.0), GitHub kopyası; ourworldindata.org bu oturumdan erişilemiyor. Varlık dosyasındaki `un_state` alanı kesite eklendi: "en düşük ülke" iddiaları bölgeleri (Hong Kong 0,72) dışarıda bırakır.
+- **Harita:** Natural Earth 1:50m (kamu malı), koordinatlar 2 ondalığa yuvarlanıp `data/geo/` altına konuldu (1,4 MB).
+- **Kapı eklemeleri:** kanca ≤ 2,5 sn, çekim ≤ 5,5 sn, ≥ 5 görsel türü, başlık dayanağı (`title_basis`), `rank strict` (eşitlikte 1. sayılmaz), dar sessizlik penceresiyle senkron ölçümü.
+
+## Yayın aracı (kanal-yonetimi dalı)
+
+- **Resmi YouTube Data API v3 + Analytics API, OAuth.** Ücretsiz; kanal sahibinin hesabında tek seferlik izin. Studio'yu taklit eden tarayıcı otomasyonu kırılgan ve YouTube şartlarına aykırı olacağı için seçilmedi.
+- **Bağımlılık yok (urllib).** GitHub Actions'ta kurulum adımı gerekmez; testler sahte bir Google ile ağsız çalışır.
+- **Varsayılan deneme modu.** Gerçek yükleme `--gercek` (iş akışında `gercek` kutusu) ister; zaman ya da gizlilik verilmeden gerçek yükleme reddedilir; zamanlı yüklemeler `private` + `publishAt` ile gider.
+- **Çift yükleme koruması.** `yayin-sonucu.json` ve kanalın son 50 yüklemesindeki başlıklar denetlenir.
+- **Büyük dosyalar parçalı dalda.** GitHub 100 MB'lik dosya sınırı ve LFS'in düşük ücretsiz kotası yüzünden paketler `paket/<ad>` dalına 95 MB parçalarla, SHA-256 bildirimiyle konur; ana dal büyümez, dal yayından sonra silinebilir.
+- **Denetim başvurusu yok.** 2 Kasım 2026'dan beri doğrulanmamış API projelerinin yüklemeleri "özel" kilitlenmiyor (YouTube Data API değişiklik geçmişi).

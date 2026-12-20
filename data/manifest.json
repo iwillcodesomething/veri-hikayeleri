@@ -1,0 +1,94 @@
+{
+  "files": {
+    "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv": {
+      "dataset": "owid_energy",
+      "sha256": "266f2e2baad7975351bc9bb4aa061d22b1da9fe4c47d51d2ac6071e01e171f76",
+      "bytes": 9229369,
+      "fetched_at": "2026-12-19T21:06:09Z"
+    },
+    "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-codebook.csv": {
+      "dataset": "owid_energy",
+      "sha256": "3cc9b7db0d921496e2988568ce3aee5ed41f50431dd234a0663b5f0a4b2e32bb",
+      "bytes": 45793,
+      "fetched_at": "2026-12-19T21:06:09Z"
+    },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--systema_globalis/master/countries-etc-datapoints/ddf--datapoints--urban_population_percent_of_total--by--geo--time.csv": {
+      "dataset": "gapminder_urban",
+      "sha256": "6f95ff663ff9acb4fb4af5b5be3f74901b147a87190b06310fbbc17340f91d78",
+      "bytes": 246909,
+      "fetched_at": "2026-12-19T21:06:10Z"
+    },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--systema_globalis/master/countries-etc-datapoints/ddf--datapoints--urban_population--by--geo--time.csv": {
+      "dataset": "gapminder_urban",
+      "sha256": "989be367b5a2f8a1b1bde054b991d8f48ba875cfc82360ed37cced91be3699c7",
+      "bytes": 231908,
+      "fetched_at": "2026-12-19T21:06:10Z"
+    },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--systema_globalis/master/global-regions-datapoints/ddf--datapoints--urban_population_percent_of_total--by--global--time.csv": {
+      "dataset": "gapminder_urban",
+      "sha256": "58a5bc3a3ecf4ef9183b7c209c130cf825c717f73559639f28b119a24e83c6d6",
+      "bytes": 1334,
+      "fetched_at": "2026-12-19T21:06:10Z"
+    },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--systema_globalis/master/global-regions-datapoints/ddf--datapoints--urban_population--by--global--time.csv": {
+      "dataset": "gapminder_urban",
+      "sha256": "2db88f119fbc968ccfaf668f75b7da85cd015501b882105972bd7889b0ee72b9",
+      "bytes": 1459,
+      "fetched_at": "2026-12-19T21:06:10Z"
+    },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--systema_globalis/master/ddf--entities--geo--country.csv": {
+      "dataset": "gapminder_urban",
+      "sha256": "eb9428941f8a2d7b6ce10feada30d723f8b5284fcb47e566128851a1637a4e35",
+      "bytes": 52934,
+      "fetched_at": "2026-12-19T21:06:10Z"
+    },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/countries_etc_datapoints/ddf--datapoints--children_per_woman_total_fertility--by--country--time.csv": {
+      "dataset": "gapminder_fasttrack",
+      "sha256": "0062e845671a178bb3d41be89dd62f20a7e33cc26efe284f432c435a7fd92a5a",
+      "bytes": 820668,
+      "fetched_at": "2026-12-20T10:07:21Z"
+    },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/countries_etc_datapoints/ddf--datapoints--pop--by--country--time.csv": {
+      "dataset": "gapminder_fasttrack",
+      "sha256": "87e96a3555f00437e1fcd85c715f8be029de64ac100d2c32085f97d25aa4f491",
+      "bytes": 994825,
+      "fetched_at": "2026-12-20T10:07:22Z"
+    },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/countries_etc_datapoints/ddf--datapoints--lex--by--country--time.csv": {
+      "dataset": "gapminder_fasttrack",
+      "sha256": "c1223d486d43908bb1a8c1a55e5108f222159614edc3f951d53eb6afefa2484b",
+      "bytes": 827323,
+      "fetched_at": "2026-12-20T10:07:22Z"
+    },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/global_regions_datapoints/ddf--datapoints--children_per_woman_total_fertility--by--global--time.csv": {
+      "dataset": "gapminder_fasttrack",
+      "sha256": "8db7f414b6c52a9cecaf47f85f05cf166a0b34b7e03daf0ca3c890feca45ca8c",
+      "bytes": 4813,
+      "fetched_at": "2026-12-20T10:07:22Z"
+    },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/global_regions_datapoints/ddf--datapoints--pop--by--global--time.csv": {
+      "dataset": "gapminder_fasttrack",
+      "sha256": "84e8705bedd41cc2bf56e338e2b40784c33f6117a08fcb4a4cac440d2ee58122",
+      "bytes": 6679,
+      "fetched_at": "2026-12-20T10:07:22Z"
+    },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/ddf--entities--geo--country.csv": {
+      "dataset": "gapminder_fasttrack",
+      "sha256": "0b24dc8a3bc6c35991f695fb8ede4c4bb1c63af822554b7683fb1f510c1654da",
+      "bytes": 52934,
+      "fetched_at": "2026-12-20T10:07:22Z"
+    },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/global_regions_datapoints/ddf--datapoints--lex--by--global--time.csv": {
+      "dataset": "gapminder_fasttrack",
+      "sha256": "654ce0ef98f382f82c6dc8ec9b8e6091ad1df09a22068137f63a42054fd4258b",
+      "bytes": 6007,
+      "fetched_at": "2026-12-20T10:30:18Z"
+    },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/global_regions_datapoints/ddf--datapoints--pop--by--world_4region--time.csv": {
+      "dataset": "gapminder_fasttrack",
+      "sha256": "b77b8e9549eb4998e64cd640f897339bde9cd7d7b6240f60ef5702ec6f50dccd",
+      "bytes": 26755,
+      "fetched_at": "2026-12-20T10:30:18Z"
+    }
+  }
+}

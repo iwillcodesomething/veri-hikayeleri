@@ -1,0 +1,672 @@
+# Pilot 2 — İnsanlığın şehre taşındığı yıl
+# Anlatı yapısı: "dönüm noktası + istisnalar + tanım sorunu" (Pilot 1'in yarış yapısından farklı).
+id: p02-cities
+voice: af_heart
+speed: 1.0
+datasets: [gapminder_urban]
+disclosure:
+  realistic_synthetic_people: false
+  real_person_likeness_or_voice: false
+  altered_real_events: false
+  realistic_synthetic_scenes: false
+
+title_options:
+  - "The Year Humanity Became Urban"
+  - "Cities Won. So Why Is the Countryside at a Record High?"
+  - "When Did Most People Start Living in Cities?"
+tags: [urbanization, cities, population, world population, rural population, data visualization, data story,
+       World Bank, Gapminder, China urbanization, India urbanization, demographics, geography]
+hashtags: ["#cities", "#population", "#dataviz"]
+
+claims:
+  urban_pct_1960: {dataset: gapminder_urban, entity: World, year: 1960, column: urban_pct, shown: "34"}
+  urban_pct_2024: {dataset: gapminder_urban, entity: World, year: 2024, column: urban_pct, shown: "58"}
+  urban_pct_2024_precise: {dataset: gapminder_urban, entity: World, year: 2024, column: urban_pct, shown: "57.6"}
+  first_majority_urban:
+    kind: first_year
+    from: 1960
+    vars: {u: {dataset: gapminder_urban, entity: World, column: urban_pct}}
+    cond: "u > 50"
+    shown: "2007"
+  urban_pop_2007: {dataset: gapminder_urban, entity: World, year: 2007, column: urban_pop, scale: 1.0e+9, shown: "3.40"}
+  rural_pop_2007: {dataset: gapminder_urban, entity: World, year: 2007, column: rural_pop, scale: 1.0e+9, shown: "3.34"}
+  years_34_to_50:
+    kind: derived
+    expr: "y - 1960"
+    vars: {y: {claim: first_majority_urban}}
+    shown: "47"
+  urban_pop_1960: {dataset: gapminder_urban, entity: World, year: 1960, column: urban_pop, scale: 1.0e+9, shown: "1.03"}
+  urban_pop_2024: {dataset: gapminder_urban, entity: World, year: 2024, column: urban_pop, scale: 1.0e+9, shown: "4.69"}
+  total_pop_1960: {dataset: gapminder_urban, entity: World, year: 1960, column: total_pop, scale: 1.0e+9, shown: "3.02"}
+  cities_now_more_than_world_1960:
+    kind: assert
+    says: "Urban population 2024 > total world population 1960"
+    expr: "u > t"
+    vars:
+      u: {dataset: gapminder_urban, entity: World, year: 2024, column: urban_pop}
+      t: {dataset: gapminder_urban, entity: World, year: 1960, column: total_pop}
+  urban_growth_x:
+    kind: derived
+    expr: "b / a"
+    vars:
+      a: {dataset: gapminder_urban, entity: World, year: 1960, column: urban_pop}
+      b: {dataset: gapminder_urban, entity: World, year: 2024, column: urban_pop}
+    shown: "4.5"
+  rural_pop_1960: {dataset: gapminder_urban, entity: World, year: 1960, column: rural_pop, scale: 1.0e+9, shown: "1.99"}
+  rural_pop_2024: {dataset: gapminder_urban, entity: World, year: 2024, column: rural_pop, scale: 1.0e+9, shown: "3.46"}
+  rural_peak_year: {kind: peak_year, dataset: gapminder_urban, entity: World, column: rural_pop, from: 1960, shown: "2024"}
+  urban_added_2024:
+    kind: derived
+    expr: "(b - a) / 1.0e+6"
+    vars:
+      a: {dataset: gapminder_urban, entity: World, year: 2023, column: urban_pop}
+      b: {dataset: gapminder_urban, entity: World, year: 2024, column: urban_pop}
+    shown: "65"
+  urban_added_per_week:
+    kind: derived
+    expr: "(b - a) / 52 / 1.0e+6"
+    vars:
+      a: {dataset: gapminder_urban, entity: World, year: 2023, column: urban_pop}
+      b: {dataset: gapminder_urban, entity: World, year: 2024, column: urban_pop}
+    shown: "1.25"
+  n_majority_urban_1960: {kind: count, dataset: gapminder_urban, year: 1960, where: "urban_pct >= 50", shown: "58"}
+  n_majority_urban_2024: {kind: count, dataset: gapminder_urban, year: 2024, where: "urban_pct >= 50", shown: "152"}
+  n_countries: {kind: count, dataset: gapminder_urban, year: 2024, where: "urban_pct >= 0", shown: "215"}
+  china_pct_1960: {dataset: gapminder_urban, entity: China, year: 1960, column: urban_pct, shown: "20"}
+  china_pct_2024: {dataset: gapminder_urban, entity: China, year: 2024, column: urban_pct, shown: "66"}
+  china_cross:
+    kind: first_year
+    vars: {u: {dataset: gapminder_urban, entity: China, column: urban_pct}}
+    cond: "u >= 50"
+    shown: "2011"
+  china_added:
+    kind: derived
+    expr: "(b - a) / 1.0e+6"
+    vars:
+      a: {dataset: gapminder_urban, entity: China, year: 1960, column: urban_pop}
+      b: {dataset: gapminder_urban, entity: China, year: 2024, column: urban_pop}
+    shown: "800"
+    approx: true
+  china_urban_2024: {dataset: gapminder_urban, entity: China, year: 2024, column: urban_pop, scale: 1.0e+6, shown: "928"}
+  china_added_more_than_us_total_urban:
+    kind: assert
+    says: "China's urban growth since 1960 > USA's entire urban population 2024 × 2"
+    expr: "(c2 - c1) > 2 * u"
+    vars:
+      c1: {dataset: gapminder_urban, entity: China, year: 1960, column: urban_pop}
+      c2: {dataset: gapminder_urban, entity: China, year: 2024, column: urban_pop}
+      u: {dataset: gapminder_urban, entity: USA, year: 2024, column: urban_pop}
+  brazil_cross:
+    kind: first_year
+    vars: {u: {dataset: gapminder_urban, entity: Brazil, column: urban_pct}}
+    cond: "u >= 50"
+    shown: "1967"
+  korea_cross:
+    kind: first_year
+    vars: {u: {dataset: gapminder_urban, entity: South Korea, column: urban_pct}}
+    cond: "u >= 50"
+    shown: "1977"
+  korea_pct_1960: {dataset: gapminder_urban, entity: South Korea, year: 1960, column: urban_pct, shown: "28"}
+  korea_pct_2024: {dataset: gapminder_urban, entity: South Korea, year: 2024, column: urban_pct, shown: "81"}
+  india_pct_2024: {dataset: gapminder_urban, entity: India, year: 2024, column: urban_pct, shown: "35"}
+  india_urban_2024: {dataset: gapminder_urban, entity: India, year: 2024, column: urban_pop, scale: 1.0e+6, shown: "513"}
+  india_rank_urban_pop: {kind: rank, dataset: gapminder_urban, year: 2024, column: urban_pop, entity: India, shown: "2"}
+  pakistan_pct_2024: {dataset: gapminder_urban, entity: Pakistan, year: 2024, column: urban_pct, shown: "39"}
+  bangladesh_pct_2024: {dataset: gapminder_urban, entity: Bangladesh, year: 2024, column: urban_pct, shown: "33"}
+  ethiopia_pct_2024: {dataset: gapminder_urban, entity: Ethiopia, year: 2024, column: urban_pct, shown: "24"}
+  india_rural_more_than:
+    kind: assert
+    says: "India's rural population 2024 > 900 million"
+    expr: "r > 9.0e+8"
+    vars: {r: {dataset: gapminder_urban, entity: India, year: 2024, column: rural_pop}}
+  india_rural_2024: {dataset: gapminder_urban, entity: India, year: 2024, column: rural_pop, scale: 1.0e+6, shown: "938"}
+  uk_rank_1960: {kind: rank, dataset: gapminder_urban, year: 1960, column: urban_pop, entity: UK, shown: "7"}
+  germany_rank_2024: {kind: rank, dataset: gapminder_urban, year: 2024, column: urban_pop, entity: Germany, shown: "13"}
+  germany_out_of_top8_2024:
+    kind: assert
+    says: "Germany and UK outside the 2024 top eight urban populations"
+    expr: "g > 8 and u > 8"
+    vars: {g: {claim: germany_rank_2024}, u: {claim: uk_rank_2024}}
+  uk_rank_2024: {kind: rank, dataset: gapminder_urban, year: 2024, column: urban_pop, entity: UK, shown: "15"}
+  indonesia_nigeria_in_top8_2024:
+    kind: assert
+    says: "Indonesia and Nigeria inside the 2024 top eight, outside the 1960 top eight"
+    expr: "i2 <= 8 and n2 <= 8 and i1 > 8 and n1 > 8"
+    vars: {i2: {claim: indonesia_rank_2024}, n2: {claim: nigeria_rank_2024}, i1: {claim: indonesia_rank_1960}, n1: {claim: nigeria_rank_1960}}
+  indonesia_rank_2024: {kind: rank, dataset: gapminder_urban, year: 2024, column: urban_pop, entity: Indonesia, shown: "5"}
+  nigeria_rank_2024: {kind: rank, dataset: gapminder_urban, year: 2024, column: urban_pop, entity: Nigeria, shown: "6"}
+  indonesia_rank_1960: {kind: rank, dataset: gapminder_urban, year: 1960, column: urban_pop, entity: Indonesia, shown: "16"}
+  nigeria_rank_1960: {kind: rank, dataset: gapminder_urban, year: 1960, column: urban_pop, entity: Nigeria, shown: "28"}
+  world_share_rises_since_1962: {kind: monotonic, says: "World urban share rose every year from 1962 to 2024", dataset: gapminder_urban, entity: World, column: urban_pct, from: 1962, to: 2024}
+  world_share_dip_1962:
+    kind: assert
+    says: "World urban share fell slightly in 1962 (less than 0.2 points)"
+    expr: "b < a and a - b < 0.2"
+    vars:
+      a: {dataset: gapminder_urban, entity: World, year: 1961, column: urban_pct}
+      b: {dataset: gapminder_urban, entity: World, year: 1962, column: urban_pct}
+  pace_1960_2007:
+    kind: derived
+    expr: "(b - a) / 47"
+    vars:
+      a: {dataset: gapminder_urban, entity: World, year: 1960, column: urban_pct}
+      b: {dataset: gapminder_urban, entity: World, year: 2007, column: urban_pct}
+    shown: "0.34"
+  pace_2007_2024:
+    kind: derived
+    expr: "(b - a) / 17"
+    vars:
+      a: {dataset: gapminder_urban, entity: World, year: 2007, column: urban_pct}
+      b: {dataset: gapminder_urban, entity: World, year: 2024, column: urban_pct}
+    shown: "0.42"
+  korea_years_to_half:
+    kind: derived
+    expr: "y - 1960"
+    vars: {y: {claim: korea_cross}}
+    shown: "17"
+  n_large_countries: {kind: count, dataset: gapminder_urban, year: 2024, where: "total_pop > 2.0e+7", shown: "64"}
+  argentina_pct_2024: {dataset: gapminder_urban, entity: Argentina, year: 2024, column: urban_pct, shown: "92"}
+  argentina_rank_large: {kind: rank, dataset: gapminder_urban, year: 2024, column: urban_pct, entity: Argentina, where: "total_pop > 2.0e+7", shown: "1"}
+  japan_rank_large: {kind: rank, dataset: gapminder_urban, year: 2024, column: urban_pct, entity: Japan, where: "total_pop > 2.0e+7", shown: "2"}
+  turkey_pct_2024: {dataset: gapminder_urban, entity: Turkey, year: 2024, column: urban_pct, shown: "89"}
+  turkey_rank_large: {kind: rank, dataset: gapminder_urban, year: 2024, column: urban_pct, entity: Turkey, where: "total_pop > 2.0e+7", shown: "3"}
+  ethiopia_pct_1960: {dataset: gapminder_urban, entity: Ethiopia, year: 1960, column: urban_pct, shown: "7"}
+  tanzania_pct_1960: {dataset: gapminder_urban, entity: Tanzania, year: 1960, column: urban_pct, shown: "5"}
+  tanzania_pct_2024: {dataset: gapminder_urban, entity: Tanzania, year: 2024, column: urban_pct, shown: "36"}
+  uganda_pct_1960: {dataset: gapminder_urban, entity: Uganda, year: 1960, column: urban_pct, shown: "4"}
+  uganda_pct_2024: {dataset: gapminder_urban, entity: Uganda, year: 2024, column: urban_pct, shown: "31"}
+  india_urban_1960: {dataset: gapminder_urban, entity: India, year: 1960, column: urban_pop, scale: 1.0e+6, shown: "78"}
+  india_urban_growth_faster:
+    kind: assert
+    says: "India urban pop grew more than 6x 1960-2024, faster than world urban pop"
+    expr: "i2 / i1 > 6 and i2 / i1 > w2 / w1"
+    vars:
+      i1: {dataset: gapminder_urban, entity: India, year: 1960, column: urban_pop}
+      i2: {dataset: gapminder_urban, entity: India, year: 2024, column: urban_pop}
+      w1: {dataset: gapminder_urban, entity: World, year: 1960, column: urban_pop}
+      w2: {dataset: gapminder_urban, entity: World, year: 2024, column: urban_pop}
+  turkey_pct_1960: {dataset: gapminder_urban, entity: Turkey, year: 1960, column: urban_pct, shown: "23"}
+  turkey_rise:
+    kind: derived
+    expr: "b - a"
+    vars:
+      a: {dataset: gapminder_urban, entity: Turkey, year: 1960, column: urban_pct}
+      b: {dataset: gapminder_urban, entity: Turkey, year: 2024, column: urban_pct}
+    shown: "66"
+  turkey_rise_rank: {kind: span_rank, dataset: gapminder_urban, column: urban_pct, start: 1960, end: 2024, entity: Turkey, where: "total_pop > 2.0e+7", shown: "1"}
+  nepal_rise_rank: {kind: span_rank, dataset: gapminder_urban, column: urban_pct, start: 1960, end: 2024, entity: Nepal, where: "total_pop > 2.0e+7", shown: "2"}
+  angola_rise_rank: {kind: span_rank, dataset: gapminder_urban, column: urban_pct, start: 1960, end: 2024, entity: Angola, where: "total_pop > 2.0e+7", shown: "3"}
+  japan_pct_2024: {dataset: gapminder_urban, entity: Japan, year: 2024, column: urban_pct, shown: "92"}
+  germany_top_1960: {kind: rank, dataset: gapminder_urban, year: 1960, column: urban_pop, entity: Germany, shown: "6"}
+  usa_urban_2024: {dataset: gapminder_urban, entity: USA, year: 2024, column: urban_pop, scale: 1.0e+6, shown: "273"}
+
+thumbnail:
+  variants:
+    - {big: "The year we became urban", small: "World Bank data, 1960 to 2024", wrap: 13, size: 92,
+       chart: [{dataset: gapminder_urban, entity: World, column: rural_pop, color: rural},
+               {dataset: gapminder_urban, entity: World, column: urban_pop, color: city}]}
+    - {claim: first_majority_urban, color: city, big: "Cities took over", small: "When most people became city dwellers", size: 86}
+    - {big: "The countryside is at a record high", small: "Rural population, world", wrap: 14, size: 80,
+       chart: [{dataset: gapminder_urban, entity: World, column: rural_pop, color: rural}]}
+
+long:
+  title: "The Year Humanity Became Urban"
+  description: |
+    In 2007, according to World Bank data, more of the world's people lived in cities and towns than in the countryside, for the first time in a record that starts in 1960. We follow that turning point with open data: how fast it happened, which countries crossed the line and when, why giants like India are still mostly rural, and the surprising fact that the countryside also holds more people than ever. We also explain why comparing countries is trickier than it looks: every country defines "urban" in its own way.
+  segments:
+    - id: hook
+      role: hook
+      chapter: "Out of every 100 people"
+      say: >-
+        Out of every 100 people on Earth today, about 58 live in a city or a town. In 1960, it was 34. Somewhere
+        between those two years, the world crossed a line it had never crossed in this record.
+      visual: {type: dots, claim: urban_pct_2024, color: city, caption: "Share of the world's people living in urban areas, 2024"}
+
+    - id: question
+      role: question
+      say: >-
+        So when exactly did humanity become mostly urban? Which countries got there first, and which are still
+        mostly rural? And here is a puzzle we will come back to: if cities won, why does the countryside also
+        hold more people than ever before?
+      visual:
+        type: title
+        kicker: "Three questions"
+        lines: ["When did we", "become urban?"]
+        colors: [white, city]
+        bg_series: {dataset: gapminder_urban, entity: World, column: urban_pct, color: city}
+
+    - id: slow-climb
+      role: context
+      chapter: "The turning point"
+      say: >-
+        Here is the share of the world's population living in urban areas, year by year, from the World Bank's
+        World Development Indicators. It starts at 34 percent in 1960 and rises almost like a ramp. There is one
+        tiny dip, in 1962. After that, it went up in every single year of the record. No sudden jump, no crash,
+        just a slow and relentless climb.
+      visual:
+        type: line
+        title: "Share of people living in urban areas, world"
+        start: 1960
+        anim: 8
+        series:
+          - {dataset: gapminder_urban, entity: World, column: urban_pct, label: World, color: city, fill: true}
+        hlines: [{y: 50, label: "Half"}]
+        yfmt: "{:.0f}%"
+        value_fmt: "{:.1f}%"
+        ymin: 0
+        ymax: 70
+
+    - id: crossing
+      role: turn
+      say: >-
+        And in 2007, the line crossed 50 percent. That year, about 3.40 billion people lived in urban areas, and
+        3.34 billion lived in rural ones. For the first time in this data, the city dwellers were the majority. It
+        took 47 years to climb from a third of humanity to half.
+      visual:
+        type: compare
+        title: "World population in 2007, billions"
+        value_fmt: "{:.2f}"
+        items:
+          - {claim: urban_pop_2007, label: "Urban", color: city}
+          - {claim: rural_pop_2007, label: "Rural", color: rural}
+
+    - id: pace
+      role: build
+      say: >-
+        And the climb has not slowed down. From 1960 to 2007, the urban share rose by about 0.34 percentage points a
+        year on average. Since 2007, it has risen by about 0.42 points a year. Becoming majority urban was not the
+        end of the story. It was a milestone in the middle of it.
+      visual:
+        type: compare
+        title: "Average yearly rise in urban share (points)"
+        value_fmt: "{:.2f}"
+        items:
+          - {claim: pace_1960_2007, label: "1960 to 2007", color: gray}
+          - {claim: pace_2007_2024, label: "2007 to 2024", color: city}
+
+    - id: absolute
+      role: build
+      chapter: "How big cities got"
+      say: >-
+        Shares only tell half the story. In absolute numbers, the world's urban population grew from about 1.03
+        billion people in 1960 to 4.69 billion in 2024. That is about 4.5 times as many city dwellers.
+      visual:
+        type: line
+        title: "People living in urban areas, world"
+        subtitle: "Billions"
+        start: 1960
+        scale: 1.0e+9
+        series:
+          - {dataset: gapminder_urban, entity: World, column: urban_pop, label: Urban, color: city, scale: 1.0e+9, fill: true}
+        yfmt: "{:.0f}"
+        value_fmt: "{:.2f} bn"
+        ymin: 0
+
+    - id: bigger-than-world
+      role: payoff
+      say: >-
+        Put another way: the cities and towns of today hold more people than the entire planet did in 1960. Back
+        then, the whole world population was about 3.02 billion. Today's urban population alone is 4.69 billion.
+      visual:
+        type: compare
+        title: "Billions of people"
+        value_fmt: "{:.2f}"
+        items:
+          - {claim: total_pop_1960, label: "Whole world, 1960", color: gray}
+          - {claim: urban_pop_2024, label: "Urban areas only, 2024", color: city}
+
+    - id: per-week
+      role: build
+      say: >-
+        The growth has not stopped. Between 2023 and 2024, the urban population grew by about 65 million people.
+        That works out to roughly 1.25 million new city dwellers every single week, through births in cities and
+        through people moving in, and as growing villages are reclassified as towns.
+      visual: {type: big_number, claim: urban_added_per_week, suffix: " million", unit: "more urban residents per week, 2024", color: city}
+
+    - id: countryside
+      role: turn
+      chapter: "The countryside puzzle"
+      say: >-
+        Now the puzzle. If cities won, you might expect the countryside to be emptying. Globally, it is not. In
+        1960, about 1.99 billion people lived in rural areas. In 2024, about 3.46 billion did, the highest number
+        anywhere in this record. Cities grew faster, but the countryside kept growing too.
+      visual:
+        type: line
+        title: "World population, billions"
+        start: 1960
+        series:
+          - {dataset: gapminder_urban, entity: World, column: urban_pop, label: Urban, color: city, scale: 1.0e+9}
+          - {dataset: gapminder_urban, entity: World, column: rural_pop, label: Rural, color: rural, scale: 1.0e+9}
+        yfmt: "{:.0f}"
+        value_fmt: "{:.2f}"
+        ymin: 0
+        mark_year: 2007
+
+    - id: countryside-why
+      role: context
+      say: >-
+        The reason is simple arithmetic. The world's population grew so much that both groups could rise at the same
+        time. The share in rural areas fell, while the number of rural people still went up. Keep that difference
+        between a share and a count in mind. It comes up again and again in data stories.
+      visual:
+        type: text
+        lines: ["Share falling", "Count rising"]
+        emphasis: [1]
+        color: rural
+
+    - id: countries-cross
+      role: build
+      chapter: "Who crossed when"
+      say: >-
+        Country by country, the same line was crossed at very different times. In 1960, only 58 of the 215
+        countries and territories in this data were majority urban. By 2024, 152 were.
+      visual:
+        type: compare
+        title: "Countries and territories with an urban majority"
+        items:
+          - {claim: n_majority_urban_1960, label: "1960", color: gray}
+          - {claim: n_majority_urban_2024, label: "2024", color: city}
+
+    - id: crossing-years
+      role: build
+      say: >-
+        Brazil crossed in 1967. South Korea in 1977, going from 28 percent urban in 1960 to 81 percent today. China
+        crossed in 2011. Each white dot marks the year a country passed the halfway line.
+      visual:
+        type: multiples
+        title: "Share living in urban areas, 1960 to 2024"
+        subtitle: "White dot: first year at 50% or more"
+        dataset: gapminder_urban
+        column: urban_pct
+        start: 1960
+        ymax: 100
+        threshold: 50
+        color: city
+        entities: [Brazil, South Korea, Turkey, China, Indonesia, India]
+
+    - id: korea
+      role: build
+      say: >-
+        South Korea shows how fast it can go. It went from 28 percent urban in 1960 to a majority in 1977, just 17
+        years later. The world as a whole needed 47 years to make the same journey from about a third to a half.
+      visual:
+        type: line
+        title: "Share living in urban areas"
+        start: 1960
+        anim: 7
+        series:
+          - {dataset: gapminder_urban, entity: South Korea, column: urban_pct, label: "South Korea", color: city, width: 7}
+          - {dataset: gapminder_urban, entity: World, column: urban_pct, label: World, color: gray}
+        hlines: [{y: 50, label: "Half"}]
+        yfmt: "{:.0f}%"
+        value_fmt: "{:.0f}%"
+        ymin: 0
+        ymax: 100
+
+    - id: turkey
+      role: build
+      say: >-
+        And the biggest change of all, among large countries, belongs to Turkey. In 1960, about 23 percent of people
+        in Turkey lived in urban areas. In 2024, 89 percent. That is a rise of 66 percentage points, more than any
+        other country in this data with over 20 million people. Nepal and Angola come next.
+      visual:
+        type: bars
+        title: "Biggest rise in urban share, 1960 to 2024"
+        subtitle: "Percentage points; countries with more than 20 million people"
+        items:
+          - {dataset: gapminder_urban, entity: Turkey, year: 2024, column: urban_pct, label: Turkey, color: city}
+          - {dataset: gapminder_urban, entity: Nepal, year: 2024, column: urban_pct, label: Nepal}
+          - {dataset: gapminder_urban, entity: Angola, year: 2024, column: urban_pct, label: Angola}
+          - {dataset: gapminder_urban, entity: South Korea, year: 2024, column: urban_pct, label: South Korea}
+          - {dataset: gapminder_urban, entity: Saudi Arabia, year: 2024, column: urban_pct, label: Saudi Arabia}
+        color: gray
+        value_fmt: "{:.0f}"
+        rise_from: 1960
+
+    - id: china
+      role: build
+      say: >-
+        China's change is the largest by far. In 1960, about 20 percent of its people lived in urban areas. In 2024,
+        66 percent. Since 1960, China's cities and towns have added roughly 800 million residents. That is more than
+        twice the entire urban population of the United States today.
+      visual:
+        type: line
+        title: "People living in urban areas, millions"
+        start: 1960
+        series:
+          - {dataset: gapminder_urban, entity: China, column: urban_pop, label: China, color: city, scale: 1.0e+6, width: 7}
+          - {dataset: gapminder_urban, entity: USA, column: urban_pop, label: "United States", color: gray, scale: 1.0e+6}
+        yfmt: "{:,.0f}"
+        value_fmt: "{:,.0f}"
+        ymin: 0
+
+    - id: top-1960
+      role: context
+      chapter: "The new urban giants"
+      say: >-
+        This changes who the urban giants are. In 1960, the largest urban populations were in China, the United
+        States, India, Russia and Japan, with Germany in sixth place and Britain close behind.
+      visual:
+        type: bars
+        title: "Largest urban populations, 1960"
+        subtitle: "Millions of people"
+        top: {dataset: gapminder_urban, column: urban_pop, year: 1960, n: 8, scale: 1.0e+6,
+              labels: {USA: "United States", UK: "United Kingdom"}}
+        color: city
+        highlight: [Germany, UK]
+        value_fmt: "{:,.0f}"
+
+    - id: top-2024
+      role: build
+      say: >-
+        In 2024, China leads with about 928 million urban residents. India is second with about 513 million, then
+        the United States with 273 million. Indonesia and Nigeria have moved into the top eight, while Germany
+        and Britain have dropped out of it.
+      visual:
+        type: bars
+        title: "Largest urban populations, 2024"
+        subtitle: "Millions of people"
+        top: {dataset: gapminder_urban, column: urban_pop, year: 2024, n: 8, scale: 1.0e+6,
+              labels: {USA: "United States"}}
+        color: city
+        highlight: [Indonesia, Nigeria]
+        value_fmt: "{:,.0f}"
+
+    - id: still-rural
+      role: turn
+      chapter: "Still mostly rural"
+      say: >-
+        But look again at India. It has the second-largest urban population on Earth, and yet only about 35 percent
+        of Indians live in urban areas. The same is true of other giants: Pakistan is at 39 percent, Bangladesh at
+        33, Ethiopia at 24.
+      visual:
+        type: bars
+        title: "Share living in urban areas, 2024"
+        sort: true
+        items:
+          - {dataset: gapminder_urban, entity: Japan, year: 2024, column: urban_pct, color: gray}
+          - {dataset: gapminder_urban, entity: China, year: 2024, column: urban_pct, color: gray}
+          - {dataset: gapminder_urban, entity: Pakistan, year: 2024, column: urban_pct, color: rural}
+          - {dataset: gapminder_urban, entity: India, year: 2024, column: urban_pct, color: rural}
+          - {dataset: gapminder_urban, entity: Bangladesh, year: 2024, column: urban_pct, color: rural}
+          - {dataset: gapminder_urban, entity: Ethiopia, year: 2024, column: urban_pct, color: rural}
+        value_fmt: "{:.0f}%"
+
+    - id: india-rural
+      role: payoff
+      say: >-
+        That means India's countryside alone was home to about 938 million people in 2024. At the same time, India's
+        urban population has grown from about 78 million in 1960 to 513 million, more than six times over, faster
+        than the world's. Much of the world's future urban growth depends on what happens in places like these.
+      visual: {type: big_number, claim: india_rural_2024, suffix: " million", unit: "people living in rural India, 2024", color: rural}
+
+    - id: happening-now
+      role: build
+      say: >-
+        In many of these places the shift is happening right now. Ethiopia went from about 7 percent urban in 1960 to
+        24 percent today. Tanzania went from about 5 percent to 36. Uganda, from 4 to 31. These are the cities
+        that will grow fastest in the coming decades.
+      visual:
+        type: multiples
+        title: "Share living in urban areas, 1960 to 2024"
+        dataset: gapminder_urban
+        column: urban_pct
+        start: 1960
+        ymax: 60
+        color: rural
+        entities: [Ethiopia, Tanzania, Uganda, Kenya, India, Bangladesh]
+
+    - id: most-urban
+      role: context
+      say: >-
+        At the other end of the scale are the most urban large countries. Among the 64 countries and territories in
+        this data with more than 20 million people, Argentina and Japan top the list at about 92 percent, followed
+        by Turkey at 89 percent.
+      visual:
+        type: bars
+        title: "Most urban large countries, 2024"
+        subtitle: "Countries with more than 20 million people"
+        top: {dataset: gapminder_urban, column: urban_pct, year: 2024, n: 6, where: "total_pop > 2.0e+7"}
+        color: city
+        highlight: [Argentina, Japan, Turkey]
+        value_fmt: "{:.0f}%"
+
+    - id: definitions
+      role: caveat
+      chapter: "What counts as a city?"
+      say: >-
+        Now an important warning about everything you have just seen. There is no single global definition of
+        "urban". Each country's statistics office decides for itself. Some use a minimum number of residents, a few
+        thousand people. Others use administrative borders, and some also look at population density or the kind
+        of work people do.
+      visual:
+        type: text
+        lines: ["What counts as \"urban\"?", "Each country decides"]
+        emphasis: [0]
+        color: city
+
+    - id: definitions-2
+      role: caveat
+      say: >-
+        So when Japan reports 92 percent urban and India 35, part of that gap is real, and part of it comes from the
+        definitions themselves. The figures are also estimates, collected and smoothed by the United Nations
+        Population Division. The direction of change is solid. Exact comparisons between countries are not.
+      visual:
+        type: compare
+        title: "Share living in urban areas, 2024"
+        suffix: "%"
+        items:
+          - {claim: japan_pct_2024, label: "Japan", color: gray}
+          - {claim: india_pct_2024, label: "India", color: rural}
+        value_fmt: "{:.0f}"
+
+    - id: recap
+      role: payoff
+      chapter: "The big picture"
+      say: >-
+        So here is the picture. In 2007, humanity became mostly urban, after a climb of nearly half a century. The
+        climb did not stop there, and today 4.69 billion people live in cities and towns, more than everyone alive
+        in 1960. China added the most city dwellers, South Korea moved the fastest, and India's biggest changes may
+        still be ahead. And yet the countryside is fuller than ever, because the world itself grew so much.
+      visual:
+        type: title
+        kicker: "In one line"
+        lines: ["Cities won.", "The countryside grew too."]
+        colors: [city, rural]
+
+    - id: close
+      role: close
+      say: >-
+        Here is my question for you. Is your country above or below the world's 58 percent? And does its
+        definition of urban match what you would call a city? Tell me in the comments. All the data sources are in
+        the description.
+      visual: {type: endcard, question: "Is your country above or below 58%?", hold: 8}
+
+shorts:
+  - id: short-1-turning-point
+    title: "The year most people started living in cities #shorts"
+    description: "According to World Bank data, the world became majority urban in 2007."
+    segments:
+      - id: s1a
+        role: hook
+        say: "There was one year when most of humanity started living in cities. Here is when it happened."
+        visual: {type: title, kicker: "World Bank data", lines: ["The year we", "became urban"], colors: [white, city]}
+      - id: s1b
+        role: build
+        say: "In 1960, 34 percent of people lived in urban areas. Apart from one tiny dip in 1962, the share climbed every single year. And in 2007, it finally passed 50 percent. For the first time in this record, city dwellers were the majority."
+        visual:
+          type: line
+          title: "Share living in urban areas"
+          start: 1960
+          anim: 6
+          series:
+            - {dataset: gapminder_urban, entity: World, column: urban_pct, label: World, color: city, fill: true}
+          hlines: [{y: 50, label: "Half"}]
+          yfmt: "{:.0f}%"
+          value_fmt: "{:.0f}%"
+          ymin: 0
+          ymax: 70
+      - id: s1c
+        role: payoff
+        say: "That year, about 3.40 billion people lived in urban areas and 3.34 billion in rural ones. Today, about 58 out of every 100 people are urban."
+        visual:
+          type: compare
+          title: "World population in 2007, billions"
+          value_fmt: "{:.2f}"
+          items:
+            - {claim: urban_pop_2007, label: "Urban", color: city}
+            - {claim: rural_pop_2007, label: "Rural", color: rural}
+
+  - id: short-2-bigger-than-1960
+    title: "Today's cities hold more people than the whole world in 1960 #shorts"
+    description: "In 2024, 4.69 billion people lived in urban areas. In 1960, the whole world population was about 3.02 billion."
+    segments:
+      - id: s2a
+        role: hook
+        say: "Today's cities and towns hold more people than the entire planet did in 1960."
+        visual: {type: big_number, claim: urban_pop_2024, suffix: " billion", unit: "people living in urban areas, 2024", color: city}
+      - id: s2b
+        role: build
+        say: "In 1960, the whole world population was about 3.02 billion people. In 2024, the population of cities and towns alone reached 4.69 billion. That's about 4.5 times as many city dwellers as in 1960."
+        visual:
+          type: compare
+          title: "Billions of people"
+          value_fmt: "{:.2f}"
+          items:
+            - {claim: total_pop_1960, label: "World, 1960", color: gray}
+            - {claim: urban_pop_2024, label: "Urban, 2024", color: city}
+      - id: s2c
+        role: payoff
+        say: "And it is still growing by about 1.25 million people every week. Follow for more stories told with open data."
+        visual: {type: text, lines: ["+1.25 million", "every week"], emphasis: [0], color: city}
+
+  - id: short-3-countryside
+    title: "Cities won, but the countryside is at a record high #shorts"
+    description: "The world's rural population reached about 3.46 billion in 2024, the highest in World Bank data since 1960."
+    segments:
+      - id: s3a
+        role: hook
+        say: "Most people now live in cities. So why does the countryside hold more people than ever?"
+        visual: {type: text, lines: ["Cities won.", "So why is the countryside", "at a record high?"], emphasis: [0], color: rural, size: 56}
+      - id: s3b
+        role: build
+        say: "In 1960, about 1.99 billion people lived in rural areas. In 2024, about 3.46 billion did, the highest in this record."
+        visual:
+          type: line
+          title: "World population, billions"
+          start: 1960
+          anim: 6
+          series:
+            - {dataset: gapminder_urban, entity: World, column: urban_pop, label: Urban, color: city, scale: 1.0e+9}
+            - {dataset: gapminder_urban, entity: World, column: rural_pop, label: Rural, color: rural, scale: 1.0e+9}
+          yfmt: "{:.0f}"
+          value_fmt: "{:.1f}"
+          ymin: 0
+      - id: s3c
+        role: payoff
+        say: "The answer is simple arithmetic. The world grew so much that both groups could rise at once. The rural share fell, but the rural count kept climbing. Shares and counts can tell opposite stories."
+        visual: {type: text, lines: ["Share falling", "Count rising"], emphasis: [1], color: rural}
+
+allowed_numbers:
+  "100": "illustration (out of every 100 people)"
+  "50": "the halfway threshold being discussed"

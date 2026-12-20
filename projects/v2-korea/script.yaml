@@ -1,0 +1,247 @@
+# Format V2 deneme Short'u — Güney Kore'nin nüfus düşüşü
+# Kanca: 100 kişi → 13 torun (ilk karede). Her vuruş 2–5 sn, sert kesme.
+id: v2-korea
+format: v2
+voice: am_puck        # yerel Kokoro sesi; en geniş perde değişimi (canlı) — bkz. docs/FORMAT-V2.md
+speed: 1.12
+datasets: [gapminder_fasttrack]
+music: {bpm: 100, seed: 3, drop_beats: [b12]}
+music_db: -17
+caption_emphasis: [grandchildren, lowest, gone, doubles, children, kids]
+disclosure:
+  realistic_synthetic_people: false
+  real_person_likeness_or_voice: false
+  altered_real_events: false
+  realistic_synthetic_scenes: false
+
+tags: [South Korea, birth rate, fertility rate, population decline, demographics, data visualization, shorts,
+       UN World Population Prospects, Gapminder, population collapse]
+hashtags: ["#shorts", "#southkorea", "#population", "#dataviz"]
+
+# Kapak (Shorts küçük resmi olarak seçilebilecek kare): kanca vuruşunun son karesi + üst yazı
+thumbnail:
+  beat: b01
+  lines: ["SOUTH KOREA IS", "DISAPPEARING"]
+
+# Sayı dışı söylemlerin dayanağı (kalite kapısı her başlık ifadesi için en az bir geçen iddia ister)
+title_basis:
+  "Disappearing": [kor_pop_drop_pct, grandchildren_per_100]
+  "100 people": [grandchildren_per_100]
+  "13 grandchildren": [grandchildren_per_100]
+
+allowed_numbers:
+  "100": "Örnek grup büyüklüğü (100 kişi); veri değil, hesabın başlangıcı"
+  "50": "100 yetişkinin yaklaşık yarısı kadın (hesap açıklaması)"
+  "2.1": "Yerine koyma doğurganlığı: düşük ölüm oranlı ülkelerde nüfusun sabit kalması için gereken yaklaşık değer (demografi standardı, BM tanımı)"
+
+claims:
+  kor_tfr_2023: {dataset: gapminder_fasttrack, entity: South Korea, year: 2023, column: tfr, shown: "0.72"}
+  kor_lowest_2023:
+    kind: rank
+    dataset: gapminder_fasttrack
+    entity: South Korea
+    year: 2023
+    column: tfr
+    ascending: true
+    strict: true              # eşitlik varsa 1. sayılmaz
+    where: "un_state > 0"     # yalnız BM üyesi ülkeler (Hong Kong bölge olarak hariç, o da 0.72)
+    shown: "1"
+  children_per_100:
+    kind: derived
+    expr: "100 / 2 * t"       # 100 yetişkin ≈ 50 kadın × kadın başına çocuk
+    vars: {t: {dataset: gapminder_fasttrack, entity: South Korea, year: 2023, column: tfr}}
+    shown: "36"
+  daughters_of_100:
+    kind: derived
+    expr: "100 / 2 * t / 2"   # 36 çocuğun yaklaşık yarısı kız
+    vars: {t: {dataset: gapminder_fasttrack, entity: South Korea, year: 2023, column: tfr}}
+    shown: "18"
+  grandchildren_per_100:
+    kind: derived
+    expr: "100 / 2 * t * t / 2"
+    vars: {t: {dataset: gapminder_fasttrack, entity: South Korea, year: 2023, column: tfr}}
+    shown: "13"
+  great_grandchildren_per_100:
+    kind: derived
+    expr: "100 / 2 * t * t / 2 * t / 2"
+    vars: {t: {dataset: gapminder_fasttrack, entity: South Korea, year: 2023, column: tfr}}
+    shown: "5"
+  world_about_3x:
+    kind: assert
+    says: "World fertility 2023 is about three times South Korea's (2.9–3.1×)"
+    expr: "w / k > 2.9 and w / k < 3.1"
+    vars:
+      w: {dataset: gapminder_fasttrack, entity: World, year: 2023, column: tfr}
+      k: {dataset: gapminder_fasttrack, entity: South Korea, year: 2023, column: tfr}
+  china_japan_italy_higher:
+    kind: assert
+    says: "China, Japan and Italy all above South Korea in 2023"
+    expr: "c > k and j > k and i > k"
+    vars:
+      c: {dataset: gapminder_fasttrack, entity: China, year: 2023, column: tfr}
+      j: {dataset: gapminder_fasttrack, entity: Japan, year: 2023, column: tfr}
+      i: {dataset: gapminder_fasttrack, entity: Italy, year: 2023, column: tfr}
+      k: {dataset: gapminder_fasttrack, entity: South Korea, year: 2023, column: tfr}
+  kor_tfr_1960: {dataset: gapminder_fasttrack, entity: South Korea, year: 1960, column: tfr, shown: "6"}
+  kor_pop_2024: {dataset: gapminder_fasttrack, entity: South Korea, year: 2024, column: pop, scale: 1.0e+6, shown: "51.7"}
+  kor_pop_2100: {dataset: gapminder_fasttrack, entity: South Korea, year: 2100, column: pop, scale: 1.0e+6, shown: "21.8"}
+  kor_pop_drop_pct:
+    kind: derived
+    expr: "(1 - b / a) * 100"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: South Korea, year: 2024, column: pop}
+      b: {dataset: gapminder_fasttrack, entity: South Korea, year: 2100, column: pop}
+    shown: "58"
+  within_one_lifetime:
+    kind: assert
+    says: "2024→2100 (76 years) is shorter than South Korean life expectancy at birth (2024)"
+    expr: "76 < l"
+    vars: {l: {dataset: gapminder_fasttrack, entity: South Korea, year: 2024, column: lex}}
+  kor_tfr_2100: {dataset: gapminder_fasttrack, entity: South Korea, year: 2100, column: tfr, shown: "1.3"}
+  nearly_doubles:
+    kind: assert
+    says: "UN medium variant: fertility 2100 is 1.7–2.0× the 2023 level ('nearly doubles')"
+    expr: "b / a > 1.7 and b / a < 2.0"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: South Korea, year: 2023, column: tfr}
+      b: {dataset: gapminder_fasttrack, entity: South Korea, year: 2100, column: tfr}
+  below_replacement_2100:
+    kind: assert
+    says: "Even the 2100 projection stays below replacement (2.1)"
+    expr: "b < 2.1"
+    vars: {b: {dataset: gapminder_fasttrack, entity: South Korea, year: 2100, column: tfr}}
+
+shorts:
+  - id: short-v2-korea
+    title: "South Korea is disappearing: 100 people, 13 grandchildren #shorts"
+    description: |
+      At South Korea's 2023 birth rate (0.72 children per woman, the lowest of any country), 100 adults would have about 36 children, 13 grandchildren and 5 great-grandchildren. The UN's medium projection has the population falling from 51.7 million in 2024 to 21.8 million in 2100, about 58% lower, even though it assumes the birth rate rises to 1.3.
+
+      How the 100 → 13 math works: 100 adults are about 50 women; 50 × 0.72 ≈ 36 children; 18 women × 0.72 ≈ 13 grandchildren. It is a simplified illustration that keeps the 2023 rate fixed and ignores deaths before parenthood and migration. Hong Kong, a territory rather than a country, is also at 0.72.
+    segments:
+      - id: b01
+        role: hook
+        say: "100 South Koreans would have just 13 grandchildren."
+        visual: {type: people, total: 100, from: 100, to: {claim: grandchildren_per_100}, prefix: "100 → ",
+                 label: "grandchildren", delay: 0.05, anim: 1.2, color: yellow, end_color: red}
+      - id: b02
+        role: build
+        say: "At today's birth rate, 100 adults have 36 children."
+        visual: {type: people, total: 100, from: 100, to: {claim: children_per_100}, label: "children",
+                 delay: 0.6, anim: 1.4, color: yellow, end_color: yellow, build: true}
+      - id: b03
+        role: build
+        say: "Those 36 have 13 kids."
+        visual: {type: people, total: 100, from: {claim: children_per_100}, to: {claim: grandchildren_per_100},
+                 label: "grandchildren", delay: 0.2, anim: 1.1, color: yellow, end_color: orange}
+      - id: b04
+        role: turn
+        say: "And those 13? About 5."
+        visual: {type: people, total: 100, from: {claim: grandchildren_per_100}, to: {claim: great_grandchildren_per_100},
+                 label: "great-grandchildren", delay: 0.5, anim: 0.9, color: orange, end_color: red}
+      - id: b05
+        role: context
+        say: "South Korea now has the lowest birth rate of any country."
+        visual: {type: globe, iso: KOR, from: [10, 25], zoom: 1.9, anim: 1.7, label: "LOWEST OF ANY COUNTRY",
+                 title: "Birth rate, 2023", credit: [gapminder_fasttrack]}
+      - id: b05b
+        role: context
+        say: "0.72 children per woman."
+        visual: {type: counter, value: {claim: kor_tfr_2023}, from: 6, anim: 0.55, kicker: "SOUTH KOREA, 2023",
+                 label: "children per woman", color: red}
+      - id: b06
+        role: build
+        say: "China, Japan and Italy all have more. The world average is about three times higher."
+        visual:
+          type: rank
+          title: "Children per woman, 2023"
+          dataset: gapminder_fasttrack
+          column: tfr
+          year: 2023
+          items: [{entity: South Korea}, {entity: China}, {entity: Japan}, {entity: Italy}]
+          extra: [World]
+          labels: {World: "World average"}
+          highlight: [South Korea]
+          value_fmt: "{:.2f}"
+          vmax: 2.4
+      - id: b07
+        role: build
+        say: "In 1960, a South Korean woman had 6 children on average."
+        visual:
+          type: line
+          title: "South Korea: children per woman"
+          start: 1960
+          end: 2023
+          anim: 2.4
+          ymin: 0
+          ymax: 6.6
+          yticks: [0, 2, 4, 6]
+          xticks: [1960, 1990, 2023]
+          value_fmt: "{:.2f}"
+          series: [{dataset: gapminder_fasttrack, entity: South Korea, column: tfr, color: red}]
+      - id: b08
+        role: build
+        say: "A country needs about 2.1 just to stay the same size."
+        visual:
+          type: line
+          title: "South Korea: children per woman"
+          start: 1960
+          end: 2023
+          static: true
+          ymin: 0
+          ymax: 6.6
+          yticks: [0, 2, 4, 6]
+          xticks: [1960, 1990, 2023]
+          value_fmt: "{:.2f}"
+          series: [{dataset: gapminder_fasttrack, entity: South Korea, column: tfr, color: red}]
+          hlines: [{y: 2.1, label: "2.1 = stable", color: green, at: 0.3}]
+      - id: b09
+        role: build
+        say: "So the UN projects that 51.7 million South Koreans today..."
+        visual: {type: counter, value: {claim: kor_pop_2024}, from: 0, suffix: "M", label: "South Koreans in 2024",
+                 color: text, anim: 0.9}
+      - id: b10
+        role: payoff
+        say: "will shrink to 21.8 million by 2100."
+        visual:
+          type: line
+          title: "South Korea: population, UN projection"
+          ticker: true
+          suffix: "M"
+          start: 1960
+          end: 2100
+          reveal_from: 2024
+          anim: 2.3
+          ymin: 0
+          ymax: 58
+          yticks: [0, 25, 50]
+          xticks: [1960, 2024, 2100]
+          value_fmt: "{:.1f}"
+          series: [{dataset: gapminder_fasttrack, entity: South Korea, column: pop, scale: 1.0e+6, color: red, proj_from: 2024}]
+      - id: b11
+        role: payoff
+        say: "That's 58 percent of the country, gone in one lifetime."
+        visual: {type: slam, lines: ["58%", "OF THE COUNTRY", "GONE"], colors: [red, text, text], sizes: [330, 120, 170],
+                 times: [0.05, 0.75, 1.55]}
+      - id: b12
+        role: caveat
+        say: "And that assumes the birth rate nearly doubles, to 1.3."
+        visual:
+          type: line
+          title: "Children per woman: UN assumption"
+          start: 1960
+          end: 2100
+          reveal_from: 2023
+          anim: 2.0
+          ymin: 0
+          ymax: 6.6
+          yticks: [0, 2, 4, 6]
+          xticks: [1960, 2023, 2100]
+          value_fmt: "{:.1f}"
+          series: [{dataset: gapminder_fasttrack, entity: South Korea, column: tfr, color: red, proj_from: 2023}]
+          hlines: [{y: 2.1, label: "still below 2.1", color: green, at: 1.3, side: left}]
+          sfx: [riser]
+      - id: b13
+        role: close
+        say: "Follow Curvelore for the stories behind the curves."
+        visual: {type: endcard, text: "Data: UN World Population Prospects 2024", hide_source: true}
