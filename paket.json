@@ -1,0 +1,111 @@
+{
+  "surum": 1,
+  "dosyalar": [
+    {
+      "ad": "kalite-kapisi.md",
+      "boyut": 12078,
+      "sha256": "339d0d6cbd723b3df3faeb72a6ece894c38d2a0ff18683a2e8fff549655ccdf1",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-peak-altyazi.en.srt",
+      "boyut": 610,
+      "sha256": "133bdf602c6ca5be837f6c39ec32b843602c0ee8ceccdd6f8957d2f481ecd4ce",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-peak-kapak.png",
+      "boyut": 1919401,
+      "sha256": "19ba506ef9e4b6d990c2a337d90f6e230871d928e54b5829afe21e968f9241de",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-peak-yukleme-metni.txt",
+      "boyut": 1225,
+      "sha256": "42a9c6e6321f097f71460649e4bba0a3f865212c135250f516795a120eaa1a81",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-peak.mp4",
+      "boyut": 8491786,
+      "sha256": "2f8ec19e44d5fe31c21fc6d5fb56c1676e40a8380c028400a3afb17935f06330",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-billions-altyazi.en.srt",
+      "boyut": 744,
+      "sha256": "302e4c6f6d792803b232eb8c3ab52ce621d78e78cb1b5b199d0ef5d357d3c004",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-billions-kapak.png",
+      "boyut": 1966510,
+      "sha256": "0c59ef8e46e0f6b2712ca073752bf468ba4e94d06d65ec176a54696d1d1f6261",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-billions-yukleme-metni.txt",
+      "boyut": 1263,
+      "sha256": "fae38f174863c3070f9b55415929ab22cb6cd25126491fe0aca194fa37edf554",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-billions.mp4",
+      "boyut": 9660766,
+      "sha256": "e2aab724f661e32bc7b965e92d80ee7c95f5e3b41637a1bdb44a4aeb10e654dc",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-africa-altyazi.en.srt",
+      "boyut": 649,
+      "sha256": "7fbcf34f043a4f4175933262aafbbc0bd66abff12ba17481fecdfb3f2d7878d8",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-africa-kapak.png",
+      "boyut": 1971928,
+      "sha256": "5536e6b1dcdd5234fc02aa60a7aa02bc10fac39227f9f57d46ff824963a922e8",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-africa-yukleme-metni.txt",
+      "boyut": 1263,
+      "sha256": "6fdce341d03c3b5a14f31030fc13d3c2d21ec71aeb28f9f81ec62b7ebc063ca8",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-africa.mp4",
+      "boyut": 8969548,
+      "sha256": "6cee725a0f0d06968452665211a12f23603d57612ce2fe2a111ad2b0c3e34ac9",
+      "parcalar": []
+    },
+    {
+      "ad": "uzun-video-altyazi.en.srt",
+      "boyut": 12719,
+      "sha256": "d0bbc04d7f7fc904eedd6fa41e763ff4db7fd92520f73591ea6711302fd8e096",
+      "parcalar": []
+    },
+    {
+      "ad": "uzun-video-kucuk-resim.png",
+      "boyut": 936650,
+      "sha256": "344d40058c9229c0e3b6d8e23e19e6baa4283f6cd87d2f9f51df4aaece2fbaf3",
+      "parcalar": []
+    },
+    {
+      "ad": "uzun-video-yukleme-metni.txt",
+      "boyut": 1938,
+      "sha256": "c4cc3fd069ec468981ff635490237ed866bacdf1c2cd57e7d55cc145a54c9fb0",
+      "parcalar": []
+    },
+    {
+      "ad": "uzun-video.mp4",
+      "boyut": 212460529,
+      "sha256": "42cdfbb8441be47be7941cd34f85793e492727236c86b33ef6e73ce27cbabded",
+      "parcalar": [
+        "uzun-video.mp4.parca000",
+        "uzun-video.mp4.parca001",
+        "uzun-video.mp4.parca002"
+      ]
+    }
+  ]
+}
