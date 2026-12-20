@@ -51,6 +51,11 @@ def add_parsers(sub) -> None:
     p.add_argument("--en-cok", type=int, default=100)
     p.set_defaults(yayin_cmd="yorumlar")
 
+    p = sub.add_parser("tazele-uygula", help="V8: tazele.json'daki güncelleme satırını video açıklamalarına ekle")
+    p.add_argument("json", nargs="?", default="build/tazele.json")
+    p.add_argument("--gercek", action="store_true", help="açıklamaları GERÇEKTEN güncelle (yalnız Ekrem'in onayıyla)")
+    p.set_defaults(yayin_cmd="tazele-uygula")
+
     p = sub.add_parser("paket-bol", help="paketi 95 MB parçalara böl (GitHub 100 MB sınırı)")
     p.add_argument("dizin")
     p.add_argument("cikti")
@@ -221,7 +226,30 @@ def _yorumlar(args) -> int:
     return 0
 
 
+def _tazele_uygula(args) -> int:
+    from .google import ApiError, MissingCredentials
+    from .rapor import channel_videos
+    from ..tazele import apply_updates, plan_updates
+    data = json.loads(Path(args.json).read_text(encoding="utf-8"))
+    try:
+        client = _client()
+        _, vids = channel_videos(client)
+        plan = plan_updates(data, vids)
+        if not plan:
+            print("Güncellenecek video yok.")
+            return 0
+        apply_updates(client, plan, real=args.gercek)
+    except (ApiError, MissingCredentials) as err:
+        print("TAZELEME UYGULANAMADI:", err)
+        return 3
+    if not args.gercek:
+        print("Deneme bitti; uygulamak için --gercek (yalnız Ekrem'in onayıyla).")
+    return 0
+
+
 def run(args) -> int:
+    if args.yayin_cmd == "tazele-uygula":
+        return _tazele_uygula(args)
     if args.yayin_cmd == "yorumlar":
         return _yorumlar(args)
     if args.yayin_cmd == "duzen":

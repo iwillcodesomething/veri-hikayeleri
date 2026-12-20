@@ -1,0 +1,56 @@
+# V8: verileri kaynaktan yenile, yayımlanmış videoların rakamlarını yeniden hesapla, açıklama güncellemesi öner.
+# Ayda bir (ayın ilk pazartesisi 09:00 İstanbul) deneme olarak çalışır; rapor raporlar dalına tazele.md olarak yazılır.
+# Açıklamaları güncellemek yalnız elle: gercek=true (Ekrem'in onayıyla).
+name: Tazeleme
+
+on:
+  schedule:
+    - cron: "0 6 1-7 * 1"
+  workflow_dispatch:
+    inputs:
+      gercek:
+        description: "Eskiyen videoların açıklamasının başına güncelleme satırını GERÇEKTEN ekle"
+        type: boolean
+        default: false
+
+concurrency:
+  group: tazeleme
+  cancel-in-progress: false
+
+permissions:
+  contents: write  # yalnız raporlar dalına yazılır
+
+jobs:
+  tazele:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Veri ve rapor
+        run: |
+          python3 -m pip install -q numpy pandas pyyaml
+          python3 -m hat veri --zorla
+          HAT_BUILD="$RUNNER_TEMP/build" python3 -m hat tazele
+          cat "$RUNNER_TEMP/build/tazele.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Açıklama güncellemesi (varsayılan deneme)
+        env:
+          GERCEK: ${{ inputs.gercek }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          if [ "$GERCEK" = "true" ]; then FLAG=--gercek; else FLAG=; fi
+          python3 -m hat tazele-uygula "$RUNNER_TEMP/build/tazele.json" $FLAG
+      - name: raporlar dalına yaz
+        run: |
+          if git fetch -q --depth=1 origin refs/heads/raporlar; then
+            git worktree add -q "$RUNNER_TEMP/dal" FETCH_HEAD
+          else
+            exit 0
+          fi
+          cp "$RUNNER_TEMP/build/tazele.md" "$RUNNER_TEMP/dal/"
+          cd "$RUNNER_TEMP/dal"
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Tazeleme raporu $(date -u +%F)" || exit 0
+          git push -q origin HEAD:refs/heads/raporlar

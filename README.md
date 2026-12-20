@@ -68,6 +68,8 @@ python -m hat varyant <id>                                        # V2: 3 başl�
 python -m hat ceviri <id> --dizin <paket>                         # V5: çeviri rakam kapısı, es/pt altyazı + yerel başlık/açıklama
 python -m hat topluluk <id>                                       # V6: topluluk gönderisi, anket, sabit yorum taslakları
 python -m hat yorumlar                                            # V6: yorumlar (salt okunur) + cevap taslakları
+python -m hat tazele                                              # V8: yayımlanmış videoların rakamları güncel veriyle (önce: hat veri --zorla)
+python -m hat tazele-uygula [--gercek]                            # V8: güncelleme satırını açıklamaya ekle (varsayılan deneme)
 python -m hat duzen [--gercek]                                    # V4: oynatma listeleri, Short→uzun bağlantıları, sabit yorum (varsayılan deneme)
 python -m hat tutma --gun 28                                      # V1: izlenme eğrisi, düşüş noktaları, senaryo kuralları
 ```

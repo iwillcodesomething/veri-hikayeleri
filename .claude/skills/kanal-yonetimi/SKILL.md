@@ -73,3 +73,10 @@ Haftalık rapor `raporlar` dalına `yorumlar.md` yazar: son yorumlar türüne g�
 vermediklerine İngilizce taslak. Hiçbir yorum, cevap ya da topluluk gönderisi bu hattan gönderilmez. Düzeltme yorumunda
 iddiayı `python -m hat dogrula <id>` ile veriyle kontrol et; sonucu ve taslağı Ekrem'e ver, gönderimi Studio'da o yapar.
 
+## 7. Eski videoları tazeleme (V8)
+
+"Tazeleme" iş akışı ayda bir verileri kaynaktan yeniler ve yayımlanmış videoların rakamlarını yeniden hesaplar;
+`raporlar` dalına `tazele.md` yazar. Değişen rakam varsa rapordaki güncelleme satırını Ekrem'e ver (sabit yorum
+olarak da kullanılabilir). Açıklamalara eklemek kanala yazmaktır: yalnız Ekrem'in "uygula" onayıyla
+`gh api -X POST repos/iwillcodesomething/veri-hikayeleri/actions/workflows/tazele.yml/dispatches -f ref=main -f 'inputs[gercek]=true'`.
+
