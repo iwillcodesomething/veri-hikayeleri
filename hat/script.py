@@ -9,7 +9,8 @@ import yaml
 
 from . import config
 
-ROLES = ["hook", "question", "context", "build", "turn", "payoff", "caveat", "close"]
+# take: our own reading of the data (Format V3); intro: optional human voice slot (Format V3)
+ROLES = ["hook", "question", "context", "build", "turn", "payoff", "caveat", "take", "intro", "close"]
 VISUAL_TYPES = {"title", "big_number", "line", "bars", "compare", "stacked", "dots", "text", "multiples", "endcard"}
 # Format V2 (hat/v2/beats.py)
 VISUAL_TYPES_V2 = {"people", "counter", "globe", "rank", "line", "slam", "endcard", "map", "shares", "milestones"}
@@ -70,7 +71,12 @@ class Project:
 
     @property
     def v2(self) -> bool:
-        return str(self.raw.get("format", "v1")) == "v2"
+        """V2 render engine (Format V3 uses the same engine with stricter rules)."""
+        return str(self.raw.get("format", "v1")) in ("v2", "v3")
+
+    @property
+    def v3(self) -> bool:
+        return str(self.raw.get("format", "v1")) == "v3"
 
 
 def _segments(items: list[dict], where: str, v2: bool = False) -> list[Segment]:
@@ -101,13 +107,13 @@ def load_project(name: str | Path) -> Project:
     script = path / "script.yaml" if path.is_dir() else path
     with open(script, encoding="utf-8") as fh:
         raw = yaml.safe_load(fh)
-    v2 = str(raw.get("format", "v1")) == "v2"
+    v2 = str(raw.get("format", "v1")) in ("v2", "v3")
     required = ("id", "datasets", "claims") if v2 else ("id", "datasets", "claims", "long")
     for key in required:
         if key not in raw:
             raise ScriptError(f"{script}: '{key}' alanı eksik")
     if v2 and not raw.get("long") and not raw.get("shorts"):
-        raise ScriptError(f"{script}: V2 projede en az bir Short ya da uzun video olmalı")
+        raise ScriptError(f"{script}: V2/V3 projede en az bir Short ya da uzun video olmalı")
     long = None
     if raw.get("long"):
         long = Piece(raw["id"], "long", _segments(raw["long"]["segments"], "long", v2),

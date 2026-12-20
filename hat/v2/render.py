@@ -42,6 +42,17 @@ class RenderedV2:
     shot_durations: list[float]
 
 
+def load_voice(path: str, sr: int) -> np.ndarray:
+    """Any audio file a phone records (m4a, mp3, wav…) → mono float32 at the narration rate, peak −1 dBFS."""
+    p = subprocess.run([FFMPEG, "-v", "error", "-i", str(path), "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"],
+                       capture_output=True, check=True)
+    a = np.frombuffer(p.stdout, np.float32).copy()
+    if not len(a):
+        raise RuntimeError(f"ses dosyası boş: {path}")
+    peak = float(np.abs(a).max())
+    return a * (0.89 / peak) if peak > 0 else a
+
+
 def narrate(piece, voice: str, speed: float) -> tuple[np.ndarray, list[SegmentAudio]]:
     sr = config.AUDIO_RATE
     chunks = [np.zeros(int(LEAD_IN * sr), np.float32)]
@@ -52,8 +63,10 @@ def narrate(piece, voice: str, speed: float) -> tuple[np.ndarray, list[SegmentAu
         lines = []
         v = seg.visual.get("voice", voice)
         sp = float(seg.visual.get("speed", speed))
+        if seg.visual.get("audio_file"):  # Format V3: a recorded human voice (one caption line for the segment)
+            sents = [seg.say]
         for i, s in enumerate(sents):
-            a = synth(s, v, sp)
+            a = load_voice(seg.visual["audio_file"], sr) if seg.visual.get("audio_file") else synth(s, v, sp)
             d = len(a) / sr
             lines.append(Line(s, t, t + d))
             chunks.append(a)
@@ -77,6 +90,8 @@ def _render_beat(job: dict) -> str:
     from .beats import Ctx, make_beat
     from .captions import Captions, Word
     from .draw import background, fit_size, text
+    from .style import apply_look
+    apply_look(job.get("look"))
     W, H = job["size"]
     ctx = Ctx(job["project"], W, H)
     beat = make_beat(job["visual"], ctx)
@@ -194,14 +209,14 @@ def render_piece(project, piece, f: VideoFormat, out_dir: Path, draft: bool = Fa
         shots += [b - a for a, b in zip(edges, edges[1:])]
         jobs.append({"size": (W, H), "draft": draft, "visual": seg.visual, "project": project, "frames": f1 - f0,
                      "t0": t0, "words": wk, "index": k, "cuts": cuts, "flash": not subcuts,
-                     "out": str(tmp / f"{k:03d}.mp4")})
+                     "look": project.raw.get("look"), "out": str(tmp / f"{k:03d}.mp4")})
     cache = out_dir / "segcache-v2"
     cache.mkdir(exist_ok=True)
     code_sig = "".join(f"{p.name}:{p.stat().st_mtime_ns}" for p in sorted(Path(__file__).parent.glob("*.py")))
     data_sig = "".join(f"{p.name}:{p.stat().st_mtime_ns}" for p in sorted(config.EXTRACTS_DIR.glob("*.csv")))
     todo = []
     for j in jobs:
-        key = json.dumps({k: j[k] for k in ("size", "draft", "visual", "frames", "t0", "words", "index", "cuts")} |
+        key = json.dumps({k: j[k] for k in ("size", "draft", "visual", "frames", "t0", "words", "index", "cuts", "look")} |
                          {"claims": project.claims, "c": code_sig, "d": data_sig}, sort_keys=True, default=str)
         cached = cache / (hashlib.sha1(key.encode()).hexdigest() + ".mp4")
         if cached.exists() and cached.stat().st_size > 1000:
@@ -233,6 +248,8 @@ def still(project, visual: dict, f: VideoFormat, t: float, dur: float, out: Path
 
     from .beats import Ctx, make_beat
     from .draw import background, fit_size, text
+    from .style import apply_look
+    apply_look(project.raw.get("look"))
     ctx = Ctx(project, f.width, f.height)
     beat = make_beat(visual, ctx)
     canvas = background(f.width, f.height).convert("RGBA")

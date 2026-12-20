@@ -204,6 +204,8 @@ def schedule(items: list[Item], start: dt.datetime | None, plan: str = "v2", pri
              gap_hours: float = 24.0) -> list[Entry]:
     """Yayın takvimi.
 
+    v3 (docs/FORMAT-V3.md §2): uzun video başlangıçta, Short'lar sonraki günlere birer birer (her Short
+    yayınlandığında uzun videonun bağlantısı çalışır).
     v2 (docs/FORMAT-V2.md §9): ilk Short başlangıçta (kanca testi), uzun video 48 saat sonra,
     kalan Short'lar uzun videodan sonraki günlere birer birer.
     birlikte: hepsi aynı anda.
@@ -216,6 +218,13 @@ def schedule(items: list[Item], start: dt.datetime | None, plan: str = "v2", pri
         when = {i.key: None for i in items}
     elif plan == "birlikte":
         when = {i.key: start for i in items}
+    elif plan == "v3":
+        gap = dt.timedelta(hours=gap_hours)
+        t = start
+        for i in longs:
+            when[i.key] = t
+        for n, s in enumerate(shorts, 1 if longs else 0):
+            when[s.key] = start + n * gap
     elif plan == "v2":
         gap = dt.timedelta(hours=gap_hours)
         if shorts and longs:

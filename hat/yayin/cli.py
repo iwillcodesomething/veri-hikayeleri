@@ -14,9 +14,10 @@ def add_parsers(sub) -> None:
     p = sub.add_parser("yayinla", help="paketi YouTube'a yükle (varsayılan: yalnız deneme, hiçbir şey gönderilmez)")
     p.add_argument("dizin", help="paket klasörü (…-yukleme-metni.txt dosyalarının olduğu yer)")
     p.add_argument("--zaman", help="ilk yayın zamanı; saat dilimi yazılmazsa İstanbul saati (örn. 2026-12-23T02:00)")
-    p.add_argument("--takvim", choices=["v2", "birlikte"], default="v2",
-                   help="v2: Short önce, uzun video 48 sa sonra, kalan Short'lar günde bir; birlikte: hepsi aynı anda")
-    p.add_argument("--aralik-saat", type=float, default=24.0, help="v2 takviminde adım (saat)")
+    p.add_argument("--takvim", choices=["v3", "v2", "birlikte"], default="v3",
+                   help="v3: uzun video önce, Short'lar sonraki günlere birer; v2: Short önce, uzun video 48 sa sonra, "
+                        "kalan Short'lar günde bir; birlikte: hepsi aynı anda")
+    p.add_argument("--aralik-saat", type=float, default=24.0, help="v3/v2 takviminde adım (saat)")
     p.add_argument("--gizlilik", choices=["private", "unlisted", "public"],
                    help="zaman verilmezse zorunlu (gerçek yüklemede)")
     p.add_argument("--yalniz", help="yalnız bu öğeler, virgülle (örn. uzun-video,short-1-peak)")

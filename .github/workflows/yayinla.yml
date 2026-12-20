@@ -15,10 +15,10 @@ on:
         required: false
         default: ""
       takvim:
-        description: "v2: Short önce, uzun video 48 sa sonra, kalan Short'lar günde bir; birlikte: hepsi aynı anda"
+        description: "v3: uzun video önce, Short'lar sonraki günlere birer; v2: Short önce, uzun video 48 sa sonra; birlikte: hepsi aynı anda"
         type: choice
-        options: [v2, birlikte]
-        default: v2
+        options: [v3, v2, birlikte]
+        default: v3
       gizlilik:
         description: "Zaman verilmezse: private / unlisted / public"
         type: choice

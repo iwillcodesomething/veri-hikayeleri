@@ -15,7 +15,8 @@ Yapay zekâ videoyu, başlığı, açıklamayı, altyazıyı ve küçük resimle
 | Kanal adı | **Curvelore** (`data/channel.yaml`, `docs/KANAL-KIMLIGI.md`) |
 | Format V2 | **Shorts hazır**: sert kesmeler, kelime kelime altyazı, dönen dünya / insan ızgarası / sayaçlar, kodla üretilen müzik (CC0). Kurallar: `docs/FORMAT-V2.md`. Deneme: `projects/v2-korea` |
 | Yayın aracı | Yükleme, zamanlama, küçük resim, altyazı ve haftalık izlenme raporu (`hat/yayin/`); kurulum `docs/YAYIN-KURULUM.md` |
-| Sonraki 12 konu | `docs/KONULAR.md` (V2 tonu); eski liste `docs/KONULAR-V1.md` |
+| Format V3 | **Para kazanma odaklı**: uzun video ağırlığı, özgünlük kaydı ve benzerlik kapısı, isteğe bağlı ses girişi. Kurallar: `docs/FORMAT-V3.md` |
+| Sonraki 12 konu | `docs/KONULAR.md` (V3: sağlık, para, iş, teknoloji önde); eski listeler `docs/KONULAR-V2.md`, `docs/KONULAR-V1.md` |
 
 ## Hat nasıl çalışır
 
@@ -72,12 +73,13 @@ python -m hat rapor --gun 28                                      # salt okunur 
 - `docs/OLCUM-VE-KONU-SECIMI.md` — izlenme sayılarının konu, başlık ve kanca kararlarına etkisi
 
 - `docs/FORMAT-V2.md` — kanca, tempo, görsel dil, ses/müzik lisansı, başlık kuralları
+- `docs/FORMAT-V3.md` — para kazanma: YPP kuralları (kaynaklı), uzun video, özgünlük kapısı, ses yuvası
 
 - `KARARLAR.md` — her teknik kararın gerekçesi (veri kaynakları, ses lisansı, neden matplotlib, vb.)
 - `YOL-HARITASI.md` — onaylı yol haritasının uygulama durumu
 - `docs/SENARYO-REHBERI.md` — yeni video senaryosu nasıl yazılır
 - `docs/KALITE-KAPISI.md` — kalite kapısının kontrolleri
-- `docs/KONULAR.md` — ilk 12 konu
+- `docs/KONULAR.md` — sıradaki 12 konu (V3)
 - `docs/KANAL-KIMLIGI.md` — kanal adı, logo, kapak önerileri
 
 ## Lisanslar

@@ -1,26 +1,37 @@
-# Konular — Format V2 (12 konu)
+# Konular — Format V3 (para kazanma odaklı, 12 konu)
 
-Ölçüt: izleyiciye dokunan, gerilimli bir soru; başlıktaki her iddia veriden çıkıyor. Siyaset, savaş, finansal tavsiye yok. Eski liste: `KONULAR-V1.md`.
+Ölçüt (FORMAT-V3 §5): reklam geliri yüksek aileler önde (**health, money, work, tech**), izleyiciye dokunan soru, uzun
+videoyu 10–14 dk taşıyacak derinlik, her iddia açık veriden. Bireysel finans/sağlık tavsiyesi, siyasi taraf, korku için
+konu yok. Eski listeler: `KONULAR-V2.md`, `KONULAR-V1.md`.
 
-"Veri durumu" sütunu: **✓ hesaplandı** = rakam bu depodaki kesitten bugün hesaplandı; **eklenecek** = veri seti açık lisanslı ve GitHub'da mevcut, üretime alınırken `sources.yaml`'a eklenir.
+**Veri durumu:** ✓ = veri depoda; **eklenecek** = Gapminder Systema Globalis (CC BY 4.0, GitHub `open-numbers`
+kopyası; depodaki `gapminder_urban` ile aynı kaynak) üretime alınırken `data/sources.yaml`'a eklenir. Tablodaki rakamlar
+20 Aralık 2026'da bu kaynaklardan hesaplandı (BM üyesi ülkeler); senaryoda `claims` ile yeniden doğrulanır.
 
-| # | Başlık (çalışma adı) | Kanca (ilk 3 sn) | Veri | Veri durumu |
-|---|---|---|---|---|
-| 1 | **South Korea Is Disappearing** (deneme Short) | `100 → 13 grandchildren` | UN WPP 2024 via Gapminder: doğurganlık, nüfus | ✓ 0,72 çocuk; 51,7M → 21,8M (−%58, 2100) |
-| 2 | **The Day Earth Stops Growing** | Dünya nüfus sayacı durur: `10.29 billion — 2084` | UN WPP 2024 via Gapminder (dünya nüfusu) | ✓ zirve 2084, 10,29 milyar (bugün 8,16) |
-| 3 | **How Long You'd Live If Born Elsewhere** | Aynı bebek, iki ülke: `55 vs 85 years` | Gapminder yaşam beklentisi | ✓ 2023: Orta Afrika Cumh. 55,0 – Singapur 85,4 |
-| 4 | **Half the World Stopped Replacing Itself** | Dünya haritası yarısı kırmızıya döner: `99 of 195` | UN WPP 2024 via Gapminder: doğurganlık | ✓ 2023'te 195 BM üyesinin 99'u 2,1'in altında |
-| 5 | **The Island Losing 62% of Its People** | `−62%` ve kişi ızgarası söner | UN WPP 2024 via Gapminder: nüfus projeksiyonu | ✓ Jamaika 2024→2100 −%62 (BM orta senaryo) |
-| 6 | **These Countries Will Be 4× Bigger by 2100** | Haritada 4 ülke şişer: `×4` | UN WPP 2024 via Gapminder | ✓ Angola +%296, KDC +%294, Tanzanya +%283, Somali +%254 |
-| 7 | **The Countries Running Out of Water** | Su bardağı boşalır: kullanılan su > yenilenen su | Dünya Bankası WDI via Gapminder: su çekimi ve yenilenebilir su (kişi başı) | eklenecek (kapsam ve yıl kontrol edilecek; "running out" yalnız çekim/yenilenen > %100 olan ülkeler için) |
-| 8 | **Where Your Salary Makes You Rich** | `$30 a day = richer than X% of the world` | Gapminder medyan gelir (mincpcap_cppp) ve gelir dağılımı | eklenecek (tavsiye değil, karşılaştırma; satın alma gücü paritesiyle) |
-| 9 | **The Countries Where Grandparents Outnumber Kids** | İki çubuk yer değiştirir: 0–14 yaş vs 60+ | UN WPP via Gapminder yaş grupları | eklenecek (yaş grubu dosyaları Gapminder'da mevcut) |
-| 10 | **In 1800, Half of All Children Died** | Kişi ızgarası: 100 bebekten kaçı 5 yaşını görür | Gapminder çocuk ölümleri (child_mortality_0_5) | eklenecek ("half" ancak veri ≥ %50 gösterirse; değilse başlık rakama göre değişir) |
-| 11 | **If Everyone Lived Like Bangladesh** | Dünya nüfusu tek bir ülkenin yoğunluğuna sığar | Dünya Bankası WDI via Gapminder: nüfus yoğunluğu | eklenecek |
-| 12 | **The Country That Went Solar Overnight** | Elektrik payı çubuğu birkaç yılda fırlar | Ember via OWID energy | ✓ veri depoda; ülke seçimi üretimde kesinleşecek (Pilot 1'in Pakistan bulgusu aday) |
+Kanca türü, küçük resim kalıbı, tema ve başlık kalıbı art arda iki videoda aynı olmayacak şekilde önceden dağıtıldı
+(kapı da kontrol eder). Yayındaki 3 uzun videonun başlık kalıbı "düz cümle" ve küçük resmi "chart" olduğu için ilk
+konular farklı kalıpla açılır.
 
-Sıra önerisi (aynı tema art arda gelmesin): 1 → 3 → 12 → 2 → 8 → 5 → 10 → 7 → 4 → 11 → 9 → 6.
+| # | Aile | Başlık (çalışma adı) | Kanca (ilk 3 sn) | Rakam (kaynak, yıl) | Veri durumu | Kanca / küçük resim / tema |
+|---|---|---|---|---|---|---|
+| 1 | health + money | **45 Countries Outlive America While Spending Less** | İki çubuk: `$12,434 → 77.6 yrs` vs `$3,889 → 84.2 yrs` | Kişi başı sağlık harcaması 2022: ABD 12.434 $ (190 ülke içinde en yüksek); ABD'den uzun yaşayan 45 ülkenin 45'i de daha az harcıyor; Japonya 3.889 $, 84,2 yıl (ABD 77,6) | harcama eklenecek; yaşam beklentisi ✓ | versus / versus / murekkep |
+| 2 | work + money | **Who Works the Most Hours, and Who Gets Paid for Them?** | Saat çubukları yarışır, sonra "saat başı üretim" ile sıra tersine döner | Haftalık çalışma saati 2019: Türkiye 44,8, G. Kore 41,0, ABD 38,3, Almanya 34,7. Çalışılan saat başı GSYİH 2025: ABD 81,8 $, Almanya 80,5 $, Kore 49,6 $, Türkiye 40,2 $ | eklenecek (iki seri aynı yıla eşlenecek; 2019 ortak yıl adayı) | question / rank / grafit |
+| 3 | tech | **The Internet: 1% to 95% in One Lifetime** | Sayaç `0.8% → 94.7%`, yıllar akar | İnternet kullanıcıları (nüfusun %'si): ABD 1990 %0,8 → 2000 %43 → 2024 %94,7; G. Kore 1990 %0,02 → 2024 %97,9 | eklenecek | timeline / before_after / gunes |
+| 4 | money | **You'd Be 28 Times Poorer in 1800** | `×28` dev rakam, 1800 ile bugün yan yana | Kişi başı gelir (sabit fiyat, satın alma gücü) 1800 → 2019: ABD 2.094 $ → 57.730 $ (×27,6); Japonya ×40,2; G. Kore 885 $ → 39.620 $ (×44,8) | eklenecek | you / big_number / bordo |
+| 5 | health | **How Long Would You Live If Born Elsewhere?** | Aynı bebek, iki ülke: `55 vs 85 years` | Yaşam beklentisi 2023: Orta Afrika Cumh. 55,0, Singapur 85,4 | ✓ | map / map / murekkep |
+| 6 | tech | **More Phones Than People: Where It Happened First** | Kişi ızgarası, her kişiye 1, sonra 2 telefon düşer | 100 kişiye mobil abonelik 2024: BAE 203, G. Kore 172,5, ABD 113 | eklenecek | countdown / rank / grafit |
+| 7 | energy + tech | **The Country That Went Solar Overnight** | Elektrik payı çubuğu birkaç yılda fırlar | Ember via OWID (Pilot 1'in Pakistan bulgusu aday; Pilot 1 ile metin örtüşmesi kapıda ölçülür) | ✓ | timeline / before_after / gunes |
+| 8 | money | **1,097% in One Year: Where Prices Ran Away** | Market fişi uzar: `+1,097%` | Yıllık enflasyon 2024: Zimbabve %1.097, Sudan %244, Arjantin %208, ABD %2,5 | eklenecek (siyasete yakın: suçlama yok, yalnız veri ve "neden genelde para basımıyla birlikte görülür" açıklaması kaynakla) | number / big_number / bordo |
+| 9 | health | **Which Countries Quit Smoking Fastest?** | Kişi ızgarasında sigara içenler söner | Yetişkin sigara içme oranı (Systema Globalis, 2000–); veride 2030'a kadar projeksiyon var, yalnız gözlenen yıllar kullanılacak | eklenecek | versus / chart / murekkep |
+| 10 | money + population | **Where Grandparents Outnumber Kids** | İki çubuk yer değiştirir: 0–14 vs 60+ | BM yaş grupları via Gapminder; emeklilik ve iş gücü bağlantısı yalnız veriyle | eklenecek | question / versus / grafit |
+| 11 | money | **Where Your Salary Makes You Rich** | `$30 a day = richer than X% of the world` | Gapminder gelir dağılımı (satın alma gücüyle); tavsiye değil karşılaştırma | eklenecek | you / big_number / gunes |
+| 12 | population | **99 of 195 Countries Stopped Replacing Themselves** | Harita yarısı kırmızıya döner: `99 of 195` | 2023'te 195 BM üyesinin 99'u doğurganlıkta 2,1'in altında | ✓ | map / map / bordo |
+
+Sıra: tablo sırası (aynı aile art arda iki kez gelmez). Haftalık rapor bir aileyi öne çıkarırsa
+(`docs/OLCUM-VE-KONU-SECIMI.md`, V3'te ağırlık uzun videonun ortalama izleme süresinde) o aileden sıradaki konu öne alınır.
 
 Notlar:
-- 5. konuda Ukrayna (−%60) bilerek seçilmedi: düşüşte savaş etkisi var, siyasete girer.
-- "Disappearing / running out / collapse" gibi güçlü fiiller yalnız `title_basis` ile desteklenirse kullanılır (bkz. FORMAT-V2 §7).
+- 1. konu bir sağlık sistemi tartışması değil: "daha çok harcamak daha uzun yaşamayı getirmiyor" verisini gösterir,
+  politika önerisi yapmaz; çekince: yaşam beklentisini sağlık harcaması dışında birçok etken belirler.
+- 2. konuda yıllar farklı (saat 2019, üretim 2025); senaryoda iki seri aynı yıla eşlenmeden karşılaştırma yapılmaz.
+- Rakamlar yuvarlanmış ve tek kaynaktan; üretimde `python -m hat dogrula` ile yeniden hesaplanır.

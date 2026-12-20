@@ -104,7 +104,10 @@ def collect(client: Client, days: int = 28, end: dt.date | None = None, retentio
         mark = 3 if r["tur"] == "short" else 30
         r["tutma_ilk_sn"] = mark
         r["tutma"] = retention_at(client, r["id"], start, end, mark, r["sure_sn"])
+    ypp = ypp_progress(client, end, {r["id"]: r["tur"] for r in rows},
+                       int(ch.get("statistics", {}).get("subscriberCount", 0)))
     return {
+        "ypp": ypp,
         "olusturma_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "donem": [start.isoformat(), end.isoformat()],
         "kanal": {"ad": ch["snippet"]["title"], "abone": int(ch.get("statistics", {}).get("subscriberCount", 0)),
@@ -113,6 +116,23 @@ def collect(client: Client, days: int = 28, end: dt.date | None = None, retentio
         "gunluk": daily,
         "videolar": rows,
     }
+
+
+YPP_HOURS, YPP_SUBS = 4000, 1000
+
+
+def ypp_progress(client: Client, end: dt.date, kinds: dict[str, str], subs: int) -> dict:
+    """Son 12 aydaki uzun video izlenme saati (tahmini) ve abone, Partner Programı eşiğine göre.
+
+    YouTube'un "nitelikli" saat sayımı Studio'daki Kazanç sekmesindedir; Shorts akışındaki izlenme sayılmaz, bu yüzden
+    burada yalnız uzun videoların izlenme dakikaları toplanır. Gizli/silinmiş videolar da düşüldüğü için Studio'daki
+    sayı biraz farklı olabilir."""
+    rows = query(client, end - dt.timedelta(days=364), end, ("estimatedMinutesWatched",), dimensions="video",
+                 sort="-estimatedMinutesWatched", max_results=200)
+    long_min = sum(float(r.get("estimatedMinutesWatched", 0)) for r in rows if kinds.get(r.get("video")) == "long")
+    hours = long_min / 60
+    return {"uzun_saat": round(hours, 1), "saat_esik": YPP_HOURS, "abone": subs, "abone_esik": YPP_SUBS,
+            "saat_yuzde": round(100 * hours / YPP_HOURS, 1), "abone_yuzde": round(100 * subs / YPP_SUBS, 1)}
 
 
 def _pct(x) -> str:
@@ -155,7 +175,15 @@ def render_markdown(data: dict) -> str:
     lines = [f"# {k['ad']}: izlenme raporu ({s} – {e})", "",
              f"Abone: **{k['abone']}** (dönemde net {tot_subs:+d}) · Dönem izlenmesi: **{tot_views}** · "
              f"Toplam izlenme: {k['toplam_izlenme']} · Video: {k['video_sayisi']}", "",
-             "## Gözlemler", ""]
+             ]
+    y = data.get("ypp")
+    if y:
+        lines += ["## Para kazanma eşiği (Partner Programı)", "",
+                  f"- Uzun video izlenme saati, son 12 ay (tahmini): **{y['uzun_saat']:.1f} / {y['saat_esik']}** "
+                  f"(%{y['saat_yuzde']:.1f}). Short izlenmesi bu saate sayılmaz.",
+                  f"- Abone: **{y['abone']} / {y['abone_esik']}** (%{y['abone_yuzde']:.1f}).",
+                  "- Kesin sayı Studio → Kazanç sekmesinde.", ""]
+    lines += ["## Gözlemler", ""]
     lines += [f"- {x}" for x in signals(data)]
     lines += ["", "## Videolar (dönem içi)", "",
               "| Tür | Başlık | Yayın | İzlenme | Ort. izleme | Ort. süre | İlk sn tutma | Abone + | İzleme saati |",

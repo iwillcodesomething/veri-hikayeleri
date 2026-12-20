@@ -17,6 +17,10 @@ seçiminde kullanılır. Haftalık üretim görevi konu seçmeden önce bu dosya
 
 ## Karar kuralları
 
+0. **Format V3 (para kazanma):** Raporun başındaki "Para kazanma eşiği" bölümü uzun video izlenme saatini (son 12 ay,
+   tahmini) ve aboneyi gösterir. Konu ailesi seçiminde en büyük ağırlık **uzun videonun ortalama izleme süresi**ndedir;
+   Short'lar abone ve uzun videoya trafik için ölçülür (Short izlenmesi 4.000 saate sayılmaz).
+
 1. **Konu ailesi:** Son 4 haftada en çok abone getiren ve ortalama izlemesi en yüksek konu ailesi (nüfus, enerji,
    şehirler, ekonomi, ömür…) sıradaki iki konudan birine öncelik alır. Hiçbir aile öne çıkmazsa `docs/KONULAR.md` sırası.
 2. **Short kanca testi (FORMAT-V2 §9):** İlk Short yayınlandıktan 24–48 saat sonra ortalama izleme ≥ %70 ise uzun video
