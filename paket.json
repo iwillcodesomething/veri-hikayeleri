@@ -1,0 +1,29 @@
+{
+  "surum": 1,
+  "dosyalar": [
+    {
+      "ad": "short-1-korea-altyazi.en.srt",
+      "boyut": 1598,
+      "sha256": "de05a0ac8e1a9ad5bac7096d3183c50e9a19fda394c7bb29a47c04c09fd761e9",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-korea-kapak.png",
+      "boyut": 2012706,
+      "sha256": "ba43eb2fdbdc46cef53f07dccafc8c0b24cccf04bd51341161b64acec1e65f83",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-korea-yukleme-metni.txt",
+      "boyut": 1692,
+      "sha256": "2b8cb7b28e5bc00d486b0b2608df7a7875f4f86fee1ee59974f2a38cc8a4042e",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-korea.mp4",
+      "boyut": 21215500,
+      "sha256": "dbf0da77761d99fe899d5fed8046eb2b5d7dd148f0fe01551b6ae935fb334055",
+      "parcalar": []
+    }
+  ]
+}
