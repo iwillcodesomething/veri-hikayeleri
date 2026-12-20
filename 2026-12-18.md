@@ -18,10 +18,15 @@ Abone: **1** (dönemde net +0) · Dönem izlenmesi: **0** · Toplam izlenme: 349
 | Short | Solar just passed wind for the first time #Shorts | 2026-12-19 | 0 | %0 | 0:00 | - | 0 | 0.0 |
 | Uzun | The Year Humanity Became Urban | 2026-12-19 | 0 | %0 | 0:00 | - | 0 | 0.0 |
 | Uzun | Solar Just Passed Wind. Nuclear Is Next. | 2026-12-19 | 0 | %0 | 0:00 | - | 0 | 0.0 |
+| Short | By 2100, more than 1 in 3 people will live in Africa #shorts (private) | 2026-12-20 | 0 | %0 | 0:00 | - | 0 | 0.0 |
+| Short | A billion more people every 12 years, until now #shorts (private) | 2026-12-20 | 0 | %0 | 0:00 | - | 0 | 0.0 |
+| Short | The day Earth stops growing: 10.29 billion in 2084 #shorts (private) | 2026-12-20 | 0 | %0 | 0:00 | - | 0 | 0.0 |
+| Uzun | The Day Earth Stops Growing (private) | 2026-12-20 | 0 | %0 | 0:00 | - | 0 | 0.0 |
+| Short | South Korea is disappearing: 100 people, 13 grandchildren #shorts (private) | 2026-12-20 | 0 | %0 | 0:00 | - | 0 | 0.0 |
 
 ## API'de olmayanlar
 
 - Gösterim ve tıklanma oranı (CTR), Shorts'ta "kaydırmak yerine izleyenler": yalnız YouTube Studio'da.
 - Veriler 2-3 gün gecikmeli; son iki gün rapora girmez.
 
-_Oluşturma: 2026-12-20T16:54:24Z_
+_Oluşturma: 2026-12-20T17:27:18Z_
