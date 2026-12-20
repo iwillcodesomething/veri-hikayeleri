@@ -25,6 +25,21 @@ Değişmeyen kurallar (her sürüm için):
 | **V9** Uzun videodan Short kesme + haftalık plan | Uzun videodan rakamlı, tek başına anlaşılır 5–6 parça seçilir, 1080×1920'ye çevrilir (bulanık arka plan + altyazı), ≤ 59 sn; yayın takvimi `haftalik-plan.md` (TR 02:00–04:00, uzun video önce). Tek onayla `hat yayinla` komutu verilir; zamanlamayı Ekrem'in onayıyla sohbet oturumu yapar. | `python -m hat kes <id>` testte kısa bir örnek videoyla; plan dosyası tutarlı. | Haftada 5–6 ek Short, aynı üretim maliyetiyle. |
 | **V10** Kanal paneli | Tek sayfalık statik HTML: abone, izlenme, YPP eşiğine ilerleme (saat + abone), son videoların tutması, üretim durumu (hazır / zamanlanmış / yayında), konu radarının ilk 3'ü. Haftalık rapor iş akışı `raporlar` dalına `panel.html` yazar. | `python -m hat panel` örnek veriyle HTML üretir; dış kaynak (CDN, yazı tipi) yok. | Kanalın durumunu tek bakışta görmek. |
 
+## Durum (21 Aralık 2026 gecesi)
+
+| Sürüm | PR | Komut |
+|---|---|---|
+| V1 | #8 | `python -m hat tutma` |
+| V2 | #9 | `python -m hat varyant <id>` |
+| V3 | #10 | `python -m hat radar` |
+| V4 | #11 | `python -m hat duzen [--gercek]` |
+| V5 | #12 | `python -m hat ceviri <id> --dizin <paket>` |
+| V6 | #13 | `python -m hat topluluk <id>`, `python -m hat yorumlar` |
+| V7 | #14 | (üretimde kendiliğinden) |
+| V8 | #15 | `python -m hat tazele`, `python -m hat tazele-uygula [--gercek]` |
+| V9 | #16 | `python -m hat kes <id> --dizin <paket> --zaman <TR>` |
+| V10 | #17 | `python -m hat panel --rapor <klasör>` |
+
 ## Sıra ve bağımlılık
 
 V1 → V2 → … → V10 yığılı dallardır (`v10/v1-tutma`, `v10/v2-varyant`, …). Birleştirme önerisi: sırayla, her biri

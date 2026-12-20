@@ -72,6 +72,7 @@ python -m hat kes <id> --dizin <paket> --zaman <TR>              # V9: uzun vide
 python -m hat tazele                                              # V8: yayımlanmış videoların rakamları güncel veriyle (önce: hat veri --zorla)
 python -m hat tazele-uygula [--gercek]                            # V8: güncelleme satırını açıklamaya ekle (varsayılan deneme)
 python -m hat duzen [--gercek]                                    # V4: oynatma listeleri, Short→uzun bağlantıları, sabit yorum (varsayılan deneme)
+python -m hat panel --rapor build/raporlar                       # V10: tek sayfalık kanal paneli (panel.html)
 python -m hat tutma --gun 28                                      # V1: izlenme eğrisi, düşüş noktaları, senaryo kuralları
 ```
 

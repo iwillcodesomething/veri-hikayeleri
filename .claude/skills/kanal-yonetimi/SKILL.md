@@ -80,3 +80,9 @@ iddiayı `python -m hat dogrula <id>` ile veriyle kontrol et; sonucu ve taslağ�
 olarak da kullanılabilir). Açıklamalara eklemek kanala yazmaktır: yalnız Ekrem'in "uygula" onayıyla
 `gh api -X POST repos/iwillcodesomething/veri-hikayeleri/actions/workflows/tazele.yml/dispatches -f ref=main -f 'inputs[gercek]=true'`.
 
+## 8. Kanal paneli (V10)
+
+Haftalık rapor `raporlar` dalına `panel.html` yazar (tek dosya, dış kaynak yok): abone, izlenme, Partner Programı
+eşiğine ilerleme, günlük izlenme, zamanlanmış/yayındaki videolar, tutma kuralları ve üretim durumu. Ekrem'e dosya
+olarak ver (`git show origin/raporlar:panel.html > /mnt/project-files/youtube/panel.html`).
+
