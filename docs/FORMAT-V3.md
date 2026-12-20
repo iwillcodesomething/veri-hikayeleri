@@ -205,3 +205,14 @@ için dosya üretilmez. Yayın aracı `<anahtar>-altyazi.<dil>.srt` dosyaların�
 dosyasını `localizations` olarak yükler (yerel açıklamanın altına İngilizce açıklama, bölümler ve kaynaklarla eklenir).
 Dublaj (ayrı ses kanalı) herkese açık API'de olmadığı için yapılmaz. İlk örnek: `projects/v2-earth-peak/translations/`.
 
+## Ek: ses kalitesi (V7 yol haritası)
+
+- Anlatım miksten önce ffmpeg zincirinden geçer: 80 Hz altı kesilir, 3 kHz'te +2 dB netlik, "s" sesleri yumuşatılır,
+  hafif sıkıştırma (2,5:1). Zamanlama ölçümleri (altyazı senkronu) işlenmemiş anlatımdan yapılır. Kapatmak için
+  senaryoda `voice_chain: false`.
+- Müzik kısması 250 ms'de yumuşar ve anlatım sırasında müzik en az **12 dB** altta kalana kadar kendiliğinden derinleşir;
+  ölçüm `render/<parça>.ses.json`'a yazılır, kalite kapısı kontrol eder.
+- Yeni kodla üretilen efektler (CC0): `pop` (sıralama çubuğu, varsayılan), `count` (sayaç, varsayılan), `chime`,
+  `swell` (senaryoda `visual.sfx` ile).
+- Gerçek ölçüm (v2-korea Short, 20 Aralık 2026): −14,2 LUFS, anlatım sırasında müzik 13,2 dB altta.
+

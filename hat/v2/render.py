@@ -177,8 +177,10 @@ def render_piece(project, piece, f: VideoFormat, out_dir: Path, draft: bool = Fa
     if drop_ids:
         spans = [(tm.start, tm.end) for seg, tm in zip(piece.segments, timings) if seg.id in drop_ids]
         mk["drop"] = (min(a for a, _ in spans), max(b for _, b in spans))
-    mixed = audio.mix(track, config.AUDIO_RATE, duration, sfx_events(piece, timings, project), music_kw=mk,
-                      music_db=float(project.raw.get("music_db", -17)))
+    voice_mix = track if project.raw.get("voice_chain") is False else audio.process_voice(track, config.AUDIO_RATE)
+    mixed, stats = audio.mix_with_stats(voice_mix, config.AUDIO_RATE, duration, sfx_events(piece, timings, project),
+                                        music_kw=mk, music_db=float(project.raw.get("music_db", -17)))
+    (out_dir / f"{piece.id}.ses.json").write_text(json.dumps(stats) + "\n", encoding="utf-8")
     mix_wav = out_dir / f"{piece.id}.mix.wav"
     sf.write(mix_wav, mixed, audio.SR)
     norm = out_dir / f"{piece.id}.audio.wav"
