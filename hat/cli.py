@@ -23,7 +23,11 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("kalite", help="kalite kapısını çalıştır")
     p.add_argument("proje")
     sub.add_parser("kimlik", help="kanal adı / logo / kapak önerilerini üret")
+    from .yayin.cli import add_parsers, run
+    add_parsers(sub)
     args = ap.parse_args(argv)
+    if getattr(args, "yayin_cmd", None):
+        return run(args)
 
     if args.cmd == "veri":
         from .data import fetch

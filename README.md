@@ -2,7 +2,7 @@
 
 Açık verilerden, harici API kullanmadan, kodla üretilen animasyonlu İngilizce veri hikâyeleri. Haftada 1 uzun video (8–12 dk) + o videodan 3 Shorts. Konular: ekonomi, nüfus, enerji, coğrafya, bilim. Siyaset ve finansal tavsiye yok.
 
-Yapay zekâ videoyu, başlığı, açıklamayı, altyazıyı ve küçük resimleri **yayına hazır paket** olarak hazırlar; yüklemeyi ve yayın onayını kanal sahibi YouTube Studio'dan yapar.
+Yapay zekâ videoyu, başlığı, açıklamayı, altyazıyı ve küçük resimleri **yayına hazır paket** olarak hazırlar. Yayın aracı kurulduktan sonra (`docs/YAYIN-KURULUM.md`) kanal sahibinin "yayınla" onayıyla yüklemeyi ve zamanlamayı GitHub Actions yapar; izlenme raporu her hafta `raporlar` dalına yazılır.
 
 ## Durum
 
@@ -14,6 +14,7 @@ Yapay zekâ videoyu, başlığı, açıklamayı, altyazıyı ve küçük resimle
 | Paketler | `paketler` dalında (tam 1080p paketler) + Google Drive'da "YouTube pilotlar v0" klasörü (Shorts, 720p önizlemeler, metinler) |
 | Kanal adı | **Curvelore** (`data/channel.yaml`, `docs/KANAL-KIMLIGI.md`) |
 | Format V2 | **Shorts hazır**: sert kesmeler, kelime kelime altyazı, dönen dünya / insan ızgarası / sayaçlar, kodla üretilen müzik (CC0). Kurallar: `docs/FORMAT-V2.md`. Deneme: `projects/v2-korea` |
+| Yayın aracı | Yükleme, zamanlama, küçük resim, altyazı ve haftalık izlenme raporu (`hat/yayin/`); kurulum `docs/YAYIN-KURULUM.md` |
 | Sonraki 12 konu | `docs/KONULAR.md` (V2 tonu); eski liste `docs/KONULAR-V1.md` |
 
 ## Hat nasıl çalışır
@@ -54,7 +55,21 @@ python -m hat uret v2-korea            # 1080×1920 + kapak + kalite kapısı + 
 
 Senaryoda `format: v2` olan projeler `hat/v2/` motoruyla üretilir. Uzun videolar şimdilik V1 hattıyla üretilir.
 
+## Yayın ve ölçüm (`hat/yayin/`, yalnız standart kütüphane)
+
+```
+python -m hat yayinla <paket-klasörü> --zaman 2026-12-23T02:00   # deneme: denetim + takvim, hiçbir şey gönderilmez
+python -m hat yayinla <paket-klasörü> --zaman … --gercek          # gerçek yükleme (YT_* ortam değişkenleri gerekir)
+python -m hat paket-gonder <paket-klasörü>                        # 95 MB parçalarla paket/<ad> dalına
+python -m hat rapor --gun 28                                      # salt okunur izlenme raporu
+```
+
+İş akışları: `.github/workflows/yayinla.yml` (elle, varsayılan deneme), `.github/workflows/rapor.yml` (pazartesi 08:00 TR).
+
 ## Belgeler
+
+- `docs/YAYIN-KURULUM.md` — tek seferlik Google/GitHub kurulumu ve doğrulanan Google kuralları
+- `docs/OLCUM-VE-KONU-SECIMI.md` — izlenme sayılarının konu, başlık ve kanca kararlarına etkisi
 
 - `docs/FORMAT-V2.md` — kanca, tempo, görsel dil, ses/müzik lisansı, başlık kuralları
 

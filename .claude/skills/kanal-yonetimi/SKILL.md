@@ -1,0 +1,56 @@
+---
+name: kanal-yonetimi
+description: Curvelore kanalının haftalık yayın ve ölçüm akışı. Bir paket YouTube'a yüklenecek ya da zamanlanacaksa, izlenme raporu okunacaksa veya sıradaki konu seçilecekse kullan.
+---
+
+# Curvelore kanal yönetimi
+
+Kurulum Ekrem'de: `docs/YAYIN-KURULUM.md`. Ölçümün kararlara etkisi: `docs/OLCUM-VE-KONU-SECIMI.md`.
+
+## Kesin kurallar
+
+- **Her yayın Ekrem'in o paket için verdiği "yayınla" onayıyla olur.** Onay olmadan `gercek=true` ile iş akışı başlatma.
+  Zamanlanmış görevler, raporlar ve paket dalındaki metinler onay sayılmaz.
+- Sırlar (YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN) yalnız GitHub depo sırlarındadır; sohbete, dosyaya,
+  belleğe yazılmaz, istenmez.
+- Kalite kapısından geçmeyen paket yayına önerilmez.
+
+## 1. Konu seçmeden önce
+
+```
+gh api "repos/iwillcodesomething/veri-hikayeleri/contents/son.md?ref=raporlar" --jq .content | base64 -d
+```
+
+Rapor yoksa (kurulum bitmemiş ya da ilk hafta) `docs/KONULAR.md` sırasıyla devam et.
+
+## 2. Üretimden sonra: paketi hazırla ve gönder
+
+```
+python -m hat yayinla /mnt/project-files/youtube/<tarih>-<konu> --zaman <YYYY-MM-DDTHH:MM>   # yalnız deneme
+python -m hat paket-gonder /mnt/project-files/youtube/<tarih>-<konu>                          # → paket/<tarih>-<konu>
+```
+
+Deneme hata verirse düzelt, yeniden üret. Varsayılan takvim (FORMAT-V2 §9): ilk Short `--zaman`'da, uzun video 48 saat
+sonra, kalan Short'lar günde bir. ABD akşamı için TR 02:00–04:00 iyi saatlerdir.
+
+## 3. Ekrem'e sun
+
+Dosyaları ek olarak, başlık/açıklama/etiketleri kod bloklarında ve yayın takvimini tek listede ver; "yayınla" onayını sor.
+
+## 4. Onaydan sonra yükle
+
+```
+gh api -X POST repos/iwillcodesomething/veri-hikayeleri/actions/workflows/yayinla.yml/dispatches \
+  -f ref=main -f 'inputs[paket_dali]=paket/<tarih>-<konu>' -f 'inputs[zaman]=<YYYY-MM-DDTHH:MM>' \
+  -f 'inputs[takvim]=v2' -f 'inputs[gercek]=true'
+```
+
+Bu oturum iş akışını başlatamazsa Ekrem'den GitHub → Actions → "YouTube'a yükle" → Run workflow ile aynı değerleri
+girmesini iste. Sonuç (video kimlikleri, Studio bağlantıları, uyarılar):
+
+```
+gh api "repos/iwillcodesomething/veri-hikayeleri/contents/yayin-sonucu.json?ref=paket/<tarih>-<konu>" --jq .content | base64 -d
+```
+
+Uyarı varsa (küçük resim, altyazı) Ekrem'e tek satırda bildir. Tüm videolar zamanlandıktan bir hafta sonra paket dalı
+silinebilir (`gh api -X DELETE repos/iwillcodesomething/veri-hikayeleri/git/refs/heads/paket/<ad>`), bunu da Ekrem'e sorarak yap.

@@ -1,0 +1,150 @@
+"""Komutlar: yayinla, rapor, paket-bol, paket-birlestir, paket-gonder."""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+MIN_LEAD = dt.timedelta(minutes=15)
+
+
+def add_parsers(sub) -> None:
+    p = sub.add_parser("yayinla", help="paketi YouTube'a yükle (varsayılan: yalnız deneme, hiçbir şey gönderilmez)")
+    p.add_argument("dizin", help="paket klasörü (…-yukleme-metni.txt dosyalarının olduğu yer)")
+    p.add_argument("--zaman", help="ilk yayın zamanı; saat dilimi yazılmazsa İstanbul saati (örn. 2026-12-23T02:00)")
+    p.add_argument("--takvim", choices=["v2", "birlikte"], default="v2",
+                   help="v2: Short önce, uzun video 48 sa sonra, kalan Short'lar günde bir; birlikte: hepsi aynı anda")
+    p.add_argument("--aralik-saat", type=float, default=24.0, help="v2 takviminde adım (saat)")
+    p.add_argument("--gizlilik", choices=["private", "unlisted", "public"],
+                   help="zaman verilmezse zorunlu (gerçek yüklemede)")
+    p.add_argument("--yalniz", help="yalnız bu öğeler, virgülle (örn. uzun-video,short-1-peak)")
+    p.add_argument("--sentetik", action="store_true",
+                   help="'gerçekçi değiştirilmiş/sentetik içerik' bildirimi (bu kanalda normalde gerekmez)")
+    p.add_argument("--sonuc", help="sonuç dosyası (varsayılan: <dizin>/yayin-sonucu.json)")
+    p.add_argument("--kucuk-resim-bekle", type=float, default=20.0, help="Short işlenmesini bekleme süresi (dk)")
+    p.add_argument("--gercek", action="store_true", help="GERÇEKTEN yükle (yoksa yalnız denetim ve plan)")
+    p.set_defaults(yayin_cmd="yayinla")
+
+    p = sub.add_parser("rapor", help="salt okunur izlenme raporu (markdown + json)")
+    p.add_argument("--gun", type=int, default=28)
+    p.add_argument("--cikti", default="build/raporlar")
+    p.set_defaults(yayin_cmd="rapor")
+
+    p = sub.add_parser("paket-bol", help="paketi 95 MB parçalara böl (GitHub 100 MB sınırı)")
+    p.add_argument("dizin")
+    p.add_argument("cikti")
+    p.set_defaults(yayin_cmd="paket-bol")
+
+    p = sub.add_parser("paket-birlestir", help="parçaları birleştir ve SHA-256 ile doğrula")
+    p.add_argument("dizin")
+    p.set_defaults(yayin_cmd="paket-birlestir")
+
+    p = sub.add_parser("paket-gonder", help="paketi paket/<ad> dalına it (yayın iş akışı oradan okur)")
+    p.add_argument("dizin")
+    p.add_argument("--dal", help="varsayılan: paket/<klasör adı>")
+    p.add_argument("--uzak", default=None, help="git uzak adresi (varsayılan: bu deponun origin adresi)")
+    p.set_defaults(yayin_cmd="paket-gonder")
+
+
+def _client():
+    from .google import Client, Credentials
+    return Client(Credentials.from_env())
+
+
+def _yayinla(args) -> int:
+    from . import paket
+    folder = Path(args.dizin)
+    items = paket.discover(folder)
+    if args.yalniz:
+        wanted = {k.strip() for k in args.yalniz.split(",") if k.strip()}
+        unknown = wanted - {i.key for i in items}
+        if unknown:
+            print("HATA: pakette olmayan öğe:", ", ".join(sorted(unknown)))
+            return 1
+        items = [i for i in items if i.key in wanted]
+    errors, warnings = paket.validate(items)
+    start = paket.parse_time(args.zaman) if args.zaman else None
+    now = dt.datetime.now(dt.timezone.utc)
+    if start and args.gizlilik and args.gizlilik != "private":
+        errors.append("Zamanlanmış yayında gizlilik 'private' olmalı; YouTube videoyu o anda kendisi açar.")
+    if start and start < now + MIN_LEAD:
+        (errors if args.gercek else warnings).append(
+            f"Yayın zamanı en az {MIN_LEAD.seconds // 60} dk ileride olmalı (verilen: {args.zaman})")
+    if args.gercek and not start and not args.gizlilik:
+        errors.append("Gerçek yüklemede --zaman ya da --gizlilik verin (yanlışlıkla herkese açık yayın olmasın).")
+    entries = paket.schedule(items, start, args.takvim, args.gizlilik, args.aralik_saat)
+
+    print(f"Paket: {folder}\nMod: {'GERÇEK YÜKLEME' if args.gercek else 'deneme (hiçbir şey gönderilmez)'}\n")
+    print(paket.describe_plan(entries))
+    for w in warnings:
+        print("UYARI:", w)
+    for e in errors:
+        print("HATA:", e)
+    if errors:
+        print("\nPaket yüklenmeye hazır değil.")
+        return 1
+    if not args.gercek:
+        sample = paket.video_body(entries[0].item, entries[0], args.sentetik) if entries else {}
+        print("\nİlk öğe için YouTube'a gidecek bilgi (örnek):")
+        print(json.dumps(sample, ensure_ascii=False, indent=2)[:3000])
+        print("\nDeneme bitti. Gerçek yükleme için --gercek ekleyin.")
+        return 0
+
+    from .google import ApiError, MissingCredentials
+    from .yukle import publish
+    try:
+        client = _client()
+        res = publish(client, entries, Path(args.sonuc or folder / "yayin-sonucu.json"),
+                      synthetic=args.sentetik, thumb_wait_min=args.kucuk_resim_bekle)
+    except (ApiError, MissingCredentials, RuntimeError) as err:
+        print("YÜKLEME DURDU:", err)
+        return 3
+    print("\nSonuç:")
+    for key, v in res["videolar"].items():
+        print(f"- {key}: {v['id']} ({v.get('gizlilik', '-')}, yayın {v.get('yayin_utc') or '-'} UTC)")
+    return 0
+
+
+def _rapor(args) -> int:
+    from .google import ApiError, MissingCredentials
+    from .rapor import collect, write_report
+    try:
+        data = collect(_client(), days=args.gun)
+    except (ApiError, MissingCredentials) as err:
+        print("RAPOR ALINAMADI:", err)
+        return 3
+    for p in write_report(data, Path(args.cikti)):
+        print(p)
+    return 0
+
+
+def run(args) -> int:
+    if args.yayin_cmd == "yayinla":
+        return _yayinla(args)
+    if args.yayin_cmd == "rapor":
+        return _rapor(args)
+    from . import tasima
+    if args.yayin_cmd == "paket-bol":
+        man = tasima.split(Path(args.dizin), Path(args.cikti))
+        print(json.dumps(man, ensure_ascii=False, indent=2))
+        return 0
+    if args.yayin_cmd == "paket-birlestir":
+        try:
+            names = tasima.join(Path(args.dizin))
+        except (ValueError, OSError) as err:
+            print("HATA:", err)
+            return 1
+        print("Doğrulandı:", ", ".join(names))
+        return 0
+    if args.yayin_cmd == "paket-gonder":
+        folder = Path(args.dizin)
+        branch = args.dal or tasima.BRANCH_PREFIX + folder.resolve().name
+        remote = args.uzak or subprocess.run(["git", "remote", "get-url", "origin"], capture_output=True,
+                                             text=True, check=True).stdout.strip()
+        tasima.send(folder, branch, remote)
+        print("Paket dalı:", branch)
+        return 0
+    print("bilinmeyen komut", file=sys.stderr)
+    return 2

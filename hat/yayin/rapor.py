@@ -1,0 +1,186 @@
+"""Salt okunur haftalık izlenme raporu (YouTube Data API + YouTube Analytics API).
+
+Hiçbir şeyi değiştirmez: yalnız channels/playlistItems/videos.list ve reports.query çağırır.
+Not: Gösterim sayısı ve tıklanma oranı (CTR) ile Shorts'taki "kaydırmak yerine izleyenler"
+Analytics API'de yok; yalnız YouTube Studio'da görünür (bkz. docs/OLCUM-VE-KONU-SECIMI.md).
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import re
+from pathlib import Path
+
+from .google import ANALYTICS, API, Client
+
+METRICS = ("views", "estimatedMinutesWatched", "averageViewDuration", "averageViewPercentage",
+           "subscribersGained", "likes", "shares", "comments")
+SHORT_MAX_SEC = 180
+
+
+def iso_duration(text: str) -> int:
+    m = re.fullmatch(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", text or "")
+    if not m:
+        return 0
+    d, h, mi, s = (int(x or 0) for x in m.groups())
+    return ((d * 24 + h) * 60 + mi) * 60 + s
+
+
+def _rows(resp: dict) -> list[dict]:
+    names = [c["name"] for c in resp.get("columnHeaders", [])]
+    return [dict(zip(names, r)) for r in resp.get("rows", []) or []]
+
+
+def query(client: Client, start: dt.date, end: dt.date, metrics, dimensions=None, filters=None, sort=None,
+          max_results=None) -> list[dict]:
+    p = {"ids": "channel==MINE", "startDate": start.isoformat(), "endDate": end.isoformat(),
+         "metrics": ",".join(metrics)}
+    if dimensions:
+        p["dimensions"] = dimensions
+    if filters:
+        p["filters"] = filters
+    if sort:
+        p["sort"] = sort
+    if max_results:
+        p["maxResults"] = max_results
+    return _rows(client.get(ANALYTICS, p, where="reports.query"))
+
+
+def channel_videos(client: Client, limit: int = 50) -> tuple[dict, list[dict]]:
+    ch = client.get(f"{API}/channels", {"part": "snippet,statistics,contentDetails", "mine": "true"},
+                    where="channels.list")["items"][0]
+    pl = ch["contentDetails"]["relatedPlaylists"]["uploads"]
+    items = client.get(f"{API}/playlistItems", {"part": "contentDetails", "playlistId": pl, "maxResults": limit},
+                       where="playlistItems.list").get("items", [])
+    ids = [i["contentDetails"]["videoId"] for i in items]
+    vids = []
+    for k in range(0, len(ids), 50):
+        d = client.get(f"{API}/videos", {"part": "snippet,contentDetails,statistics,status",
+                                         "id": ",".join(ids[k:k + 50])}, where="videos.list")
+        vids += d.get("items", [])
+    return ch, vids
+
+
+def retention_at(client: Client, video_id: str, start: dt.date, end: dt.date, seconds: float,
+                 duration: int) -> float | None:
+    """Videonun `seconds`. saniyesinde hâlâ izleyenlerin oranı (audienceWatchRatio)."""
+    if duration <= 0:
+        return None
+    rows = query(client, start, end, ("audienceWatchRatio",), dimensions="elapsedVideoTimeRatio",
+                 filters=f"video=={video_id}")
+    if not rows:
+        return None
+    target = min(1.0, seconds / duration)
+    best = min(rows, key=lambda r: abs(float(r["elapsedVideoTimeRatio"]) - target))
+    return float(best["audienceWatchRatio"])
+
+
+def collect(client: Client, days: int = 28, end: dt.date | None = None, retention_top: int = 6) -> dict:
+    # Analytics verisi 2-3 gün gecikmeli gelir; bitişi 2 gün geriye al.
+    end = end or (dt.date.today() - dt.timedelta(days=2))
+    start = end - dt.timedelta(days=days - 1)
+    ch, vids = channel_videos(client)
+    per_video = {r["video"]: r for r in query(client, start, end, METRICS, dimensions="video",
+                                              sort="-views", max_results=200)}
+    daily = query(client, start, end, ("views", "subscribersGained", "subscribersLost"), dimensions="day",
+                  sort="day")
+    rows = []
+    for v in vids:
+        dur = iso_duration(v["contentDetails"].get("duration", ""))
+        a = per_video.get(v["id"], {})
+        rows.append({
+            "id": v["id"],
+            "baslik": v["snippet"]["title"],
+            "yayin": v["snippet"].get("publishedAt", "")[:10],
+            "gizlilik": v.get("status", {}).get("privacyStatus", ""),
+            "yayin_zamani": v.get("status", {}).get("publishAt"),
+            "tur": "short" if 0 < dur <= SHORT_MAX_SEC else "long",
+            "sure_sn": dur,
+            "toplam_izlenme": int(v.get("statistics", {}).get("viewCount", 0)),
+            **{m: a.get(m, 0) for m in METRICS},
+        })
+    ranked = sorted((r for r in rows if r["views"]), key=lambda r: -r["views"])[:retention_top]
+    for r in ranked:
+        mark = 3 if r["tur"] == "short" else 30
+        r["tutma_ilk_sn"] = mark
+        r["tutma"] = retention_at(client, r["id"], start, end, mark, r["sure_sn"])
+    return {
+        "olusturma_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "donem": [start.isoformat(), end.isoformat()],
+        "kanal": {"ad": ch["snippet"]["title"], "abone": int(ch.get("statistics", {}).get("subscriberCount", 0)),
+                  "toplam_izlenme": int(ch.get("statistics", {}).get("viewCount", 0)),
+                  "video_sayisi": int(ch.get("statistics", {}).get("videoCount", 0))},
+        "gunluk": daily,
+        "videolar": rows,
+    }
+
+
+def _pct(x) -> str:
+    return "-" if x in (None, "") else f"%{float(x):.0f}"
+
+
+def _mmss(sec) -> str:
+    sec = int(round(float(sec or 0)))
+    return f"{sec // 60}:{sec % 60:02d}"
+
+
+def signals(data: dict) -> list[str]:
+    """Konu ve başlık kararları için kısa, kurala dayalı gözlemler."""
+    out = []
+    vids = [v for v in data["videolar"] if v["views"]]
+    for kind, label, good in (("short", "Short", 70), ("long", "uzun video", 40)):
+        group = sorted((v for v in vids if v["tur"] == kind), key=lambda v: -float(v["averageViewPercentage"]))
+        if not group:
+            continue
+        best, worst = group[0], group[-1]
+        out.append(f"En iyi tutan {label}: \"{best['baslik']}\" (ortalama izleme {_pct(best['averageViewPercentage'])}).")
+        if len(group) > 1:
+            out.append(f"En zayıf {label}: \"{worst['baslik']}\" ({_pct(worst['averageViewPercentage'])}).")
+        low = [v for v in group if float(v["averageViewPercentage"]) < good / 2]
+        if low:
+            out.append(f"{len(low)} {label} ortalama izlemede %{good // 2}'in altında: kanca ya da konu tutmuyor.")
+    subs = sorted(vids, key=lambda v: -float(v["subscribersGained"]))
+    if subs and subs[0]["subscribersGained"]:
+        out.append(f"En çok abone getiren: \"{subs[0]['baslik']}\" (+{subs[0]['subscribersGained']}).")
+    if not vids:
+        out.append("Bu dönemde izlenme verisi yok (yeni kanal ya da veri henüz gelmedi; Analytics 2-3 gün gecikmeli).")
+    return out
+
+
+def render_markdown(data: dict) -> str:
+    k = data["kanal"]
+    s, e = data["donem"]
+    tot_views = sum(int(d.get("views", 0)) for d in data["gunluk"])
+    tot_subs = sum(int(d.get("subscribersGained", 0)) - int(d.get("subscribersLost", 0)) for d in data["gunluk"])
+    lines = [f"# {k['ad']}: izlenme raporu ({s} – {e})", "",
+             f"Abone: **{k['abone']}** (dönemde net {tot_subs:+d}) · Dönem izlenmesi: **{tot_views}** · "
+             f"Toplam izlenme: {k['toplam_izlenme']} · Video: {k['video_sayisi']}", "",
+             "## Gözlemler", ""]
+    lines += [f"- {x}" for x in signals(data)]
+    lines += ["", "## Videolar (dönem içi)", "",
+              "| Tür | Başlık | Yayın | İzlenme | Ort. izleme | Ort. süre | İlk sn tutma | Abone + | İzleme saati |",
+              "|---|---|---|---:|---:|---:|---:|---:|---:|"]
+    for v in sorted(data["videolar"], key=lambda v: (-int(v["views"]), v["yayin"])):
+        hold = f"{_pct(100 * v['tutma'])} ({v['tutma_ilk_sn']} sn)" if v.get("tutma") is not None else "-"
+        title = v["baslik"].replace("|", "/")
+        state = "" if v["gizlilik"] == "public" else f" ({v['gizlilik']})"
+        lines.append(f"| {'Short' if v['tur'] == 'short' else 'Uzun'} | {title}{state} | {v['yayin']} | {v['views']} | "
+                     f"{_pct(v['averageViewPercentage'])} | {_mmss(v['averageViewDuration'])} | {hold} | "
+                     f"{v['subscribersGained']} | {float(v['estimatedMinutesWatched']) / 60:.1f} |")
+    lines += ["", "## API'de olmayanlar", "",
+              "- Gösterim ve tıklanma oranı (CTR), Shorts'ta \"kaydırmak yerine izleyenler\": yalnız YouTube Studio'da.",
+              "- Veriler 2-3 gün gecikmeli; son iki gün rapora girmez.", "",
+              f"_Oluşturma: {data['olusturma_utc']}_", ""]
+    return "\n".join(lines)
+
+
+def write_report(data: dict, out_dir: Path) -> list[Path]:
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    md = render_markdown(data)
+    end = data["donem"][1]
+    paths = [out_dir / f"{end}.md", out_dir / "son.md", out_dir / f"{end}.json"]
+    paths[0].write_text(md, encoding="utf-8")
+    paths[1].write_text(md, encoding="utf-8")
+    paths[2].write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return paths
