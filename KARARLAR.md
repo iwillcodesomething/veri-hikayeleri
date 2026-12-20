@@ -50,3 +50,10 @@ Kanal "Plot Twist Data" adıyla açılmıştı; aynı adlı başka kanallar oldu
 - **Çift yükleme koruması.** `yayin-sonucu.json` ve kanalın son 50 yüklemesindeki başlıklar denetlenir.
 - **Büyük dosyalar parçalı dalda.** GitHub 100 MB'lik dosya sınırı ve LFS'in düşük ücretsiz kotası yüzünden paketler `paket/<ad>` dalına 95 MB parçalarla, SHA-256 bildirimiyle konur; ana dal büyümez, dal yayından sonra silinebilir.
 - **Denetim başvurusu yok.** 2 Kasım 2026'dan beri doğrulanmamış API projelerinin yüklemeleri "özel" kilitlenmiyor (YouTube Data API değişiklik geçmişi).
+
+## Metin becerileri (viral-ortak, mizah-duygu)
+
+- **Çalışma anında okunur, kopyalanmaz.** `/plugin install` yalnız o oturumun makinesine kurar; salı/cuma üretimi her seferinde yeni oturumda çalışır, kurulum kaybolur. Beceri deposu gizli kalacağı için (Ekrem'in kararı, 20.12.2026) bu açık depoya kopya da konmadı: `python -m hat beceriler` her üretimde gizli depoyu `.beceriler/` altına alır (git'e girmez).
+- **Uyarlama ayrı dosyada.** `.claude/skills/curvelore-metin/SKILL.md`; becerilerin metni ya da sayıları buraya yazılmaz. FORMAT-V3/V2 kuralları her zaman önce gelir.
+- **`hat viral` kapı değil, danışma.** Üst verinin etkisi küçüktür; render'ı durdurmak yerine `build/<id>/viral-kontrol.md` yazar. Beceri deposu yoksa uyarıyla atlar.
+- **Bulucu mod kullanılmaz, espri yazılmaz.** Kanal İngilizce ve ciddi; alınan, anlatım ilkeleri.

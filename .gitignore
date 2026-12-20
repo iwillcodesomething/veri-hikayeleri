@@ -6,3 +6,5 @@ __pycache__/
 .venv/
 venv/
 models/
+# gizli mizah-duygu beceri deposunun çalışma anı klonu (açık depoya girmez)
+.beceriler/
