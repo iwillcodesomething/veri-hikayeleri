@@ -56,6 +56,11 @@ jobs:
           python -m pip install -q --upgrade pip
           python -m pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           python -m pip install -q -r requirements.txt -r requirements-dublaj.txt
+      - uses: actions/cache@v4   # cümle sesleri: yeniden çalıştırmada yalnız değişen cümleler sentezlenir
+        with:
+          path: .cache/dublaj
+          key: dublaj-ses-${{ matrix.dil }}-${{ github.run_id }}
+          restore-keys: dublaj-ses-${{ matrix.dil }}-
       - name: Kokoro modeli (3 deneme)
         run: for i in 1 2 3; do python -m hat model && break; sleep 20; done
       - name: Dublaj
