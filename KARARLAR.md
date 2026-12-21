@@ -57,3 +57,11 @@ Kanal "Plot Twist Data" adıyla açılmıştı; aynı adlı başka kanallar oldu
 - **Uyarlama ayrı dosyada.** `.claude/skills/curvelore-metin/SKILL.md`; becerilerin metni ya da sayıları buraya yazılmaz. FORMAT-V3/V2 kuralları her zaman önce gelir.
 - **`hat viral` kapı değil, danışma.** Üst verinin etkisi küçüktür; render'ı durdurmak yerine `build/<id>/viral-kontrol.md` yazar. Beceri deposu yoksa uyarıyla atlar.
 - **Bulucu mod kullanılmaz, espri yazılmaz.** Kanal İngilizce ve ciddi; alınan, anlatım ilkeleri.
+
+## Çok dilli dublaj (V11, 21.12.2026)
+
+- **Tek video, çok ses kanalı.** Her dil için ayrı kanal ya da yeniden yükleme yerine YouTube'un çok dilli ses özelliği: izlenme tek videoda toplanır, kopya içerik riski yok. Ses kanalı API'de olmadığı için Studio'dan eklenir; altyazı ve yerel başlık/açıklama API ile.
+- **Yerel, ücretsiz, ticari kullanıma açık sesler.** Kokoro (Apache-2.0: es, pt, fr), Piper CC0 sesleri (de, ja), Chatterbox Multilingual (MIT: hi, ru, ar, tr, id). NC lisanslı sesler (Piper tr/id/hi, MMS, XTTS) para kazanan kanalda kullanılamaz. Ücretli bulut seslendirme yok.
+- **Çeviriyi üretim oturumu yazar, makine çevirisi modeli yok.** Rakam kapısı (V5) Japonca 億/万 ve boşluklu binlikleri de okur.
+- **Görüntü İngilizce zamanına bağlı kalır.** Çeviri bölüm başına sığdırılır (×1,3'e kadar hızlandırma, 0,6 sn taşma); sığmazsa çeviri kısaltılır. Böylece tek video dosyası bütün dillerde geçerli.
+- **Kota.** captions.insert 400 birim: Short'lara yalnız es + pt altyazısı; uzun videolara 10 dil. Yerel başlık/açıklama hepsine.

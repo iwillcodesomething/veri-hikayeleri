@@ -1,0 +1,9 @@
+# V11 dublaj (python -m hat dublaj). Ana requirements.txt'ye ek; büyük (torch) olduğu için ayrı tutulur.
+# Lisanslar: Piper MIT/GPL araç + CC0 sesler; Chatterbox MIT; num2words LGPL; faster-whisper MIT. Ayrıntı: docs/DUBLAJ.md
+scipy>=1.11
+num2words>=0.5.13
+piper-tts>=1.3
+pyopenjtalk-plus>=0.4      # Japonca okunuş (Piper ja)
+chatterbox-tts==0.1.7      # hi, ru, ar, tr, id
+setuptools<81              # Chatterbox'ın ses filigranı (perth) pkg_resources ister
+faster-whisper>=1.1        # isteğe bağlı: --denetle (anlaşılırlık ölçümü)

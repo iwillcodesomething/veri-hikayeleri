@@ -56,6 +56,14 @@ def add_parsers(sub) -> None:
     p.add_argument("--gercek", action="store_true", help="açıklamaları GERÇEKTEN güncelle (yalnız Ekrem'in onayıyla)")
     p.set_defaults(yayin_cmd="tazele-uygula")
 
+    p = sub.add_parser("yerellestir", help="V11: yayımlanmış videolara çeviri altyazısı + yerel başlık/açıklama")
+    p.add_argument("dizin", help="paket klasörü (<anahtar>-yerel.json, <anahtar>-altyazi.<dil>.srt)")
+    p.add_argument("--video", action="append", default=[], help="anahtar=video_kimliği (yoksa yayin-sonucu.json)")
+    p.add_argument("--kota", type=int, default=8000, help="bu çalıştırmada harcanacak en fazla kota birimi")
+    p.add_argument("--altyazisiz", action="store_true", help="yalnız yerel başlık/açıklama (altyazı yükleme yok)")
+    p.add_argument("--gercek", action="store_true", help="GERÇEKTEN güncelle (yalnız Ekrem'in onayıyla)")
+    p.set_defaults(yayin_cmd="yerellestir")
+
     p = sub.add_parser("paket-bol", help="paketi 95 MB parçalara böl (GitHub 100 MB sınırı)")
     p.add_argument("dizin")
     p.add_argument("cikti")
@@ -247,7 +255,29 @@ def _tazele_uygula(args) -> int:
     return 0
 
 
+def _yerellestir(args) -> int:
+    from .google import ApiError, MissingCredentials
+    from . import yerel
+    folder = Path(args.dizin)
+    ids = dict(v.split("=", 1) for v in args.video) or yerel.ids_from_results(folder)
+    if not ids:
+        print("Video kimliği yok: --video anahtar=kimlik verin ya da yayin-sonucu.json koyun.")
+        return 2
+    try:
+        client = _client()
+        p = yerel.plan(client, folder, ids, quota=args.kota, captions=not args.altyazisiz)
+        yerel.apply(client, p, real=args.gercek)
+    except (ApiError, MissingCredentials) as err:
+        print("YERELLEŞTİRME YAPILAMADI:", err)
+        return 3
+    if not args.gercek:
+        print("Deneme bitti; uygulamak için --gercek (yalnız Ekrem'in onayıyla).")
+    return 0
+
+
 def run(args) -> int:
+    if args.yayin_cmd == "yerellestir":
+        return _yerellestir(args)
     if args.yayin_cmd == "tazele-uygula":
         return _tazele_uygula(args)
     if args.yayin_cmd == "yorumlar":

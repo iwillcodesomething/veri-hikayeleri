@@ -40,6 +40,14 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("ceviri", help="V5: çeviri rakam kapısı + çeviri altyazıları + yerelleştirilmiş başlık/açıklama")
     p.add_argument("proje")
     p.add_argument("--dizin", help="paket klasörü (İngilizce SRT'lerin olduğu yer); varsayılan build/<id>/")
+    p = sub.add_parser("dublaj", help="V11: çevirilerden yerel ses motorlarıyla dublaj ses kanalı + eş zamanlı altyazı")
+    p.add_argument("proje")
+    p.add_argument("--dil", action="append", help="dil kodu (tekrarlanabilir); varsayılan: çevirisi olan bütün diller")
+    p.add_argument("--dizin", help="paket klasörü; varsayılan build/<id>/")
+    p.add_argument("--yalniz", help="yalnız bu parça (long, short ya da kimlik)")
+    p.add_argument("--anahtar", action="append", help="parça kimliği=paketteki dosya adı (örn. short-v2-korea=short-1-korea)")
+    p.add_argument("--onizleme", action="store_true", help="videonun dublajlı önizleme kopyasını da yaz")
+    p.add_argument("--denetle", action="store_true", help="konuşma tanımayla (faster-whisper) anlaşılırlık ölç")
     p = sub.add_parser("topluluk", help="V6: topluluk gönderisi, anket ve sabit yorum taslakları (gönderilmez)")
     p.add_argument("proje")
     sub.add_parser("tazele", help="V8: yayımlanmış videoların rakamlarını güncel veriyle karşılaştır, güncelleme taslağı")
@@ -99,6 +107,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "ceviri":
         from .ceviri import calistir as ceviri
         return ceviri(args.proje, args.dizin)
+    if args.cmd == "dublaj":
+        from .dublaj import calistir as dublaj
+        return dublaj(args.proje, args.dil, args.dizin, args.yalniz, args.anahtar, args.onizleme, args.denetle)
     if args.cmd == "topluluk":
         from .topluluk import calistir as topluluk
         return topluluk(args.proje)

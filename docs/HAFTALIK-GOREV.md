@@ -38,10 +38,16 @@ python -m hat viral <yeni-id>        # viral-ortak: başlık/açıklama/etiket +
                                      # "geliştirilebilir" satırlarını V3'ü bozmadan düzelt; beceri deposu yoksa atlar
 python -m hat uret <yeni-id> --taslak   # hızlı önizleme (isteğe bağlı)
 python -m hat uret <yeni-id>         # son çıktı + kalite kapısı (0 = geçti, 2 = kaldı); geçerse özgünlük kaydı güncellenir
-# V5 (isteğe bağlı, önerilir): projects/<yeni-id>/translations/es.yaml yaz (başlık, açıklama, her bölüm; rakamlar
-#    İngilizceyle aynı, ondalık virgül). Çıktılar teslim klasörüne kopyalandıktan sonra:
-#    python -m hat ceviri <yeni-id> --dizin /mnt/project-files/youtube/<YYYY-MM-DD>-<konu>
-#    → <anahtar>-altyazi.es.srt + <anahtar>-yerel.json; yayın aracı bunları kendisi yükler. ❌ = rakam tutmuyor, düzelt.
+# V5 + V11 (her videoda): projects/<yeni-id>/translations/<dil>.yaml yaz, 10 dil: es pt hi ar id fr de ja ru tr
+#    (başlık ≤ 100, açıklama, her bölüm; rakamlar İngilizceyle aynı ve rakamla; her bölüm İngilizceden en fazla ~%10
+#    uzun, çünkü seslendirilecek; şablon projects/v2-earth-peak/translations/). Diller birbirinden bağımsız: alt
+#    ajanlara bölünebilir. Çıktılar teslim klasörüne kopyalandıktan sonra:
+#    python -m hat ceviri <yeni-id> --dizin /mnt/project-files/youtube/<YYYY-MM-DD>-<konu>    # ❌ = rakam tutmuyor
+#    python -m hat dublaj <yeni-id> --dizin <aynı klasör> --dil es --dil pt --dil fr --dil de --dil ja   # hızlı diller
+#    Chatterbox dilleri (hi ru ar tr id) GitHub Actions'ta paralel: dublaj-is/<yeni-id> dalına dublaj-is.json +
+#    is/render/*.zamanlama.json (build/<id>/render/ altından) it, "Dublaj üret" işi bitince yapıtları indir
+#    (gh api .../actions/runs/<id>/artifacts) ve teslim klasörüne koy. "çeviri uzun: <bölüm>" = o bölümü kısalt, tekrar.
+#    Ayrıntı: docs/DUBLAJ.md. Ses kanalları Studio'dan eklenir (adımları teslimde Ekrem'e ver).
 python -m hat varyant <yeni-id>      # V2: 3 başlık + 3 küçük resim (build/<id>/varyantlar/, Studio Test & Compare);
                                      # 2 = uyarı (title_options < 3 ya da farklı küçük resim çıkmadı) → senaryoya ekle
 ```

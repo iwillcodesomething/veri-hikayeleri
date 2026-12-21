@@ -139,6 +139,16 @@ def _render_beat(job: dict) -> str:
     return job["out"]
 
 
+def music_kwargs(project, piece, timings) -> dict:
+    """music: optional drum drop over named beats (e.g. the twist)."""
+    mk = dict(project.raw.get("music", {}))
+    drop_ids = mk.pop("drop_beats", [])
+    if drop_ids:
+        spans = [(tm.start, tm.end) for seg, tm in zip(piece.segments, timings) if seg.id in drop_ids]
+        mk["drop"] = (min(a for a, _ in spans), max(b for _, b in spans))
+    return mk
+
+
 def sfx_events(piece, timings, project) -> list[tuple[float, str]]:
     from .beats import BEATS
     ev: list[tuple[float, str]] = [(0.0, "impact")]
@@ -171,12 +181,12 @@ def render_piece(project, piece, f: VideoFormat, out_dir: Path, draft: bool = Fa
     duration = len(track) / config.AUDIO_RATE
     narr = out_dir / f"{piece.id}.narration.wav"
     sf.write(narr, track, config.AUDIO_RATE)
-    # music: optional drum drop over named beats (e.g. the twist)
-    mk = dict(project.raw.get("music", {}))
-    drop_ids = mk.pop("drop_beats", [])
-    if drop_ids:
-        spans = [(tm.start, tm.end) for seg, tm in zip(piece.segments, timings) if seg.id in drop_ids]
-        mk["drop"] = (min(a for a, _ in spans), max(b for _, b in spans))
+    # V11: dublaj aynı zamanlamayla aynı müzik ve efektleri yeniden üretir
+    (out_dir / f"{piece.id}.zamanlama.json").write_text(json.dumps(
+        {"duration": duration, "segments": [{"id": tm.segment_id, "start": tm.start, "end": tm.end,
+                                             "lines": [[ln.text, ln.start, ln.end] for ln in tm.lines]}
+                                            for tm in timings]}, ensure_ascii=False) + "\n", encoding="utf-8")
+    mk = music_kwargs(project, piece, timings)
     voice_mix = track if project.raw.get("voice_chain") is False else audio.process_voice(track, config.AUDIO_RATE)
     mixed, stats = audio.mix_with_stats(voice_mix, config.AUDIO_RATE, duration, sfx_events(piece, timings, project),
                                         music_kw=mk, music_db=float(project.raw.get("music_db", -17)))

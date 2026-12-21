@@ -15,7 +15,8 @@ from pathlib import Path
 from .google import API, UPLOAD, ApiError, Client
 from .paket import Entry, upload_parts, video_body
 
-LANG_NAMES = {"es": "Español", "pt": "Português", "de": "Deutsch", "fr": "Français", "tr": "Türkçe"}
+from ..diller import LANGS as LANG_NAMES  # V11: 10 dil
+SHORT_CAPTION_LANGS = 2  # captions.insert 400 birim: Short'lara en fazla bu kadar çeviri altyazısı (kota)
 CHUNK = 32 * 256 * 1024 * 4  # 32 MiB, 256 KiB'nin katı olmalı
 
 
@@ -158,7 +159,10 @@ def publish(client: Client, entries: list[Entry], result_path: Path, synthetic: 
                 rec["altyazi"] = True
             except ApiError as err:
                 rec["uyarilar"].append(f"altyazı yüklenemedi: {err}")
-        for lang, path in sorted(it.extra_srts.items()):
+        extra = sorted(it.extra_srts.items())
+        if it.kind == "short":   # günlük kota 10.000, altyazı başına 400: Short'larda yerel başlık yeter
+            extra = [(lg, pth) for lg, pth in extra if lg in ("es", "pt")][:SHORT_CAPTION_LANGS]
+        for lang, path in extra:
             try:
                 insert_caption(client, vid, path, language=lang, name=LANG_NAMES.get(lang, lang))
                 rec.setdefault("ceviri_altyazi", []).append(lang)
