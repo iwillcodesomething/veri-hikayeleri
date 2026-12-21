@@ -2,7 +2,8 @@
 # Tetikleme: dublaj-is/<ad> dalına `dublaj-is.json` ile itmek (üretim oturumu yapar) ya da elle çalıştırmak.
 #   dublaj-is.json: {"proje": "v2-korea", "diller": ["tr", "ru"], "anahtar": ["short-v2-korea=short-1-korea"]}
 #   İngilizce zamanlama dalın `is/render/<parça>.zamanlama.json` dosyalarından okunur (yoksa yeniden hesaplanır).
-# Çıktı: her dil için "dublaj-<dil>" yapıtı (m4a + srt + rapor). Hiçbir şey YouTube'a gönderilmez; sır kullanılmaz.
+# Çıktı: her dil için `dublaj-cikti/<ad>-<dil>` dalı (m4a + srt + rapor; oturumlar yapıt deposuna erişemediği için dal)
+# ve aynı içerikte "dublaj-<dil>" yapıtı. Hiçbir şey YouTube'a gönderilmez; YouTube sırları kullanılmaz.
 name: Dublaj üret
 
 on:
@@ -11,7 +12,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write   # yalnız dublaj-cikti/** dallarına yazar
 
 jobs:
   plan:
@@ -77,6 +78,19 @@ jobs:
           mkdir -p cikti && cp is/*-dublaj.*.m4a is/*-altyazi.*.srt cikti/ 2>/dev/null || true
           cp is/dublaj-raporu.md "cikti/dublaj-raporu-${DIL}.md" 2>/dev/null || true
           cat is/dublaj-raporu.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+      - name: Çıktıyı dala yaz
+        env:
+          DIL: ${{ matrix.dil }}
+        run: |
+          ad="${GITHUB_REF_NAME#dublaj-is/}"
+          [[ "$ad" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "Geçersiz dal adı"; exit 1; }
+          cd cikti
+          git init -q -b cikti
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Dublaj çıktısı: $ad $DIL"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" \
+            "HEAD:refs/heads/dublaj-cikti/${ad}-${DIL}"
       - uses: actions/upload-artifact@v4
         with:
           name: dublaj-${{ matrix.dil }}
