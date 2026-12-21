@@ -56,6 +56,8 @@ jobs:
           python -m pip install -q --upgrade pip
           python -m pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           python -m pip install -q -r requirements.txt -r requirements-dublaj.txt
+      - name: Kokoro modeli (3 deneme)
+        run: for i in 1 2 3; do python -m hat model && break; sleep 20; done
       - name: Dublaj
         env:
           DIL: ${{ matrix.dil }}
