@@ -1,0 +1,30 @@
+[
+ {
+  "key": "short-1-korea",
+  "lang": "id",
+  "ok": true,
+  "audio": "is/short-1-korea-dublaj.id.m4a",
+  "srt": "is/short-1-korea-altyazi.id.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 45.199,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "b03",
+    "metin": "36 itu punya 13 anak.",
+    "karakter": 21,
+    "hedef_karakter": 18
+   },
+   {
+    "bolum": "b04",
+    "metin": "Dan 13 itu? Sekitar 5.",
+    "karakter": 22,
+    "hedef_karakter": 20
+   }
+  ]
+ }
+]
