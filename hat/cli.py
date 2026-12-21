@@ -48,6 +48,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--dizin", required=True, help="paket klasörü (uzun-video.mp4 + uzun-video-altyazi.en.srt)")
     p.add_argument("--adet", type=int, default=6)
     p.add_argument("--zaman", help="uzun videonun yayın zamanı (TR), ör. 2026-12-25T02:00; plan tarihleri için")
+    p = sub.add_parser("panel", help="V10: kanal paneli (statik HTML, dış kaynak yok)")
+    p.add_argument("--rapor", default="build/raporlar", help="haftalık rapor klasörü (<tarih>.json, tutma.json)")
+    p.add_argument("--cikti", help="varsayılan: <rapor>/panel.html")
     sub.add_parser("beceriler", help="gizli mizah-duygu beceri deposunu .beceriler/ altına al (git'e girmez)")
     from .yayin.cli import add_parsers, run
     add_parsers(sub)
@@ -105,6 +108,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "kes":
         from .kes import calistir as kes
         return kes(args.proje, args.dizin, args.adet, args.zaman)
+    if args.cmd == "panel":
+        from .panel import calistir as panel
+        return panel(args.rapor, args.cikti)
     if args.cmd == "beceriler":
         from .viral import getir
         return getir()

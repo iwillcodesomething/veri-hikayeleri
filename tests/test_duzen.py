@@ -81,3 +81,19 @@ def test_pinned_comment_from_package(tmp_path):
     vids = [duzen.Video("H1", "45 Countries Outlive America", "long", "", "public", "health")]
     c = duzen.comments_from_packages([tmp_path], vids)
     assert c["H1"].startswith("Our take: money alone does not buy years.") and "surprise" in c["H1"]
+
+
+def test_short_link_prefers_same_project_and_never_guesses():
+    reg = [{"title": "Earth Long", "family": "population", "project": "earth", "kind": "long"},
+           {"title": "Cities Long", "family": "population", "project": "cities", "kind": "long"},
+           {"title": "Cities short one #shorts", "family": "population", "project": "cities", "kind": "short"}]
+    vids = [duzen.Video("E", "Earth Long", "long", "", "public", "population", "earth"),
+            duzen.Video("C", "Cities Long", "long", "", "public", "population", "cities"),
+            duzen.Video("s1", "Cities short one #shorts", "short", "", "public", "population", "cities"),
+            duzen.Video("s2", "Unknown short #shorts", "short", "", "public", None, None)]
+    plan = duzen.make_plan(vids, [])
+    links = {x["video_id"]: x for x in plan.short_links}
+    assert links["s1"]["oneri"] == "C" and links["s1"]["neden"] == "aynı proje"
+    assert links["s2"]["oneri"] is None
+    assert "elle seç" in duzen.render_markdown(plan, vids, {})
+    assert duzen._registry_entry("Cities short one, renamed #shorts", reg)["project"] == "cities"

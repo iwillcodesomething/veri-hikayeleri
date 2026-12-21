@@ -68,6 +68,11 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: python3 -m hat yorumlar --cikti "$RUNNER_TEMP/raporlar"
 
+      # V10: tek sayfalık kanal paneli (statik HTML) → raporlar dalında panel.html
+      - name: Kanal paneli
+        continue-on-error: true
+        run: python3 -m hat panel --rapor "$RUNNER_TEMP/raporlar"
+
       - name: raporlar dalına yaz
         run: |
           if git fetch -q --depth=1 origin refs/heads/raporlar; then
