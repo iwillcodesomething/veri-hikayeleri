@@ -63,6 +63,20 @@ def description(project, piece, chs=None) -> str:
     return "\n\n".join(p for p in parts if p) + "\n"
 
 
+def _ses_stats(render_dir: Path, piece_id: str) -> dict:
+    import json
+    p = render_dir / f"{piece_id}.ses.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {}
+
+
+def _gap_check(g, grp, info: dict) -> None:
+    """V7: anlatım sırasında müzik en az 12 dB altta (ölçüm yoksa kontrol eklenmez)."""
+    gap = (info.get("ses") or {}).get("anlatim_muzik_farki_db")
+    if gap is not None:
+        from .audio import MIN_GAP_DB
+        g.add(grp, f"Anlatım sırasında müzik ≥ {MIN_GAP_DB:.0f} dB altta", gap >= MIN_GAP_DB - 0.05, f"{gap:.1f} dB")
+
+
 def built_thumbs(project, built: dict) -> dict:
     th = {sh["id"]: sh.get("cover") for sh in built.get("shorts", [])}
     if built.get("long"):
@@ -116,6 +130,7 @@ def run_gate_v2(project, built: dict) -> Gate:
               f"{sh['width']}×{sh['height']}")
         g.add(grp, f"Süre ≤ {MAX_SHORT:.0f} sn", sh["duration"] <= MAX_SHORT, f"{sh['duration']:.1f} sn")
         g.add(grp, "Ses yüksekliği −14 LUFS (±1.5)", abs(sh["lufs"] + 14) <= 1.5, f"{sh['lufs']:.1f} LUFS")
+        _gap_check(g, grp, sh)
         g.add(grp, "Altyazı/anlatım senkronu ≤ 0.25 sn", sh["sync"] <= 0.25, f"{sh['sync'] * 1000:.0f} ms")
         g.add(grp, "Kapak görseli var", Path(sh["cover"]).exists(), Path(sh["cover"]).name)
         g.add(grp, "Başlık ≤ 100 karakter", len(piece.title) <= 100, f"{len(piece.title)} karakter")
@@ -152,6 +167,7 @@ def run_gate_v2(project, built: dict) -> Gate:
         if not project.v3:  # V3 has its own, longer window (hat/ozgunluk.long_timing_checks)
             g.add(grp, "Süre 8–12 dk", LONG_MIN <= lg["duration"] <= LONG_MAX, f"{lg['duration'] / 60:.1f} dk")
         g.add(grp, "Ses yüksekliği −14 LUFS (±1.5)", abs(lg["lufs"] + 14) <= 1.5, f"{lg['lufs']:.1f} LUFS")
+        _gap_check(g, grp, lg)
         g.add(grp, "Altyazı/anlatım senkronu ≤ 0.25 sn", lg["sync"] <= 0.25, f"{lg['sync'] * 1000:.0f} ms")
         from PIL import Image
         th = Path(lg["thumb"])
@@ -196,6 +212,7 @@ def build_project_v2(name: str, draft: bool = False, only: str | None = None) ->
         info["shots"] = r.shot_durations
         info["sync"] = sync_error(r.narration_wav, r.timings)
         info["chapters"] = make_chapters(piece, r.timings)
+        info["ses"] = _ses_stats(out / "render", piece.id)
         th = project.raw.get("thumbnail_long", {})
         seg = next((s for s in piece.segments if s.id == th.get("beat")), piece.segments[0])
         thumb = out / "kucuk-resim.png"
@@ -211,6 +228,7 @@ def build_project_v2(name: str, draft: bool = False, only: str | None = None) ->
         info = _info(r.video, srt(lines, max_chars=42))
         info["id"] = piece.id
         info["beats"] = r.beat_durations
+        info["ses"] = _ses_stats(out / "render", piece.id)
         info["sync"] = sync_error(r.narration_wav, r.timings)
         th = project.raw.get("thumbnail", {})
         seg = next((s for s in piece.segments if s.id == th.get("beat")), piece.segments[0])

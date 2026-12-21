@@ -141,14 +141,86 @@ def sfx(kind: str, seed: int = 0) -> np.ndarray:
         L = int(0.03 * SR)
         tt = np.arange(L) / SR
         x = np.sin(2 * np.pi * 2400 * tt) * np.exp(-tt * 300) * 0.25
+    elif kind == "pop":       # V7: rakam/çubuk belirişi — kısa, yumuşak "tık-pop"
+        L = int(0.12 * SR)
+        tt = np.arange(L) / SR
+        f = 520 + 380 * np.exp(-tt * 60)
+        x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 38) * 0.32
+    elif kind == "chime":     # V7: bulgu/kilometre taşı — iki notalı yumuşak çan
+        L = int(1.1 * SR)
+        tt = np.arange(L) / SR
+        x = np.zeros(L)
+        for k, (note, at) in enumerate(((81, 0.0), (88, 0.09))):
+            a = int(at * SR)
+            t2 = tt[: L - a]
+            x[a:] += sum(np.sin(2 * np.pi * _midi(note) * h * t2) / h ** 1.5 for h in (1, 2, 3)) * np.exp(-t2 * 4.2)
+        x *= 0.12
+    elif kind == "swell":     # V7: bölüm geçişi — yavaş yükselip sönen akor
+        L = int(1.4 * SR)
+        tt = np.arange(L) / SR
+        x = sum(np.sin(2 * np.pi * _midi(n) * tt) for n in (62, 65, 69)) / 3
+        x *= np.sin(np.pi * tt / 1.4) ** 2 * 0.16
+    elif kind == "count":     # V7: sayaç dönerken hızlanan tık dizisi
+        L = int(1.0 * SR)
+        x = np.zeros(L)
+        t, gap = 0.0, 0.11
+        while t < 0.95:
+            a = int(t * SR)
+            n = min(int(0.02 * SR), L - a)
+            tt = np.arange(n) / SR
+            x[a:a + n] += np.sin(2 * np.pi * 2900 * tt) * np.exp(-tt * 320) * 0.16
+            t += gap
+            gap = max(0.035, gap * 0.85)
     else:
         raise ValueError(kind)
     return np.stack([x, x], 1).astype(np.float32)
 
 
+# V7: anlatım zinciri (ffmpeg): uğultuyu kes, konuşma netliği (+2 dB @3 kHz), "s" seslerini yumuşat, hafif sıkıştırma.
+VOICE_CHAIN = ("highpass=f=80,equalizer=f=3000:t=q:w=1.2:g=2,deesser=i=0.35,"
+               "acompressor=threshold=0.125:ratio=2.5:attack=5:release=120:makeup=1.4")
+MIN_GAP_DB = 12.0          # anlatım sırasında müzik anlatımın en az bu kadar altında
+SFX_LEVEL = {"whoosh": 0.55, "impact": 0.75, "riser": 0.6, "tick": 0.4, "pop": 0.5, "chime": 0.45, "swell": 0.5,
+             "count": 0.45}
+
+
+def process_voice(x: np.ndarray, sr: int, chain: str = VOICE_CHAIN) -> np.ndarray:
+    """Anlatıma ses zincirini uygular; uzunluk aynı kalır. ffmpeg yoksa ya da hata verirse anlatım olduğu gibi döner."""
+    import shutil
+    import subprocess
+    ff = shutil.which("ffmpeg")
+    if not ff or len(x) == 0:
+        return x
+    try:
+        p = subprocess.run([ff, "-hide_banner", "-loglevel", "error", "-f", "f32le", "-ar", str(sr), "-ac", "1",
+                            "-i", "pipe:0", "-af", chain, "-f", "f32le", "-ar", str(sr), "-ac", "1", "pipe:1"],
+                           input=np.asarray(x, dtype=np.float32).tobytes(), capture_output=True, check=True,
+                           timeout=600)
+    except (subprocess.SubprocessError, OSError):
+        return x
+    y = np.frombuffer(p.stdout, dtype=np.float32)
+    if len(y) < len(x):
+        y = np.concatenate([y, np.zeros(len(x) - len(y), dtype=np.float32)])
+    y = y[: len(x)]
+    peak = float(np.abs(y).max()) if len(y) else 0.0
+    return y * (0.95 / peak) if peak > 0.95 else y
+
+
 def mix(voice: np.ndarray, voice_sr: int, duration: float, events: list[tuple[float, str]],
         music_kw: dict | None = None, music_db: float = -17.0, duck_db: float = -9.0) -> np.ndarray:
     """Voice (mono, any rate) + generated music ducked under speech + sound effects → stereo 48 kHz."""
+    return mix_with_stats(voice, voice_sr, duration, events, music_kw, music_db, duck_db)[0]
+
+
+def _rms(x) -> float:
+    return float(np.sqrt(np.mean(np.square(x)))) if len(x) else 0.0
+
+
+def mix_with_stats(voice: np.ndarray, voice_sr: int, duration: float, events: list[tuple[float, str]],
+                   music_kw: dict | None = None, music_db: float = -17.0, duck_db: float = -9.0,
+                   min_gap_db: float = MIN_GAP_DB) -> tuple[np.ndarray, dict]:
+    """mix() + ölçüm. V7: anlatım sırasında müzik en az `min_gap_db` altta kalacak şekilde kısma kendiliğinden
+    derinleşir; kısma yumuşak açılır/kapanır (ani pompalama olmasın)."""
     n = int(duration * SR)
     # resample voice by linear interpolation (Kokoro is 24 kHz → exact ×2)
     tv = np.arange(len(voice)) / voice_sr
@@ -160,19 +232,39 @@ def mix(voice: np.ndarray, voice_sr: int, duration: float, events: list[tuple[fl
     win = int(0.12 * SR)
     env = np.convolve(env, np.ones(win) / win, mode="same")
     active = np.clip(env / 0.02, 0, 1)
+    smooth = int(0.25 * SR)       # kısmayı 250 ms'de yumuşat
+    if smooth > 1 and n > smooth:
+        active = np.convolve(active, np.ones(smooth) / smooth, mode="same")
     gain_db = music_db + duck_db * active
     gain = 10 ** (gain_db / 20)
     m = music(duration, **(music_kw or {}))[:n]
-    out[: len(m)] += m * gain[: len(m), None] * 4.0  # music() peaks ~0.25
+    L = len(m)
+    mask = active[:L] > 0.5
+    stats = {"muzik_db": music_db, "kisma_db": duck_db, "ek_kisma_db": 0.0}
+    if mask.any():
+        v_rms = _rms(v[:L][mask])
+        m_rms = _rms((m[:, 0] * gain[:L] * 4.0)[mask])
+        gap = 20 * np.log10(v_rms / m_rms) if m_rms > 0 and v_rms > 0 else 99.0
+        total = 0.0
+        for _ in range(6):           # kısma konuşma zarfıyla ağırlıklı olduğu için birkaç adımda yakınsar
+            if gap >= min_gap_db:
+                break
+            extra = min_gap_db - gap + 0.5
+            gain = gain * 10 ** (-extra * active / 20)
+            total += extra
+            m_rms = _rms((m[:, 0] * gain[:L] * 4.0)[mask])
+            gap = 20 * np.log10(v_rms / m_rms) if m_rms > 0 else 99.0
+        stats["ek_kisma_db"] = round(float(total), 1)
+        stats["anlatim_muzik_farki_db"] = round(float(gap), 1)
+    out[:L] += m * gain[:L, None] * 4.0  # music() peaks ~0.25
     for i, (at, kind) in enumerate(events):
         s = sfx(kind, seed=i)
         a = int(max(0, at) * SR)
         if a >= n:
             continue
-        L = min(len(s), n - a)
-        lvl = {"whoosh": 0.55, "impact": 0.75, "riser": 0.6, "tick": 0.4}[kind]
-        out[a:a + L] += s[:L] * lvl
+        k = min(len(s), n - a)
+        out[a:a + k] += s[:k] * SFX_LEVEL[kind]
     peak = np.abs(out).max()
     if peak > 0.98:
         out *= 0.98 / peak
-    return out.astype(np.float32)
+    return out.astype(np.float32), stats

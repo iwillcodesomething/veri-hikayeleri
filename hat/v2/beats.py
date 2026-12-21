@@ -186,6 +186,8 @@ class People(Beat):
 class Counter(Beat):
     """One huge number that counts up (or down) and lands with a thump."""
 
+    sfx_default = ["count"]  # V7
+
     def prepare(self):
         s = self.spec
         self.v = self.ctx.value(s["value"])
@@ -290,6 +292,8 @@ class Globe(Beat):
 
 class Rank(Beat):
     """Horizontal bars that race in; one country lit red."""
+
+    sfx_default = ["pop"]  # V7
 
     def prepare(self):
         s = self.spec
