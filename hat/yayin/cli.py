@@ -46,6 +46,11 @@ def add_parsers(sub) -> None:
     p.add_argument("--gercek", action="store_true", help="eksik oynatma listelerini GERÇEKTEN kur ve videoları ekle")
     p.set_defaults(yayin_cmd="duzen")
 
+    p = sub.add_parser("yorumlar", help="V6: son yorumları salt okunur oku, türüne ayır, cevap taslağı yaz")
+    p.add_argument("--cikti", default="build/raporlar")
+    p.add_argument("--en-cok", type=int, default=100)
+    p.set_defaults(yayin_cmd="yorumlar")
+
     p = sub.add_parser("paket-bol", help="paketi 95 MB parçalara böl (GitHub 100 MB sınırı)")
     p.add_argument("dizin")
     p.add_argument("cikti")
@@ -204,7 +209,21 @@ def _duzen(args) -> int:
         return 3
 
 
+def _yorumlar(args) -> int:
+    from .google import ApiError, MissingCredentials
+    from ..topluluk import read_comments, write_comments
+    try:
+        rows = read_comments(_client(), args.en_cok)
+    except (ApiError, MissingCredentials) as err:
+        print("YORUMLAR ALINAMADI:", err)
+        return 3
+    print(write_comments(rows, Path(args.cikti)))
+    return 0
+
+
 def run(args) -> int:
+    if args.yayin_cmd == "yorumlar":
+        return _yorumlar(args)
     if args.yayin_cmd == "duzen":
         return _duzen(args)
     if args.yayin_cmd == "tutma":

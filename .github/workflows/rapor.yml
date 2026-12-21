@@ -59,6 +59,15 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: python3 -m hat duzen --cikti "$RUNNER_TEMP/raporlar"
 
+      # V6: yorumlar (salt okunur) ve cevap taslakları; hiçbir cevap gönderilmez.
+      - name: Yorumlar ve cevap taslakları
+        continue-on-error: true
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python3 -m hat yorumlar --cikti "$RUNNER_TEMP/raporlar"
+
       - name: raporlar dalına yaz
         run: |
           if git fetch -q --depth=1 origin refs/heads/raporlar; then

@@ -67,3 +67,9 @@ gh api -X POST repos/iwillcodesomething/veri-hikayeleri/actions/workflows/duzen.
 
 Sabit yorum, bitiş ekranı ve kartlar API'de yok: metni Ekrem'e kod bloğunda ver, Studio'da kendisi ekler.
 
+## 6. Topluluk ve yorumlar (V6)
+
+Haftalık rapor `raporlar` dalına `yorumlar.md` yazar: son yorumlar türüne göre (önce düzeltme ve soru) ve kanalın cevap
+vermediklerine İngilizce taslak. Hiçbir yorum, cevap ya da topluluk gönderisi bu hattan gönderilmez. Düzeltme yorumunda
+iddiayı `python -m hat dogrula <id>` ile veriyle kontrol et; sonucu ve taslağı Ekrem'e ver, gönderimi Studio'da o yapar.
+

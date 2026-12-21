@@ -56,6 +56,7 @@ Süre: uzun video ~20–30 dk render (4 çekirdek), her Short ~2 dk.
 - `uzun-video-yukleme-metni.txt`, `short-*-yukleme-metni.txt` (başlık, açıklama + "Our take", bölümler, kaynaklar, etiketler)
 - `kalite-kapisi.md`, `onizleme-kareler.jpg`
 - `viral-kontrol.md` (danışma; teslim dosyalarına girmez)
+- `topluluk.md` (V6: `python -m hat topluluk <id>`; yarın gönderisi, anket + cevap, sabit yorum; teslime girer, Ekrem Studio'da yapıştırır)
 - `varyantlar/kucuk-resim-A|B|C.png`, `basliklar.txt`, `TEST-COMPARE.md` (V2; teslime girer: Ekrem Studio'da Test & Compare açar)
 
 ## Teslim
