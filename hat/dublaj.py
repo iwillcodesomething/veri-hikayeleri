@@ -13,9 +13,10 @@ perdesi korunarak (ffmpeg atempo) sıkıştırılır. Müzik ve efektler İngili
 Ses kanalı herkese açık API ile eklenemez (YouTube Data API'de yok); docs/DUBLAJ.md'deki Studio adımlarıyla eklenir.
 
 Motorlar ve lisanslar (KARARLAR.md):
-  Kokoro-82M (Apache-2.0)                 es, pt, fr
+  Kokoro-82M (Apache-2.0)                 es, pt, fr, hi
   Piper sesleri (CC0)                     de (thorsten), ja (kokoro veri kümesi)
-  Chatterbox Multilingual (MIT)           hi, ru, ar, tr, id (Malayca modeliyle; Endonezce ayrı model yok)
+  Chatterbox Multilingual (MIT)           ru, ar, tr, id (Malayca modeliyle; Endonezce ayrı model yok)
+  (Chatterbox Hintçede rakamlı cümlelerde bozuk ses üretti: Hintçe Kokoro'da.)
 Chatterbox CPU'da yavaştır (gerçek sürenin ~5 katı): uzun videolarda .github/workflows/dublaj.yml her dili ayrı
 işte paralel üretir.
 Ticari kullanıma kapalı (NC) hiçbir ses kullanılmaz.
@@ -64,7 +65,7 @@ VOICES: dict[str, Voice] = {
     "fr": Voice("kokoro", "ff_siwis", "fr-fr", "Apache-2.0 (Kokoro-82M)"),
     "de": Voice("piper", "de/de_DE/thorsten/high/de_DE-thorsten-high", "", "CC0 (Thorsten-Voice) / Piper MIT"),
     "ja": Voice("piper", "ja/ja_JP/kokoro/medium/ja_JP-kokoro-medium", "", "CC0 (Kokoro Speech Dataset) / Piper MIT"),
-    "hi": Voice("chatterbox", "hi", "", "MIT (Chatterbox Multilingual)"),
+    "hi": Voice("kokoro", "hm_omega", "hi", "Apache-2.0 (Kokoro-82M)"),
     "ru": Voice("chatterbox", "ru", "", "MIT (Chatterbox Multilingual)"),
     "ar": Voice("chatterbox", "ar", "", "MIT (Chatterbox Multilingual)"),
     "tr": Voice("chatterbox", "tr", "", "MIT (Chatterbox Multilingual)"),
@@ -191,10 +192,18 @@ def synth(text: str, lang: str, speed: float = 1.0, ref: Path | None = None) -> 
     elif v.engine == "chatterbox":
         import torch
         m = _chatterbox()
-        torch.manual_seed(int(key[:8], 16))
         said = spoken_numbers(text, lang) if lang in DECIMAL_WORD else text
-        w = m.generate(said, language_id=v.name, audio_prompt_path=str(ref) if ref else None)
-        a, sr = w.squeeze(0).cpu().numpy(), m.sr
+        # Chatterbox ara sıra takılıp uzun, anlamsız ses üretir: beklenenin çok üstündeyse başka tohumla yeniden
+        best = None
+        for attempt in range(3):
+            torch.manual_seed(int(key[:8], 16) + attempt)
+            w = m.generate(said, language_id=v.name, audio_prompt_path=str(ref) if ref else None)
+            cand = w.squeeze(0).cpu().numpy()
+            if best is None or len(cand) < len(best):
+                best = cand
+            if len(cand) / m.sr <= 0.11 * len(said) + 1.5:
+                break
+        a, sr = best, m.sr
     else:
         raise ValueError(v.engine)
     from .tts import _trim
@@ -442,6 +451,7 @@ def dub_piece(project, piece, lang: str, folder: Path, key: str, render_dir: Pat
     from .v2.render import load_voice
     cursor = 0.0
     for slot in slots_from_timings(piece, timings, duration, texts):
+        room0 = max(0.3, slot.limit - slot.start)   # İngilizcenin bu bölüme ayırdığı yer (taşmadan bağımsız)
         slot.start = max(slot.start, cursor + NEXT_GAP) if placed else slot.start
         if slot.text is None:   # Ekrem'in kendi ses kaydı (Format V3 girişi): her dilde olduğu gibi kalır
             seg = next(s for s in piece.segments if s.id == slot.seg_id)
@@ -451,15 +461,15 @@ def dub_piece(project, piece, lang: str, folder: Path, key: str, render_dir: Pat
             continue
         p = fit(slot, lang, fn)
         placed.append(p)
-        if p.raw > p.room * STRETCH_MAX and slot.text:
+        if p.raw > room0 * STRETCH_MAX and slot.text:
             res.budget.append({"bolum": slot.seg_id, "metin": slot.text, "karakter": len(slot.text),
-                               "hedef_karakter": int(len(slot.text) * p.room * STRETCH_MAX / p.raw * 0.95)})
+                               "hedef_karakter": int(len(slot.text) * room0 * STRETCH_MAX / p.raw * 0.95)})
         cursor = slot.start + len(p.audio) / config.AUDIO_RATE
         if p.overflow > DRIFT_MAX:
             res.overflow.append(f"{slot.seg_id} (+{p.overflow:.1f} sn)")
     last_end = cursor
-    if last_end > duration - 0.2:
-        res.overflow.append(f"son bölüm videonun sonunu geçiyor ({last_end - duration + 0.2:+.1f} sn)")
+    if last_end > duration - 0.05:
+        res.overflow.append(f"son bölüm videonun sonunu geçiyor ({last_end - duration + 0.05:+.1f} sn)")
     res.max_speed = round(max((p.speed * p.stretch for p in placed), default=1.0), 3)
     track = assemble(placed, duration)
     folder.mkdir(parents=True, exist_ok=True)

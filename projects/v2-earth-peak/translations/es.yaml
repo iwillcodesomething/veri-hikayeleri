@@ -71,12 +71,12 @@ shorts:
   short-2-billions:
     title: "Mil millones de personas más cada 12 años, hasta ahora #shorts"
     segs:
-      s2a: "Los primeros mil millones tomaron toda la historia. Los siguientes, 122 años."
-      s2b: "Luego todo se aceleró. 1960. 1975. 1987."
+      s2a: "Mil millones: toda la historia. Los siguientes: 122 años."
+      s2b: "Luego: 1960. 1975. 1987."
       s2b2: "1998. 2010. 2022."
       s2c: "Mil millones cada 12 años."
-      s2d: "Pero los últimos tardan 24 años. Y no habrá más."
-      s2e: "Sigue a Curvelore para las historias detrás de las curvas."
+      s2d: "Los últimos: 24 años. Y no habrá más."
+      s2e: "Sigue a Curvelore."
   short-3-africa:
     title: "En 2100, más de 1 de cada 3 personas vivirá en África #shorts"
     segs:
@@ -84,4 +84,4 @@ shorts:
       s3b: "En 1950, el 9 por ciento. Hoy, 18,5."
       s3c: "Pakistán, Nigeria y la República Democrática del Congo superarán a Estados Unidos."
       s3d: "¿Europa? Del 23 por ciento en 1950 al 6,6."
-      s3e: "Sigue a Curvelore para las historias detrás de las curvas."
+      s3e: "Sigue a Curvelore."

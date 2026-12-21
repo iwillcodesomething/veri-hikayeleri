@@ -56,7 +56,7 @@ long:
   e31b: "Was könnte den Pfad ändern? Drei Dinge: Geburtenraten, Lebenserwartung und Migration. Migration verschiebt Menschen zwischen Ländern. Aber sie ändert nicht die Weltbevölkerung."
   e32: "Die Zeit des schnellen Wachstums endet. In 60 Jahren geht es von 8,16 auf 10,29 Milliarden. Dann knickt die Kurve ab."
   e32b: "Also, drei Zahlen zum Merken. 8,16 Milliarden Menschen heute. 10,29 Milliarden am Höchststand, 2084. Und 2,1, die Linie, unter der schon mehr als die Hälfte aller Länder liegt."
-  e33: "Was passiert mit einer Welt, die nicht mehr wächst? Das erzählen wir ein andermal. Folge Curvelore für die Geschichten hinter den Kurven."
+  e33: "Was passiert mit einer Welt, die nicht mehr wächst? Das erzählen wir ein andermal. Folge Curvelore."
 shorts:
   short-1-peak:
     title: "Der Tag, an dem die Erde aufhört zu wachsen: 10,29 Milliarden 2084 #shorts"
@@ -70,12 +70,12 @@ shorts:
   short-2-billions:
     title: "Alle 12 Jahre eine Milliarde Menschen mehr, bis jetzt #shorts"
     segs:
-      s2a: "Die erste Milliarde brauchte die ganze Geschichte. Die nächste 122 Jahre."
-      s2b: "Dann ging es schnell. 1960. 1975. 1987."
+      s2a: "Erste Milliarde: die ganze Geschichte. Die nächste: 122 Jahre."
+      s2b: "Dann: 1960. 1975. 1987."
       s2b2: "1998. 2010. 2022."
       s2c: "Alle 12 Jahre eine Milliarde."
-      s2d: "Die zehnte braucht 24 Jahre. Eine elfte kommt nie."
-      s2e: "Folge Curvelore für die Geschichten hinter den Kurven."
+      s2d: "Die zehnte: 24 Jahre. Keine elfte."
+      s2e: "Folge Curvelore."
   short-3-africa:
     title: "2100 lebt mehr als 1 von 3 Menschen in Afrika #shorts"
     segs:
