@@ -199,9 +199,38 @@ def synth(text: str, lang: str, speed: float = 1.0, ref: Path | None = None) -> 
         raise ValueError(v.engine)
     from .tts import _trim
     a = _trim(_resample(np.asarray(a, np.float32), sr, config.AUDIO_RATE))
+    if v.engine == "chatterbox":
+        a = tighten(a)
     cache.parent.mkdir(parents=True, exist_ok=True)
     sf.write(cache, a, config.AUDIO_RATE)
     return a
+
+
+def tighten(a: np.ndarray, sr: int = config.AUDIO_RATE, max_pause: float = 0.16, thresh: float = 0.008) -> np.ndarray:
+    """Cümle içindeki uzun duraklamaları `max_pause`'a indirir, baştaki/sondaki sessizliği atar (Chatterbox
+    bazen 0,3–1 sn duraklar; Short'larda bu süre çeviriye lazım)."""
+    if len(a) < sr // 10:
+        return a
+    win = max(1, int(0.02 * sr))
+    env = np.convolve(np.abs(a), np.ones(win) / win, "same")
+    loud = env > thresh
+    idx = np.flatnonzero(loud)
+    if idx.size == 0:
+        return a
+    pad = int(0.03 * sr)
+    a, loud = a[max(0, idx[0] - pad): idx[-1] + pad], loud[max(0, idx[0] - pad): idx[-1] + pad]
+    keep = np.ones(len(a), bool)
+    edges = np.flatnonzero(np.diff(loud.astype(np.int8)))
+    starts = edges[~loud[edges]] + 1 if len(edges) else []
+    limit = int(max_pause * sr)
+    for st in starts:
+        en = st
+        while en < len(loud) and not loud[en]:
+            en += 1
+        if en - st > limit and en < len(loud):
+            cut0 = st + limit // 2
+            keep[cut0: en - limit // 2] = False
+    return a[keep]
 
 
 def stretch(a: np.ndarray, factor: float) -> np.ndarray:
@@ -241,6 +270,8 @@ class Placed:
     speed: float           # motor hızı
     stretch: float         # ek atempo
     overflow: float        # sınırdan taşan saniye (0 = sığdı)
+    raw: float = 0.0       # normal hızda konuşma süresi
+    room: float = 0.0      # bölümün İngilizce yeri
 
 
 def slots_from_timings(piece, timings, duration: float, texts: dict[str, str], tail: float = 1.1) -> list[Slot]:
@@ -269,6 +300,7 @@ def fit(slot: Slot, lang: str, synth_fn, sr: int = config.AUDIO_RATE) -> Placed:
 
     speed = 1.0
     parts, total = render(speed)
+    raw = total
     if total > room and VOICES[lang].engine != "chatterbox":
         speed = min(ENGINE_MAX_SPEED, total / room * 1.02)
         parts, total = render(speed)
@@ -287,7 +319,7 @@ def fit(slot: Slot, lang: str, synth_fn, sr: int = config.AUDIO_RATE) -> Placed:
             chunks.append(np.zeros(int(SENT_GAP * sr), np.float32))
             t += SENT_GAP
     audio = np.concatenate(chunks) if chunks else np.zeros(0, np.float32)
-    return Placed(slot.seg_id, slot.start, lines, audio, speed, extra, max(0.0, total - room))
+    return Placed(slot.seg_id, slot.start, lines, audio, speed, extra, max(0.0, total - room), raw, room)
 
 
 def assemble(placed: list[Placed], duration: float, sr: int = config.AUDIO_RATE) -> np.ndarray:
@@ -315,6 +347,7 @@ class DubResult:
     video_duration: float | None = None
     problems: list[str] = field(default_factory=list)
     cer: float | None = None
+    budget: list[dict] = field(default_factory=list)   # kısaltılması gereken bölümler: hedef karakter sayısı
 
 
 def english_timings(project, piece, render_dir: Path | None):
@@ -418,6 +451,9 @@ def dub_piece(project, piece, lang: str, folder: Path, key: str, render_dir: Pat
             continue
         p = fit(slot, lang, fn)
         placed.append(p)
+        if p.raw > p.room * STRETCH_MAX and slot.text:
+            res.budget.append({"bolum": slot.seg_id, "metin": slot.text, "karakter": len(slot.text),
+                               "hedef_karakter": int(len(slot.text) * p.room * STRETCH_MAX / p.raw * 0.95)})
         cursor = slot.start + len(p.audio) / config.AUDIO_RATE
         if p.overflow > DRIFT_MAX:
             res.overflow.append(f"{slot.seg_id} (+{p.overflow:.1f} sn)")
@@ -454,7 +490,9 @@ def dub_piece(project, piece, lang: str, folder: Path, key: str, render_dir: Pat
     finally:
         shutil.rmtree(work, ignore_errors=True)
     if res.overflow:
-        res.problems.append("çeviri uzun: " + ", ".join(res.overflow) + " — o bölümleri kısaltın")
+        hint = ", ".join(f"{b['bolum']} ≤{b['hedef_karakter']}" for b in res.budget)
+        res.problems.append("çeviri uzun: " + ", ".join(res.overflow) + " — kısaltın" + (f" (hedef karakter: {hint})"
+                                                                                       if hint else ""))
     res.ok = not res.problems
     return res
 

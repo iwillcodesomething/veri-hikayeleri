@@ -77,6 +77,7 @@ jobs:
           PY
           mkdir -p cikti && cp is/*-dublaj.*.m4a is/*-altyazi.*.srt cikti/ 2>/dev/null || true
           cp is/dublaj-raporu.md "cikti/dublaj-raporu-${DIL}.md" 2>/dev/null || true
+          cp is/dublaj-raporu.json "cikti/dublaj-raporu-${DIL}.json" 2>/dev/null || true
           cat is/dublaj-raporu.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
       - name: Çıktıyı dala yaz
         env:
