@@ -75,14 +75,19 @@ def timeline_from_segments(segments: list[dict], duration: float, srt: str | Non
     if srt:
         cues = _srt_cues(srt)
         cue_words = [(_norm(t), a) for a, _, t in cues]
+        pos = 0  # aramayı bir önceki bölümün altyazısından sonra sürdür: aynı açılışlı iki bölüm karışmasın
         for i, s in enumerate(segments):
             first = _norm(s.get("say", ""))[:4]
             if len(first) < 2:
                 continue
-            for words, a in cue_words:
+            for j in range(pos, len(cue_words)):
+                words, a = cue_words[j]
                 if words[:len(first)] == first:
                     starts[i] = a
+                    pos = j + 1
                     break
+        for i in range(1, len(starts)):   # eşleşmeyen bölümlerin tahmini sırayı bozmasın
+            starts[i] = max(starts[i], starts[i - 1])
     spans = []
     chapter = ""
     for i, s in enumerate(segments):

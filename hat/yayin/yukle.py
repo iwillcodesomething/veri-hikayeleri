@@ -13,8 +13,9 @@ import uuid
 from pathlib import Path
 
 from .google import API, UPLOAD, ApiError, Client
-from .paket import Entry, video_body
+from .paket import Entry, upload_parts, video_body
 
+LANG_NAMES = {"es": "Español", "pt": "Português", "de": "Deutsch", "fr": "Français", "tr": "Türkçe"}
 CHUNK = 32 * 256 * 1024 * 4  # 32 MiB, 256 KiB'nin katı olmalı
 
 
@@ -29,7 +30,7 @@ def resumable_upload(client: Client, path: Path, body: dict, log=print, chunk: i
                      max_failures: int = 8) -> dict:
     total = path.stat().st_size
     init = client.call(
-        "POST", f"{UPLOAD}/videos", params={"uploadType": "resumable", "part": "snippet,status"},
+        "POST", f"{UPLOAD}/videos", params={"uploadType": "resumable", "part": upload_parts(body)},
         json_body=body, headers={"X-Upload-Content-Length": str(total), "X-Upload-Content-Type": "video/mp4"},
         where="videos.insert (başlat)")
     session = init.headers.get("location")
@@ -157,6 +158,12 @@ def publish(client: Client, entries: list[Entry], result_path: Path, synthetic: 
                 rec["altyazi"] = True
             except ApiError as err:
                 rec["uyarilar"].append(f"altyazı yüklenemedi: {err}")
+        for lang, path in sorted(it.extra_srts.items()):
+            try:
+                insert_caption(client, vid, path, language=lang, name=LANG_NAMES.get(lang, lang))
+                rec.setdefault("ceviri_altyazi", []).append(lang)
+            except ApiError as err:
+                rec["uyarilar"].append(f"{lang} altyazısı yüklenemedi: {err}")
         if it.thumb:
             # Short'larda küçük resim yalnız işleme bittikten sonra kabul edilir.
             if it.kind == "short":
