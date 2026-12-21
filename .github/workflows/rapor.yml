@@ -37,6 +37,19 @@ jobs:
           python3 -m hat rapor --gun "$GUN" --cikti "$RUNNER_TEMP/raporlar"
           cat "$RUNNER_TEMP/raporlar/son.md" >> "$GITHUB_STEP_SUMMARY"
 
+      # V1: izlenme eğrisi analizi ve senaryo kuralları (salt okunur). Hata verirse rapor yine de yazılır.
+      - name: İzlenme eğrisi analizi
+        continue-on-error: true
+        env:
+          GUN: ${{ inputs.gun || '28' }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          python3 -m pip install -q pyyaml || true
+          python3 -m hat tutma --gun "$GUN" --cikti "$RUNNER_TEMP/raporlar"
+          cat "$RUNNER_TEMP/raporlar/tutma-kurallari.md" >> "$GITHUB_STEP_SUMMARY"
+
       - name: raporlar dalına yaz
         run: |
           if git fetch -q --depth=1 origin refs/heads/raporlar; then

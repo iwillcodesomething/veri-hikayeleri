@@ -63,12 +63,14 @@ python -m hat yayinla <paket-klasörü> --zaman 2026-12-23T02:00   # deneme: den
 python -m hat yayinla <paket-klasörü> --zaman … --gercek          # gerçek yükleme (YT_* ortam değişkenleri gerekir)
 python -m hat paket-gonder <paket-klasörü>                        # 95 MB parçalarla paket/<ad> dalına
 python -m hat rapor --gun 28                                      # salt okunur izlenme raporu
+python -m hat tutma --gun 28                                      # V1: izlenme eğrisi, düşüş noktaları, senaryo kuralları
 ```
 
 İş akışları: `.github/workflows/yayinla.yml` (elle, varsayılan deneme), `.github/workflows/rapor.yml` (pazartesi 08:00 TR).
 
 ## Belgeler
 
+- `docs/YOL-HARITASI-V10.md` — V1–V10 geliştirme yol haritası (sürüm başına kabul ölçütü)
 - `docs/YAYIN-KURULUM.md` — tek seferlik Google/GitHub kurulumu ve doğrulanan Google kuralları
 - `docs/OLCUM-VE-KONU-SECIMI.md` — izlenme sayılarının konu, başlık ve kanca kararlarına etkisi
 
