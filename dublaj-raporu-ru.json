@@ -1,0 +1,101 @@
+[
+ {
+  "key": "uzun-video",
+  "lang": "ru",
+  "ok": true,
+  "audio": "is/uzun-video-dublaj.ru.m4a",
+  "srt": "is/uzun-video-altyazi.ru.srt",
+  "preview": null,
+  "max_speed": 1.248,
+  "overflow": [],
+  "duration": 488.972,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": []
+ },
+ {
+  "key": "short-1-peak",
+  "lang": "ru",
+  "ok": true,
+  "audio": "is/short-1-peak-dublaj.ru.m4a",
+  "srt": "is/short-1-peak-altyazi.ru.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 18.814,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "s1a",
+    "metin": "Пик населения Земли — 10,29 миллиарда.",
+    "karakter": 38,
+    "hedef_karakter": 30
+   },
+   {
+    "bolum": "s1d",
+    "metin": "Рождены в 2026? Вам 58.",
+    "karakter": 23,
+    "hedef_karakter": 21
+   }
+  ]
+ },
+ {
+  "key": "short-2-billions",
+  "lang": "ru",
+  "ok": false,
+  "audio": "is/short-2-billions-dublaj.ru.m4a",
+  "srt": "is/short-2-billions-altyazi.ru.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "s2b (+0.7 sn)",
+   "s2b2 (+1.1 sn)",
+   "s2c (+0.9 sn)"
+  ],
+  "duration": 21.756,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: s2b (+0.7 sn), s2b2 (+1.1 sn), s2c (+0.9 sn) — kısaltın (hedef karakter: s2b ≤24, s2b2 ≤14)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "s2b",
+    "metin": "Потом чаще. 1960. 1975. 1987.",
+    "karakter": 29,
+    "hedef_karakter": 24
+   },
+   {
+    "bolum": "s2b2",
+    "metin": "1998. 2010. 2022.",
+    "karakter": 17,
+    "hedef_karakter": 14
+   }
+  ]
+ },
+ {
+  "key": "short-3-africa",
+  "lang": "ru",
+  "ok": true,
+  "audio": "is/short-3-africa-dublaj.ru.m4a",
+  "srt": "is/short-3-africa-altyazi.ru.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 20.325,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "s3b",
+    "metin": "1950: 9. Ныне 18,5.",
+    "karakter": 19,
+    "hedef_karakter": 17
+   }
+  ]
+ }
+]
