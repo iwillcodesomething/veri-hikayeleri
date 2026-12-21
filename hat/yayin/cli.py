@@ -40,6 +40,12 @@ def add_parsers(sub) -> None:
     p.add_argument("--paket", action="append", default=[], help="SRT ile tam zaman eşlemesi için paket klasörü")
     p.set_defaults(yayin_cmd="tutma")
 
+    p = sub.add_parser("duzen", help="V4: oynatma listeleri, Short→uzun bağlantıları, sabit yorum/bitiş ekranı planı")
+    p.add_argument("--cikti", default="build/duzen")
+    p.add_argument("--paket", action="append", default=[], help="sabit yorum için paket klasörü ('Our take:' satırı)")
+    p.add_argument("--gercek", action="store_true", help="eksik oynatma listelerini GERÇEKTEN kur ve videoları ekle")
+    p.set_defaults(yayin_cmd="duzen")
+
     p = sub.add_parser("paket-bol", help="paketi 95 MB parçalara böl (GitHub 100 MB sınırı)")
     p.add_argument("dizin")
     p.add_argument("cikti")
@@ -187,7 +193,20 @@ def _tutma(args) -> int:
     return 0
 
 
+def _duzen(args) -> int:
+    from .google import ApiError, MissingCredentials
+    from . import duzen
+    from ..ozgunluk import load_registry
+    try:
+        return duzen.run(_client(), load_registry(), Path(args.cikti), [Path(p) for p in args.paket], args.gercek)
+    except (ApiError, MissingCredentials) as err:
+        print("DÜZEN ALINAMADI:", err)
+        return 3
+
+
 def run(args) -> int:
+    if args.yayin_cmd == "duzen":
+        return _duzen(args)
     if args.yayin_cmd == "tutma":
         return _tutma(args)
     if args.yayin_cmd == "yayinla":

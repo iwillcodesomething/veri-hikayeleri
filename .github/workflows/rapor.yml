@@ -50,6 +50,15 @@ jobs:
           python3 -m hat tutma --gun "$GUN" --cikti "$RUNNER_TEMP/raporlar"
           cat "$RUNNER_TEMP/raporlar/tutma-kurallari.md" >> "$GITHUB_STEP_SUMMARY"
 
+      # V4: kanal düzeni planı (deneme; hiçbir şey yazılmaz). Uygulamak için "Kanal düzeni" iş akışı, gercek=true.
+      - name: Kanal düzeni planı (deneme)
+        continue-on-error: true
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python3 -m hat duzen --cikti "$RUNNER_TEMP/raporlar"
+
       - name: raporlar dalına yaz
         run: |
           if git fetch -q --depth=1 origin refs/heads/raporlar; then
