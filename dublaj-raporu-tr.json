@@ -1,0 +1,28 @@
+[
+ {
+  "key": "short-1-korea",
+  "lang": "tr",
+  "ok": false,
+  "audio": "is/short-1-korea-dublaj.tr.m4a",
+  "srt": "is/short-1-korea-altyazi.tr.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "b06 (+0.9 sn)"
+  ],
+  "duration": 45.199,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: b06 (+0.9 sn) — kısaltın (hedef karakter: b06 ≤50)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "b06",
+    "metin": "Çin, Japonya, İtalya'da fazla. Dünya ortalaması yaklaşık üç kat.",
+    "karakter": 64,
+    "hedef_karakter": 50
+   }
+  ]
+ }
+]
