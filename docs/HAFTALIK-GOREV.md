@@ -43,8 +43,8 @@ python -m hat uret <yeni-id>         # son çıktı + kalite kapısı (0 = geçt
 #    uzun, çünkü seslendirilecek; şablon projects/v2-earth-peak/translations/). Diller birbirinden bağımsız: alt
 #    ajanlara bölünebilir. Çıktılar teslim klasörüne kopyalandıktan sonra:
 #    python -m hat ceviri <yeni-id> --dizin /mnt/project-files/youtube/<YYYY-MM-DD>-<konu>    # ❌ = rakam tutmuyor
-#    python -m hat dublaj <yeni-id> --dizin <aynı klasör> --dil es --dil pt --dil fr --dil de --dil ja   # hızlı diller
-#    Chatterbox dilleri (hi ru ar tr id) GitHub Actions'ta paralel: dublaj-is/<yeni-id> dalına dublaj-is.json +
+#    python -m hat dublaj <yeni-id> --dizin <aynı klasör> --dil es --dil pt --dil fr --dil hi --dil de --dil ja   # hızlı diller
+#    Chatterbox dilleri (ru ar tr id) GitHub Actions'ta paralel: dublaj-is/<yeni-id> dalına dublaj-is.json +
 #    is/render/*.zamanlama.json (build/<id>/render/ altından) it, "Dublaj üret" işi bitince yapıtları indir
 #    (gh api .../actions/runs/<id>/artifacts) ve teslim klasörüne koy. "çeviri uzun: <bölüm>" = o bölümü kısalt, tekrar.
 #    Ayrıntı: docs/DUBLAJ.md. Ses kanalları Studio'dan eklenir (adımları teslimde Ekrem'e ver).

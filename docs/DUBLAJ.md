@@ -27,12 +27,13 @@ Liste `hat/diller.py` ve `hat/dublaj.py` (VOICES) içindedir. Dil eklemek: senar
 
 | Diller | Motor | Lisans | Hız (4 çekirdek CPU) |
 |---|---|---|---|
-| es, pt, fr | Kokoro-82M (kanalın İngilizce sesiyle aynı model) | Apache-2.0 | gerçek sürenin ~0,3 katı |
+| es, pt, fr, hi | Kokoro-82M (kanalın İngilizce sesiyle aynı model) | Apache-2.0 | gerçek sürenin ~0,3 katı |
 | de, ja | Piper; sesler: Thorsten (de), Kokoro Speech Dataset (ja) | Piper MIT, sesler CC0 | ~0,1–0,3 katı |
-| hi, ru, ar, tr, id | Chatterbox Multilingual (Resemble AI), kanalın İngilizce anlatıcısını örnek alır | MIT | ~5 katı (yavaş) |
+| ru, ar, tr, id | Chatterbox Multilingual (Resemble AI), kanalın İngilizce anlatıcısını örnek alır | MIT | ~5 katı (yavaş) |
 
 - Ticari kullanıma kapalı (CC BY-NC) hiçbir ses kullanılmaz. Piper'ın Türkçe (dfki), Endonezce (news_tts), Hintçe
-  (pratham/priyamvada) sesleri NC olduğu için seçilmedi; bu diller Chatterbox'ta.
+  (pratham/priyamvada) sesleri NC olduğu için seçilmedi. Chatterbox Hintçede rakamlı cümlelerde bozuk ses üretti;
+  Hintçe bu yüzden Kokoro'da (daha yavaş konuşur, çeviri daha kısa yazılmalı).
 - Endonezce için ayrı açık model yok: Chatterbox'ın Malayca modeli Endonezce metni okur (yazım ve söyleyiş çok yakın).
   Doğal bir Endonezyalıya biraz Malay aksanlı gelebilir.
 - Chatterbox her çıktıya duyulmayan bir filigran (Perth) ekler; yapay ses olduğu zaten açıklamada belirtiliyor.
