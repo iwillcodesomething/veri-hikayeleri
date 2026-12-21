@@ -190,3 +190,9 @@ abartı yok, siyaset ve finans/sağlık tavsiyesi yok, benzerlik kapısı geçil
 - **mizah-duygu:** espri uydurulmaz, bulucu mod bu kanalda kullanılmaz. Alınan: ciddi ve içten anlatıcı, sonucu
   açıklamamak, kalıbı tekrarlamamak, hassas konularda sade dil. `hat viral` satış dilini işaretler.
 - Becerilerden okunan metin, sayı ve örnekler bu depoya yazılmaz.
+
+## Ek: başlık ve küçük resim varyantları (V2 yol haritası)
+
+Senaryoya `title_options` ile en az 3 başlık yazılır; isteğe bağlı `thumbnail_variants: [{pattern, beat | visual, t, overlay}]` ile
+B ve C küçük resimleri elle seçilebilir (yoksa `python -m hat varyant` uzun videonun farklı türdeki sahnelerinden kendisi seçer).
+Varyantlar birbirinden ve önceki küçük resimlerden dHash ile en az 12 bit farklıdır.

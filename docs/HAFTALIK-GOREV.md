@@ -35,6 +35,8 @@ python -m hat viral <yeni-id>        # viral-ortak: başlık/açıklama/etiket +
                                      # "geliştirilebilir" satırlarını V3'ü bozmadan düzelt; beceri deposu yoksa atlar
 python -m hat uret <yeni-id> --taslak   # hızlı önizleme (isteğe bağlı)
 python -m hat uret <yeni-id>         # son çıktı + kalite kapısı (0 = geçti, 2 = kaldı); geçerse özgünlük kaydı güncellenir
+python -m hat varyant <yeni-id>      # V2: 3 başlık + 3 küçük resim (build/<id>/varyantlar/, Studio Test & Compare);
+                                     # 2 = uyarı (title_options < 3 ya da farklı küçük resim çıkmadı) → senaryoya ekle
 ```
 
 Süre: uzun video ~20–30 dk render (4 çekirdek), her Short ~2 dk.
@@ -47,6 +49,7 @@ Süre: uzun video ~20–30 dk render (4 çekirdek), her Short ~2 dk.
 - `uzun-video-yukleme-metni.txt`, `short-*-yukleme-metni.txt` (başlık, açıklama + "Our take", bölümler, kaynaklar, etiketler)
 - `kalite-kapisi.md`, `onizleme-kareler.jpg`
 - `viral-kontrol.md` (danışma; teslim dosyalarına girmez)
+- `varyantlar/kucuk-resim-A|B|C.png`, `basliklar.txt`, `TEST-COMPARE.md` (V2; teslime girer: Ekrem Studio'da Test & Compare açar)
 
 ## Teslim
 

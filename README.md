@@ -63,6 +63,7 @@ python -m hat yayinla <paket-klasörü> --zaman 2026-12-23T02:00   # deneme: den
 python -m hat yayinla <paket-klasörü> --zaman … --gercek          # gerçek yükleme (YT_* ortam değişkenleri gerekir)
 python -m hat paket-gonder <paket-klasörü>                        # 95 MB parçalarla paket/<ad> dalına
 python -m hat rapor --gun 28                                      # salt okunur izlenme raporu
+python -m hat varyant <id>                                        # V2: 3 başlık + 3 küçük resim (Test & Compare)
 python -m hat tutma --gun 28                                      # V1: izlenme eğrisi, düşüş noktaları, senaryo kuralları
 ```
 
