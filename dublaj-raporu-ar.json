@@ -1,0 +1,145 @@
+[
+ {
+  "key": "uzun-video",
+  "lang": "ar",
+  "ok": true,
+  "audio": "is/uzun-video-dublaj.ar.m4a",
+  "srt": "is/uzun-video-altyazi.ar.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 488.972,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "e06",
+    "metin": "3 مليارات في 1960. 4 في 1975. 5 في 1987. 6 في 1998.",
+    "karakter": 51,
+    "hedef_karakter": 47
+   },
+   {
+    "bolum": "e11",
+    "metin": "في 1963، كان المتوسط 5.4 أطفال للمرأة. واليوم 2.2.",
+    "karakter": 50,
+    "hedef_karakter": 45
+   },
+   {
+    "bolum": "e25f",
+    "metin": "أو قارن نيجيريا باليابان. في 1950، كان في اليابان 86 مليونًا. وفي نيجيريا 37 مليونًا. وتجاوزتها نيجيريا في 2001.",
+    "karakter": 112,
+    "hedef_karakter": 104
+   },
+   {
+    "bolum": "e32b",
+    "metin": "ثلاثة أرقام لتتذكرها: 8.16 مليار اليوم. و 10.29 مليار ذروةً في 2084. و 2.1، الخط الذي باتت أكثر من نصف الدول دونه.",
+    "karakter": 114,
+    "hedef_karakter": 108
+   }
+  ]
+ },
+ {
+  "key": "short-1-peak",
+  "lang": "ar",
+  "ok": false,
+  "audio": "is/short-1-peak-dublaj.ar.m4a",
+  "srt": "is/short-1-peak-altyazi.ar.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "s1d (+0.9 sn)"
+  ],
+  "duration": 18.814,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: s1d (+0.9 sn) — kısaltın (hedef karakter: s1a ≤24, s1c ≤24, s1d ≤11)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "s1a",
+    "metin": "ذروة سكان الأرض 10.29 مليار.",
+    "karakter": 28,
+    "hedef_karakter": 24
+   },
+   {
+    "bolum": "s1c",
+    "metin": "النهاية المتوقعة أمميًا: 2084.",
+    "karakter": 30,
+    "hedef_karakter": 24
+   },
+   {
+    "bolum": "s1d",
+    "metin": "ولدت 2026؟ 58.",
+    "karakter": 14,
+    "hedef_karakter": 11
+   }
+  ]
+ },
+ {
+  "key": "short-2-billions",
+  "lang": "ar",
+  "ok": false,
+  "audio": "is/short-2-billions-dublaj.ar.m4a",
+  "srt": "is/short-2-billions-altyazi.ar.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "s2b2 (+0.7 sn)",
+   "s2c (+0.7 sn)"
+  ],
+  "duration": 21.756,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: s2b2 (+0.7 sn), s2c (+0.7 sn) — kısaltın (hedef karakter: s2b2 ≤13, s2c ≤16)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "s2b2",
+    "metin": "1998. 2010. 2022.",
+    "karakter": 17,
+    "hedef_karakter": 13
+   },
+   {
+    "bolum": "s2c",
+    "metin": "مليار كل 12 عامًا.",
+    "karakter": 18,
+    "hedef_karakter": 16
+   }
+  ]
+ },
+ {
+  "key": "short-3-africa",
+  "lang": "ar",
+  "ok": false,
+  "audio": "is/short-3-africa-dublaj.ar.m4a",
+  "srt": "is/short-3-africa-altyazi.ar.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "s3b (+0.7 sn)"
+  ],
+  "duration": 20.325,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: s3b (+0.7 sn) — kısaltın (hedef karakter: s3b ≤17, s3d ≤26)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "s3b",
+    "metin": "1950: 9. واليوم 18.5.",
+    "karakter": 21,
+    "hedef_karakter": 17
+   },
+   {
+    "bolum": "s3d",
+    "metin": "أوروبا: من 23 في 1950 إلى 6.6.",
+    "karakter": 30,
+    "hedef_karakter": 26
+   }
+  ]
+ }
+]
