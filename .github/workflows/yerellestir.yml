@@ -1,0 +1,72 @@
+# V11: yayımlanmış videolara çeviri altyazıları + yerelleştirilmiş başlık/açıklama (paket dalındaki dosyalardan).
+# "gercek" işaretlenmezse yalnız okur ve planı yazar. Dublaj ses kanalı API'de yok: Studio'dan (docs/DUBLAJ.md).
+name: Yerelleştir
+
+on:
+  workflow_dispatch:
+    inputs:
+      paket_dali:
+        description: "Paket dalı (örn. paket/2026-12-20-earth-stops-growing)"
+        required: true
+      videolar:
+        description: "anahtar=video_kimliği, virgülle (boş = paketteki yayin-sonucu.json)"
+        required: false
+        default: ""
+      kota:
+        description: "En fazla kota birimi (altyazı başına 400; günlük 10.000)"
+        required: false
+        default: "8000"
+      altyazisiz:
+        description: "Yalnız yerel başlık/açıklama"
+        type: boolean
+        default: false
+      gercek:
+        description: "GERÇEKTEN güncelle (işaretsizse yalnız deneme)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: youtube-yukleme
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  yerellestir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PAKET: ${{ inputs.paket_dali }}
+      VIDEOLAR: ${{ inputs.videolar }}
+      KOTA: ${{ inputs.kota }}
+      ALTYAZISIZ: ${{ inputs.altyazisiz }}
+      GERCEK: ${{ inputs.gercek }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Girdileri denetle
+        run: |
+          [[ "$PAKET" =~ ^paket/[A-Za-z0-9._-]+$ ]] || { echo "Geçersiz paket dalı: $PAKET"; exit 1; }
+          [[ -z "$VIDEOLAR" || "$VIDEOLAR" =~ ^[A-Za-z0-9,=_-]+$ ]] || { echo "Geçersiz video listesi"; exit 1; }
+          [[ "$KOTA" =~ ^[0-9]+$ ]] || { echo "Geçersiz kota"; exit 1; }
+      - name: Paketi al
+        run: |
+          git fetch -q --depth=1 origin "refs/heads/${PAKET}"
+          git worktree add -q "$RUNNER_TEMP/paket" FETCH_HEAD
+      - name: Yerelleştir
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          set -o pipefail
+          args=("$RUNNER_TEMP/paket" --kota "$KOTA")
+          IFS=',' read -ra V <<< "$VIDEOLAR"
+          for v in "${V[@]}"; do [[ -n "$v" ]] && args+=(--video "$v"); done
+          [[ "$ALTYAZISIZ" == "true" ]] && args+=(--altyazisiz)
+          [[ "$GERCEK" == "true" ]] && args+=(--gercek)
+          python3 -m hat yerellestir "${args[@]}" | tee "$RUNNER_TEMP/cikti.txt"
+      - name: Özet
+        if: always()
+        run: |
+          { echo '```'; cat "$RUNNER_TEMP/cikti.txt" 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

@@ -14,7 +14,8 @@ Hat iki şeyi yapar:
 2. **Çıktılar:** İngilizce SRT'nin bölüm zamanlarıyla `<anahtar>-altyazi.<dil>.srt` ve `<anahtar>-yerel.json`
    (YouTube `localizations`: başlık + açıklama). Yayın aracı bunları yüklemeye kendisi ekler.
 
-Ayrı dilde ses kanalı (dublaj) herkese açık API'de yok; bu sürümde yapılmaz (docs/YOL-HARITASI-V10.md, V5).
+Ayrı dilde ses kanalı (dublaj) herkese açık API'de yok: ses dosyalarını `hat/dublaj.py` üretir, Studio'ya elle
+eklenir (docs/DUBLAJ.md).
 """
 from __future__ import annotations
 
@@ -30,13 +31,49 @@ from . import config
 from .subtitles import _ts, _two_lines
 from .yayin.tutma import _srt_cues, timeline_from_segments
 
-LANGS = {"es": "Español", "pt": "Português", "de": "Deutsch", "fr": "Français"}
-DECIMAL_COMMA = {"es", "pt", "de", "fr", "tr", "it"}
+from .diller import LANGS  # noqa: E402
+DECIMAL_COMMA = {"es", "pt", "de", "fr", "tr", "it", "ru", "id"}
+SPACE_THOUSANDS = {"fr", "ru"}   # 192 000 (boşluk / bölünmez boşluk)
+SCALED = {"ja"}                  # 億/万: değer aynı, yazım farklı → rakam imzasıyla karşılaştırılır
 CUE_CHARS = 84
+CUE_CHARS_CJK = 40
+_JA_NUM = re.compile(r"(?<![\d.,])(\d+(?:\.\d+)?)(?:(億)(?:(\d+(?:\.\d+)?)万)?|(万)(\d+)?)?")
+
+
+def _ja_numbers(text: str) -> Counter:
+    """Japonca: 102億9000万 → 1.029e10, 19万2000 → 192000; 1,234 / 1.5 de okunur. Sayma sözcüğü 1 sayılmaz."""
+    vals = Counter()
+    for m in _JA_NUM.finditer(text.replace(",", "")):
+        v = float(m.group(1))
+        if m.group(2):
+            v = v * 1e8 + (float(m.group(3)) * 1e4 if m.group(3) else 0)
+        elif m.group(4):
+            v = v * 1e4 + (float(m.group(5)) if m.group(5) else 0)
+        if v != 1.0:
+            vals[round(v, 4)] += 1
+    return vals
+
+
+def signature(v: float) -> str:
+    """Ölçekten bağımsız rakam imzası: 10.29e9 → '1029', 8.16 → '816', 0.72 → '72'."""
+    s = f"{v:.6f}".replace(".", "").strip("0")
+    return s or "0"
+
+
+def _comparable(text: str, lang: str, scaled: bool) -> Counter:
+    vals = numbers(text, lang)
+    if not scaled:
+        return vals
+    # "1 billion" İngilizcede 1 (sayılmaz), Japoncada 10億 olur: imzası '1' olanlar iki tarafta da sayılmaz
+    return Counter(sig for sig in (signature(v) for v in vals.elements()) if sig != "1")
 
 
 def numbers(text: str, lang: str = "en") -> Counter:
     """Metindeki sayıların değerleri (tamsayı 1 hariç)."""
+    if lang in SCALED:
+        return _ja_numbers(text)
+    if lang in SPACE_THOUSANDS:
+        text = re.sub(r"(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))", "", text)
     if lang in DECIMAL_COMMA:
         pat = r"\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?"
         conv = lambda s: s.replace(".", "").replace(",", ".")  # noqa: E731
@@ -89,13 +126,15 @@ def check(project, lang: str, tr: dict) -> LangCheck:
         if not tx:
             res.missing.append(f"{piece}/{sid}")
             continue
-        a, b = numbers(en, "en"), numbers(tx, lang)
+        scaled = lang in SCALED
+        a, b = _comparable(en, "en", scaled), _comparable(tx, lang, scaled)
         if a != b:
             lost = sorted((a - b).elements())
             extra = sorted((b - a).elements())
             res.problems.append(f"{piece}/{sid}: rakamlar tutmuyor (eksik {lost or '-'}, fazla {extra or '-'})")
     if project.long is not None and tr.get("title"):
-        a, b = numbers(project.long.title, "en"), numbers(tr["title"], lang)
+        a = _comparable(project.long.title, "en", lang in SCALED)
+        b = _comparable(tr["title"], lang, lang in SCALED)
         if a - b:
             res.problems.append(f"başlık: İngilizce başlıktaki rakam çeviride yok ({sorted((a - b).elements())})")
     if res.missing:
@@ -103,8 +142,15 @@ def check(project, lang: str, tr: dict) -> LangCheck:
     return res
 
 
+SENTENCE_SPLIT = re.compile(r"(?<=[.!?¿¡।])\s+|(?<=[。？！])\s*")
+
+
+def split_sentences(text: str) -> list[str]:
+    return [s.strip() for s in SENTENCE_SPLIT.split(text.strip()) if s and s.strip()]
+
+
 def _chunks(text: str, max_chars: int = CUE_CHARS) -> list[str]:
-    sents = [s.strip() for s in re.split(r"(?<=[.!?¿¡])\s+", text.strip()) if s.strip()]
+    sents = split_sentences(text)
     out = []
     for s in sents:
         while len(s) > max_chars:
@@ -120,7 +166,7 @@ def _chunks(text: str, max_chars: int = CUE_CHARS) -> list[str]:
     return out
 
 
-def translated_srt(segments: list[dict], texts: dict[str, str], en_srt: str) -> str:
+def translated_srt(segments: list[dict], texts: dict[str, str], en_srt: str, lang: str = "") -> str:
     """İngilizce SRT'den bölüm başlangıçlarını bulur, her bölümün çevirisini o zaman aralığına karakter oranıyla yayar."""
     cues = _srt_cues(en_srt)
     if not cues:
@@ -135,7 +181,7 @@ def translated_srt(segments: list[dict], texts: dict[str, str], en_srt: str) -> 
             continue
         # bölümün son sesli anı: o bölüme düşen son İngilizce altyazının bitişi
         speech_end = max((b for a, b, _ in cues if sp.start <= a < sp.end), default=sp.end)
-        parts = _chunks(text)
+        parts = _chunks(text, CUE_CHARS_CJK if lang in SCALED else CUE_CHARS)
         total = sum(len(p) for p in parts) or 1
         t = sp.start
         span = max(0.5, min(sp.end, speech_end) - sp.start)
@@ -192,7 +238,7 @@ def build(project, folder: Path, long_key: str = "uzun-video") -> dict:
                 report["diller"][lang]["sorunlar"].append(f"{key}: İngilizce SRT yok, {lang} altyazısı yazılmadı")
                 continue
             out = folder / f"{key}-altyazi.{lang}.srt"
-            out.write_text(translated_srt(_seg_dicts(piece), texts, en.read_text(encoding="utf-8")), encoding="utf-8")
+            out.write_text(translated_srt(_seg_dicts(piece), texts, en.read_text(encoding="utf-8"), lang), encoding="utf-8")
             report["yazilan"].append(out.name)
     for key, loc in locs.items():
         out = folder / f"{key}-yerel.json"

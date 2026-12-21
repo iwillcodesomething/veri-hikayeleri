@@ -1,0 +1,106 @@
+# V11: dublaj ses kanallarını her dil için ayrı işte, paralel üretir (Chatterbox CPU'da yavaş: ru, ar, tr, id).
+# Tetikleme: dublaj-is/<ad> dalına `dublaj-is.json` ile itmek (üretim oturumu yapar) ya da elle çalıştırmak.
+#   dublaj-is.json: {"proje": "v2-korea", "diller": ["tr", "ru"], "anahtar": ["short-v2-korea=short-1-korea"]}
+#   İngilizce zamanlama dalın `is/render/<parça>.zamanlama.json` dosyalarından okunur (yoksa yeniden hesaplanır).
+# Çıktı: her dil için `dublaj-cikti/<ad>-<dil>` dalı (m4a + srt + rapor; oturumlar yapıt deposuna erişemediği için dal)
+# ve aynı içerikte "dublaj-<dil>" yapıtı. Hiçbir şey YouTube'a gönderilmez; YouTube sırları kullanılmaz.
+name: Dublaj üret
+
+on:
+  push:
+    branches: ["dublaj-is/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # yalnız dublaj-cikti/** dallarına yazar
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      diller: ${{ steps.p.outputs.diller }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, re
+          d = json.load(open("dublaj-is.json"))
+          langs = [x for x in d.get("diller", []) if re.fullmatch(r"[a-z]{2}", x)]
+          print("diller=" + json.dumps(langs))
+          PY
+
+  dublaj:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        dil: ${{ fromJson(needs.plan.outputs.diller) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"  # chatterbox-tts 0.1.7, 3.12de numpy<2 ister; yerelde 3.13 ile sınandı
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            models
+          key: dublaj-modeller-v1
+      - name: Bağımlılıklar
+        run: |
+          python -m pip install -q --upgrade pip
+          python -m pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q -r requirements.txt -r requirements-dublaj.txt
+      - uses: actions/cache@v4   # cümle sesleri: yeniden çalıştırmada yalnız değişen cümleler sentezlenir
+        with:
+          path: .cache/dublaj
+          key: dublaj-ses-${{ matrix.dil }}-${{ github.run_id }}
+          restore-keys: dublaj-ses-${{ matrix.dil }}-
+      - name: Kokoro modeli (3 deneme)
+        run: for i in 1 2 3; do python -m hat model && break; sleep 20; done
+      - name: Dublaj
+        env:
+          DIL: ${{ matrix.dil }}
+        run: |
+          python - <<'PY'
+          import json, os, re, subprocess, sys
+          d = json.load(open("dublaj-is.json"))
+          proje = d["proje"]
+          assert re.fullmatch(r"[A-Za-z0-9._-]+", proje), proje
+          args = [sys.executable, "-m", "hat", "dublaj", proje, "--dil", os.environ["DIL"], "--dizin", "is"]
+          for a in d.get("anahtar", []):
+              assert re.fullmatch(r"[A-Za-z0-9._-]+=[A-Za-z0-9._-]+", a), a
+              args += ["--anahtar", a]
+          if d.get("yalniz"):
+              args += ["--yalniz", d["yalniz"]]
+          os.makedirs("is", exist_ok=True)
+          r = subprocess.run(args)
+          sys.exit(0 if r.returncode in (0, 1) else r.returncode)  # 1 = rapor sorun gösteriyor; dosyalar yine yüklenir
+          PY
+          mkdir -p cikti && cp is/*-dublaj.*.m4a is/*-altyazi.*.srt cikti/ 2>/dev/null || true
+          cp is/dublaj-raporu.md "cikti/dublaj-raporu-${DIL}.md" 2>/dev/null || true
+          cp is/dublaj-raporu.json "cikti/dublaj-raporu-${DIL}.json" 2>/dev/null || true
+          cat is/dublaj-raporu.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+      - name: Çıktıyı dala yaz
+        env:
+          DIL: ${{ matrix.dil }}
+        run: |
+          ad="${GITHUB_REF_NAME#dublaj-is/}"
+          [[ "$ad" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "Geçersiz dal adı"; exit 1; }
+          cd cikti
+          git init -q -b cikti
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Dublaj çıktısı: $ad $DIL"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" \
+            "HEAD:refs/heads/dublaj-cikti/${ad}-${DIL}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dublaj-${{ matrix.dil }}
+          path: cikti/
+          retention-days: 14
