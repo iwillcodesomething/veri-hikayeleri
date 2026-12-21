@@ -1,0 +1,30 @@
+[
+ {
+  "key": "short-1-korea",
+  "lang": "ru",
+  "ok": true,
+  "audio": "is/short-1-korea-dublaj.ru.m4a",
+  "srt": "is/short-1-korea-altyazi.ru.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 45.199,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "b03",
+    "metin": "У этих 36 — 13 детей.",
+    "karakter": 21,
+    "hedef_karakter": 17
+   },
+   {
+    "bolum": "b04",
+    "metin": "А у этих 13? Около 5.",
+    "karakter": 21,
+    "hedef_karakter": 19
+   }
+  ]
+ }
+]
