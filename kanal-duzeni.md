@@ -4,11 +4,7 @@ Deneme çıktısı: aşağıdakilerin hiçbiri kanala yazılmadı.
 
 ## Oynatma listeleri
 
-- Yeni liste: **People and population, in data** (population)
-- Yeni liste: **The energy transition, in data** (energy)
-- Listeye ekle: "The Day Earth Stops Growing" → People and population, in data
-- Listeye ekle: "The Year Humanity Became Urban" → People and population, in data
-- Listeye ekle: "Solar Just Passed Wind. Nuclear Is Next." → The energy transition, in data
+- Değişiklik yok: her uzun video ailesinin listesinde.
 
 ## Short → uzun video bağlantıları
 

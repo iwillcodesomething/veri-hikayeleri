@@ -1,4 +1,4 @@
-# İzlenme eğrisi analizi (2026-11-21 – 2026-12-18)
+# İzlenme eğrisi analizi (2026-11-22 – 2026-12-19)
 
 Salt okunur. Eğri: izlenme başına o anda izleyen oranı; göreli = aynı uzunluktaki YouTube videolarına göre (0,5 orta).
 
@@ -8,4 +8,4 @@ Salt okunur. Eğri: izlenme başına o anda izleyen oranı; göreli = aynı uzun
 
 ## Videolar
 
-_Oluşturma: 2026-12-20T22:14:48Z_
+_Oluşturma: 2026-12-21T12:25:26Z_

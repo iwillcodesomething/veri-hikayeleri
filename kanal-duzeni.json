@@ -1,36 +1,6 @@
 {
- "create": [
-  {
-   "family": "population",
-   "title": "People and population, in data",
-   "description": "Births, cities and ageing: how humanity is changing shape.\n\n[curvelore:population]"
-  },
-  {
-   "family": "energy",
-   "title": "The energy transition, in data",
-   "description": "Solar, wind, coal and nuclear: who makes power and how it is changing.\n\n[curvelore:energy]"
-  }
- ],
- "add": [
-  {
-   "family": "population",
-   "playlist_id": null,
-   "video_id": "FFLgXHLtjtQ",
-   "title": "The Day Earth Stops Growing"
-  },
-  {
-   "family": "population",
-   "playlist_id": null,
-   "video_id": "WsGSRIEBJVY",
-   "title": "The Year Humanity Became Urban"
-  },
-  {
-   "family": "energy",
-   "playlist_id": null,
-   "video_id": "IpHkXKfqcAc",
-   "title": "Solar Just Passed Wind. Nuclear Is Next."
-  }
- ],
+ "create": [],
+ "add": [],
  "short_links": [
   {
    "video_id": "cX5itbSLqT8",
