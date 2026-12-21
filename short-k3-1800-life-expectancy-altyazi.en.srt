@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:04,958
+In 1800, life expectancy at birth was about 31 years.
+
+2
+00:00:05,058 --> 00:00:07,448
+By 1950, it was 52.
+
+3
+00:00:07,548 --> 00:00:08,822
+Today, it's 74.
+
+4
+00:00:08,922 --> 00:00:09,787
+More than double.
+
+5
+00:00:09,837 --> 00:00:14,309
+The UN projects 82.5 years by 2100.
+
+6
+00:00:14,409 --> 00:00:18,488
+When people live longer, the total keeps rising even as births fall.
+
+7
+00:00:18,538 --> 00:00:20,959
+But where you are born still matters enormously.
+
+8
+00:00:21,059 --> 00:00:23,392
+In Singapore, it's 85.4 years.
+
+9
+00:00:23,492 --> 00:00:25,029
+That's the highest of any country.

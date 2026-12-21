@@ -1,0 +1,149 @@
+{
+  "surum": 1,
+  "dosyalar": [
+    {
+      "ad": "short-k1-how-did-we-altyazi.en.srt",
+      "boyut": 833,
+      "sha256": "e5e03c5b520ce1e6f6bbb27923fd753fc7a5e19f58476811449209ba00dd1841",
+      "parcalar": []
+    },
+    {
+      "ad": "short-k1-how-did-we-kapak.png",
+      "boyut": 215117,
+      "sha256": "c279b0c257403019e75b761dca1d1fc1d261a73a94dcc6f2d8523f81b777a5dd",
+      "parcalar": []
+    },
+    {
+      "ad": "short-k1-how-did-we-yukleme-metni.txt",
+      "boyut": 1178,
+      "sha256": "f7bb46c6a987e92d5d1f5cbe5042ea9121d17cca9d2fdf0fdf99ee50cf79ec07",
+      "parcalar": []
+    },
+    {
+      "ad": "short-k1-how-did-we.mp4",
+      "boyut": 2540040,
+      "sha256": "4e7942baf63e66cb22b29da7bc838811e1c1744582bb32b98dbcec99538c0efb",
+      "parcalar": []
+    },
+    {
+      "ad": "short-k2-1963-average-woman-altyazi.en.srt",
+      "boyut": 748,
+      "sha256": "377bb15fec18889147dee547f53cb34b717c06484d61df561633ea10a6b355ea",
+      "parcalar": []
+    },
+    {
+      "ad": "short-k2-1963-average-woman-kapak.png",
+      "boyut": 297889,
+      "sha256": "04e41ac944e5cbad9c27ee96f5f0d8866c1b520e19cbd3ec5f2a9074344eaedc",
+      "parcalar": []
+    },
+    {
+      "ad": "short-k2-1963-average-woman-yukleme-metni.txt",
+      "boyut": 1211,
+      "sha256": "4df5c16c25c7132709d1cca1d916b6ab593b6a7f70b1ba729072e0a0d3a56767",
+      "parcalar": []
+    },
+    {
+      "ad": "short-k2-1963-average-woman.mp4",
+      "boyut": 3496461,
+      "sha256": "be5da7ebd77f82583b55b3d0ed80283116cd6d5f0bbd6a04ea1517beed32f4c3",
+      "parcalar": []
+    },
+    {
+      "ad": "short-k3-1800-life-expectancy-altyazi.en.srt",
+      "boyut": 624,
+      "sha256": "f101fdba24824551026b23f053478e75d034f0e457a4bb3567f1f0c29ef515ca",
+      "parcalar": []
+    },
+    {
+      "ad": "short-k3-1800-life-expectancy-kapak.png",
+      "boyut": 305132,
+      "sha256": "0c2513be620547467b619194c38cee56bc475a203156659914fbb9b76a85ae21",
+      "parcalar": []
+    },
+    {
+      "ad": "short-k3-1800-life-expectancy-yukleme-metni.txt",
+      "boyut": 1211,
+      "sha256": "ea80f2515270802c44c82f3b692a89567029fd6024f7e703c63c47a6f3d44704",
+      "parcalar": []
+    },
+    {
+      "ad": "short-k3-1800-life-expectancy.mp4",
+      "boyut": 2719795,
+      "sha256": "74eb882598744cdf6a0b716b9750005dc9101ad6d5f0a4e5cc3fa6b56a6564e2",
+      "parcalar": []
+    },
+    {
+      "ad": "short-k4-here-every-country-altyazi.en.srt",
+      "boyut": 756,
+      "sha256": "77cacc4b24e1a36fd81efc8423c0df26beea3b48c246325abeb744d1718b642e",
+      "parcalar": []
+    },
+    {
+      "ad": "short-k4-here-every-country-kapak.png",
+      "boyut": 700213,
+      "sha256": "d4d903f4b3159856eb40700c7e9029a1473cc75a214ea99014e14b0cf3e3602f",
+      "parcalar": []
+    },
+    {
+      "ad": "short-k4-here-every-country-yukleme-metni.txt",
+      "boyut": 1203,
+      "sha256": "2a2bdcc168d25e36e8d176176aa353996c7d7d0f36c1c456d85bfaa317c5b6be",
+      "parcalar": []
+    },
+    {
+      "ad": "short-k4-here-every-country.mp4",
+      "boyut": 3653251,
+      "sha256": "c6426a6809f5a1f443fed56062ad9cb69100113f8f2f4b337ddafdba2c8863e6",
+      "parcalar": []
+    },
+    {
+      "ad": "short-k5-2022-india-passed-altyazi.en.srt",
+      "boyut": 871,
+      "sha256": "49cd85060a77d0c9a809bac050efbe6fcf8261540e5bd4eacb536ae271dea8cc",
+      "parcalar": []
+    },
+    {
+      "ad": "short-k5-2022-india-passed-kapak.png",
+      "boyut": 404661,
+      "sha256": "4c6695a7a3316611dae29e92b3b009593e9be8a3d05102813a538528bb9a033f",
+      "parcalar": []
+    },
+    {
+      "ad": "short-k5-2022-india-passed-yukleme-metni.txt",
+      "boyut": 1161,
+      "sha256": "b12e964fc9469afec796d391808e4aa4945acbdaff2bb9bcd8698b71041d367b",
+      "parcalar": []
+    },
+    {
+      "ad": "short-k5-2022-india-passed.mp4",
+      "boyut": 4768987,
+      "sha256": "0eb05190e5be851a0b6debddd2c0dc948f7e5cb04431b09490505980f5a71900",
+      "parcalar": []
+    },
+    {
+      "ad": "short-k6-china-peaked-2021-altyazi.en.srt",
+      "boyut": 606,
+      "sha256": "09056930eee38b534393143da4443b455bea77cd8152aa78465daa4977611c17",
+      "parcalar": []
+    },
+    {
+      "ad": "short-k6-china-peaked-2021-kapak.png",
+      "boyut": 494735,
+      "sha256": "e73310db0209eb43fc9dce21373a470582ee353299684c93b94cc9c64b001eb8",
+      "parcalar": []
+    },
+    {
+      "ad": "short-k6-china-peaked-2021-yukleme-metni.txt",
+      "boyut": 1195,
+      "sha256": "05a62930b3d24ba9f5b07fe7f0a4f686475b883207355da1d6162e66354a66a5",
+      "parcalar": []
+    },
+    {
+      "ad": "short-k6-china-peaked-2021.mp4",
+      "boyut": 3012896,
+      "sha256": "394a261a3c9ecb91b7e228e944f60f5f041ff3b7b87bbf3c87102d7ea32f1916",
+      "parcalar": []
+    }
+  ]
+}

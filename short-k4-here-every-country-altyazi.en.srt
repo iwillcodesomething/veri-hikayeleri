@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:04,045
+Here is every country's projected change by 2100.
+
+2
+00:00:04,145 --> 00:00:05,077
+Red is growing.
+
+3
+00:00:05,177 --> 00:00:06,169
+Blue is shrinking.
+
+4
+00:00:06,269 --> 00:00:07,797
+Look how much of the map is blue.
+
+5
+00:00:07,847 --> 00:00:12,773
+By 2100, three countries are projected to pass the United States.
+
+6
+00:00:12,873 --> 00:00:15,147
+Pakistan, Nigeria and DR Congo.
+
+7
+00:00:15,197 --> 00:00:17,402
+Nigeria is expected to more than double.
+
+8
+00:00:17,502 --> 00:00:20,019
+Angola's population could nearly quadruple.
+
+9
+00:00:21,269 --> 00:00:25,190
+Pakistan passes the United States around 2053.
+
+10
+00:00:25,290 --> 00:00:27,648
+Nigeria around 2057.
+
+11
+00:00:27,748 --> 00:00:30,327
+DR Congo around 2097.
