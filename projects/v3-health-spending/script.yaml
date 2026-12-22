@@ -48,10 +48,10 @@ thumbnail_long:
     items: [{entity: USA, label: "USA"}, {entity: Japan, label: "Japan"}]
     highlight: [USA]
     value_fmt: "${:,.0f}"
-    vmax: 14500
+    vmax: 23000
   overlay:
-    - {text: "77.6 YRS", x: 0.80, y: 0.40, size: 110, w: 0.34, color: red}
-    - {text: "84.2 YRS", x: 0.80, y: 0.72, size: 110, w: 0.34, color: yellow}
+    - {text: "LIVES 77.6", x: 0.80, y: 0.36, size: 96, w: 0.36, color: red}
+    - {text: "LIVES 84.2", x: 0.80, y: 0.70, size: 96, w: 0.36, color: yellow}
 thumbnail:
   beat: hs1a
   lines: ["PAYS 3X MORE", "LIVES SHORTER"]
@@ -398,11 +398,11 @@ long:
       visual: {type: slam, lines: ["PAYS 3.2X MORE.", "LIVES 6.6 YEARS LESS."], colors: [text, red], sizes: [140, 140], times: [0.1, 1.3]}
     - id: h03b
       role: context
-      say: "A quick word on what we are counting. Health spending here means everything: government programs, insurance, and what people pay out of their own pockets, added up and divided by the population."
+      say: "A quick word on what we are counting. Health spending here means everything. Government programs, insurance, and what people pay out of pocket. Added up, and divided by the population."
       visual: {type: slam, lines: ["GOVERNMENT", "+ INSURANCE", "+ OUT OF POCKET"], colors: [text, text, yellow], sizes: [130, 130, 130], times: [0.1, 0.9, 1.7]}
     - id: h04
       role: question
-      say: "In this video we follow two numbers for each country: what it spends on health per person, and how long its people live. And at the end, you'll see the one country whose bill comes closest to America's, and what it gets back."
+      say: "In this video we follow two numbers for each country. What it spends on health per person. And how long its people live. At the end, you'll see which country's bill comes closest to America's. And what it gets back."
       visual:
         type: scatter
         title: "Each dot is a country, 2022"
@@ -428,7 +428,7 @@ long:
     - id: h05
       role: build
       chapter: "The biggest bill on Earth"
-      say: "Start with the bill. Of the 190 countries that report health spending, the United States is number 1."
+      say: "Who pays the most? 190 countries report health spending. The United States is number 1."
       visual: {hold: 0.4, type: counter, value: {claim: us_hsp}, from: 0, prefix: "$", kicker: "USA, HEALTH SPENDING PER PERSON, 2022",
                label: "number 1 of 190 countries", color: yellow, anim: 1.2}
     - id: h06
@@ -445,7 +445,7 @@ long:
         value_fmt: "${:,.0f}"
     - id: h07
       role: context
-      say: "On a map, the US stands alone in the darkest shade. 139 of the 190 countries spend less than a tenth of the American figure. 53 spend less than 1 percent of it."
+      say: "On a map, the US stands alone in the darkest shade. 139 of the 190 countries spend under a tenth of that. 53 spend less than 1 percent of it."
       visual:
         type: map
         title: "Health spending per person, 2022 (US$)"
@@ -459,7 +459,7 @@ long:
         anim: 2.0
     - id: h08
       role: context
-      say: "Measured against the whole economy, American health spending was 16.5 percent of GDP. About 1 in 6 dollars of everything the country produced went to health."
+      say: "As a share of the whole economy? 16.5 percent of GDP. About 1 in 6 dollars the country produced went to health."
       visual: {hold: 0.4, type: counter, value: {claim: us_hsp_gdp}, from: 0, suffix: "%", kicker: "USA, HEALTH SPENDING AS SHARE OF GDP, 2022",
                label: "about 1 in 6 dollars", color: orange, anim: 1.0}
     - id: h08b
@@ -482,7 +482,7 @@ long:
     - id: h10
       role: build
       chapter: "46 countries live longer"
-      say: "In 2022, people in 46 countries could expect to live longer than Americans. The United States came 47th."
+      say: "In 2022, 46 countries beat America on life expectancy. The United States came 47th."
       visual: {hold: 0.4, type: counter, value: {claim: n_outlive}, from: 0, kicker: "COUNTRIES WITH LONGER LIVES THAN THE US, 2022",
                label: "the US came 47th", color: red, anim: 1.1}
     - id: h11
@@ -572,13 +572,13 @@ long:
                label: "every country with data", color: green, anim: 1.0}
     - id: h15
       role: caveat
-      say: "The 46th is Liechtenstein, a tiny country with no spending figure for 2022. Its life expectancy is 83.4 years. So the true count may be 46 out of 46. We only count what we can check."
+      say: "The 46th is Liechtenstein. A tiny country with no spending figure for 2022. Its life expectancy is 83.4 years. So the true count may be 46 out of 46. We only count what we can check."
       visual: {type: globe, iso: LIE, from: [-20, 30], zoom: 2.6, anim: 1.7, label: "NO SPENDING DATA", title: "Liechtenstein, 2022", credit: [gapminder_health]}
     # ---------- 4. What the others pay
     - id: h16
       role: build
       chapter: "What the others pay"
-      say: "How much less do they spend? More than half of those 45 countries, 36 of them, spend less than half of the American bill."
+      say: "How much less do they spend? 36 of the 45 spend less than half the American bill."
       visual: {hold: 0.4, type: counter, value: {claim: n_less_half}, from: 0, kicker: "OF THE 45 SPEND LESS THAN HALF",
                label: "of what the US spends", color: cyan, anim: 1.0}
     - id: h17
@@ -587,7 +587,7 @@ long:
       visual: {type: slam, lines: ["25 PAY UNDER A THIRD.", "20 PAY UNDER A QUARTER."], colors: [text, yellow], sizes: [120, 120], times: [0.1, 2.2]}
     - id: h18
       role: build
-      say: "Spain spends $2,911 per person and lives to 82.4. South Korea, $3,050 and 82.6. Portugal, $2,581 and 81.3."
+      say: "Spain spends $2,911. And lives to 82.4. South Korea, $3,050 and 82.6. Portugal, $2,581 and 81.3."
       visual:
         type: rank
         title: "Health spending per person, 2022 (US$)"
@@ -613,7 +613,7 @@ long:
         vmax: 90
     - id: h20
       role: build
-      say: "Go further down the price list and it still holds. Chile spends $1,547 and reaches 79.6 years. China spends $672. That is less than one eighteenth of the American figure. And its estimate is 79.9 years."
+      say: "Go further down the price list and it still holds. Chile spends $1,547. It reaches 79.6 years. China spends $672. That is less than one eighteenth of the American figure. And its estimate is 79.9 years."
       visual:
         type: scatter
         title: "Health spending vs life expectancy, 2022"
@@ -639,7 +639,7 @@ long:
         anim: 0.5
     - id: h21
       role: context
-      say: "And the closer neighbours? The United Kingdom spends $5,036 and lives to 81.0. Canada spends $6,255 and reaches 81.2. Both pay half as much or less, and both live more than 3 years longer."
+      say: "And the closer neighbours? The UK spends $5,036. And lives to 81.0. Canada spends $6,255. And reaches 81.2. Both pay half as much or less, and both live more than 3 years longer."
       visual:
         type: rank
         title: "Life expectancy at birth, 2022 (years)"
@@ -657,12 +657,12 @@ long:
     # ---------- 5. More money, same years
     - id: h22b
       role: context
-      say: "Put it another way. For what America spends on health for 1 person, Japan could cover 3 people and still have money left. Spain could cover 4."
+      say: "Put it another way. Take what America spends on 1 person. Japan could cover 3 people with it. And still have money left. Spain could cover 4."
       visual: {type: slam, lines: ["1 AMERICAN", "= 3 JAPANESE", "= 4 SPANIARDS"], colors: [red, text, yellow], sizes: [150, 130, 130], times: [0.1, 1.0, 1.9]}
     - id: h23
       role: build
       chapter: "More money, almost no years"
-      say: "Maybe it is a snapshot problem. So go back to the year 2000. Back then, the US spent $4,549 per person on health."
+      say: "Is this just one odd year? Go back to the year 2000. Back then, the US spent $4,549 per person on health."
       visual:
         type: line
         title: "USA: health spending per person (US$)"
@@ -698,11 +698,11 @@ long:
         series: [{dataset: gapminder_health, entity: USA, column: lex, color: red}]
     - id: h25b
       role: build
-      say: "Some of that is the pandemic. So take it out. Between 2010 and 2019, US spending per person rose from $7,836 to $10,546, about 35 percent more. Life expectancy went from 78.7 to 78.9. That is 0.2 years."
+      say: "Some of that is the pandemic. So take it out. Between 2010 and 2019, US spending per person rose 35 percent. From $7,836 to $10,546. Life expectancy went from 78.7 to 78.9. That is 0.2 years."
       visual: {type: slam, lines: ["2010 → 2019:", "+35% SPENDING.", "+0.2 YEARS."], colors: [muted, text, red], sizes: [110, 150, 150], times: [0.1, 0.8, 1.9]}
     - id: h26
       role: context
-      say: "Japan, over the same years, went from $2,751 to $3,889. And its life expectancy rose from 81.3 to 84.2. That is 2.9 more years, on a much smaller bill."
+      say: "Japan's bill over the same years? $2,751. Then $3,889. And its life expectancy rose from 81.3 to 84.2. That is 2.9 more years, on a much smaller bill."
       visual:
         type: line
         title: "Life expectancy at birth (years)"
@@ -740,7 +740,7 @@ long:
     - id: h28b
       role: build
       chapter: "The countries that passed America"
-      say: "Here is another way to see it. In 1995, when US life expectancy was 75.9, 30 countries were ahead. Since then, others have caught up and passed."
+      say: "How did so many countries get ahead? In 1995, US life expectancy was 75.9. 30 countries were ahead. Since then, others have caught up and passed."
       visual: {hold: 0.4, type: counter, value: {claim: n_outlive_1995}, from: 0, kicker: "COUNTRIES WITH LONGER LIVES THAN THE US, 1995",
                label: "by 2022: 46", color: orange, anim: 1.0}
     - id: h28c
@@ -822,7 +822,7 @@ long:
         vmax: 90
     - id: h31b
       role: context
-      say: "Among those 21 big spenders, the longest lives are in Singapore, at 84.6 years. Most of the group sits between 80 and 85. Then there is one dot below all the rest."
+      say: "Among those 21 big spenders, Singapore lives longest. 84.6 years. Most of the group sits between 80 and 85. Then there is one dot below all the rest."
       visual:
         type: scatter
         title: "Countries spending over $4,000 per person, 2022"
@@ -848,17 +848,17 @@ long:
         anim: 2.5
     - id: h32
       role: caveat
-      say: "Here is the strongest objection to everything so far. Life expectancy is not only about health care. Road deaths, overdoses, violence, diet, and gaps in income all shorten lives, and this data cannot pull those apart."
+      say: "Here is the strongest objection to everything so far. Life expectancy is not only about health care. Road deaths, overdoses, violence, diet, and gaps in income all shorten lives. And this data cannot pull those apart."
       visual: {type: slam, lines: ["HEALTH CARE", "IS NOT THE ONLY CAUSE."], colors: [text, orange], sizes: [150, 110], times: [0.1, 1.2]}
     - id: h33
       role: context
-      say: "That objection is fair, and it is why we are careful about what we say. We are not saying American doctors are worse. We are saying the country pays more than anyone, and its people still die younger than in 46 others."
+      say: "That objection is fair, and it is why we are careful about what we say. We are not saying American doctors are worse. We are saying the country pays more than anyone. And its people still die younger than in 46 others."
       visual: {type: slam, lines: ["PAYS MORE THAN ANYONE.", "DIES YOUNGER THAN 46."], colors: [text, red], sizes: [120, 120], times: [0.1, 2.0]}
     # ---------- 7. The closest bill
     - id: h40
       role: build
       chapter: "The closest bill"
-      say: "Now the promise from the start. Which country's bill comes closest to America's? Switzerland. $10,963 per person, the second highest anywhere."
+      say: "Remember the promise from the start? Which country's bill comes closest to America's? Switzerland. $10,963 per person. The second highest anywhere."
       visual: {type: globe, iso: CHE, from: [-70, 30], zoom: 2.4, anim: 1.8, label: "SWITZERLAND", value: {claim: sw_hsp}, prefix: "$",
                title: "Second-highest health spending, 2022"}
     - id: h41
@@ -889,7 +889,7 @@ long:
         vmax: 19
     - id: h42
       role: context
-      say: "Norway, the third biggest spender, pays $8,693 and reaches 82.5. So even at the very top of the price list, every other big spender gets years America does not."
+      say: "Norway is the third biggest spender. It pays $8,693 and reaches 82.5. At the very top, the others still get years America does not."
       visual:
         type: scatter
         title: "The three biggest spenders, 2022"
@@ -921,7 +921,7 @@ long:
     - id: h44
       role: caveat
       chapter: "How sure is this?"
-      say: "How solid is this? 3 limits. First, spending is converted to US dollars at each year's exchange rate, so it moves with currencies. Japan's figure went from $4,483 in 2021 to $3,889 in 2022, and that kind of jump is not all about health care."
+      say: "How solid is this? 3 limits. First, spending is converted to US dollars at each year's exchange rate. So it moves with currencies. Japan's figure was $4,483 in 2021. In 2022, $3,889. That kind of jump is not all about health care."
       visual:
         type: line
         title: "Japan: health spending per person (US$)"
@@ -937,7 +937,7 @@ long:
         series: [{dataset: gapminder_health, entity: Japan, column: hsp, color: yellow}]
     - id: h45
       role: caveat
-      say: "Second, 2022 is still shaped by the pandemic. US life expectancy fell to 76.4 in 2021. But in 2019, before COVID, it was 78.9, and 41 countries already lived longer. The US spent the most that year too."
+      say: "Second, 2022 is still shaped by the pandemic. US life expectancy fell to 76.4 in 2021. But in 2019, before COVID, it was 78.9. And 41 countries already lived longer. The US spent the most that year too."
       visual: {hold: 0.4, type: counter, value: {claim: n_outlive_2019}, from: 0, kicker: "2019, BEFORE THE PANDEMIC",
                label: "countries with longer lives than the US", color: orange, anim: 1.0}
     - id: h46
@@ -948,11 +948,22 @@ long:
     - id: h46b
       role: caveat
       say: "And a note on the measure itself. Life expectancy at birth is not a forecast for any one baby. It is how long a newborn would live if that year's death rates never changed. It is a snapshot of how deadly a year was, at every age."
-      visual: {type: slam, lines: ["NOT A FORECAST.", "A SNAPSHOT OF ONE YEAR."], colors: [text, yellow], sizes: [140, 120], times: [0.1, 1.5]}
+      visual:
+        type: line
+        title: "USA: life expectancy at birth (years)"
+        start: 1995
+        end: 2022
+        anim: 6
+        ymin: 74
+        ymax: 81
+        yticks: [75, 77, 79]
+        xticks: [1995, 2010, 2022]
+        value_fmt: "{:.1f}"
+        series: [{dataset: gapminder_health, entity: USA, column: lex, color: orange}]
     - id: h47
       role: close
       chapter: "What it adds up to"
-      say: "So here is the whole story in 2 numbers. America spends $12,434 per person on health, more than any other country. And 45 countries that spend less live longer."
+      say: "So here is the whole story in 2 numbers. America spends $12,434 per person on health. More than any other country. And 45 countries that spend less live longer."
       visual: {type: slam, lines: ["$12,434. NUMBER 1.", "45 PAY LESS. LIVE LONGER."], colors: [text, yellow], sizes: [120, 120], times: [0.1, 2.0]}
     - id: h47b
       role: close
@@ -965,7 +976,7 @@ long:
     - id: h49
       role: close
       say: "Every number here is from open data, and the sources are in the description. If this was useful, subscribe for the next one."
-      visual: {type: endcard, text: "Data: WHO & Gapminder", hide_source: true}
+      visual: {type: endcard, text: "Data: WHO & Gapminder", hide_source: true, hold: 6}
 
 shorts:
   - id: short-1-japan
