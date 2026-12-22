@@ -1,0 +1,79 @@
+[
+ {
+  "key": "short-1-japan",
+  "lang": "de",
+  "ok": true,
+  "audio": "is/short-1-japan-dublaj.de.m4a",
+  "srt": "is/short-1-japan-altyazi.de.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 28.492,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "j01",
+    "metin": "US-Gesundheitskosten: 3,2-mal so hoch wie Japans.",
+    "karakter": 49,
+    "hedef_karakter": 44
+   },
+   {
+    "bolum": "j05b",
+    "metin": "Japan 84,2",
+    "karakter": 10,
+    "hedef_karakter": 8
+   }
+  ]
+ },
+ {
+  "key": "short-2-since-2000",
+  "lang": "de",
+  "ok": false,
+  "audio": "is/short-2-since-2000-dublaj.de.m4a",
+  "srt": "is/short-2-since-2000-altyazi.de.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "t05 (+0.6 sn)",
+   "t05b (+0.6 sn)"
+  ],
+  "duration": 37.136,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: t05 (+0.6 sn), t05b (+0.6 sn) — kısaltın (hedef karakter: t01 ≤58)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "t01",
+    "metin": "Seit 2000 wuchs Amerikas Gesundheitsrechnung auf das 2,7-Fache.",
+    "karakter": 63,
+    "hedef_karakter": 58
+   }
+  ]
+ },
+ {
+  "key": "short-3-china",
+  "lang": "de",
+  "ok": true,
+  "audio": "is/short-3-china-dublaj.de.m4a",
+  "srt": "is/short-3-china-altyazi.de.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 29.48,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "c01",
+    "metin": "Gesundheit: 672 Dollar pro Kopf und Jahr.",
+    "karakter": 41,
+    "hedef_karakter": 37
+   }
+  ]
+ }
+]
