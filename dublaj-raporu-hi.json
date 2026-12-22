@@ -1,0 +1,44 @@
+[
+ {
+  "key": "short-1-nigeria",
+  "lang": "hi",
+  "ok": false,
+  "audio": "is/short-1-nigeria-dublaj.hi.m4a",
+  "srt": "is/short-1-nigeria-altyazi.hi.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "u03 (+1.5 sn)",
+   "u04 (+1.1 sn)",
+   "u05 (+1.2 sn)",
+   "u06 (+2.2 sn)",
+   "son bölüm videonun sonunu geçiyor (+1.6 sn)"
+  ],
+  "duration": 22.302,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: u03 (+1.5 sn), u04 (+1.1 sn), u05 (+1.2 sn), u06 (+2.2 sn), son bölüm videonun sonunu geçiyor (+1.6 sn) — kısaltın (hedef karakter: u01 ≤47, u03 ≤44, u06 ≤55)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "u01",
+    "metin": "नाइजीरिया के शहरों में अब 146.5 मिलियन लोग रहते हैं।",
+    "karakter": 52,
+    "hedef_karakter": 47
+   },
+   {
+    "bolum": "u03",
+    "metin": "1960 में नाइजीरिया के शहरों में सिर्फ़ 6.4 मिलियन लोग थे।",
+    "karakter": 57,
+    "hedef_karakter": 44
+   },
+   {
+    "bolum": "u06",
+    "metin": "आपके आसपास कौन सा शहर सबसे तेज़ बढ़ा? पूरी कहानी हमारे लंबे वीडियो में।",
+    "karakter": 71,
+    "hedef_karakter": 55
+   }
+  ]
+ }
+]
