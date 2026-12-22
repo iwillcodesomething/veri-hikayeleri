@@ -1,0 +1,94 @@
+[
+ {
+  "key": "short-1-japan",
+  "lang": "tr",
+  "ok": false,
+  "audio": "is/short-1-japan-dublaj.tr.m4a",
+  "srt": "is/short-1-japan-altyazi.tr.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "j03b (+1.1 sn)"
+  ],
+  "duration": 28.492,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: j03b (+1.1 sn) — kısaltın (hedef karakter: j02 ≤23, j03b ≤13, j05b ≤14, j06 ≤20)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "j02",
+    "metin": "Ve 6,6 yıl daha uzun yaşıyor.",
+    "karakter": 29,
+    "hedef_karakter": 23
+   },
+   {
+    "bolum": "j03b",
+    "metin": "Tüm ülkeler içinde en fazla.",
+    "karakter": 28,
+    "hedef_karakter": 13
+   },
+   {
+    "bolum": "j05b",
+    "metin": "Japonya'da 84,2.",
+    "karakter": 16,
+    "hedef_karakter": 14
+   },
+   {
+    "bolum": "j06",
+    "metin": "Ve Japonya yalnız değil.",
+    "karakter": 24,
+    "hedef_karakter": 20
+   }
+  ]
+ },
+ {
+  "key": "short-2-since-2000",
+  "lang": "tr",
+  "ok": true,
+  "audio": "is/short-2-since-2000-dublaj.tr.m4a",
+  "srt": "is/short-2-since-2000-altyazi.tr.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 37.136,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "t03b",
+    "metin": "0,8 yıllık artış.",
+    "karakter": 17,
+    "hedef_karakter": 11
+   }
+  ]
+ },
+ {
+  "key": "short-3-china",
+  "lang": "tr",
+  "ok": false,
+  "audio": "is/short-3-china-dublaj.tr.m4a",
+  "srt": "is/short-3-china-altyazi.tr.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "c03 (+2.3 sn)"
+  ],
+  "duration": 29.48,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: c03 (+2.3 sn) — kısaltın (hedef karakter: c03 ≤10)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "c03",
+    "metin": "Çin 79,9. ABD 77,6.",
+    "karakter": 19,
+    "hedef_karakter": 10
+   }
+  ]
+ }
+]
