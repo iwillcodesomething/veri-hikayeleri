@@ -1,0 +1,101 @@
+[
+ {
+  "key": "short-1-japan",
+  "lang": "ar",
+  "ok": false,
+  "audio": "is/short-1-japan-dublaj.ar.m4a",
+  "srt": "is/short-1-japan-altyazi.ar.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "j05b (+0.7 sn)"
+  ],
+  "duration": 28.492,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: j05b (+0.7 sn) — kısaltın (hedef karakter: j02 ≤12, j04 ≤14, j05b ≤7)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "j02",
+    "metin": "وتعيش 6.6 أكثر.",
+    "karakter": 15,
+    "hedef_karakter": 12
+   },
+   {
+    "bolum": "j04",
+    "metin": "واليابان: 3,889.",
+    "karakter": 16,
+    "hedef_karakter": 14
+   },
+   {
+    "bolum": "j05b",
+    "metin": "اليابان 84.2",
+    "karakter": 12,
+    "hedef_karakter": 7
+   }
+  ]
+ },
+ {
+  "key": "short-2-since-2000",
+  "lang": "ar",
+  "ok": true,
+  "audio": "is/short-2-since-2000-dublaj.ar.m4a",
+  "srt": "is/short-2-since-2000-altyazi.ar.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 37.136,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "t02b",
+    "metin": "12,434 في 2022.",
+    "karakter": 15,
+    "hedef_karakter": 13
+   },
+   {
+    "bolum": "t03",
+    "metin": "ومتوسط العمر؟ 76.8. ثم 77.6.",
+    "karakter": 28,
+    "hedef_karakter": 24
+   },
+   {
+    "bolum": "t05b",
+    "metin": "وكسبت 2.9",
+    "karakter": 9,
+    "hedef_karakter": 7
+   }
+  ]
+ },
+ {
+  "key": "short-3-china",
+  "lang": "ar",
+  "ok": false,
+  "audio": "is/short-3-china-dublaj.ar.m4a",
+  "srt": "is/short-3-china-altyazi.ar.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "c03 (+1.9 sn)",
+   "c04 (+0.8 sn)"
+  ],
+  "duration": 29.48,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: c03 (+1.9 sn), c04 (+0.8 sn) — kısaltın (hedef karakter: c03 ≤15)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "c03",
+    "metin": "الصين 79.9. وأمريكا 77.6.",
+    "karakter": 25,
+    "hedef_karakter": 15
+   }
+  ]
+ }
+]
