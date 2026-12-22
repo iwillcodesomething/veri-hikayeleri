@@ -1,0 +1,35 @@
+[
+ {
+  "key": "short-1-nigeria",
+  "lang": "es",
+  "ok": false,
+  "audio": "is/short-1-nigeria-dublaj.es.m4a",
+  "srt": "is/short-1-nigeria-altyazi.es.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "u06 (+1.1 sn)",
+   "son bölüm videonun sonunu geçiyor (+0.6 sn)"
+  ],
+  "duration": 22.302,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: u06 (+1.1 sn), son bölüm videonun sonunu geçiyor (+0.6 sn) — kısaltın (hedef karakter: u05 ≤59, u06 ≤79)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "u05",
+    "metin": "Entonces, el 14 por ciento de los nigerianos era urbano. Hoy, el 63.",
+    "karakter": 68,
+    "hedef_karakter": 59
+   },
+   {
+    "bolum": "u06",
+    "metin": "¿Qué ciudad cerca de ti creció más rápido? La historia completa está en nuestro video largo.",
+    "karakter": 92,
+    "hedef_karakter": 79
+   }
+  ]
+ }
+]
