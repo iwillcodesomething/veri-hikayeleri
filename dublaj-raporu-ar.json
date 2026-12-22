@@ -1,0 +1,54 @@
+[
+ {
+  "key": "short-1-nigeria",
+  "lang": "ar",
+  "ok": false,
+  "audio": "is/short-1-nigeria-dublaj.ar.m4a",
+  "srt": "is/short-1-nigeria-altyazi.ar.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "u05 (+1.0 sn)",
+   "u06 (+1.2 sn)",
+   "son bölüm videonun sonunu geçiyor (+0.6 sn)"
+  ],
+  "duration": 22.302,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: u05 (+1.0 sn), u06 (+1.2 sn), son bölüm videonun sonunu geçiyor (+0.6 sn) — kısaltın (hedef karakter: u02 ≤38, u03 ≤39, u04 ≤18, u05 ≤44, u06 ≤59)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "u02",
+    "metin": "أي أكثر من اليابان كلها: نحو 124 مليونًا.",
+    "karakter": 41,
+    "hedef_karakter": 38
+   },
+   {
+    "bolum": "u03",
+    "metin": "في 1960، كانت مدن نيجيريا تضم 6.4 مليون فقط.",
+    "karakter": 44,
+    "hedef_karakter": 39
+   },
+   {
+    "bolum": "u04",
+    "metin": "أي أصغر بأكثر من 22 مرة.",
+    "karakter": 24,
+    "hedef_karakter": 18
+   },
+   {
+    "bolum": "u05",
+    "metin": "حينها، كان 14 بالمئة من النيجيريين في المدن. والآن 63.",
+    "karakter": 54,
+    "hedef_karakter": 44
+   },
+   {
+    "bolum": "u06",
+    "metin": "أي مدينة قريبة منك نمت بأسرع وتيرة؟ القصة كاملة في الفيديو الطويل.",
+    "karakter": 66,
+    "hedef_karakter": 59
+   }
+  ]
+ }
+]
