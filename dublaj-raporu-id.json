@@ -1,0 +1,43 @@
+[
+ {
+  "key": "short-1-nigeria",
+  "lang": "id",
+  "ok": false,
+  "audio": "is/short-1-nigeria-dublaj.id.m4a",
+  "srt": "is/short-1-nigeria-altyazi.id.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "u04 (+0.6 sn)",
+   "u05 (+2.5 sn)",
+   "u06 (+2.4 sn)",
+   "son bölüm videonun sonunu geçiyor (+1.9 sn)"
+  ],
+  "duration": 22.302,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: u04 (+0.6 sn), u05 (+2.5 sn), u06 (+2.4 sn), son bölüm videonun sonunu geçiyor (+1.9 sn) — kısaltın (hedef karakter: u03 ≤51, u04 ≤22, u05 ≤36)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "u03",
+    "metin": "Pada 1960, kota-kota Nigeria hanya dihuni 6,4 juta orang.",
+    "karakter": 57,
+    "hedef_karakter": 51
+   },
+   {
+    "bolum": "u04",
+    "metin": "Lebih dari 22 kali lebih kecil.",
+    "karakter": 31,
+    "hedef_karakter": 22
+   },
+   {
+    "bolum": "u05",
+    "metin": "Saat itu, 14 persen orang Nigeria tinggal di kota. Kini 63.",
+    "karakter": 59,
+    "hedef_karakter": 36
+   }
+  ]
+ }
+]
