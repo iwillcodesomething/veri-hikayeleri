@@ -1,0 +1,24 @@
+[
+ {
+  "key": "short-1-netherlands",
+  "lang": "ar",
+  "ok": true,
+  "audio": "is/short-1-netherlands-dublaj.ar.m4a",
+  "srt": "is/short-1-netherlands-altyazi.ar.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 24.903,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "n02",
+    "metin": "وأستراليا؟ 19.6.",
+    "karakter": 16,
+    "hedef_karakter": 14
+   }
+  ]
+ }
+]
