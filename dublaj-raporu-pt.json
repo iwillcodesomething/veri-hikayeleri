@@ -1,0 +1,42 @@
+[
+ {
+  "key": "short-1-nigeria",
+  "lang": "pt",
+  "ok": false,
+  "audio": "is/short-1-nigeria-dublaj.pt.m4a",
+  "srt": "is/short-1-nigeria-altyazi.pt.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "u05 (+1.4 sn)",
+   "u06 (+2.1 sn)",
+   "son bölüm videonun sonunu geçiyor (+1.5 sn)"
+  ],
+  "duration": 22.302,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: u05 (+1.4 sn), u06 (+2.1 sn), son bölüm videonun sonunu geçiyor (+1.5 sn) — kısaltın (hedef karakter: u04 ≤19, u05 ≤55, u06 ≤79)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "u04",
+    "metin": "Mais de 22 vezes menos.",
+    "karakter": 23,
+    "hedef_karakter": 19
+   },
+   {
+    "bolum": "u05",
+    "metin": "Naquela época, 14 por cento dos nigerianos viviam em cidades. Hoje, 63.",
+    "karakter": 71,
+    "hedef_karakter": 55
+   },
+   {
+    "bolum": "u06",
+    "metin": "Qual cidade perto de você cresceu mais rápido? A história completa está no nosso vídeo longo.",
+    "karakter": 93,
+    "hedef_karakter": 79
+   }
+  ]
+ }
+]
