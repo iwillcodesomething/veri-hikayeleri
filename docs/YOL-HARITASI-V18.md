@@ -24,5 +24,6 @@ sürüm ayrı dal + taslak PR (bir öncekinin üstüne yığılı), testler yeş
 |---|---|---|
 | V12 | `v18/v12-kuyruk` | #21 (taslak) |
 | V13 | `v18/v13-onkontrol` | #22 (taslak) |
-| V14 | `v18/v14-short-deney` | taslak |
-| V15 | `v18/v15-uzun-tutma` | taslak |
+| V14 | `v18/v14-short-deney` | #23 (taslak) |
+| V15 | `v18/v15-uzun-tutma` | #24 (taslak) |
+| V16 | `v18/v16-dil-getirisi` | taslak |
