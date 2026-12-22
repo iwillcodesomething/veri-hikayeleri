@@ -698,7 +698,7 @@ long:
         series: [{dataset: gapminder_health, entity: USA, column: lex, color: red}]
     - id: h25b
       role: build
-      say: "Some of that is the pandemic. So take it out. Between 2010 and 2019, US spending per person rose 35 percent. From $7,836 to $10,546. Life expectancy went from 78.7 to 78.9. That is 0.2 years."
+      say: "Some of that is the pandemic. So take it out. Between 2010 and 2019, spending rose 35 percent. From $7,836. To $10,546. Life expectancy went from 78.7 to 78.9. That is 0.2 years."
       visual: {type: slam, lines: ["2010 → 2019:", "+35% SPENDING.", "+0.2 YEARS."], colors: [muted, text, red], sizes: [110, 150, 150], times: [0.1, 0.8, 1.9]}
     - id: h26
       role: context
@@ -921,7 +921,7 @@ long:
     - id: h44
       role: caveat
       chapter: "How sure is this?"
-      say: "How solid is this? 3 limits. First, spending is converted to US dollars at each year's exchange rate. So it moves with currencies. Japan's figure was $4,483 in 2021. In 2022, $3,889. That kind of jump is not all about health care."
+      say: "How solid is this? 3 limits. First, spending is converted to US dollars at each year's exchange rate. So it moves with currencies. Japan, 2021: $4,483. In 2022: $3,889. That kind of jump is not all about health care."
       visual:
         type: line
         title: "Japan: health spending per person (US$)"
@@ -967,7 +967,7 @@ long:
       visual: {type: slam, lines: ["$12,434. NUMBER 1.", "45 PAY LESS. LIVE LONGER."], colors: [text, yellow], sizes: [120, 120], times: [0.1, 2.0]}
     - id: h47b
       role: close
-      say: "Three things to take away. The US spends the most on health of any country. Every country with data that outlives it spends less. And since 2000, the extra American spending has come with less than a year of extra life."
+      say: "Three things to take away. The US spends the most on health of any country. Every country with data that outlives it spends less. And since 2000, the extra spending bought less than a year of life."
       visual: {type: slam, lines: ["SPENDS THE MOST.", "45 LIVE LONGER FOR LESS.", "+0.8 YEARS SINCE 2000."], colors: [text, yellow, red], sizes: [120, 100, 110], times: [0.1, 1.5, 3.0]}
     - id: h48
       role: close
