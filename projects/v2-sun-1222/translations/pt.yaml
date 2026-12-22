@@ -1,0 +1,24 @@
+# Tradução para o português (Brasil). Cada número deve bater com o roteiro em inglês.
+lang: pt
+name: Português
+shorts:
+  short-1-netherlands:
+    title: "Países Baixos ou Austrália: quem tira mais energia do sol? #shorts"
+    segs:
+      n01: "21,1 por cento da eletricidade holandesa agora vem do sol."
+      n02: "A Austrália, com todo aquele sol? 19,6."
+      n03: "Há 10 anos, o número holandês era só 1,0 por cento."
+      n04: "Hoje é 20 vezes maior."
+      n05: "A Espanha está em 21,8. A Alemanha em 17,9."
+      n06: "Painéis não precisam de um país quente. Só de muitos painéis."
+      n07: "Qual país vem a seguir? A história completa da solar está no nosso vídeo longo."
+  short-2-hungary:
+    title: "A energia solar da Hungria cresceu 59 vezes em 10 anos #shorts"
+    segs:
+      g01: "Hungria: 0,5 por cento de energia solar em 2015."
+      g02: "27,3 por cento em 2025."
+      g03: "São 59 vezes mais, em 10 anos."
+      g04: "Nenhum grande produtor tem fatia maior. Nem o Chile, com 25,1."
+      g05: "De cada 100 unidades de eletricidade, 27,3 agora vêm do sol."
+      g06: "E na Europa, muitos países já passam de 10 por cento."
+      g07: "Vamos olhar o Chile na próxima? A história completa da solar está no nosso vídeo longo."

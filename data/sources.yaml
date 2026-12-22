@@ -110,3 +110,34 @@ datasets:
     global_names: {world: World, africa: Africa, americas: The Americas, asia: Asia, europe: Europe}
     min_year: 1800
     max_year: 2100
+
+  gapminder_health:
+    title: "Health spending per person and as % of GDP (WHO Global Health Observatory, via Gapminder Systema Globalis) and life expectancy at birth (Gapminder v15, Fast Track)"
+    publisher: "Gapminder (health spending from WHO Global Health Observatory; life expectancy from Gapminder)"
+    homepage: "https://github.com/open-numbers/ddf--gapminder--systema_globalis"
+    license: "CC BY 4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    credit: "WHO Global Health Observatory (health spending, current US$); Gapminder life expectancy v15; compiled by Gapminder"
+    credit_short: "WHO & Gapminder via Gapminder (CC BY 4.0)"
+    kind: ddf
+    parts:
+      # Toplam sağlık harcaması, kişi başı, cari ABD doları (kamu + özel + cepten)
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--systema_globalis/master/countries-etc-datapoints/ddf--datapoints--total_health_spending_per_person_us--by--geo--time.csv"
+        key: geo
+        value: total_health_spending_per_person_us
+        as: hsp
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--systema_globalis/master/countries-etc-datapoints/ddf--datapoints--total_health_spending_percent_of_gdp--by--geo--time.csv"
+        key: geo
+        value: total_health_spending_percent_of_gdp
+        as: hsp_gdp
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/countries_etc_datapoints/ddf--datapoints--lex--by--country--time.csv"
+        key: country
+        value: lex
+        as: lex
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/ddf--entities--geo--country.csv"
+        role: names
+        key: country
+        name: name
+        entity_columns: {un_state: un_state, iso3: iso3166_1_alpha3}
+    min_year: 1995
+    max_year: 2023
