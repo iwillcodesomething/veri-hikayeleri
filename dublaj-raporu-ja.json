@@ -1,0 +1,24 @@
+[
+ {
+  "key": "short-1-netherlands",
+  "lang": "ja",
+  "ok": true,
+  "audio": "is/short-1-netherlands-dublaj.ja.m4a",
+  "srt": "is/short-1-netherlands-altyazi.ja.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 24.903,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "n06",
+    "metin": "パネルに暑い国は必要ありません。たくさんあればいいのです。",
+    "karakter": 29,
+    "hedef_karakter": 25
+   }
+  ]
+ }
+]
