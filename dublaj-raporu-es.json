@@ -1,0 +1,86 @@
+[
+ {
+  "key": "short-1-japan",
+  "lang": "es",
+  "ok": true,
+  "audio": "is/short-1-japan-dublaj.es.m4a",
+  "srt": "is/short-1-japan-altyazi.es.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 28.492,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "j01",
+    "metin": "EE. UU. paga 3,2 veces lo que Japón.",
+    "karakter": 36,
+    "hedef_karakter": 32
+   },
+   {
+    "bolum": "j05b",
+    "metin": "Japón 84,2",
+    "karakter": 10,
+    "hedef_karakter": 7
+   }
+  ]
+ },
+ {
+  "key": "short-2-since-2000",
+  "lang": "es",
+  "ok": true,
+  "audio": "is/short-2-since-2000-dublaj.es.m4a",
+  "srt": "is/short-2-since-2000-altyazi.es.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 37.136,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "t01",
+    "metin": "Desde 2000, EE. UU. gasta 2,7 veces más en salud.",
+    "karakter": 49,
+    "hedef_karakter": 44
+   },
+   {
+    "bolum": "t03b",
+    "metin": "Solo 0,8 años más.",
+    "karakter": 18,
+    "hedef_karakter": 15
+   }
+  ]
+ },
+ {
+  "key": "short-3-china",
+  "lang": "es",
+  "ok": true,
+  "audio": "is/short-3-china-dublaj.es.m4a",
+  "srt": "is/short-3-china-altyazi.es.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 29.48,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "c03",
+    "metin": "China, 79,9 años. EE. UU., 77,6.",
+    "karakter": 32,
+    "hedef_karakter": 27
+   },
+   {
+    "bolum": "c04c",
+    "metin": "Cada fuente estima distinto. El patrón no.",
+    "karakter": 42,
+    "hedef_karakter": 39
+   }
+  ]
+ }
+]
