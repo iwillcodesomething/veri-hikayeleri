@@ -1,0 +1,159 @@
+[
+ {
+  "key": "short-1-japan",
+  "lang": "pt",
+  "ok": false,
+  "audio": "is/short-1-japan-dublaj.pt.m4a",
+  "srt": "is/short-1-japan-altyazi.pt.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "j02 (+0.7 sn)",
+   "j03b (+0.6 sn)",
+   "j05b (+1.0 sn)",
+   "j06 (+1.2 sn)",
+   "j06b (+1.4 sn)",
+   "j07 (+0.7 sn)",
+   "son bölüm videonun sonunu geçiyor (+0.2 sn)"
+  ],
+  "duration": 28.492,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: j02 (+0.7 sn), j03b (+0.6 sn), j05b (+1.0 sn), j06 (+1.2 sn), j06b (+1.4 sn), j07 (+0.7 sn), son bölüm videonun sonunu geçiyor (+0.2 sn) — kısaltın (hedef karakter: j01 ≤41, j02 ≤19, j03b ≤20, j05b ≤9, j06 ≤19)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "j01",
+    "metin": "A conta de saúde dos EUA é 3,2 vezes a do Japão.",
+    "karakter": 48,
+    "hedef_karakter": 41
+   },
+   {
+    "bolum": "j02",
+    "metin": "E vive 6,6 anos a mais.",
+    "karakter": 23,
+    "hedef_karakter": 19
+   },
+   {
+    "bolum": "j03b",
+    "metin": "O maior valor do mundo.",
+    "karakter": 23,
+    "hedef_karakter": 20
+   },
+   {
+    "bolum": "j05b",
+    "metin": "84,2 no Japão.",
+    "karakter": 14,
+    "hedef_karakter": 9
+   },
+   {
+    "bolum": "j06",
+    "metin": "E o Japão não está sozinho.",
+    "karakter": 27,
+    "hedef_karakter": 19
+   }
+  ]
+ },
+ {
+  "key": "short-2-since-2000",
+  "lang": "pt",
+  "ok": false,
+  "audio": "is/short-2-since-2000-dublaj.pt.m4a",
+  "srt": "is/short-2-since-2000-altyazi.pt.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "t03 (+1.0 sn)",
+   "t03b (+1.3 sn)",
+   "t05b (+0.9 sn)"
+  ],
+  "duration": 37.136,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: t03 (+1.0 sn), t03b (+1.3 sn), t05b (+0.9 sn) — kısaltın (hedef karakter: t01 ≤51, t03 ≤44, t03b ≤17, t05b ≤14)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "t01",
+    "metin": "Desde 2000, a conta de saúde americana cresceu 2,7 vezes.",
+    "karakter": 57,
+    "hedef_karakter": 51
+   },
+   {
+    "bolum": "t03",
+    "metin": "E a expectativa de vida nesses anos? 76,8. Depois 77,6.",
+    "karakter": 55,
+    "hedef_karakter": 44
+   },
+   {
+    "bolum": "t03b",
+    "metin": "Um ganho de 0,8 ano.",
+    "karakter": 20,
+    "hedef_karakter": 17
+   },
+   {
+    "bolum": "t05b",
+    "metin": "E ganhou 2,9 anos.",
+    "karakter": 18,
+    "hedef_karakter": 14
+   }
+  ]
+ },
+ {
+  "key": "short-3-china",
+  "lang": "pt",
+  "ok": false,
+  "audio": "is/short-3-china-dublaj.pt.m4a",
+  "srt": "is/short-3-china-altyazi.pt.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "c03 (+1.8 sn)",
+   "c04 (+1.1 sn)",
+   "c04c (+1.9 sn)",
+   "c05 (+2.8 sn)",
+   "c06 (+2.7 sn)",
+   "son bölüm videonun sonunu geçiyor (+2.2 sn)"
+  ],
+  "duration": 29.48,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: c03 (+1.8 sn), c04 (+1.1 sn), c04c (+1.9 sn), c05 (+2.8 sn), c06 (+2.7 sn), son bölüm videonun sonunu geçiyor (+2.2 sn) — kısaltın (hedef karakter: c02b ≤17, c02c ≤15, c03 ≤32, c04c ≤38, c05 ≤57)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "c02b",
+    "metin": "Mais de 18 vezes mais.",
+    "karakter": 22,
+    "hedef_karakter": 17
+   },
+   {
+    "bolum": "c02c",
+    "metin": "Então quem vive mais?",
+    "karakter": 21,
+    "hedef_karakter": 15
+   },
+   {
+    "bolum": "c03",
+    "metin": "A China, 79,9 anos. Os Estados Unidos, 77,6.",
+    "karakter": 44,
+    "hedef_karakter": 32
+   },
+   {
+    "bolum": "c04c",
+    "metin": "As estimativas variam conforme a fonte. O padrão não.",
+    "karakter": 53,
+    "hedef_karakter": 38
+   },
+   {
+    "bolum": "c05",
+    "metin": "45 países vivem mais que os Estados Unidos, e todos os 45 gastam menos.",
+    "karakter": 71,
+    "hedef_karakter": 57
+   }
+  ]
+ }
+]
