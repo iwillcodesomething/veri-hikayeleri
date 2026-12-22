@@ -1,0 +1,24 @@
+[
+ {
+  "key": "short-1-netherlands",
+  "lang": "de",
+  "ok": true,
+  "audio": "is/short-1-netherlands-dublaj.de.m4a",
+  "srt": "is/short-1-netherlands-altyazi.de.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 24.903,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "n04",
+    "metin": "Heute ist er 20-mal so groß.",
+    "karakter": 28,
+    "hedef_karakter": 24
+   }
+  ]
+ }
+]
