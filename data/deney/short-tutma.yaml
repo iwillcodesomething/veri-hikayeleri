@@ -1,0 +1,10 @@
+# V14: Short tutma deneyi. Eski ve yeni format Short'larının ortalama izlenme yüzdesi (averageViewPercentage).
+# Karar kuralı: hat/short_deney.py, decide(); açıklaması docs/OLCUM-V14-V18.md.
+hedef_yuzde: 50          # yeni formatın hedefi (ortalama izlenme yüzdesi)
+yeni_baslangic: "2026-12-23"   # 22 Aralık üretimiyle başlayan format: ilk 2 sn'de tek rakam, "vay be" filtresi
+olgunluk_gun: 3          # rapor bitişinden en az bu kadar gün önce yayımlanmış Short'lar sayılır
+en_az_short: 5           # her grupta karar için en az Short
+en_az_izlenme: 30        # bir Short'un sayılması için en az izlenme (daha azında yüzde gürültü)
+karar_icin_en_cok: 15    # yeni grupta bu kadar Short olup fark hâlâ belirsizse "değiştir" kararı
+# isteğe bağlı: tarih kuralını ezen elle gruplama (video kimliği: eski | yeni | disarida)
+gruplar: {}

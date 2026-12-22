@@ -60,6 +60,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--rapor", default="build/raporlar", help="haftalık rapor klasörü (<tarih>.json, tutma.json)")
     p.add_argument("--cikti", help="varsayılan: <rapor>/panel.html")
     sub.add_parser("beceriler", help="gizli mizah-duygu beceri deposunu .beceriler/ altına al (git'e girmez)")
+    p = sub.add_parser("short-deney", help="V14: eski/yeni format Short tutma karşılaştırması ve karar (salt okunur)")
+    p.add_argument("--rapor", default="build/raporlar", help="haftalık rapor JSON'u ya da klasörü")
+    p.add_argument("--canli", action="store_true", help="raporu dosyadan değil, o an API'den oku")
+    p.add_argument("--cikti", default=None, help="varsayılan: rapor klasörü")
     p = sub.add_parser("onkontrol", help="V13: üretim/yükleme öncesi GitHub oturumu, dal, model, disk kontrolü")
     p.add_argument("tur", choices=["uretim", "yukleme"])
     p.add_argument("--dal", help="yükleme: paket dalı (paket/<ad>)")
@@ -73,6 +77,21 @@ def main(argv: list[str] | None = None) -> int:
     if getattr(args, "yayin_cmd", None):
         return run(args)
 
+    if args.cmd == "short-deney":
+        from pathlib import Path as _P
+        from .olcum import live_report, load_report
+        try:
+            data = live_report() if args.canli else load_report(_P(args.rapor))
+        except (FileNotFoundError, OSError) as err:
+            print("RAPOR YOK:", err)
+            return 3
+        out = _P(args.cikti) if args.cikti else (_P(args.rapor) if _P(args.rapor).is_dir() else _P(args.rapor).parent)
+        from . import short_deney as mod
+        res = mod.analyze(data)
+        for path in mod.write(res, out):
+            print(path)
+        print(f"Karar: {res['karar']} — {res['gerekce']}")
+        return 0
     if args.cmd == "onkontrol":
         from . import onkontrol
         from pathlib import Path as _P

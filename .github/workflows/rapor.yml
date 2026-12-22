@@ -68,6 +68,13 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: python3 -m hat yorumlar --cikti "$RUNNER_TEMP/raporlar"
 
+      # V14: Short tutma deneyi (aynı rapordan, ek API isteği yok)
+      - name: Short tutma deneyi
+        continue-on-error: true
+        run: |
+          python3 -m hat short-deney --rapor "$RUNNER_TEMP/raporlar"
+          cat "$RUNNER_TEMP/raporlar/short-deney.md" >> "$GITHUB_STEP_SUMMARY"
+
       # V10: tek sayfalık kanal paneli (statik HTML) → raporlar dalında panel.html
       - name: Kanal paneli
         continue-on-error: true
