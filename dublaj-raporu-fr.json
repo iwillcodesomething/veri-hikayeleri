@@ -1,0 +1,86 @@
+[
+ {
+  "key": "short-1-japan",
+  "lang": "fr",
+  "ok": true,
+  "audio": "is/short-1-japan-dublaj.fr.m4a",
+  "srt": "is/short-1-japan-altyazi.fr.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 28.492,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "j01",
+    "metin": "La facture santé américaine vaut 3,2 fois celle du Japon.",
+    "karakter": 57,
+    "hedef_karakter": 48
+   },
+   {
+    "bolum": "j05b",
+    "metin": "84,2 au Japon.",
+    "karakter": 14,
+    "hedef_karakter": 11
+   }
+  ]
+ },
+ {
+  "key": "short-2-since-2000",
+  "lang": "fr",
+  "ok": true,
+  "audio": "is/short-2-since-2000-dublaj.fr.m4a",
+  "srt": "is/short-2-since-2000-altyazi.fr.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 37.136,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "t01",
+    "metin": "Depuis 2000, la facture santé américaine a été multipliée par 2,7.",
+    "karakter": 66,
+    "hedef_karakter": 57
+   }
+  ]
+ },
+ {
+  "key": "short-3-china",
+  "lang": "fr",
+  "ok": true,
+  "audio": "is/short-3-china-dublaj.fr.m4a",
+  "srt": "is/short-3-china-altyazi.fr.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 29.48,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "c02c",
+    "metin": "Qui vit le plus longtemps ?",
+    "karakter": 27,
+    "hedef_karakter": 24
+   },
+   {
+    "bolum": "c03",
+    "metin": "Chine, 79,9 ans. États-Unis, 77,6.",
+    "karakter": 34,
+    "hedef_karakter": 31
+   },
+   {
+    "bolum": "c04c",
+    "metin": "Les estimations varient selon la source. Le schéma, non.",
+    "karakter": 56,
+    "hedef_karakter": 50
+   }
+  ]
+ }
+]
