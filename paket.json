@@ -1,0 +1,381 @@
+{
+  "surum": 1,
+  "dosyalar": [
+    {
+      "ad": "ceviri-kontrolu.md",
+      "boyut": 2326,
+      "sha256": "c0b05fc63a5a142bb50c7eef782709f10e74566137f04e9fcb62a8c043754474",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-japan-altyazi.ar.srt",
+      "boyut": 951,
+      "sha256": "cf84a42bc39365443cb531cb20814d9cc11594c26e2cf887e2c1e520f4acb6b6",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-japan-altyazi.de.srt",
+      "boyut": 744,
+      "sha256": "7665b68f2e84e5906dcb32895e9f8a1f7d9bcbf8282bee617f23c5db4c846c21",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-japan-altyazi.en.srt",
+      "boyut": 864,
+      "sha256": "a6d538909eb0b8ff647b84d086560e29c0b3c617ad05f4e2bee7e92eaf0645a9",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-japan-altyazi.es.srt",
+      "boyut": 779,
+      "sha256": "c4ac5f45562d4a56c6ce07cf740cc818eddc2f0fb74039656ad5b8d769f05789",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-japan-altyazi.fr.srt",
+      "boyut": 770,
+      "sha256": "90111e440b28eec21b94bf2fbcbc61e865906d0c8d87184d74b573e1cf2a3fca",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-japan-altyazi.hi.srt",
+      "boyut": 1222,
+      "sha256": "180196ef5ae6b7ae64e78b750dafa0b8ed55dd062c7deeb0047f0b97b050de47",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-japan-altyazi.id.srt",
+      "boyut": 709,
+      "sha256": "d89ec7c3dd206dd95fd04e6b1b48fe69ebe14b66d1b7407cb046298758fd8767",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-japan-altyazi.ja.srt",
+      "boyut": 810,
+      "sha256": "6c26b7f001a8d45f3a941c9e85470501e8a4e534201a2edd09085b8db0b9134d",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-japan-altyazi.pt.srt",
+      "boyut": 751,
+      "sha256": "42b0eaf3bbb856282c872cead52d86be727fcf03c2d5c5743683bab583dcf64a",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-japan-altyazi.ru.srt",
+      "boyut": 1025,
+      "sha256": "c8cf43df92cbc57fe27c2b9f71d39573ce80a0bfc2d95255b758d471f9113588",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-japan-altyazi.tr.srt",
+      "boyut": 745,
+      "sha256": "cfaee270dea13a23f3d96796cb33826542f4272d3905eb28db5309dc640855fa",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-japan-kapak.png",
+      "boyut": 2011105,
+      "sha256": "20b966073e264bd70caaeede4b5084fc631b68ebd78e315b8ef8639f81bb7257",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-japan-yerel.json",
+      "boyut": 1500,
+      "sha256": "69795cfae58a769597eda2fce9a0e8da258ca67cb10f689cc54f7b0be2821d4a",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-japan-yukleme-metni.txt",
+      "boyut": 1883,
+      "sha256": "a0a2e7048b7014fea671125a687d01631802b86235332ea649e1d1424b44295f",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-japan.mp4",
+      "boyut": 13312555,
+      "sha256": "b2af096dd6f28bf9f3b75cca7c76cd4ff5e26bd42e8d795b06dc8c918750ba2d",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-since-2000-altyazi.ar.srt",
+      "boyut": 986,
+      "sha256": "22230247838e044d648b7589a5d1192692c6769059633293a50dd73b8efdc723",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-since-2000-altyazi.de.srt",
+      "boyut": 859,
+      "sha256": "94be6f923fa80069933aefbb7782ff12e4c4f752a6bcf3e571811b1c6efb2d17",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-since-2000-altyazi.en.srt",
+      "boyut": 1026,
+      "sha256": "b5760a196b09cb532f70921836a85fb56d3e9eb9ed3ba225acec2007c6dcf0e7",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-since-2000-altyazi.es.srt",
+      "boyut": 854,
+      "sha256": "8a6218ea3850fff91bc1931b489c9077431fba825694819b32e50cdfeb36a31e",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-since-2000-altyazi.fr.srt",
+      "boyut": 913,
+      "sha256": "11a17a09e63cb63416bddb1907add0208a8c9bded8554c818a3b89ab2dbd9c0c",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-since-2000-altyazi.hi.srt",
+      "boyut": 1332,
+      "sha256": "b69aff89e9ef3b8611474904e8230d4e70d84246d146b3e4e1d7d57a05aadd09",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-since-2000-altyazi.id.srt",
+      "boyut": 875,
+      "sha256": "cab165d259d43f59e8952b51f095ac0f5a55c1efd42a71de6696cb4bd2cf6f29",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-since-2000-altyazi.ja.srt",
+      "boyut": 998,
+      "sha256": "b2575dd374a904408f456682a527ab88ab9baf64159387151a95049c0af18600",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-since-2000-altyazi.pt.srt",
+      "boyut": 827,
+      "sha256": "e5b4a84287a9198e94ad55c2368f724a829066de1ba35b1d4bd03168deafa6a6",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-since-2000-altyazi.ru.srt",
+      "boyut": 1134,
+      "sha256": "27d02de4dced3e7b81e9d271f8b142486b8318a4e0308741c75abdf3916affed",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-since-2000-altyazi.tr.srt",
+      "boyut": 846,
+      "sha256": "2299fc07a3a9dd5e852576d9a7cde3a5cbeeef976f37589fa0e3ae86be60829f",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-since-2000-kapak.png",
+      "boyut": 2013354,
+      "sha256": "dd21f18961bbded695e867cdd688ccfa655303479b0d93f586c96d03a14c5dcc",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-since-2000-yerel.json",
+      "boyut": 1451,
+      "sha256": "9138475ab83a5afac24d112bb6298933f002707b8811f86235b8557fb30a2e2b",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-since-2000-yukleme-metni.txt",
+      "boyut": 1863,
+      "sha256": "c21dd15d0db9c28fa972fe6d6bccf3595596f20fa5e61379dff945f923a91171",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-since-2000.mp4",
+      "boyut": 16679177,
+      "sha256": "5852513cc2cdaaf6b90098d4f5156ca23f31a9dbf9b34333fd0c80793fe3b529",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-china-altyazi.ar.srt",
+      "boyut": 938,
+      "sha256": "717695dd62eb65f0761478c6e713a95654f3d8c18ff188215857d5f1a53b1ea9",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-china-altyazi.de.srt",
+      "boyut": 831,
+      "sha256": "4a9a9e4797dc3bf6cb044825aa80c2d059ab8944a2bc2f2fbda6f933273e84de",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-china-altyazi.en.srt",
+      "boyut": 834,
+      "sha256": "2e945afa61890d94201a9d3c69507018385399ddc82dcbba0c4e937bc9b49d01",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-china-altyazi.es.srt",
+      "boyut": 783,
+      "sha256": "5563da3376c52d52a9a3f0d02114ce0e39bfb97bef516355b97f654828893e13",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-china-altyazi.fr.srt",
+      "boyut": 850,
+      "sha256": "218c12a7153d378fd012e46ef4307d1cde88b56c3d019c12cfb63d4e5726b6cd",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-china-altyazi.hi.srt",
+      "boyut": 1333,
+      "sha256": "17086f158d3e72effae6b5a3874c7d6e6dfc314c3ef4e666b0f7fd444b028320",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-china-altyazi.id.srt",
+      "boyut": 806,
+      "sha256": "8f9c0e6f835f754747e58773d1d443bd7bd2db2e43c5e1512fa18b2f8e284b6d",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-china-altyazi.ja.srt",
+      "boyut": 924,
+      "sha256": "be52fbaf6f182c4fcf29157eadaf435d91cbf0245e0edcd591b628aedb36e9ad",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-china-altyazi.pt.srt",
+      "boyut": 880,
+      "sha256": "8c4813c667fc1bc69a5b383a4f4c8b26e41cc9dedb5d37756aab2269f26e113e",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-china-altyazi.ru.srt",
+      "boyut": 1027,
+      "sha256": "f59e01ebd25f85eab1d55eca3d04e01ee97b853d370b88d03e5b83c62fbbba03",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-china-altyazi.tr.srt",
+      "boyut": 772,
+      "sha256": "228b92a084b06a5ace53df9c3c2935c8c4cace4f45f6e574cb556bcc82a0d406",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-china-kapak.png",
+      "boyut": 1414279,
+      "sha256": "e901e0c3305faec924451c9bbbf8a1dfb195569f09b5b09d5f54ea03b97d81ac",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-china-yerel.json",
+      "boyut": 1154,
+      "sha256": "d8d8c27f778c385ea980f6ee8285a55cb7d2f143422c1c074d34e96c8ea28480",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-china-yukleme-metni.txt",
+      "boyut": 1890,
+      "sha256": "f81af0ef8b85494236c0c7e37ee83a3ae2a53488539c0b7c35c54a25c5346cc5",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-china.mp4",
+      "boyut": 13616735,
+      "sha256": "9749f715fdf5b11e25922c0336da792028868da5f3434fdfd0bb51ff6bf4371e",
+      "parcalar": []
+    },
+    {
+      "ad": "uzun-video-altyazi.ar.srt",
+      "boyut": 18850,
+      "sha256": "92c41bf7d59563a7bd71170ef968aa52e3cd1f3c5e05d887107febcb01cf733b",
+      "parcalar": []
+    },
+    {
+      "ad": "uzun-video-altyazi.de.srt",
+      "boyut": 16249,
+      "sha256": "68c2d30c1ba0d06ae8f27f4647754d93e41ab34e4d3aebd2f4d7d8e68f59d482",
+      "parcalar": []
+    },
+    {
+      "ad": "uzun-video-altyazi.en.srt",
+      "boyut": 15693,
+      "sha256": "d7575656ba428d20b63fb91c5f9e83e4ab1cf69e5daeb795e19e398f88ef1b30",
+      "parcalar": []
+    },
+    {
+      "ad": "uzun-video-altyazi.es.srt",
+      "boyut": 16195,
+      "sha256": "acef403b4ea0a39551598c9b2d6bf26d1efaf2d9394643ef06383800689e5cba",
+      "parcalar": []
+    },
+    {
+      "ad": "uzun-video-altyazi.fr.srt",
+      "boyut": 16536,
+      "sha256": "5c38486679ae31a7b3110bcd35a4ad3b43379d064a6430f73e19e69f7e1faeab",
+      "parcalar": []
+    },
+    {
+      "ad": "uzun-video-altyazi.hi.srt",
+      "boyut": 26601,
+      "sha256": "381c8a3f01a77372ba78e15da10e17a506e9867a4d71290d85cfd67c26e90a34",
+      "parcalar": []
+    },
+    {
+      "ad": "uzun-video-altyazi.id.srt",
+      "boyut": 16130,
+      "sha256": "c616fefae8473b852516ed7cd6eda1531f7a0e8fea961aae41726778be6229b7",
+      "parcalar": []
+    },
+    {
+      "ad": "uzun-video-altyazi.ja.srt",
+      "boyut": 18290,
+      "sha256": "7d1f5e58b64e1e9961f0430d5cc651cc71f6238da4ecda9d15dc7203750336d4",
+      "parcalar": []
+    },
+    {
+      "ad": "uzun-video-altyazi.pt.srt",
+      "boyut": 16080,
+      "sha256": "87252dfa9c7c86d4b823fb6bd268ea5f9562f154b39e3e626098849209dc5fdf",
+      "parcalar": []
+    },
+    {
+      "ad": "uzun-video-altyazi.ru.srt",
+      "boyut": 22171,
+      "sha256": "e082fa48a6e51d721d021d4b3911ea92424eb1ff3046d8738a1929b35f43d59d",
+      "parcalar": []
+    },
+    {
+      "ad": "uzun-video-altyazi.tr.srt",
+      "boyut": 16115,
+      "sha256": "bee5935cb1476e5df9df4856316852f1c48c7536d8ae968b0c90ef4c73bc6afc",
+      "parcalar": []
+    },
+    {
+      "ad": "uzun-video-kucuk-resim-B.png",
+      "boyut": 927792,
+      "sha256": "a299103088da3b0949e374428154695ec96d00c67aad5f7267eb5a509b42a05c",
+      "parcalar": []
+    },
+    {
+      "ad": "uzun-video-kucuk-resim.png",
+      "boyut": 937529,
+      "sha256": "7de1b5584e8d548a5fdac4bee24ce8defa71c2866f0513393d281a3ace7e284c",
+      "parcalar": []
+    },
+    {
+      "ad": "uzun-video-yerel.json",
+      "boyut": 10866,
+      "sha256": "9fd2345fbcc7fd5f76a7aa14ff2426b9648a499b4d1deeeb8541f963a84cd496",
+      "parcalar": []
+    },
+    {
+      "ad": "uzun-video-yukleme-metni.txt",
+      "boyut": 2507,
+      "sha256": "ae91ae1ae20dd41b0f6d84c885885c59b19ff43006129eb4af944cf017201e4b",
+      "parcalar": []
+    },
+    {
+      "ad": "uzun-video.mp4",
+      "boyut": 252407140,
+      "sha256": "20ca56416a5eff87c666e3d62e8cf4c7eacb02e89fb015b396b0271366421301",
+      "parcalar": [
+        "uzun-video.mp4.parca000",
+        "uzun-video.mp4.parca001",
+        "uzun-video.mp4.parca002"
+      ]
+    }
+  ]
+}
