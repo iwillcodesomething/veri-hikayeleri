@@ -1,0 +1,88 @@
+[
+ {
+  "key": "short-1-japan",
+  "lang": "pt",
+  "ok": false,
+  "audio": "is/short-1-japan-dublaj.pt.m4a",
+  "srt": "is/short-1-japan-altyazi.pt.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "j05b (+0.7 sn)"
+  ],
+  "duration": 28.492,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: j05b (+0.7 sn) — kısaltın (hedef karakter: j02 ≤17, j05b ≤7)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "j02",
+    "metin": "Vive mais 6,6 anos.",
+    "karakter": 19,
+    "hedef_karakter": 17
+   },
+   {
+    "bolum": "j05b",
+    "metin": "Japão 84,2",
+    "karakter": 10,
+    "hedef_karakter": 7
+   }
+  ]
+ },
+ {
+  "key": "short-2-since-2000",
+  "lang": "pt",
+  "ok": false,
+  "audio": "is/short-2-since-2000-dublaj.pt.m4a",
+  "srt": "is/short-2-since-2000-altyazi.pt.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "t03b (+0.7 sn)"
+  ],
+  "duration": 37.136,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: t03b (+0.7 sn) — kısaltın (hedef karakter: t03 ≤39, t05b ≤11)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "t03",
+    "metin": "E a expectativa de vida? 76,8. Depois 77,6.",
+    "karakter": 43,
+    "hedef_karakter": 39
+   },
+   {
+    "bolum": "t05b",
+    "metin": "Mais 2,9 anos.",
+    "karakter": 14,
+    "hedef_karakter": 11
+   }
+  ]
+ },
+ {
+  "key": "short-3-china",
+  "lang": "pt",
+  "ok": true,
+  "audio": "is/short-3-china-dublaj.pt.m4a",
+  "srt": "is/short-3-china-altyazi.pt.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 29.48,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "c03",
+    "metin": "China, 79,9 anos. EUA, 77,6.",
+    "karakter": 28,
+    "hedef_karakter": 24
+   }
+  ]
+ }
+]
