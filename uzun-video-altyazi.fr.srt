@@ -1,0 +1,905 @@
+1
+00:00:00,040 --> 00:00:03,843
+12 434 dollars par an et
+par personne pour la santé.
+
+2
+00:00:03,963 --> 00:00:05,354
+C'est la facture américaine.
+
+3
+00:00:05,474 --> 00:00:08,201
+Celle du Japon : 3 889 dollars.
+
+4
+00:00:08,321 --> 00:00:09,774
+Devinez qui vit le plus longtemps.
+
+5
+00:00:09,999 --> 00:00:15,071
+Un Américain né en 2022
+pouvait espérer vivre 77,6 ans.
+
+6
+00:00:15,191 --> 00:00:17,184
+Au Japon, 84,2.
+
+7
+00:00:17,304 --> 00:00:20,479
+Le pays qui paie moins d'un
+tiers gagne 6,6 ans de plus.
+
+8
+00:00:21,383 --> 00:00:23,036
+Le Japon n'est pas une exception.
+
+9
+00:00:23,156 --> 00:00:27,444
+En alignant tous les pays disposant de
+données, un schéma est apparu, difficile à
+
+10
+00:00:27,464 --> 00:00:27,870
+ignorer.
+
+11
+00:00:28,502 --> 00:00:29,969
+Un mot sur ce que l'on compte.
+
+12
+00:00:30,089 --> 00:00:34,424
+Ici, les dépenses de santé incluent tout
+: programmes publics, assurances et ce que
+
+13
+00:00:34,444 --> 00:00:37,783
+les gens paient de leur poche,
+le tout divisé par la population.
+
+14
+00:00:39,685 --> 00:00:43,833
+Dans cette vidéo, nous suivons deux chiffres par pays : ses dépenses de santé par
+
+15
+00:00:43,853 --> 00:00:46,148
+habitant et la durée de
+vie de ses habitants.
+
+16
+00:00:46,268 --> 00:00:50,135
+À la fin, vous verrez le pays dont la
+facture est la plus proche de celle des
+
+17
+00:00:50,155 --> 00:00:52,255
+États-Unis, et ce qu'il obtient en retour.
+
+18
+00:00:52,668 --> 00:00:54,108
+Commençons par la facture.
+
+19
+00:00:54,228 --> 00:00:59,279
+Sur les 190 pays qui publient leurs dépenses de santé, les États-Unis sont numéro 1.
+
+20
+00:00:59,838 --> 00:01:01,577
+Voici les cinq plus gros payeurs.
+
+21
+00:01:01,697 --> 00:01:05,071
+La Suisse est deuxième, à 10 963 dollars.
+
+22
+00:01:05,191 --> 00:01:08,664
+La Norvège troisième, à 8 693 dollars.
+
+23
+00:01:08,784 --> 00:01:10,526
+Ensuite, les factures chutent vite.
+
+24
+00:01:11,454 --> 00:01:15,037
+Sur la carte, les États-Unis sont
+seuls dans la teinte la plus sombre.
+
+25
+00:01:15,157 --> 00:01:19,892
+139 des 190 pays dépensent moins
+d'un dixième du chiffre américain.
+
+26
+00:01:20,012 --> 00:01:22,272
+53 en dépensent moins de 1 pour cent.
+
+27
+00:01:22,862 --> 00:01:28,156
+Rapportées à toute l'économie, les dépenses de santé américaines atteignaient 16,5
+
+28
+00:01:28,176 --> 00:01:29,258
+pour cent du PIB.
+
+29
+00:01:29,378 --> 00:01:32,770
+Environ 1 dollar sur 6 produit
+dans le pays allait à la santé.
+
+30
+00:01:33,911 --> 00:01:35,866
+Est-ce seulement parce
+que l'Amérique est riche ?
+
+31
+00:01:35,986 --> 00:01:36,721
+En partie.
+
+32
+00:01:36,841 --> 00:01:40,355
+Mais même en part de l'économie,
+aucun autre gros payeur n'approche.
+
+33
+00:01:40,475 --> 00:01:42,659
+L'Allemagne suit, à 12,6 pour cent.
+
+34
+00:01:42,779 --> 00:01:44,449
+La France, à 11,9.
+
+35
+00:01:44,801 --> 00:01:46,191
+L'Amérique paie donc le plus.
+
+36
+00:01:46,311 --> 00:01:49,977
+Si l'argent achetait des années de vie
+à l'unité, elle vivrait aussi le plus
+
+37
+00:01:49,997 --> 00:01:50,462
+longtemps.
+
+38
+00:01:50,582 --> 00:01:51,562
+Ce n'est pas le cas.
+
+39
+00:01:51,682 --> 00:01:52,424
+Loin de là.
+
+40
+00:01:52,564 --> 00:01:57,658
+En 2022, dans 46 pays, on pouvait espérer
+vivre plus longtemps qu'aux États-Unis.
+
+41
+00:01:57,778 --> 00:01:59,848
+Les États-Unis arrivaient 47e.
+
+42
+00:02:00,958 --> 00:02:02,711
+Le haut du classement est sans surprise.
+
+43
+00:02:02,831 --> 00:02:06,043
+Singapour, le Japon, Saint-Marin,
+la Suisse, le Liechtenstein.
+
+44
+00:02:06,163 --> 00:02:08,677
+Des pays riches, tous au-dessus de 83 ans.
+
+45
+00:02:08,893 --> 00:02:10,293
+Réunissons les deux chiffres.
+
+46
+00:02:10,413 --> 00:02:14,007
+Voici chaque pays : dépenses en
+bas, espérance de vie sur le côté.
+
+47
+00:02:14,127 --> 00:02:16,584
+Et voici les États-Unis,
+seuls tout à droite.
+
+48
+00:02:18,222 --> 00:02:20,967
+Chaque point au-dessus de cette ligne
+vit plus longtemps que l'Amérique.
+
+49
+00:02:21,087 --> 00:02:22,801
+Chaque point à sa gauche dépense moins.
+
+50
+00:02:22,921 --> 00:02:25,473
+Regardez combien tombent dans
+le coin qui réunit les deux.
+
+51
+00:02:25,684 --> 00:02:26,565
+Qui est dans ce coin ?
+
+52
+00:02:26,685 --> 00:02:28,185
+L'essentiel de l'Europe de l'Ouest.
+
+53
+00:02:28,305 --> 00:02:29,721
+Le Japon et la Corée du Sud.
+
+54
+00:02:29,841 --> 00:02:30,992
+L'Australie et le Canada.
+
+55
+00:02:31,112 --> 00:02:33,914
+Des pays du Golfe comme le
+Qatar, le Koweït et les Émirats.
+
+56
+00:02:34,034 --> 00:02:36,865
+Et des pays d'Amérique latine
+comme le Chili et le Costa Rica.
+
+57
+00:02:37,083 --> 00:02:41,382
+Sur les 46 pays qui vivent plus longtemps
+que l'Amérique, 45 publient leurs
+
+58
+00:02:41,402 --> 00:02:41,900
+dépenses.
+
+59
+00:02:42,020 --> 00:02:43,840
+Et tous les 45 dépensent moins.
+
+60
+00:02:43,960 --> 00:02:44,900
+Pas la plupart.
+
+61
+00:02:45,020 --> 00:02:45,593
+Tous.
+
+62
+00:02:45,993 --> 00:02:51,268
+Le 46e est le Liechtenstein, un tout petit
+pays sans chiffre de dépenses pour 2022.
+
+63
+00:02:51,388 --> 00:02:54,487
+Son espérance de vie est de 83,4 ans.
+
+64
+00:02:54,607 --> 00:02:57,403
+Le vrai compte est peut-être de 46 sur 46.
+
+65
+00:02:57,523 --> 00:02:59,588
+Nous ne comptons que ce
+que nous pouvons vérifier.
+
+66
+00:02:59,843 --> 00:03:01,355
+Combien dépensent-ils de moins ?
+
+67
+00:03:01,475 --> 00:03:06,258
+Plus de la moitié de ces 45 pays, 36 d'entre eux, dépensent moins de la moitié de
+
+68
+00:03:06,278 --> 00:03:07,563
+la facture américaine.
+
+69
+00:03:07,831 --> 00:03:09,610
+25 dépensent moins d'un tiers.
+
+70
+00:03:09,730 --> 00:03:10,831
+Et 20 moins d'un quart.
+
+71
+00:03:10,951 --> 00:03:13,989
+Des pays où l'on vit plus longtemps,
+avec une fraction de l'argent.
+
+72
+00:03:15,372 --> 00:03:21,071
+L'Espagne dépense 2 911 dollars par
+personne et vit jusqu'à 82,4 ans.
+
+73
+00:03:21,191 --> 00:03:25,298
+La Corée du Sud, 3 050 dollars et 82,6.
+
+74
+00:03:25,418 --> 00:03:29,692
+Le Portugal, 2 581 dollars et 81,3.
+
+75
+00:03:30,239 --> 00:03:32,636
+Les quatre mêmes pays,
+classés par durée de vie.
+
+76
+00:03:32,756 --> 00:03:33,848
+L'ordre s'inverse.
+
+77
+00:03:33,968 --> 00:03:35,764
+La plus grosse facture finit en bas.
+
+78
+00:03:36,078 --> 00:03:38,545
+Descendez encore dans les
+prix, ça tient toujours.
+
+79
+00:03:38,665 --> 00:03:43,956
+Le Chili dépense 1 547
+dollars et atteint 79,6 ans.
+
+80
+00:03:44,076 --> 00:03:46,424
+La Chine dépense 672 dollars.
+
+81
+00:03:46,544 --> 00:03:48,660
+Moins d'un dix-huitième
+du chiffre américain.
+
+82
+00:03:48,780 --> 00:03:51,901
+Et son estimation est de 79,9 ans.
+
+83
+00:03:52,808 --> 00:03:54,203
+Et les voisins plus proches ?
+
+84
+00:03:54,323 --> 00:03:59,420
+Le Royaume-Uni dépense 5 036
+dollars et vit jusqu'à 81,0 ans.
+
+85
+00:03:59,540 --> 00:04:04,483
+Le Canada dépense 6 255
+dollars et atteint 81,2.
+
+86
+00:04:04,603 --> 00:04:08,537
+Les deux paient moitié moins ou moins
+encore, et vivent plus de 3 ans de plus.
+
+87
+00:04:09,504 --> 00:04:13,710
+Notre lecture : le dollar américain n'achète pas ce que l'argent achète ailleurs.
+
+88
+00:04:13,830 --> 00:04:15,970
+Les dépenses disent ce
+que coûte un système.
+
+89
+00:04:16,090 --> 00:04:17,480
+Pas ce que les gens en retirent.
+
+90
+00:04:17,600 --> 00:04:19,821
+Sur ce graphique, les
+deux se sont séparés.
+
+91
+00:04:20,072 --> 00:04:24,808
+Autrement dit, avec ce que l'Amérique dépense pour soigner 1 personne, le Japon en
+
+92
+00:04:24,828 --> 00:04:27,128
+couvrirait 3, avec de l'argent en reste.
+
+93
+00:04:27,248 --> 00:04:28,323
+L'Espagne, 4.
+
+94
+00:04:28,776 --> 00:04:30,537
+C'est peut-être un effet d'instantané.
+
+95
+00:04:30,657 --> 00:04:31,954
+Revenons donc en 2000.
+
+96
+00:04:32,074 --> 00:04:37,710
+À l'époque, les États-Unis dépensaient 4
+549 dollars par personne pour la santé.
+
+97
+00:04:37,949 --> 00:04:42,154
+En 2022, la facture
+était de 12 434 dollars.
+
+98
+00:04:42,274 --> 00:04:44,374
+2,7 fois plus en 22 ans.
+
+99
+00:04:46,852 --> 00:04:49,282
+Et l'espérance de vie
+sur ces mêmes 22 ans ?
+
+100
+00:04:49,402 --> 00:04:52,827
+De 76,8 à 77,6.
+
+101
+00:04:52,947 --> 00:04:54,576
+Un gain de 0,8 an.
+
+102
+00:04:54,696 --> 00:04:55,761
+Moins d'une seule année.
+
+103
+00:04:56,503 --> 00:04:58,258
+La pandémie y est pour quelque chose.
+
+104
+00:04:58,378 --> 00:04:59,464
+Alors retirons-la.
+
+105
+00:04:59,584 --> 00:05:06,719
+Entre 2010 et 2019, la dépense américaine
+par personne est passée de 7 836 à 10 546
+
+106
+00:05:06,739 --> 00:05:09,995
+dollars, environ 35 pour cent de plus.
+
+107
+00:05:10,115 --> 00:05:14,693
+L'espérance de vie, de 78,7 à 78,9.
+
+108
+00:05:14,813 --> 00:05:16,232
+Soit 0,2 an.
+
+109
+00:05:18,191 --> 00:05:24,510
+Le Japon, sur la même période, est
+passé de 2 751 à 3 889 dollars.
+
+110
+00:05:24,630 --> 00:05:29,275
+Et son espérance de vie de 81,3 à 84,2.
+
+111
+00:05:29,395 --> 00:05:32,729
+2,9 ans de plus, pour une
+facture bien plus petite.
+
+112
+00:05:33,737 --> 00:05:35,472
+Le reste du monde a aussi avancé.
+
+113
+00:05:35,592 --> 00:05:38,842
+En 2000, 33 pays vivaient plus
+longtemps que les États-Unis.
+
+114
+00:05:38,962 --> 00:05:41,158
+En 2022, ils étaient 46.
+
+115
+00:05:42,635 --> 00:05:46,791
+Notre lecture : depuis 2000, les dollars
+américains supplémentaires ont acheté très
+
+116
+00:05:46,811 --> 00:05:47,848
+peu d'années en plus.
+
+117
+00:05:47,968 --> 00:05:49,964
+Les dépenses ont grimpé
+de toutes les façons.
+
+118
+00:05:50,084 --> 00:05:52,512
+La courbe de l'espérance
+de vie a à peine décollé.
+
+119
+00:05:52,748 --> 00:05:53,949
+Autre façon de le voir.
+
+120
+00:05:54,069 --> 00:06:00,589
+En 1995, quand l'espérance de vie américaine était de 75,9 ans, 30 pays étaient
+
+121
+00:06:00,609 --> 00:06:01,168
+devant.
+
+122
+00:06:01,288 --> 00:06:03,254
+Depuis, d'autres ont rattrapé et dépassé.
+
+123
+00:06:03,442 --> 00:06:04,624
+Le Chili en 2000.
+
+124
+00:06:04,744 --> 00:06:06,238
+Le Portugal en 2001.
+
+125
+00:06:06,358 --> 00:06:07,976
+La Corée du Sud en 2002.
+
+126
+00:06:08,096 --> 00:06:09,603
+La Slovénie en 2006.
+
+127
+00:06:10,015 --> 00:06:11,563
+Puis la Tchéquie en 2016.
+
+128
+00:06:11,683 --> 00:06:13,226
+La Chine en 2018.
+
+129
+00:06:13,346 --> 00:06:14,671
+L'Estonie en 2020.
+
+130
+00:06:16,054 --> 00:06:18,428
+Les 7 étaient encore devant en 2022.
+
+131
+00:06:18,548 --> 00:06:21,461
+Et les 7 dépensent moins par
+personne que les États-Unis.
+
+132
+00:06:21,581 --> 00:06:23,997
+Aucun n'a dépassé l'Amérique
+en dépensant plus.
+
+133
+00:06:24,774 --> 00:06:25,948
+L'argent ne compte donc pas ?
+
+134
+00:06:26,068 --> 00:06:27,185
+Ce serait la mauvaise leçon.
+
+135
+00:06:27,305 --> 00:06:28,897
+Regardez le côté gauche du graphique.
+
+136
+00:06:29,054 --> 00:06:32,603
+50 pays dépensent moins de 100
+dollars par personne et par an.
+
+137
+00:06:32,723 --> 00:06:34,366
+Aucun n'atteint 77 ans.
+
+138
+00:06:34,486 --> 00:06:38,393
+Là où les budgets de santé sont minuscules, plus d'argent va nettement avec des
+
+139
+00:06:38,413 --> 00:06:39,288
+vies plus longues.
+
+140
+00:06:39,827 --> 00:06:41,141
+Mais la montée s'aplatit.
+
+141
+00:06:41,261 --> 00:06:44,532
+21 pays dépensent plus de
+4 000 dollars par personne.
+
+142
+00:06:44,652 --> 00:06:46,872
+Parmi eux, l'Amérique a
+les vies les plus courtes.
+
+143
+00:06:46,992 --> 00:06:51,918
+Le suivant, Monaco, à
+79,8, a 2,2 ans d'avance.
+
+144
+00:06:52,235 --> 00:06:57,750
+Parmi ces 21 gros payeurs, on vit le
+plus longtemps à Singapour, 84,6 ans.
+
+145
+00:06:57,870 --> 00:07:00,819
+La plupart se situent entre 80 et 85.
+
+146
+00:07:00,939 --> 00:07:02,641
+Puis il y a un point sous tous les autres.
+
+147
+00:07:03,414 --> 00:07:05,165
+Voici l'objection la plus forte.
+
+148
+00:07:05,285 --> 00:07:07,638
+L'espérance de vie ne
+dépend pas que des soins.
+
+149
+00:07:07,758 --> 00:07:12,011
+Accidents de la route, overdoses, violence, alimentation et écarts de revenus
+
+150
+00:07:12,031 --> 00:07:15,729
+raccourcissent des vies, et ces
+données ne peuvent pas les séparer.
+
+151
+00:07:16,801 --> 00:07:19,806
+Cette objection est juste, et c'est
+pourquoi nous pesons nos mots.
+
+152
+00:07:19,926 --> 00:07:23,042
+Nous ne disons pas que les médecins
+américains sont moins bons.
+
+153
+00:07:23,162 --> 00:07:27,063
+Nous disons que le pays paie plus que
+tous, et que ses habitants meurent plus
+
+154
+00:07:27,083 --> 00:07:28,387
+jeunes que dans 46 autres.
+
+155
+00:07:29,502 --> 00:07:30,986
+Revenons à la promesse du début.
+
+156
+00:07:31,106 --> 00:07:33,857
+Quel pays a la facture la plus
+proche de celle de l'Amérique ?
+
+157
+00:07:33,977 --> 00:07:34,708
+La Suisse.
+
+158
+00:07:34,828 --> 00:07:39,165
+10 963 dollars par personne, la
+deuxième plus élevée au monde.
+
+159
+00:07:39,383 --> 00:07:43,434
+C'est seulement 1 471 dollars
+de moins que les États-Unis.
+
+160
+00:07:43,554 --> 00:07:45,127
+Et qu'achète la facture suisse ?
+
+161
+00:07:45,247 --> 00:07:48,170
+Une espérance de vie de 83,7 ans.
+
+162
+00:07:48,290 --> 00:07:50,333
+6,1 ans de plus qu'en Amérique.
+
+163
+00:07:51,109 --> 00:07:53,627
+Et la Suisse est l'un des
+pays les plus riches du monde.
+
+164
+00:07:53,747 --> 00:07:58,546
+Rapportée à son économie, sa facture
+représente 11,7 pour cent du PIB.
+
+165
+00:07:58,666 --> 00:08:00,698
+Celle de l'Amérique, 16,5.
+
+166
+00:08:01,069 --> 00:08:07,844
+La Norvège, troisième plus gros payeur,
+paie 8 693 dollars et atteint 82,5 ans.
+
+167
+00:08:07,964 --> 00:08:11,651
+Même tout en haut de l'échelle des prix,
+chaque autre gros payeur obtient des
+
+168
+00:08:11,671 --> 00:08:13,096
+années que l'Amérique n'a pas.
+
+169
+00:08:14,420 --> 00:08:18,091
+Notre lecture : l'écart américain n'est
+pas une histoire de manque d'argent.
+
+170
+00:08:18,211 --> 00:08:22,217
+Parmi les gros payeurs, l'Amérique est
+derrière tous les autres de plus de 2 ans.
+
+171
+00:08:22,337 --> 00:08:25,929
+Quoi qui coûte ces années, dépenser
+plus de la même façon n'a rien réglé.
+
+172
+00:08:27,052 --> 00:08:28,073
+Quelle solidité ?
+
+173
+00:08:28,193 --> 00:08:29,037
+3 limites.
+
+174
+00:08:29,157 --> 00:08:33,346
+D'abord, les dépenses sont converties en
+dollars au taux de change de chaque année,
+
+175
+00:08:33,366 --> 00:08:34,918
+elles suivent donc les devises.
+
+176
+00:08:35,038 --> 00:08:42,475
+Le chiffre du Japon est passé de 4 483 dollars en 2021 à 3 889 en 2022, et ce saut
+
+177
+00:08:42,495 --> 00:08:45,112
+ne vient pas que de la santé.
+
+178
+00:08:48,000 --> 00:08:51,268
+Ensuite, 2022 porte encore
+la marque de la pandémie.
+
+179
+00:08:51,388 --> 00:08:56,309
+L'espérance de vie américaine
+est tombée à 76,4 en 2021.
+
+180
+00:08:56,429 --> 00:09:02,715
+Mais en 2019, avant le COVID, elle était
+de 78,9, et 41 pays vivaient déjà plus
+
+181
+00:09:02,735 --> 00:09:03,513
+longtemps.
+
+182
+00:09:03,633 --> 00:09:05,909
+Et les États-Unis
+dépensaient déjà le plus.
+
+183
+00:09:06,298 --> 00:09:09,679
+Enfin, les estimations d'espérance
+de vie varient selon la source.
+
+184
+00:09:09,799 --> 00:09:11,369
+Pour certains pays, d'un an ou plus.
+
+185
+00:09:11,489 --> 00:09:13,743
+Le compte exact pourrait
+bouger de quelques pays.
+
+186
+00:09:13,863 --> 00:09:16,559
+Les États-Unis resteraient
+tout à droite du graphique.
+
+187
+00:09:16,900 --> 00:09:18,491
+Et un mot sur la mesure elle-même.
+
+188
+00:09:18,611 --> 00:09:22,252
+L'espérance de vie à la naissance
+n'est pas une prévision pour un bébé.
+
+189
+00:09:22,372 --> 00:09:25,630
+C'est la durée de vie d'un nouveau-né
+si les taux de décès de l'année ne
+
+190
+00:09:25,650 --> 00:09:26,495
+changeaient jamais.
+
+191
+00:09:26,615 --> 00:09:29,404
+Une photo de la mortalité
+d'une année, à tous les âges.
+
+192
+00:09:29,965 --> 00:09:32,074
+Voici donc toute l'histoire en 2 chiffres.
+
+193
+00:09:32,194 --> 00:09:37,672
+L'Amérique dépense 12 434 dollars par personne pour la santé, plus que tout autre
+
+194
+00:09:37,692 --> 00:09:38,012
+pays.
+
+195
+00:09:38,132 --> 00:09:40,777
+Et 45 pays qui dépensent
+moins vivent plus longtemps.
+
+196
+00:09:41,492 --> 00:09:42,694
+Trois choses à retenir.
+
+197
+00:09:42,814 --> 00:09:45,355
+Les États-Unis dépensent
+le plus pour la santé.
+
+198
+00:09:45,475 --> 00:09:48,467
+Chaque pays avec des données qui
+vit plus longtemps dépense moins.
+
+199
+00:09:48,587 --> 00:09:53,163
+Et depuis 2000, les dépenses américaines
+en plus ont apporté moins d'un an de vie
+
+200
+00:09:53,183 --> 00:09:53,617
+en plus.
+
+201
+00:09:53,944 --> 00:09:58,211
+Si vous êtes aux États-Unis, lequel de
+ces 45 pays vous a le plus surpris ?
+
+202
+00:09:58,331 --> 00:10:00,458
+Sinon, combien coûte une
+année de soins chez vous ?
+
+203
+00:10:00,578 --> 00:10:01,971
+Dites-le-nous en commentaire.
+
+204
+00:10:03,073 --> 00:10:06,826
+Chaque chiffre ici vient de données ouvertes, les sources sont dans la description.
+
+205
+00:10:06,946 --> 00:10:10,261
+Si cette vidéo vous a été utile,
+abonnez-vous pour la suivante.

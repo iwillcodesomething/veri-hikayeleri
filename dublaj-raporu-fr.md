@@ -1,0 +1,7 @@
+# Dublaj raporu: v3-health-spending
+
+| Parça | Dil | Motor | Durum | En yüksek hız | Süre (sn) | Tanıma hata oranı |
+|---|---|---|---|---|---|---|
+| uzun-video | Français (fr) | kokoro | ✅ | ×1.25 | 610.9 | - |
+
+Ses kanalları Studio'dan eklenir: docs/DUBLAJ.md. Altyazı ve yerel başlık/açıklama yayın aracıyla (yeni video) ya da `python -m hat yerellestir` ile (yayımlanmış video) gider.
