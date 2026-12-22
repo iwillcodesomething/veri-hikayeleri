@@ -1,0 +1,102 @@
+[
+ {
+  "key": "short-1-japan",
+  "lang": "ru",
+  "ok": true,
+  "audio": "is/short-1-japan-dublaj.ru.m4a",
+  "srt": "is/short-1-japan-altyazi.ru.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 28.492,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "j01",
+    "metin": "Медицина США в 3,2 раза дороже японской.",
+    "karakter": 40,
+    "hedef_karakter": 37
+   },
+   {
+    "bolum": "j02",
+    "metin": "Живёт на 6,6 года дольше.",
+    "karakter": 25,
+    "hedef_karakter": 21
+   },
+   {
+    "bolum": "j04",
+    "metin": "Япония — 3 889 долларов.",
+    "karakter": 24,
+    "hedef_karakter": 22
+   },
+   {
+    "bolum": "j05b",
+    "metin": "Япония 84,2",
+    "karakter": 11,
+    "hedef_karakter": 7
+   }
+  ]
+ },
+ {
+  "key": "short-2-since-2000",
+  "lang": "ru",
+  "ok": true,
+  "audio": "is/short-2-since-2000-dublaj.ru.m4a",
+  "srt": "is/short-2-since-2000-altyazi.ru.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 37.136,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "t03",
+    "metin": "А продолжительность жизни? 76,8. Потом 77,6.",
+    "karakter": 44,
+    "hedef_karakter": 40
+   },
+   {
+    "bolum": "t03b",
+    "metin": "Плюс 0,8 года.",
+    "karakter": 14,
+    "hedef_karakter": 11
+   },
+   {
+    "bolum": "t05b",
+    "metin": "И плюс 2,9.",
+    "karakter": 11,
+    "hedef_karakter": 8
+   }
+  ]
+ },
+ {
+  "key": "short-3-china",
+  "lang": "ru",
+  "ok": false,
+  "audio": "is/short-3-china-dublaj.ru.m4a",
+  "srt": "is/short-3-china-altyazi.ru.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "c03 (+0.7 sn)"
+  ],
+  "duration": 29.48,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: c03 (+0.7 sn) — kısaltın (hedef karakter: c03 ≤16)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "c03",
+    "metin": "Китай 79,9. США 77,6.",
+    "karakter": 21,
+    "hedef_karakter": 16
+   }
+  ]
+ }
+]
