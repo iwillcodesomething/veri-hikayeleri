@@ -286,6 +286,8 @@ class Globe(Beat):
             if "value" in s:
                 v = f"{s.get('prefix', '')}{ctx.shown(s['value'])}{s.get('suffix', '')}"
                 vy = cy - R * 0.62
+                if ctx.vertical:  # zoom büyütünce rakam başlığın üstüne binmesin
+                    vy = max(vy, ctx.title_y + 160 * u)
                 text(canvas, v, ctx.W / 2, vy, "black", 200 * u, s.get("value_color", "yellow"), stroke=int(10 * u),
                      glow=int(16 * u), alpha=glow_a, scale=back_out((t - an * 0.75) / 0.28))
 
