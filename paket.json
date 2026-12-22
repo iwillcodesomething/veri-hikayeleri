@@ -1,0 +1,101 @@
+{
+  "surum": 1,
+  "dosyalar": [
+    {
+      "ad": "ceviri-kontrolu.md",
+      "boyut": 1311,
+      "sha256": "69bab218c537a7934f793859ca2e4c1fb581bb60a4d59fe908b4e99766cbae50",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-nigeria-altyazi.ar.srt",
+      "boyut": 558,
+      "sha256": "c71d0306831cca4795109f44a0f2802395c1f5a4b66b06ff3d49a3ac11822230",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-nigeria-altyazi.de.srt",
+      "boyut": 604,
+      "sha256": "8db3e0c40f409ddbabe701a5f475fdb8abb84823e256a9d167a582b760e7c2f5",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-nigeria-altyazi.en.srt",
+      "boyut": 707,
+      "sha256": "ce45eafb97d48621dc0373a0b131c1cea736beb54b5e9e8fce43f64139bd9440",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-nigeria-altyazi.es.srt",
+      "boyut": 512,
+      "sha256": "9e607e23f9e7ec16ed2038fcef7e03dbc5d12652c88e1432c0b687f0a4319e1e",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-nigeria-altyazi.fr.srt",
+      "boyut": 632,
+      "sha256": "6e46e4d68f229a75936ee0e65603612adcbdb530f5803f55da49bc6031fad6db",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-nigeria-altyazi.hi.srt",
+      "boyut": 754,
+      "sha256": "592cb82cf8562678565c4ddd7faf5400d30784a68b59d2d34170137de6514229",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-nigeria-altyazi.id.srt",
+      "boyut": 547,
+      "sha256": "263932a0ba695aa01ec69613674ddc46535709f1eac3b34e8aa22ec214ea8c10",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-nigeria-altyazi.ja.srt",
+      "boyut": 670,
+      "sha256": "add2410a0ff92245b4517ebc0902222adb1d3d955e01d19783a4c1ccabefc922",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-nigeria-altyazi.pt.srt",
+      "boyut": 515,
+      "sha256": "6df0f53737a81f2c5d12cb7ba31a0a080556ccc5b760410a70522df8451cceb2",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-nigeria-altyazi.ru.srt",
+      "boyut": 809,
+      "sha256": "6dda080bfbc9194cf2037ec7d5e4bcfc5a291896f83569596f55e0decb1f36f4",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-nigeria-altyazi.tr.srt",
+      "boyut": 630,
+      "sha256": "8a1d513ceba1aa16bc0b0abfab19d14a47703c96196e9211dae35c3a9af6dae3",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-nigeria-kapak.png",
+      "boyut": 1221617,
+      "sha256": "a0b843432afad485e8a43025dba42c2a8e7bd2ddac678021493a16121a2528be",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-nigeria-yerel.json",
+      "boyut": 1366,
+      "sha256": "069a0eb30171ab41ad65dd6c927ddd36cdb80d02313e0ed7ee677d8f565c3d91",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-nigeria-yukleme-metni.txt",
+      "boyut": 1422,
+      "sha256": "3b8fdceb5a4eeaa1a42f6c58acf7b11acfd7ae688b7259099983e1cdedb7a010",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-nigeria.mp4",
+      "boyut": 10592510,
+      "sha256": "1834439f3f19547c96a1f2bed813fca07dbf88af6bdf7163f2ec0b37f66e0ea0",
+      "parcalar": []
+    }
+  ]
+}
