@@ -1,0 +1,890 @@
+1
+00:00:00,040 --> 00:00:03,003
+Kişi başına, yılda 12.434 dolar sağlığa.
+
+2
+00:00:03,043 --> 00:00:04,879
+Bu, Amerika'nın faturası.
+
+3
+00:00:04,919 --> 00:00:06,831
+Japonya'nınki 3.889 dolar.
+
+4
+00:00:06,871 --> 00:00:09,909
+Şimdi tahmin edin, kim daha uzun yaşıyor?
+
+5
+00:00:09,999 --> 00:00:15,314
+2022'de doğan Amerikalılar 77,6
+yıl yaşamayı bekleyebilirdi.
+
+6
+00:00:15,354 --> 00:00:16,742
+Japonya'da 84,2.
+
+7
+00:00:16,782 --> 00:00:21,293
+Üçte birinden az ödeyen
+ülke 6,6 yıl fazla yaşıyor.
+
+8
+00:00:21,383 --> 00:00:23,228
+Japonya tuhaf bir istisna değil.
+
+9
+00:00:23,268 --> 00:00:28,059
+Verisi olan tüm ülkeleri sıraladığımızda,
+gözünüzü ayırmanın zor olduğu bir örüntü
+
+10
+00:00:28,099 --> 00:00:28,412
+çıktı.
+
+11
+00:00:28,502 --> 00:00:30,265
+Neyi saydığımıza kısaca bakalım.
+
+12
+00:00:30,305 --> 00:00:32,745
+Buradaki sağlık harcaması
+her şeyi kapsıyor.
+
+13
+00:00:32,785 --> 00:00:36,409
+Devlet programları, sigorta ve
+insanların kendi cebinden ödediği.
+
+14
+00:00:36,449 --> 00:00:38,212
+Hepsi toplanıp nüfusa bölünüyor.
+
+15
+00:00:38,302 --> 00:00:40,806
+Bu videoda her ülke için
+iki sayıyı izliyoruz.
+
+16
+00:00:40,846 --> 00:00:42,630
+Kişi başına sağlığa ne harcadığı.
+
+17
+00:00:42,670 --> 00:00:44,510
+Ve insanlarının ne kadar yaşadığı.
+
+18
+00:00:44,550 --> 00:00:47,994
+Sonunda, faturası Amerika'nınkine
+en yakın ülkeyi göreceksiniz.
+
+19
+00:00:48,034 --> 00:00:49,542
+Ve karşılığında ne aldığını.
+
+20
+00:00:49,632 --> 00:00:50,995
+En çok kim ödüyor?
+
+21
+00:00:51,035 --> 00:00:54,036
+190 ülke sağlık harcamasını bildiriyor.
+
+22
+00:00:54,076 --> 00:00:55,050
+ABD 1 numara.
+
+23
+00:00:55,540 --> 00:00:58,298
+İşte en çok harcayan beş ülke.
+
+24
+00:00:58,338 --> 00:01:01,096
+İsviçre 10.963 dolarla ikinci.
+
+25
+00:01:01,136 --> 00:01:03,707
+Norveç 8.693 dolarla üçüncü.
+
+26
+00:01:03,747 --> 00:01:07,065
+Ondan sonra faturalar hızla düşüyor.
+
+27
+00:01:07,155 --> 00:01:10,514
+Haritada ABD, en koyu tonda tek başına.
+
+28
+00:01:10,554 --> 00:01:14,872
+190 ülkenin 139'u bunun
+onda birinden az harcıyor.
+
+29
+00:01:14,912 --> 00:01:17,225
+53'ü yüzde 1'inden bile az.
+
+30
+00:01:17,315 --> 00:01:18,955
+Peki tüm ekonomiye oranla?
+
+31
+00:01:18,995 --> 00:01:20,376
+GSYH'nin yüzde 16,5'i.
+
+32
+00:01:20,416 --> 00:01:24,187
+Ülkenin ürettiği her 6 dolardan
+yaklaşık 1'i sağlığa gitti.
+
+33
+00:01:24,677 --> 00:01:27,129
+Bu sadece Amerika zengin olduğu için mi?
+
+34
+00:01:27,169 --> 00:01:27,565
+Kısmen.
+
+35
+00:01:27,605 --> 00:01:32,051
+Ama ekonomideki pay olarak da başka
+hiçbir büyük harcamacı yaklaşamıyor.
+
+36
+00:01:32,091 --> 00:01:34,169
+Sırada yüzde 12,6 ile Almanya var.
+
+37
+00:01:34,209 --> 00:01:35,477
+Fransa yüzde 11,9'da.
+
+38
+00:01:35,567 --> 00:01:37,093
+Yani en çok Amerika ödüyor.
+
+39
+00:01:37,133 --> 00:01:41,384
+Para yaşam yıllarını birebir satın
+alsaydı, en uzun da orada yaşanmalıydı.
+
+40
+00:01:41,424 --> 00:01:43,240
+Öyle değil. Yakından bile değil.
+
+41
+00:01:43,330 --> 00:01:47,678
+2022'de 46 ülke, yaşam
+süresinde Amerika'yı geçti.
+
+42
+00:01:47,718 --> 00:01:50,311
+ABD kırk yedinci sırada kaldı.
+
+43
+00:01:50,801 --> 00:01:52,872
+Listenin tepesi beklediğiniz gibi.
+
+44
+00:01:52,912 --> 00:01:56,100
+Singapur, Japonya, San
+Marino, İsviçre, Lihtenştayn.
+
+45
+00:01:56,140 --> 00:01:58,646
+Varlıklı yerler, hepsi 83 yılın üzerinde.
+
+46
+00:01:58,736 --> 00:02:01,176
+Şimdi iki sayıyı birleştirelim.
+
+47
+00:02:01,216 --> 00:02:05,335
+İşte tüm ülkeler: altta
+harcama, yanda yaşam süresi.
+
+48
+00:02:05,375 --> 00:02:07,975
+Ve işte ABD, en sağda tek başına.
+
+49
+00:02:08,065 --> 00:02:10,868
+O çizginin üstündeki her nokta
+Amerika'dan uzun yaşıyor.
+
+50
+00:02:10,908 --> 00:02:12,746
+Solundaki her nokta daha az harcıyor.
+
+51
+00:02:12,786 --> 00:02:15,437
+Bakın, ikisini birden yapan
+köşeye kaç nokta düşüyor.
+
+52
+00:02:15,527 --> 00:02:17,152
+O köşede kimler var, bakın.
+
+53
+00:02:17,192 --> 00:02:18,448
+Batı Avrupa'nın çoğu.
+
+54
+00:02:18,488 --> 00:02:19,805
+Japonya ve Güney Kore.
+
+55
+00:02:19,845 --> 00:02:21,100
+Avustralya ve Kanada.
+
+56
+00:02:21,140 --> 00:02:23,690
+Katar, Kuveyt ve BAE gibi Körfez ülkeleri.
+
+57
+00:02:23,730 --> 00:02:26,836
+Ve Şili ile Kosta Rika gibi
+Latin Amerika ülkeleri.
+
+58
+00:02:26,926 --> 00:02:31,436
+Amerika'dan uzun yaşayan 46 ülkenin
+45'i harcamasını bildiriyor.
+
+59
+00:02:31,476 --> 00:02:33,853
+Ve 45'inin hepsi daha az harcıyor.
+
+60
+00:02:33,893 --> 00:02:35,346
+Çoğu değil. Her biri.
+
+61
+00:02:35,836 --> 00:02:37,572
+Kalan ülke Lihtenştayn.
+
+62
+00:02:37,612 --> 00:02:41,278
+2022 için harcama rakamı
+olmayan küçük bir ülke.
+
+63
+00:02:41,318 --> 00:02:42,977
+Yaşam süresi 83,4 yıl.
+
+64
+00:02:43,017 --> 00:02:45,680
+Yani gerçek sayı 46'da 46 olabilir.
+
+65
+00:02:45,720 --> 00:02:49,077
+Biz yalnızca
+doğrulayabildiğimizi sayıyoruz.
+
+66
+00:02:49,167 --> 00:02:50,512
+Ne kadar az harcıyorlar?
+
+67
+00:02:50,552 --> 00:02:54,262
+45 ülkenin 36'sı, Amerikan
+faturasının yarısından azını harcıyor.
+
+68
+00:02:54,752 --> 00:02:56,499
+25'i üçte birinden az harcıyor.
+
+69
+00:02:56,539 --> 00:02:58,112
+20'si de dörtte birinden az.
+
+70
+00:02:58,152 --> 00:03:02,204
+Bunlar, paranın küçük bir kısmıyla
+insanları daha uzun yaşayan ülkeler.
+
+71
+00:03:02,294 --> 00:03:06,173
+İspanya 2.911 dolar harcıyor.
+
+72
+00:03:06,213 --> 00:03:08,876
+Ve 82,4 yıl yaşıyor.
+
+73
+00:03:08,916 --> 00:03:12,255
+Güney Kore 3.050 ve 82,6.
+
+74
+00:03:12,295 --> 00:03:15,363
+Portekiz 2.581 ve 81,3.
+
+75
+00:03:15,453 --> 00:03:18,006
+Aynı dört ülke, yaşam
+süresine göre sıralı.
+
+76
+00:03:18,046 --> 00:03:19,272
+Sıra tersine dönüyor.
+
+77
+00:03:19,312 --> 00:03:21,202
+En büyük fatura en alta düşüyor.
+
+78
+00:03:21,292 --> 00:03:25,442
+Fiyat listesinde daha
+aşağı inin, yine geçerli.
+
+79
+00:03:25,482 --> 00:03:27,760
+Şili 1.547 dolar harcıyor.
+
+80
+00:03:27,800 --> 00:03:29,454
+79,6 yıla ulaşıyor.
+
+81
+00:03:29,494 --> 00:03:31,505
+Çin 672 dolar harcıyor.
+
+82
+00:03:31,545 --> 00:03:35,606
+Bu, Amerikan rakamının
+on sekizde birinden az.
+
+83
+00:03:35,646 --> 00:03:37,389
+Ve tahmini 79,9 yıl.
+
+84
+00:03:37,479 --> 00:03:39,469
+Peki daha yakın komşular?
+
+85
+00:03:39,509 --> 00:03:42,555
+Birleşik Krallık 5.036 dolar harcıyor.
+
+86
+00:03:42,595 --> 00:03:45,803
+Ve 81,0 yıl yaşıyor. Kanada 6.255 dolar.
+
+87
+00:03:45,843 --> 00:03:46,452
+Ve 81,2.
+
+88
+00:03:46,492 --> 00:03:52,461
+İkisi de yarısı kadar ya da daha az
+ödüyor ve 3 yıldan fazla uzun yaşıyor.
+
+89
+00:03:52,551 --> 00:03:56,403
+Bizim yorumumuz: Amerikan doları, başka
+yerlerde doların aldığını almıyor.
+
+90
+00:03:56,443 --> 00:03:58,875
+Harcama, bir sistemin
+neye mal olduğunu söyler.
+
+91
+00:03:58,915 --> 00:04:00,874
+İnsanların ondan ne aldığını söylemez.
+
+92
+00:04:00,914 --> 00:04:03,030
+Bu grafikte o iki şey birbirinden kopmuş.
+
+93
+00:04:03,120 --> 00:04:04,017
+Başka bir deyişle.
+
+94
+00:04:04,057 --> 00:04:05,994
+Amerika'nın 1 kişiye harcadığını alın.
+
+95
+00:04:06,034 --> 00:04:08,076
+Japonya bununla 3 kişiyi karşılayabilir.
+
+96
+00:04:08,116 --> 00:04:09,221
+Üstelik para da artar.
+
+97
+00:04:09,261 --> 00:04:10,886
+İspanya 4 kişiyi karşılayabilir.
+
+98
+00:04:10,976 --> 00:04:13,096
+Bu sadece tuhaf bir yıl mı?
+
+99
+00:04:13,136 --> 00:04:14,696
+2000 yılına dönelim.
+
+100
+00:04:14,736 --> 00:04:18,935
+O yıl ABD kişi başına sağlığa
+4.549 dolar harcıyordu.
+
+101
+00:04:19,025 --> 00:04:24,381
+2022'de fatura 12.434 dolardı.
+
+102
+00:04:24,421 --> 00:04:27,438
+22 yılda 2,7 kat.
+
+103
+00:04:27,928 --> 00:04:31,122
+Peki aynı 22 yılda yaşam süresi?
+
+104
+00:04:31,162 --> 00:04:33,447
+76,8'den 77,6'ya çıktı.
+
+105
+00:04:33,487 --> 00:04:37,490
+0,8 yıllık bir artış. Tek bir yıldan az.
+
+106
+00:04:37,580 --> 00:04:39,987
+Bunun bir kısmı pandemi.
+
+107
+00:04:40,027 --> 00:04:42,230
+O hâlde onu çıkaralım.
+
+108
+00:04:42,270 --> 00:04:48,653
+2010 ile 2019 arasında ABD'de
+kişi başı harcama yüzde 35 arttı.
+
+109
+00:04:48,693 --> 00:04:51,609
+7.836 dolardan 10.546 dolara.
+
+110
+00:04:51,649 --> 00:04:55,178
+Yaşam süresi 78,7'den 78,9'a çıktı.
+
+111
+00:04:55,218 --> 00:04:56,503
+Yani 0,2 yıl.
+
+112
+00:04:56,593 --> 00:05:00,397
+Peki aynı yıllarda Japonya'nın faturası?
+
+113
+00:05:00,437 --> 00:05:03,377
+2.751 dolar. Sonra 3.889 dolar.
+
+114
+00:05:03,417 --> 00:05:07,509
+Yaşam süresi ise 81,3'ten
+84,2'ye yükseldi.
+
+115
+00:05:07,549 --> 00:05:11,642
+Çok daha küçük bir
+faturayla 2,9 yıl fazla.
+
+116
+00:05:11,732 --> 00:05:15,426
+Dünyanın geri kalanı da
+ilerlemeye devam etti.
+
+117
+00:05:15,466 --> 00:05:18,592
+2000'de 33 ülkede yaşam ABD'den uzundu.
+
+118
+00:05:18,632 --> 00:05:20,540
+2022'de bu sayı 46 oldu.
+
+119
+00:05:20,630 --> 00:05:25,129
+Bizim yorumumuz: 2000'den beri fazladan harcanan Amerikan dolarları çok az fazladan
+
+120
+00:05:25,169 --> 00:05:25,950
+yıl satın aldı.
+
+121
+00:05:25,990 --> 00:05:28,083
+Harcama, nasıl çizerseniz çizin büyüdü.
+
+122
+00:05:28,123 --> 00:05:30,653
+Yaşam süresi çizgisi ise
+yerden zar zor kalktı.
+
+123
+00:05:30,743 --> 00:05:31,453
+Bu kadar ülke nasıl öne geçti?
+
+124
+00:05:31,493 --> 00:05:32,353
+1995'te ABD'de yaşam süresi 75,9'du.
+
+125
+00:05:32,393 --> 00:05:32,753
+30 ülke öndeydi.
+
+126
+00:05:32,793 --> 00:05:33,828
+O zamandan beri başkaları
+yetişti ve geçti.
+
+127
+00:05:33,868 --> 00:05:40,243
+2000'de Şili. 2001'de Portekiz.
+
+128
+00:05:40,283 --> 00:05:47,899
+2002'de Güney Kore. 2006'da Slovenya.
+
+129
+00:05:47,989 --> 00:05:51,982
+Sonra 2016'da Çekya. 2018'de Çin.
+
+130
+00:05:52,022 --> 00:05:53,938
+2020'de Estonya.
+
+131
+00:05:54,028 --> 00:05:56,101
+7'si de 2022'de hâlâ öndeydi.
+
+132
+00:05:56,141 --> 00:05:59,234
+Ve 7'si de kişi başına
+ABD'den az harcıyor.
+
+133
+00:05:59,274 --> 00:06:02,658
+Hiçbiri Amerika'yı daha
+çok harcayarak geçmedi.
+
+134
+00:06:02,748 --> 00:06:04,118
+Yani para önemli değil mi?
+
+135
+00:06:04,158 --> 00:06:05,420
+Bu yanlış bir ders olur.
+
+136
+00:06:05,460 --> 00:06:06,938
+Grafiğin sol tarafına bakın.
+
+137
+00:06:07,028 --> 00:06:09,897
+50 ülke kişi başına yılda
+100 dolardan az harcıyor.
+
+138
+00:06:09,937 --> 00:06:11,380
+Hiçbiri 77 yıla ulaşmıyor.
+
+139
+00:06:11,420 --> 00:06:15,885
+Sağlık bütçelerinin çok küçük olduğu
+yerlerde, daha fazla para açıkça daha uzun
+
+140
+00:06:15,925 --> 00:06:17,311
+yaşamla birlikte geliyor.
+
+141
+00:06:17,801 --> 00:06:19,475
+Ama tırmanış düzleşiyor.
+
+142
+00:06:19,515 --> 00:06:23,047
+21 ülke kişi başına 4.000
+dolardan fazla harcıyor.
+
+143
+00:06:23,087 --> 00:06:25,976
+Bunlar arasında en kısa yaşam Amerika'da.
+
+144
+00:06:26,016 --> 00:06:30,119
+Ondan sonraki en düşük olan
+Monako, 79,8 ile 2,2 yıl önde.
+
+145
+00:06:30,209 --> 00:06:34,394
+Bu 21 büyük harcamacı arasında
+en uzun Singapur'da yaşanıyor.
+
+146
+00:06:34,434 --> 00:06:37,234
+84,6 yıl. Grubun çoğu 80 ile 85 arasında.
+
+147
+00:06:37,274 --> 00:06:40,074
+Sonra hepsinin altında tek bir nokta var.
+
+148
+00:06:40,164 --> 00:06:42,926
+Şimdiye kadar söylediklerimize
+en güçlü itiraz şu.
+
+149
+00:06:42,966 --> 00:06:45,895
+Yaşam süresi yalnızca sağlık
+hizmetiyle ilgili değil.
+
+150
+00:06:45,935 --> 00:06:50,097
+Trafik kazaları, aşırı dozlar, şiddet,
+beslenme ve gelir farkları da hayatı
+
+151
+00:06:50,137 --> 00:06:50,714
+kısaltıyor.
+
+152
+00:06:50,754 --> 00:06:53,067
+Ve bu veri bunları birbirinden ayıramıyor.
+
+153
+00:06:53,157 --> 00:06:56,433
+Bu itiraz haklı ve söylediklerimize
+bu yüzden dikkat ediyoruz.
+
+154
+00:06:56,473 --> 00:06:59,375
+Amerikan doktorlarının daha
+kötü olduğunu söylemiyoruz.
+
+155
+00:06:59,415 --> 00:07:01,782
+Ülkenin herkesten fazla
+ödediğini söylüyoruz.
+
+156
+00:07:01,822 --> 00:07:04,938
+Ve insanlarının yine de 46
+ülkedekinden daha genç öldüğünü.
+
+157
+00:07:05,028 --> 00:07:07,128
+Baştaki sözü hatırlıyor musunuz?
+
+158
+00:07:07,168 --> 00:07:10,272
+Faturası Amerika'nınkine
+en yakın ülke hangisi?
+
+159
+00:07:10,312 --> 00:07:12,546
+İsviçre. Kişi başına 10.963 dolar.
+
+160
+00:07:12,586 --> 00:07:14,753
+Dünyadaki en yüksek ikinci rakam.
+
+161
+00:07:14,843 --> 00:07:17,871
+Bu, ABD'den yalnızca 1.471 dolar az.
+
+162
+00:07:17,911 --> 00:07:21,451
+Peki İsviçre'nin faturası ne satın alıyor?
+
+163
+00:07:21,491 --> 00:07:23,922
+83,7 yıllık bir yaşam süresi.
+
+164
+00:07:23,962 --> 00:07:26,479
+Amerika'dakinden 6,1 yıl uzun.
+
+165
+00:07:26,569 --> 00:07:30,799
+Üstelik İsviçre dünyanın en
+zengin ülkelerinden biri.
+
+166
+00:07:30,839 --> 00:07:34,907
+Ekonomisine oranla faturası
+GSYH'nin yüzde 11,7'si.
+
+167
+00:07:34,947 --> 00:07:36,438
+Amerika'nınki 16,5.
+
+168
+00:07:36,528 --> 00:07:39,063
+Norveç üçüncü en büyük harcamacı.
+
+169
+00:07:39,103 --> 00:07:42,029
+8.693 dolar ödüyor ve 82,5'e ulaşıyor.
+
+170
+00:07:42,069 --> 00:07:46,946
+En tepede bile diğerleri,
+Amerika'nın alamadığı yılları alıyor.
+
+171
+00:07:47,036 --> 00:07:51,053
+Bizim yorumumuz: Amerikan açığı,
+paranın yetmemesinin hikâyesi değil.
+
+172
+00:07:51,093 --> 00:07:55,227
+Büyük harcamacılar arasında diğer
+her ülkenin 2 yıldan fazla gerisinde.
+
+173
+00:07:55,267 --> 00:07:59,578
+O yılları ne götürüyorsa, aynı düzende
+daha fazla harcama bunu düzeltmedi.
+
+174
+00:07:59,668 --> 00:08:02,309
+Bu ne kadar sağlam? 3 sınırı var.
+
+175
+00:08:02,349 --> 00:08:07,752
+Birincisi, harcama her yılın döviz
+kuruyla ABD dolarına çevriliyor.
+
+176
+00:08:07,792 --> 00:08:09,540
+Yani kurlarla oynuyor.
+
+177
+00:08:09,580 --> 00:08:12,871
+Japonya'nın rakamı 2021'de 4.483 dolardı.
+
+178
+00:08:12,911 --> 00:08:14,496
+2022'de 3.889 dolar.
+
+179
+00:08:14,536 --> 00:08:19,208
+Bu tür bir sıçrama tümüyle
+sağlık hizmetiyle ilgili değil.
+
+180
+00:08:19,298 --> 00:08:23,141
+İkincisi, 2022 hâlâ pandeminin etkisinde.
+
+181
+00:08:23,181 --> 00:08:27,025
+ABD'de yaşam süresi 2021'de 76,4'e düştü.
+
+182
+00:08:27,065 --> 00:08:30,434
+Ama COVID'den önce, 2019'da 78,9'du.
+
+183
+00:08:30,474 --> 00:08:33,939
+Ve 41 ülke zaten daha uzun yaşıyordu.
+
+184
+00:08:33,979 --> 00:08:36,875
+ABD o yıl da en çok harcayandı.
+
+185
+00:08:37,365 --> 00:08:40,425
+Üçüncüsü, yaşam süresi tahminleri
+kaynağa göre değişiyor.
+
+186
+00:08:40,465 --> 00:08:42,601
+Bazı ülkelerde bir yıl ya da daha fazla.
+
+187
+00:08:42,641 --> 00:08:45,865
+Bu, kesin sayıyı birkaç ülke
+aşağı ya da yukarı oynatabilir.
+
+188
+00:08:45,905 --> 00:08:47,877
+ABD'yi grafiğin en sağından oynatmaz.
+
+189
+00:08:47,967 --> 00:08:49,889
+Bir de ölçünün kendisine dair bir not.
+
+190
+00:08:49,929 --> 00:08:53,504
+Doğumda beklenen yaşam süresi, tek
+bir bebek için bir tahmin değildir.
+
+191
+00:08:53,544 --> 00:08:57,533
+O yılın ölüm oranları hiç değişmeseydi
+bir yenidoğanın ne kadar yaşayacağıdır.
+
+192
+00:08:57,573 --> 00:09:00,941
+Bir yılın her yaşta ne kadar ölümcül
+olduğunun anlık görüntüsüdür.
+
+193
+00:09:01,031 --> 00:09:03,258
+Yani hikâyenin tamamı 2 sayıda.
+
+194
+00:09:03,298 --> 00:09:06,914
+Amerika kişi başına sağlığa
+12.434 dolar harcıyor.
+
+195
+00:09:06,954 --> 00:09:08,888
+Diğer tüm ülkelerden fazla.
+
+196
+00:09:08,928 --> 00:09:12,252
+Ve daha az harcayan 45
+ülke daha uzun yaşıyor.
+
+197
+00:09:12,342 --> 00:09:13,509
+Akılda kalacak üç şey.
+
+198
+00:09:13,549 --> 00:09:15,703
+ABD sağlığa tüm ülkelerden çok harcıyor.
+
+199
+00:09:15,743 --> 00:09:18,830
+Verisi olup ondan uzun yaşayan
+her ülke daha az harcıyor.
+
+200
+00:09:18,870 --> 00:09:23,054
+Ve 2000'den beri fazladan Amerikan
+harcaması, bir yıldan az ek yaşam getirdi.
+
+201
+00:09:23,144 --> 00:09:26,698
+ABD'deyseniz, bu 45 ülkeden
+hangisi sizi en çok şaşırttı?
+
+202
+00:09:26,738 --> 00:09:30,796
+Değilseniz, yaşadığınız yerde bir
+yıllık sağlık hizmeti ne kadar?
+
+203
+00:09:30,836 --> 00:09:32,183
+Yorumlarda bize yazın.
+
+204
+00:09:32,273 --> 00:09:35,790
+Buradaki her rakam açık
+veriden, kaynaklar açıklamada.
+
+205
+00:09:35,830 --> 00:09:38,951
+İşe yaradıysa bir sonraki
+video için abone olun.

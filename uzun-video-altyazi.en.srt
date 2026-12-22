@@ -1,0 +1,926 @@
+1
+00:00:00,040 --> 00:00:04,161
+$12,434 a year, per person, on health.
+
+2
+00:00:04,261 --> 00:00:05,529
+That is the American bill.
+
+3
+00:00:05,629 --> 00:00:08,535
+Japan's is $3,889.
+
+4
+00:00:08,635 --> 00:00:09,949
+Now guess who lives longer.
+
+5
+00:00:09,999 --> 00:00:15,260
+Americans born in 2022
+could expect 77.6 years.
+
+6
+00:00:15,360 --> 00:00:16,944
+In Japan, 84.2.
+
+7
+00:00:17,044 --> 00:00:21,333
+The country that pays less than a
+third as much gets 6.6 more years.
+
+8
+00:00:21,383 --> 00:00:23,169
+Japan is not a strange exception.
+
+9
+00:00:23,269 --> 00:00:25,579
+When we lined up every country with data,
+
+10
+00:00:25,579 --> 00:00:28,452
+a pattern showed up that
+is hard to look away from.
+
+11
+00:00:28,502 --> 00:00:30,238
+A quick word on what we are counting.
+
+12
+00:00:30,338 --> 00:00:32,000
+Health spending here means everything.
+
+13
+00:00:32,100 --> 00:00:35,866
+Government programs, insurance,
+and what people pay out of pocket.
+
+14
+00:00:35,966 --> 00:00:38,252
+Added up, and divided by the population.
+
+15
+00:00:38,302 --> 00:00:41,350
+In this video we follow two
+numbers for each country.
+
+16
+00:00:41,450 --> 00:00:43,039
+What it spends on health per person.
+
+17
+00:00:43,139 --> 00:00:44,608
+And how long its people live.
+
+18
+00:00:44,708 --> 00:00:48,394
+At the end, you'll see which country's
+bill comes closest to America's.
+
+19
+00:00:48,494 --> 00:00:49,582
+And what it gets back.
+
+20
+00:00:49,632 --> 00:00:50,630
+Who pays the most?
+
+21
+00:00:50,730 --> 00:00:53,279
+190 countries report health spending.
+
+22
+00:00:53,379 --> 00:00:55,090
+The United States is number 1.
+
+23
+00:00:55,540 --> 00:00:57,199
+Here are the five biggest spenders.
+
+24
+00:00:57,299 --> 00:01:01,412
+Switzerland is second, at $10,963.
+
+25
+00:01:01,512 --> 00:01:05,372
+Norway is third, at $8,693.
+
+26
+00:01:05,472 --> 00:01:07,105
+After that, the bills fall fast.
+
+27
+00:01:07,155 --> 00:01:09,933
+On a map, the US stands
+alone in the darkest shade.
+
+28
+00:01:10,033 --> 00:01:14,840
+139 of the 190 countries
+spend under a tenth of that.
+
+29
+00:01:14,940 --> 00:01:17,265
+53 spend less than 1 percent of it.
+
+30
+00:01:17,315 --> 00:01:18,783
+As a share of the whole economy?
+
+31
+00:01:18,883 --> 00:01:20,962
+16.5 percent of GDP.
+
+32
+00:01:21,062 --> 00:01:24,227
+About 1 in 6 dollars the
+country produced went to health.
+
+33
+00:01:24,677 --> 00:01:26,472
+Is that just because America is rich?
+
+34
+00:01:26,572 --> 00:01:27,272
+Partly.
+
+35
+00:01:27,372 --> 00:01:31,410
+But even as a share of the economy,
+no other big spender comes close.
+
+36
+00:01:31,510 --> 00:01:33,906
+Germany is next at 12.6 percent.
+
+37
+00:01:34,006 --> 00:01:35,517
+France is at 11.9.
+
+38
+00:01:35,567 --> 00:01:37,003
+So America pays the most.
+
+39
+00:01:37,103 --> 00:01:41,401
+If money bought years of life one for
+one, it should also live the longest.
+
+40
+00:01:41,501 --> 00:01:42,231
+It doesn't.
+
+41
+00:01:42,331 --> 00:01:43,280
+Not even close.
+
+42
+00:01:43,330 --> 00:01:48,338
+In 2022, 46 countries beat
+America on life expectancy.
+
+43
+00:01:48,438 --> 00:01:50,351
+The United States came 47th.
+
+44
+00:01:50,801 --> 00:01:52,992
+The top of the list is
+what you might expect.
+
+45
+00:01:53,092 --> 00:01:56,382
+Singapore, Japan, San Marino,
+Switzerland, Liechtenstein.
+
+46
+00:01:56,482 --> 00:01:58,686
+Wealthy places, all above 83 years.
+
+47
+00:01:58,736 --> 00:02:00,255
+Now put the two numbers together.
+
+48
+00:02:00,355 --> 00:02:04,881
+Here is every country, spending along
+the bottom, life expectancy up the side.
+
+49
+00:02:04,981 --> 00:02:08,015
+And here is the United States,
+alone on the far right.
+
+50
+00:02:08,065 --> 00:02:10,954
+Every dot above that line
+lives longer than America.
+
+51
+00:02:11,054 --> 00:02:13,092
+Every dot to the left of it spends less.
+
+52
+00:02:13,192 --> 00:02:15,477
+Watch how many land in
+the corner that does both.
+
+53
+00:02:15,527 --> 00:02:16,892
+Look at who is in that corner.
+
+54
+00:02:16,992 --> 00:02:18,233
+Most of Western Europe.
+
+55
+00:02:18,333 --> 00:02:19,627
+Japan and South Korea.
+
+56
+00:02:19,727 --> 00:02:20,958
+Australia and Canada.
+
+57
+00:02:21,058 --> 00:02:23,750
+Gulf states like Qatar,
+Kuwait and the UAE.
+
+58
+00:02:23,850 --> 00:02:26,876
+And Latin American countries
+like Chile and Costa Rica.
+
+59
+00:02:26,926 --> 00:02:31,787
+Of the 46 countries that outlive
+America, 45 report their spending.
+
+60
+00:02:31,887 --> 00:02:33,416
+And all 45 spend less.
+
+61
+00:02:33,516 --> 00:02:34,524
+Not most of them.
+
+62
+00:02:34,624 --> 00:02:35,386
+Every one.
+
+63
+00:02:35,836 --> 00:02:37,450
+The 46th is Liechtenstein.
+
+64
+00:02:37,550 --> 00:02:41,553
+A tiny country with no
+spending figure for 2022.
+
+65
+00:02:41,653 --> 00:02:44,559
+Its life expectancy is 83.4 years.
+
+66
+00:02:44,659 --> 00:02:47,527
+So the true count may be 46 out of 46.
+
+67
+00:02:47,627 --> 00:02:49,117
+We only count what we can check.
+
+68
+00:02:49,167 --> 00:02:50,509
+How much less do they spend?
+
+69
+00:02:50,609 --> 00:02:54,302
+36 of the 45 spend less
+than half the American bill.
+
+70
+00:02:54,752 --> 00:02:56,535
+25 spend less than a third.
+
+71
+00:02:56,635 --> 00:02:58,272
+And 20 spend less than a quarter.
+
+72
+00:02:58,372 --> 00:03:02,244
+These are countries whose people live
+longer, on a fraction of the money.
+
+73
+00:03:02,294 --> 00:03:05,175
+Spain spends $2,911.
+
+74
+00:03:05,275 --> 00:03:06,862
+And lives to 82.4.
+
+75
+00:03:06,962 --> 00:03:10,647
+South Korea, $3,050 and 82.6.
+
+76
+00:03:10,747 --> 00:03:15,403
+Portugal, $2,581 and 81.3.
+
+77
+00:03:15,453 --> 00:03:18,366
+Same four countries, ranked
+by how long people live.
+
+78
+00:03:18,466 --> 00:03:19,337
+The order flips.
+
+79
+00:03:19,437 --> 00:03:21,242
+The biggest bill ends up at the bottom.
+
+80
+00:03:21,292 --> 00:03:23,816
+Go further down the price
+list and it still holds.
+
+81
+00:03:23,916 --> 00:03:27,270
+Chile spends $1,547.
+
+82
+00:03:27,370 --> 00:03:29,382
+It reaches 79.6 years.
+
+83
+00:03:29,482 --> 00:03:31,984
+China spends $672.
+
+84
+00:03:32,084 --> 00:03:34,778
+That is less than one eighteenth
+of the American figure.
+
+85
+00:03:34,878 --> 00:03:37,429
+And its estimate is 79.9 years.
+
+86
+00:03:37,479 --> 00:03:38,640
+And the closer neighbours?
+
+87
+00:03:38,740 --> 00:03:41,406
+The UK spends $5,036.
+
+88
+00:03:41,506 --> 00:03:43,188
+And lives to 81.0.
+
+89
+00:03:43,288 --> 00:03:46,709
+Canada spends $6,255.
+
+90
+00:03:46,809 --> 00:03:48,279
+And reaches 81.2.
+
+91
+00:03:48,379 --> 00:03:52,501
+Both pay half as much or less, and
+both live more than 3 years longer.
+
+92
+00:03:52,551 --> 00:03:56,549
+Our read: the American dollar is not
+buying what dollars buy elsewhere.
+
+93
+00:03:56,649 --> 00:03:58,475
+Spending tells you what a system costs.
+
+94
+00:03:58,575 --> 00:04:00,643
+It does not tell you
+what people get from it.
+
+95
+00:04:00,743 --> 00:04:03,070
+On this chart, those two
+things have come apart.
+
+96
+00:04:03,120 --> 00:04:04,118
+Put it another way.
+
+97
+00:04:04,218 --> 00:04:06,278
+Take what America spends on 1 person.
+
+98
+00:04:06,378 --> 00:04:08,263
+Japan could cover 3 people with it.
+
+99
+00:04:08,363 --> 00:04:09,599
+And still have money left.
+
+100
+00:04:09,699 --> 00:04:10,926
+Spain could cover 4.
+
+101
+00:04:10,976 --> 00:04:12,271
+Is this just one odd year?
+
+102
+00:04:12,371 --> 00:04:13,976
+Go back to the year 2000.
+
+103
+00:04:14,076 --> 00:04:18,975
+Back then, the US spent $4,549 per person.
+
+104
+00:04:19,025 --> 00:04:24,102
+By 2022 the bill was $12,434.
+
+105
+00:04:24,202 --> 00:04:27,478
+That is 2.7 times as much in 22 years.
+
+106
+00:04:27,928 --> 00:04:30,877
+And life expectancy over
+those same 22 years?
+
+107
+00:04:30,977 --> 00:04:34,555
+It went from 76.8 to 77.6.
+
+108
+00:04:34,655 --> 00:04:36,242
+A gain of 0.8 years.
+
+109
+00:04:36,342 --> 00:04:37,530
+Less than a single year.
+
+110
+00:04:37,580 --> 00:04:38,923
+Some of that is the pandemic.
+
+111
+00:04:39,023 --> 00:04:39,965
+So take it out.
+
+112
+00:04:40,065 --> 00:04:45,114
+Between 2010 and 2019,
+spending rose 35 percent.
+
+113
+00:04:45,214 --> 00:04:47,852
+From $7,836.
+
+114
+00:04:47,952 --> 00:04:50,308
+To $10,546.
+
+115
+00:04:50,408 --> 00:04:54,985
+Life expectancy went from 78.7 to 78.9.
+
+116
+00:04:55,085 --> 00:04:56,543
+That is 0.2 years.
+
+117
+00:04:56,593 --> 00:05:01,278
+Japan's bill over the same years? $2,751.
+
+118
+00:05:01,378 --> 00:05:03,706
+Then $3,889.
+
+119
+00:05:03,806 --> 00:05:08,612
+And its life expectancy
+rose from 81.3 to 84.2.
+
+120
+00:05:08,712 --> 00:05:11,682
+That is 2.9 more years,
+on a much smaller bill.
+
+121
+00:05:11,732 --> 00:05:13,566
+The rest of the world kept moving too.
+
+122
+00:05:13,666 --> 00:05:17,464
+In 2000, 33 countries had
+longer lives than the US.
+
+123
+00:05:17,564 --> 00:05:20,580
+By 2022, that number was 46.
+
+124
+00:05:20,630 --> 00:05:25,982
+Our read: since 2000, the extra American
+dollars have bought very few extra years.
+
+125
+00:05:26,082 --> 00:05:28,047
+Spending grew every way you can draw it.
+
+126
+00:05:28,147 --> 00:05:30,693
+The life expectancy line
+barely left the floor.
+
+127
+00:05:30,743 --> 00:05:32,505
+How did so many countries get ahead?
+
+128
+00:05:32,605 --> 00:05:37,539
+In 1995, US life expectancy was 75.9.
+
+129
+00:05:37,639 --> 00:05:38,922
+30 countries were ahead.
+
+130
+00:05:39,022 --> 00:05:40,966
+Since then, others have
+caught up and passed.
+
+131
+00:05:41,416 --> 00:05:42,634
+Chile in 2000.
+
+132
+00:05:42,734 --> 00:05:44,337
+Portugal in 2001.
+
+133
+00:05:44,437 --> 00:05:46,187
+South Korea in 2002.
+
+134
+00:05:46,287 --> 00:05:47,939
+Slovenia in 2006.
+
+135
+00:05:47,989 --> 00:05:50,538
+Then the Czech Republic in 2016.
+
+136
+00:05:50,638 --> 00:05:52,173
+China in 2018.
+
+137
+00:05:52,273 --> 00:05:53,978
+Estonia in 2020.
+
+138
+00:05:54,028 --> 00:05:56,846
+All 7 were still ahead in 2022.
+
+139
+00:05:56,946 --> 00:06:00,104
+And all 7 spend less per
+person than the United States.
+
+140
+00:06:00,204 --> 00:06:02,698
+Not one of them passed
+America by outspending it.
+
+141
+00:06:02,748 --> 00:06:03,956
+So does money not matter?
+
+142
+00:06:04,056 --> 00:06:05,310
+That would be the wrong lesson.
+
+143
+00:06:05,410 --> 00:06:06,978
+Look at the left side of the chart.
+
+144
+00:06:07,028 --> 00:06:10,883
+50 countries spend less
+than $100 per person a year.
+
+145
+00:06:10,983 --> 00:06:13,194
+Not one of them reaches 77 years.
+
+146
+00:06:13,294 --> 00:06:17,351
+Where health budgets are tiny, more
+money clearly comes with longer lives.
+
+147
+00:06:17,801 --> 00:06:19,199
+But the climb flattens out.
+
+148
+00:06:19,299 --> 00:06:22,857
+21 countries spend more
+than $4,000 per person.
+
+149
+00:06:22,957 --> 00:06:25,256
+Among those, America
+has the shortest lives.
+
+150
+00:06:25,356 --> 00:06:30,159
+The next lowest, Monaco, at
+79.8, is 2.2 years ahead.
+
+151
+00:06:30,209 --> 00:06:33,682
+Among those 21 big spenders,
+Singapore lives longest.
+
+152
+00:06:33,782 --> 00:06:35,170
+84.6 years.
+
+153
+00:06:35,270 --> 00:06:38,045
+Most of the group sits between 80 and 85.
+
+154
+00:06:38,145 --> 00:06:40,114
+Then there is one dot below all the rest.
+
+155
+00:06:40,164 --> 00:06:43,149
+Here is the strongest
+objection to everything so far.
+
+156
+00:06:43,249 --> 00:06:45,924
+Life expectancy is not
+only about health care.
+
+157
+00:06:46,024 --> 00:06:51,096
+Road deaths, overdoses, violence, diet,
+and gaps in income all shorten lives.
+
+158
+00:06:51,196 --> 00:06:53,107
+And this data cannot pull those apart.
+
+159
+00:06:53,157 --> 00:06:57,161
+That objection is fair, and it is
+why we are careful about what we say.
+
+160
+00:06:57,261 --> 00:06:59,649
+We are not saying American
+doctors are worse.
+
+161
+00:06:59,749 --> 00:07:01,880
+We are saying the country
+pays more than anyone.
+
+162
+00:07:01,980 --> 00:07:04,978
+And its people still die
+younger than in 46 others.
+
+163
+00:07:05,028 --> 00:07:06,710
+Remember the promise from the start?
+
+164
+00:07:06,810 --> 00:07:09,237
+Which country's bill comes
+closest to America's?
+
+165
+00:07:09,337 --> 00:07:13,325
+Switzerland. $10,963 per person.
+
+166
+00:07:13,425 --> 00:07:14,793
+The second highest anywhere.
+
+167
+00:07:14,843 --> 00:07:19,869
+That is only $1,471 less
+than the United States.
+
+168
+00:07:19,969 --> 00:07:21,411
+And what does the Swiss bill buy?
+
+169
+00:07:21,511 --> 00:07:24,318
+A life expectancy of 83.7 years.
+
+170
+00:07:24,418 --> 00:07:26,519
+6.1 years longer than in America.
+
+171
+00:07:26,569 --> 00:07:29,283
+And Switzerland is one of the
+richest countries on Earth.
+
+172
+00:07:29,383 --> 00:07:34,592
+Measured against its economy,
+its bill is 11.7 percent of GDP.
+
+173
+00:07:34,692 --> 00:07:36,478
+America's is 16.5.
+
+174
+00:07:36,528 --> 00:07:38,321
+Norway is the third biggest spender.
+
+175
+00:07:38,421 --> 00:07:43,722
+It pays $8,693 and reaches 82.5.
+
+176
+00:07:43,822 --> 00:07:46,986
+At the very top, the others
+still get years America does not.
+
+177
+00:07:47,036 --> 00:07:50,609
+Our read: the American gap is
+not a story of too little money.
+
+178
+00:07:50,709 --> 00:07:54,920
+Among the big spenders, it trails every
+other country by more than 2 years.
+
+179
+00:07:55,020 --> 00:07:59,618
+Whatever is costing those years, more spending in the same pattern has not fixed it.
+
+180
+00:07:59,668 --> 00:08:00,756
+How solid is this?
+
+181
+00:08:00,856 --> 00:08:01,642
+3 limits.
+
+182
+00:08:01,742 --> 00:08:06,316
+First, spending is converted to US
+dollars at each year's exchange rate.
+
+183
+00:08:06,416 --> 00:08:07,782
+So it moves with currencies.
+
+184
+00:08:07,882 --> 00:08:12,560
+Japan, 2021: $4,483.
+
+185
+00:08:12,660 --> 00:08:16,788
+In 2022: $3,889.
+
+186
+00:08:16,888 --> 00:08:19,248
+That kind of jump is not
+all about health care.
+
+187
+00:08:19,298 --> 00:08:22,922
+Second, 2022 is still
+shaped by the pandemic.
+
+188
+00:08:23,022 --> 00:08:28,248
+US life expectancy fell to 76.4 in 2021.
+
+189
+00:08:28,348 --> 00:08:32,665
+But in 2019, before COVID, it was 78.9.
+
+190
+00:08:32,765 --> 00:08:35,056
+And 41 countries already lived longer.
+
+191
+00:08:35,156 --> 00:08:36,915
+The US spent the most that year too.
+
+192
+00:08:37,365 --> 00:08:40,135
+Third, life expectancy
+estimates differ by source.
+
+193
+00:08:40,235 --> 00:08:42,114
+For some countries, by a year or more.
+
+194
+00:08:42,214 --> 00:08:44,839
+That could move the exact
+count up or down by a few.
+
+195
+00:08:44,939 --> 00:08:47,917
+It does not move the US off
+the far right of the chart.
+
+196
+00:08:47,967 --> 00:08:49,515
+And a note on the measure itself.
+
+197
+00:08:49,615 --> 00:08:53,471
+Life expectancy at birth is not
+a forecast for any one baby.
+
+198
+00:08:53,571 --> 00:08:57,798
+It is how long a newborn would live if
+that year's death rates never changed.
+
+199
+00:08:57,898 --> 00:09:00,981
+It is a snapshot of how deadly
+a year was, at every age.
+
+200
+00:09:01,031 --> 00:09:03,198
+So here is the whole story in 2 numbers.
+
+201
+00:09:03,298 --> 00:09:07,930
+America spends $12,434
+per person on health.
+
+202
+00:09:08,030 --> 00:09:09,318
+More than any other country.
+
+203
+00:09:09,418 --> 00:09:12,292
+And 45 countries that
+spend less live longer.
+
+204
+00:09:12,342 --> 00:09:13,650
+Three things to take away.
+
+205
+00:09:13,750 --> 00:09:16,315
+The US spends the most
+on health of any country.
+
+206
+00:09:16,415 --> 00:09:19,088
+Every country with data that
+outlives it spends less.
+
+207
+00:09:19,188 --> 00:09:23,094
+And since 2000, the extra spending
+bought less than a year of life.
+
+208
+00:09:23,144 --> 00:09:27,615
+If you are in the US, which of these
+45 countries surprised you most?
+
+209
+00:09:27,715 --> 00:09:30,979
+And if you are not, what does a year
+of health care cost where you live?
+
+210
+00:09:31,079 --> 00:09:32,223
+Tell us in the comments.
+
+211
+00:09:32,273 --> 00:09:36,549
+Every number here is from open data,
+and the sources are in the description.
+
+212
+00:09:36,649 --> 00:09:38,991
+If this was useful,
+subscribe for the next one.
