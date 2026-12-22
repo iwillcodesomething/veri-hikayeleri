@@ -50,6 +50,8 @@ Kurallar (kapı kontrol eder, `hat/ozgunluk.py`):
 - **V15: başlıktaki ana rakam ilk 30 sn'de söylenir; 75–105 sn arasında yeniden kanca** (soru ya da "But here's
   …" gibi ilerisini vaat eden cümle). Kapı bunları altyazının gerçek zamanlamasıyla denetler, şimdilik **uyarı** verir
   (`hat/uzun_tutma.py`; paket için `python -m hat uzun-tutma --kontrol <klasör>`). Hedef: ortalama izlenme ≥ %25.
+  V19: aynı kurallar render öncesi `hat ozgunluk` adımında, senaryodan tahmini zamanla da uyarı verir (Short
+  başlığındaki rakamın ilk ~3 sn'de geçmesi dahil); render beklemeden senaryo düzeltilir.
 - **Açık döngü (`open_loop`):** İlk %20'de bir soru ya da söz verilir ("At the end you'll see the one country that
   breaks this pattern"), son üçte birde cevaplanır. İzleyicinin sona kadar kalma sebebi budur.
 - **Short'lar uzun videoya yönlendirir:** kapanış kartında `text: "Full story: link below"`, `button: "WATCH"`.

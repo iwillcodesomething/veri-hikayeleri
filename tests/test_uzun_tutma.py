@@ -92,3 +92,48 @@ def test_measure_points_to_the_weak_spot():
     assert abs(res["videolar"][0]["kalan_90sn"] - 0.6) < 1e-9
     md = U.render_markdown(res)
     assert "%60" in md and "denetlenmedi" in md
+
+
+# ------------------------------------------------------------------ V19: render öncesi senaryo denetimi
+
+from types import SimpleNamespace  # noqa: E402
+
+from hat.script import Piece, Segment  # noqa: E402
+
+
+def _piece(pid, kind, title, says):
+    return Piece(pid, kind, [Segment(f"s{i}", "hook" if i == 0 else "build", s, {}) for i, s in enumerate(says)],
+                 title=title)
+
+
+def _proj(long, shorts=(), speed=1.0):
+    return SimpleNamespace(long=long, shorts=list(shorts), raw={"long_speed": speed, "speed": 1.1})
+
+
+FILLER = "This sentence has exactly ten words in it for timing. "
+
+
+def test_estimated_srt_timing():
+    p = _piece("x", "long", "T", ["One two three four five six seven eight nine ten.", FILLER])
+    cues = U._cues(U.estimated_srt(p, 1.0))
+    assert cues[0][0] == 0 and abs(cues[1][0] - 4.0) < 0.01  # 10 kelime / 150 kelime/dk = 4 sn
+
+
+def test_check_script_long_and_shorts():
+    late = ["America spends $12,434 per person.", FILLER * 18, "Then 45 countries.", FILLER,
+            "But here's the part nobody expects.", FILLER * 5]
+    res = U.check_script(_proj(_piece("long", "long", TITLE, late),
+                               [_piece("short-1", "short", "Japan lives 6.6 years longer #shorts",
+                                       ["Japan: 6.6 years longer.", "And it spends less."]),
+                                _piece("short-2", "short", "US: 2.7x since 2000 #shorts",
+                                       ["Since 2000, American health care spending has risen almost every single year.", "It is now 2.7 times higher."])]))
+    by = {(r["parca"], r["kural"][:10]): r["ok"] for r in res}
+    assert by[("long", "Ana rakam ")] is False
+    assert by[("long", "75–105 sn ")] is True     # 2 + 72 + 1,2 + 4 ≈ 79 sn
+    assert by[("short-1", "Short başl")] is True and by[("short-2", "Short başl")] is False
+
+
+def test_script_gate_checks_are_warnings():
+    g = Gate()
+    U.script_gate_checks(g, _proj(_piece("long", "long", TITLE, ["No numbers here.", FILLER])))
+    assert g.ok and len(g.checks) == 2 and all(c.warn_only for c in g.checks)

@@ -194,3 +194,52 @@ def write(res: dict, out_dir: Path) -> list[Path]:
 def load_curves(report_dir: Path) -> dict | None:
     p = Path(report_dir) / "tutma.json"
     return json.loads(p.read_text(encoding="utf-8")) if p.is_file() else None
+
+
+# ------------------------------------------------------------------ V19: render öncesi senaryo denetimi
+
+WPM = 150.0          # long_speed 1.0'da dakikada ~150 kelime (FORMAT-V3 §6)
+SHORT_HOOK_SN = 3.0  # Short başlığındaki rakam ilk ~3 saniyede
+
+
+def _fmt_ts(x: float) -> str:
+    return f"{int(x // 3600):02d}:{int(x % 3600 // 60):02d}:{int(x % 60):02d},{int(round((x % 1) * 1000)) % 1000:03d}"
+
+
+def estimated_srt(piece, speed: float = 1.0) -> str:
+    """Senaryodan tahmini altyazı: her cümle, kelime sayısına göre ~150 kelime/dk × hız zamanına yerleştirilir."""
+    wps = WPM * max(speed, 0.1) / 60
+    t, out, n = 0.0, [], 0
+    for seg in piece.segments:
+        for sent in seg.sentences():
+            dur = max(len(sent.split()) / wps, 0.5)
+            n += 1
+            out.append(f"{n}\n{_fmt_ts(t)} --> {_fmt_ts(t + dur)}\n{sent}\n")
+            t += dur
+    return "\n".join(out)
+
+
+def check_script(project) -> list[dict]:
+    """Render öncesi: uzun videoda V15 kuralları (tahmini zamanla), Short'larda başlık rakamı ilk ~3 sn'de."""
+    out = []
+    long = project.long
+    if long is not None:
+        speed = float(project.raw.get("long_speed", project.raw.get("speed", 1.0)))
+        for r in check_srt(estimated_srt(long, speed), long.title):
+            out.append({**r, "parca": long.id, "kural": r["kural"] + " (tahmini zaman)"})
+    for sh in project.shorts:
+        want = main_number(sh.title)
+        if not want:
+            continue
+        srt = estimated_srt(sh, float(project.raw.get("speed", 1.0)))
+        cues = [c for c in _cues(srt) if c[0] < SHORT_HOOK_SN]
+        nums = [_norm_num(n) for c in cues for n in NUMBER.findall(c[2])]
+        out.append({"parca": sh.id, "kural": f"Short başlığındaki {want} ilk ~{SHORT_HOOK_SN:.0f} sn'de",
+                    "ok": want in nums, "ayrinti": ("tamam" if want in nums else
+                                                    f"ilk cümlelerdeki rakamlar: {', '.join(nums) or '-'}")})
+    return out
+
+
+def script_gate_checks(g, project) -> None:
+    for r in check_script(project):
+        g.add("5. Format V3 — senaryo", f"V19 {r['parca']}: {r['kural']}", r["ok"], r["ayrinti"], warn_only=True)

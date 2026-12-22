@@ -132,3 +132,10 @@ Kanal "Plot Twist Data" adıyla açılmıştı; aynı adlı başka kanallar oldu
   hız hesaplanmaz, "tahmin" etiketi doğrusal hesabı işaret eder.
 - **Her hafta çalışır:** 19 Ocak'ı beklemeden her pazartesi `karar-raporu.md` yazılır; 19 Ocak'taki karar
   görüşmesi aynı dosyaya dayanır.
+
+## Senaryoda başlık rakamı (V19, 22.12.2026)
+
+- **Render öncesi, tahmini zamanla:** ~150 kelime/dk × `long_speed`. Sağlık videosunda tahmin kancayı 83. sn'de,
+  gerçek altyazı 77. sn'de buldu; ±10 sn'lik fark 75–105 sn penceresi için yeterli. Ses girişi (Ekrem) eklenirse
+  zamanlar 10–20 sn kayar; kesin denetim render sonrası V15'tir.
+- **Uyarı, hata değil:** cuma üretimi durmaz; sonuç `hat ozgunluk` çıktısında görünür.
