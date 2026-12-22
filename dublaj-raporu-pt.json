@@ -1,0 +1,71 @@
+[
+ {
+  "key": "short-1-netherlands",
+  "lang": "pt",
+  "ok": false,
+  "audio": "is/short-1-netherlands-dublaj.pt.m4a",
+  "srt": "is/short-1-netherlands-altyazi.pt.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "n05 (+1.2 sn)",
+   "n06 (+1.9 sn)",
+   "n07 (+1.7 sn)",
+   "son bölüm videonun sonunu geçiyor (+1.2 sn)"
+  ],
+  "duration": 22.303,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: n05 (+1.2 sn), n06 (+1.9 sn), n07 (+1.7 sn), son bölüm videonun sonunu geçiyor (+1.2 sn) — kısaltın (hedef karakter: n02 ≤34, n04 ≤19, n05 ≤34, n06 ≤48)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "n02",
+    "metin": "A Austrália, com todo aquele sol? 19,6.",
+    "karakter": 39,
+    "hedef_karakter": 34
+   },
+   {
+    "bolum": "n04",
+    "metin": "Hoje é 20 vezes maior.",
+    "karakter": 22,
+    "hedef_karakter": 19
+   },
+   {
+    "bolum": "n05",
+    "metin": "A Espanha está em 21,8. A Alemanha em 17,9.",
+    "karakter": 43,
+    "hedef_karakter": 34
+   },
+   {
+    "bolum": "n06",
+    "metin": "Painéis não precisam de um país quente. Só de muitos painéis.",
+    "karakter": 61,
+    "hedef_karakter": 48
+   }
+  ]
+ },
+ {
+  "key": "short-2-hungary",
+  "lang": "pt",
+  "ok": true,
+  "audio": "is/short-2-hungary-dublaj.pt.m4a",
+  "srt": "is/short-2-hungary-altyazi.pt.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 26.19,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "g03",
+    "metin": "São 59 vezes mais, em 10 anos.",
+    "karakter": 30,
+    "hedef_karakter": 26
+   }
+  ]
+ }
+]
