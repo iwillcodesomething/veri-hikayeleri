@@ -65,3 +65,18 @@ Kanal "Plot Twist Data" adıyla açılmıştı; aynı adlı başka kanallar oldu
 - **Çeviriyi üretim oturumu yazar, makine çevirisi modeli yok.** Rakam kapısı (V5) Japonca 億/万 ve boşluklu binlikleri de okur.
 - **Görüntü İngilizce zamanına bağlı kalır.** Çeviri bölüm başına sığdırılır (×1,3'e kadar hızlandırma, 0,6 sn taşma); sığmazsa çeviri kısaltılır. Böylece tek video dosyası bütün dillerde geçerli.
 - **Kota.** captions.insert 400 birim: Short'lara yalnız es + pt altyazısı; uzun videolara 10 dil. Yerel başlık/açıklama hepsine.
+
+## Yayın kuyruğu (V12, 22.12.2026)
+
+- **Neden kuyruk:** 22 Aralık salı paketi (1 uzun + 6 Short, ~23.000 birim) üç güne yayıldı; kalan öğeler elle ve
+  tek seferlik hatırlatıcılarla gönderildi, since-2000'in pt altyazısı kota yüzünden düştü. Kuyruk bunu dosyada tutar.
+- **Adım adım durum:** video, her altyazı ve küçük resim ayrı adım; kesilen iş kaldığı adımdan sürer. Videonun
+  kendisi yüklendiyse ertesi gün yalnız eksik adımlar gider (videos.insert tekrar edilmez).
+- **Çift yüklemeye üç kilit:** kuyruk kaydı, paketin `yayin-sonucu.json`'ı (yayın aracıyla ortak) ve kanaldaki son 50
+  başlık. İki iş akışı aynı kilit grubunda (`youtube-yukleme`).
+- **Bütçe 9.000:** 10.000'in 1.000'i haftalık rapor, düzen ve yerelleştirmeye bırakıldı. Defter tahminidir; asıl
+  işaret API'nin `quotaExceeded` cevabıdır, o gelince günün kalanında hiçbir istek gönderilmez.
+- **Kaçan yayın zamanı:** tam gün kaydırılır (saat aynı kalır), notlara yazılır. Video hiçbir zaman zamanından önce
+  açılmaz; zamanlı yükleme her zaman `private` + `publishAt`.
+- **Otomatik çalışma kapalı başlar:** kuyruğa yalnız onay kaydı olan öğeler girer, ama zamanlanmış gerçek çalışma
+  yine de `KUYRUK_OTOMATIK=evet` depo değişkenine bağlı; açmak Ekrem'in kararı.

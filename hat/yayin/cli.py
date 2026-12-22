@@ -64,6 +64,30 @@ def add_parsers(sub) -> None:
     p.add_argument("--gercek", action="store_true", help="GERÇEKTEN güncelle (yalnız Ekrem'in onayıyla)")
     p.set_defaults(yayin_cmd="yerellestir")
 
+    p = sub.add_parser("kuyruk", help="V12: kota farkında çok günlü yayın kuyruğu (ekle, durum, calistir, dallar, iptal)")
+    p.add_argument("--kuyruk", default="kuyruk.json", help="kuyruk dosyası (iş akışında 'kuyruk' dalındadır)")
+    ks = p.add_subparsers(dest="kuyruk_cmd", required=True)
+    k = ks.add_parser("ekle", help="onaylanmış paketin öğelerini kuyruğa ekle (hiçbir şey göndermez)")
+    k.add_argument("dizin", help="paket klasörü")
+    k.add_argument("--dal", required=True, help="paketin dalı, örn. paket/2026-12-22-sun-shorts")
+    k.add_argument("--onay", required=True, help="Ekrem'in onayı: kim, ne zaman, hangi sözle (kayda girer)")
+    k.add_argument("--zaman", help="ilk yayın zamanı (İstanbul saati)")
+    k.add_argument("--takvim", choices=["v3", "v2", "birlikte"], default="v3")
+    k.add_argument("--aralik-saat", type=float, default=24.0)
+    k.add_argument("--gizlilik", choices=["private", "unlisted"], help="zaman yoksa zorunlu")
+    k.add_argument("--yalniz", help="yalnız bu öğeler, virgülle")
+    k = ks.add_parser("durum", help="bekleyen işler ve hangi kota gününe düştükleri (salt okunur)")
+    k.add_argument("--butce", type=int, default=None)
+    k = ks.add_parser("calistir", help="vadesi gelen işleri yürüt (varsayılan deneme)")
+    k.add_argument("--paket", action="append", default=[], help="DAL=KLASÖR (birleştirilmiş paket)")
+    k.add_argument("--butce", type=int, default=None, help="bugün kuyruğun harcayabileceği tahmini birim (9000)")
+    k.add_argument("--kucuk-resim-bekle", type=float, default=20.0)
+    k.add_argument("--gercek", action="store_true", help="GERÇEKTEN yükle (yalnız onaylı öğeler)")
+    k = ks.add_parser("dallar", help="vadesi gelen işlerin paket dallarını yaz (iş akışı için)")
+    k = ks.add_parser("iptal", help="öğeyi kuyruktan düşür (kanala dokunmaz)")
+    k.add_argument("kimlik", help="DAL#anahtar ya da yalnız anahtar")
+    p.set_defaults(yayin_cmd="kuyruk")
+
     p = sub.add_parser("paket-bol", help="paketi 95 MB parçalara böl (GitHub 100 MB sınırı)")
     p.add_argument("dizin")
     p.add_argument("cikti")
@@ -176,6 +200,10 @@ def _yayinla(args) -> int:
                       synthetic=args.sentetik, thumb_wait_min=args.kucuk_resim_bekle)
     except (ApiError, MissingCredentials, RuntimeError) as err:
         print("YÜKLEME DURDU:", err)
+        if isinstance(err, ApiError) and err.reason in ("quotaExceeded", "dailyLimitExceeded", "uploadLimitExceeded"):
+            print("Kota doldu. Kalan öğeleri ertesi güne kaydırmak için (çift yükleme olmaz):\n"
+                  f"  python -m hat kuyruk ekle {folder} --dal paket/{folder.resolve().name} --onay '<onay>' "
+                  + (f"--zaman {args.zaman} " if args.zaman else "") + f"--takvim {args.takvim}")
         return 3
     print("\nSonuç:")
     for key, v in res["videolar"].items():
@@ -275,7 +303,68 @@ def _yerellestir(args) -> int:
     return 0
 
 
+def _kuyruk(args) -> int:
+    from . import kuyruk as K
+    from .google import ApiError, MissingCredentials
+    path = Path(args.kuyruk)
+    q = K.load(path)
+    budget = getattr(args, "butce", None) or K.DEFAULT_BUDGET
+    if args.kuyruk_cmd == "ekle":
+        only = {k.strip() for k in args.yalniz.split(",") if k.strip()} if args.yalniz else None
+        try:
+            added = K.add(q, Path(args.dizin), args.dal, args.onay, K.parse_start(args.zaman), args.takvim,
+                          args.aralik_saat, only, args.gizlilik)
+        except ValueError as err:
+            print("HATA:", err)
+            return 1
+        K.save(path, q)
+        print(f"{len(added)} öğe eklendi.")
+        print(K.describe(q, budget=budget))
+        return 0
+    if args.kuyruk_cmd == "durum":
+        print(K.describe(q, budget=budget))
+        return 0
+    if args.kuyruk_cmd == "dallar":
+        for b in K.due_branches(q):
+            print(b)
+        return 0
+    if args.kuyruk_cmd == "iptal":
+        hits = [e for e in q["ogeler"] if args.kimlik in (e["kimlik"], e["anahtar"])
+                and e["durum"] in (K.WAITING, K.UPLOADED)]
+        if len(hits) != 1:
+            print(f"HATA: {len(hits)} eşleşme (tam kimlik verin: DAL#anahtar)")
+            return 1
+        hits[0]["durum"] = K.CANCELLED
+        hits[0]["notlar"].append("iptal edildi")
+        K.save(path, q)
+        print("İptal:", hits[0]["kimlik"])
+        return 0
+    # calistir
+    try:
+        packages = K.parse_package_args(args.paket)
+    except ValueError as err:
+        print("HATA:", err)
+        return 1
+    try:
+        client = _client() if args.gercek else None
+        runner = K.Runner(client, q, packages, lambda: K.save(path, q), real=args.gercek, budget=budget,
+                          thumb_wait_min=args.kucuk_resim_bekle)
+        summary = runner.run()
+    except (ApiError, MissingCredentials, RuntimeError) as err:
+        K.save(path, q)
+        print("KUYRUK DURDU:", err)
+        return 3
+    K.save(path, q)
+    if args.gercek:
+        print(f"\nİşlenen: {', '.join(summary['islenen']) or '-'}; ertelenen: {', '.join(summary['ertelenen']) or '-'}"
+              f"; onaysız atlanan: {', '.join(summary['atlanan']) or '-'}")
+        print(K.describe(q, budget=budget))
+    return 0
+
+
 def run(args) -> int:
+    if args.yayin_cmd == "kuyruk":
+        return _kuyruk(args)
     if args.yayin_cmd == "yerellestir":
         return _yerellestir(args)
     if args.yayin_cmd == "tazele-uygula":
