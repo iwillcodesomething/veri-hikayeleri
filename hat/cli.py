@@ -90,6 +90,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--canli", action="store_true", help="raporu dosyadan değil o an oku (yalnız okuma)")
     p.add_argument("--trafik", action="store_true", help="uzun videoların trafik kaynağını o an oku (Analytics)")
     p.add_argument("--cikti", default=None)
+    p = sub.add_parser("takvim", help="V22: önümüzdeki günlerin yayın takvimi: çakışma, boş gün, konu serisi (salt okunur)")
+    p.add_argument("--gun", type=int, default=14)
+    p.add_argument("--kuyruk", help="V12 kuyruk dosyası (yüklenmemiş onaylı öğeler)")
+    p.add_argument("--cevrimdisi", action="store_true", help="kanalı okuma, yalnız kuyruk")
+    p.add_argument("--cikti", help="varsayılan build/takvim.md")
     p = sub.add_parser("onkontrol", help="V13: üretim/yükleme öncesi GitHub oturumu, dal, model, disk kontrolü")
     p.add_argument("tur", choices=["uretim", "yukleme"])
     p.add_argument("--dal", help="yükleme: paket dalı (paket/<ad>)")
@@ -131,6 +136,11 @@ def main(argv: list[str] | None = None) -> int:
             print(path)
         print(f"Karar: {res['karar']} — {res['gerekce']}")
         return 0
+    if args.cmd == "takvim":
+        from pathlib import Path as _P
+        from .takvim import calistir as takvim
+        return takvim(args.gun, _P(args.kuyruk) if args.kuyruk else None, args.cevrimdisi,
+                      _P(args.cikti) if args.cikti else None)
     if args.cmd == "saat-plani":
         import datetime as _dt
         from pathlib import Path as _P
