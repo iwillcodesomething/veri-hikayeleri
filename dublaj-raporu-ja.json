@@ -1,0 +1,24 @@
+[
+ {
+  "key": "short-1-nigeria",
+  "lang": "ja",
+  "ok": true,
+  "audio": "is/short-1-nigeria-dublaj.ja.m4a",
+  "srt": "is/short-1-nigeria-altyazi.ja.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 22.302,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "u05",
+    "metin": "当時、都市に住むナイジェリア人は14パーセント。今は63です。",
+    "karakter": 31,
+    "hedef_karakter": 28
+   }
+  ]
+ }
+]
