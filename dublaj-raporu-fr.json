@@ -1,0 +1,17 @@
+[
+ {
+  "key": "uzun-video",
+  "lang": "fr",
+  "ok": true,
+  "audio": "is/uzun-video-dublaj.fr.m4a",
+  "srt": "is/uzun-video-altyazi.fr.srt",
+  "preview": null,
+  "max_speed": 1.247,
+  "overflow": [],
+  "duration": 586.141,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": []
+ }
+]
