@@ -1,0 +1,113 @@
+[
+ {
+  "key": "short-1-netherlands",
+  "lang": "ar",
+  "ok": false,
+  "audio": "is/short-1-netherlands-dublaj.ar.m4a",
+  "srt": "is/short-1-netherlands-altyazi.ar.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "n03 (+0.6 sn)",
+   "n04 (+1.7 sn)",
+   "n05 (+3.0 sn)",
+   "n06 (+2.6 sn)",
+   "n07 (+2.3 sn)",
+   "son bölüm videonun sonunu geçiyor (+1.7 sn)"
+  ],
+  "duration": 22.303,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: n03 (+0.6 sn), n04 (+1.7 sn), n05 (+3.0 sn), n06 (+2.6 sn), n07 (+2.3 sn), son bölüm videonun sonunu geçiyor (+1.7 sn) — kısaltın (hedef karakter: n02 ≤21, n03 ≤43, n04 ≤12, n05 ≤24, n06 ≤43)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "n02",
+    "metin": "وأستراليا، بكل شمسها؟ 19.6.",
+    "karakter": 27,
+    "hedef_karakter": 21
+   },
+   {
+    "bolum": "n03",
+    "metin": "قبل 10 أعوام، كان الرقم الهولندي 1.0 بالمئة فقط.",
+    "karakter": 48,
+    "hedef_karakter": 43
+   },
+   {
+    "bolum": "n04",
+    "metin": "والآن صار أكبر بـ 20 مرة.",
+    "karakter": 25,
+    "hedef_karakter": 12
+   },
+   {
+    "bolum": "n05",
+    "metin": "إسبانيا عند 21.8. وألمانيا عند 17.9.",
+    "karakter": 36,
+    "hedef_karakter": 24
+   },
+   {
+    "bolum": "n06",
+    "metin": "الألواح لا تحتاج بلدًا حارًا. بل عددًا كبيرًا منها.",
+    "karakter": 51,
+    "hedef_karakter": 43
+   }
+  ]
+ },
+ {
+  "key": "short-2-hungary",
+  "lang": "ar",
+  "ok": false,
+  "audio": "is/short-2-hungary-dublaj.ar.m4a",
+  "srt": "is/short-2-hungary-altyazi.ar.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "g02 (+0.9 sn)",
+   "g03 (+1.2 sn)",
+   "g04 (+2.5 sn)",
+   "g05 (+1.9 sn)",
+   "g06 (+2.0 sn)",
+   "g07 (+1.3 sn)",
+   "son bölüm videonun sonunu geçiyor (+0.7 sn)"
+  ],
+  "duration": 26.19,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: g02 (+0.9 sn), g03 (+1.2 sn), g04 (+2.5 sn), g05 (+1.9 sn), g06 (+2.0 sn), g07 (+1.3 sn), son bölüm videonun sonunu geçiyor (+0.7 sn) — kısaltın (hedef karakter: g01 ≤34, g02 ≤15, g03 ≤21, g04 ≤44, g06 ≤46)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "g01",
+    "metin": "المجر: 0.5 بالمئة كهرباء شمسية في 2015.",
+    "karakter": 39,
+    "hedef_karakter": 34
+   },
+   {
+    "bolum": "g02",
+    "metin": "27.3 بالمئة في 2025.",
+    "karakter": 20,
+    "hedef_karakter": 15
+   },
+   {
+    "bolum": "g03",
+    "metin": "أي 59 ضعفًا خلال 10 أعوام.",
+    "karakter": 26,
+    "hedef_karakter": 21
+   },
+   {
+    "bolum": "g04",
+    "metin": "لا يوجد منتج كبير للكهرباء بحصة أعلى. ولا حتى تشيلي، عند 25.1.",
+    "karakter": 62,
+    "hedef_karakter": 44
+   },
+   {
+    "bolum": "g06",
+    "metin": "وفي أنحاء أوروبا، تجاوزت دول كثيرة بالفعل 10 بالمئة.",
+    "karakter": 52,
+    "hedef_karakter": 46
+   }
+  ]
+ }
+]
