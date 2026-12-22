@@ -1,0 +1,41 @@
+[
+ {
+  "key": "uzun-video",
+  "lang": "es",
+  "ok": false,
+  "audio": "is/uzun-video-dublaj.es.m4a",
+  "srt": "is/uzun-video-altyazi.es.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "h22b (+0.7 sn)",
+   "h29 (+1.0 sn)"
+  ],
+  "duration": 586.141,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: h22b (+0.7 sn), h29 (+1.0 sn) — kısaltın (hedef karakter: h19 ≤112, h22b ≤138, h29 ≤79)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "h19",
+    "metin": "Los mismos cuatro países, ordenados por cuánto vive su gente. El orden se invierte. La factura más grande queda al final.",
+    "karakter": 121,
+    "hedef_karakter": 112
+   },
+   {
+    "bolum": "h22b",
+    "metin": "Dicho de otro modo. Toma lo que Estados Unidos gasta en 1 persona. Con eso, Japón podría cubrir a 3. Y aún le sobraría dinero. España podría cubrir a 4.",
+    "karakter": 152,
+    "hedef_karakter": 138
+   },
+   {
+    "bolum": "h29",
+    "metin": "¿Entonces el dinero no importa? Esa sería la lección equivocada. Mira el lado izquierdo del gráfico.",
+    "karakter": 100,
+    "hedef_karakter": 79
+   }
+  ]
+ }
+]
