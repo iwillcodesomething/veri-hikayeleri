@@ -84,6 +84,11 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("karar-raporu", help="V18: 4 haftalık karar raporu (haftalık rapor klasöründen, salt okunur)")
     p.add_argument("--rapor", default="build/raporlar", help="haftalık rapor klasörü")
     p.add_argument("--cikti", default=None)
+    p = sub.add_parser("saat-plani", help="V20: YPP izlenme saati hızı, gereken hız, kaldıraçlar, trafik kaynağı")
+    p.add_argument("--rapor", default="build/raporlar")
+    p.add_argument("--canli", action="store_true", help="raporu dosyadan değil o an oku (yalnız okuma)")
+    p.add_argument("--trafik", action="store_true", help="uzun videoların trafik kaynağını o an oku (Analytics)")
+    p.add_argument("--cikti", default=None)
     p = sub.add_parser("onkontrol", help="V13: üretim/yükleme öncesi GitHub oturumu, dal, model, disk kontrolü")
     p.add_argument("tur", choices=["uretim", "yukleme"])
     p.add_argument("--dal", help="yükleme: paket dalı (paket/<ad>)")
@@ -124,6 +129,29 @@ def main(argv: list[str] | None = None) -> int:
         for path in mod.write(res, out):
             print(path)
         print(f"Karar: {res['karar']} — {res['gerekce']}")
+        return 0
+    if args.cmd == "saat-plani":
+        import datetime as _dt
+        from pathlib import Path as _P
+        from . import saat_plani as sp
+        from .olcum import live_report, load_report
+        from .karar_raporu import reports
+        try:
+            data = live_report() if args.canli else load_report(_P(args.rapor))
+        except (FileNotFoundError, OSError) as err:
+            print("RAPOR YOK:", err)
+            return 3
+        rdir = _P(args.rapor) if _P(args.rapor).is_dir() else _P(args.rapor).parent
+        older = [r for r in (reports(rdir) if rdir.is_dir() else []) if r["donem"][1] < data["donem"][1]]
+        trafik = None
+        if args.trafik:
+            from .yayin.cli import _client
+            ids = [v["id"] for v in data["videolar"] if v["tur"] == "long"]
+            trafik = sp.traffic(_client(), ids, *(_dt.date.fromisoformat(x) for x in data["donem"]))
+        res = sp.plan(data, older[-1] if older else None, trafik)
+        for path in sp.write(res, _P(args.cikti) if args.cikti else rdir):
+            print(path)
+        print(f"{res['karar']} — {res['gerekce']}")
         return 0
     if args.cmd == "karar-raporu":
         from pathlib import Path as _P

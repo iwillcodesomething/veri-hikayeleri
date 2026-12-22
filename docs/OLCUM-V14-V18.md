@@ -81,3 +81,14 @@ neyin eksik olduğunu yazar; hiçbir araç eksik veriyi tahminle doldurmaz. Eşi
   - Short formatı, uzun video, konu seçimi, diller: V14, V15, V17, V16 kararları aynen; dillerde "dublajı bırak"
     çıkan dil varsa DİLLERİ DARALT.
 - **Şablon:** `docs/KARAR-RAPORU-SABLONU.md`.
+
+## V20 — YPP izlenme saati planı (`python -m hat saat-plani [--trafik]`)
+
+- **Şimdiki hız:** rapor dönemindeki uzun video izlenme dakikaları / 60 / hafta (Shorts sayılmaz). İki rapor varsa
+  YPP toplamı farkı da yazılır.
+- **Gereken hız:** (4.000 − mevcut saat) / 52 hafta.
+- **Kaldıraçlar:** haftalık saat ≈ haftalık uzun video × video başına izlenme × ortalama izleme süresi. Gereken çarpan
+  önce V15 tutma hedefinin (%25) getireceği paya, kalanı izlenme/video ya da haftalık uzun video sayısına bölünür.
+- **Durum:** izlenen uzun video yoksa VERİ YETERSİZ; çarpan ≤ 1 → YOLDA; > 1 → HIZLANMALI.
+- **Trafik kaynağı (`--trafik`):** uzun videolara gelen izlenmenin kaynak payı; Shorts payı %10'un altındaysa
+  "Full story" bağlantıları ve Studio'daki "İlgili video" alanı izleyici taşımıyor demektir.
