@@ -1,0 +1,62 @@
+[
+ {
+  "key": "uzun-video",
+  "lang": "id",
+  "ok": false,
+  "audio": "is/uzun-video-dublaj.id.m4a",
+  "srt": "is/uzun-video-altyazi.id.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "h09 (+1.3 sn)",
+   "h10 (+0.9 sn)",
+   "h11 (+0.8 sn)",
+   "h28d (+0.9 sn)",
+   "h31b (+2.0 sn)"
+  ],
+  "duration": 586.141,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: h09 (+1.3 sn), h10 (+0.9 sn), h11 (+0.8 sn), h28d (+0.9 sn), h31b (+2.0 sn) — kısaltın (hedef karakter: h09 ≤128, h13 ≤160, h18 ≤106, h28c ≤74, h28d ≤149, h31b ≤130)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "h09",
+    "metin": "Jadi Amerika membayar paling mahal. Kalau uang membeli tahun hidup secara setara, Amerika seharusnya juga paling panjang umur. Ternyata tidak. Jauh dari itu.",
+    "karakter": 157,
+    "hedef_karakter": 128
+   },
+   {
+    "bolum": "h13",
+    "metin": "Setiap titik di atas garis itu hidup lebih lama dari Amerika. Setiap titik di kirinya belanja lebih sedikit. Lihat berapa banyak yang jatuh di sudut yang memenuhi keduanya.",
+    "karakter": 172,
+    "hedef_karakter": 160
+   },
+   {
+    "bolum": "h18",
+    "metin": "Spanyol membelanjakan 2.911 dolar. Dan hidup sampai 82,4. Korea Selatan, 3.050 dan 82,6. Portugal, 2.581 dan 81,3.",
+    "karakter": 114,
+    "hedef_karakter": 106
+   },
+   {
+    "bolum": "h28c",
+    "metin": "Chili pada 2000. Portugal pada 2001. Korea Selatan pada 2002. Slovenia pada 2006.",
+    "karakter": 81,
+    "hedef_karakter": 74
+   },
+   {
+    "bolum": "h28d",
+    "metin": "Ke-7 negara itu masih di depan pada 2022. Dan ke-7 negara itu belanja per orang lebih sedikit dari Amerika Serikat. Tak satu pun menyalip Amerika dengan belanja lebih besar.",
+    "karakter": 173,
+    "hedef_karakter": 149
+   },
+   {
+    "bolum": "h31b",
+    "metin": "Di antara 21 pembelanja besar itu, Singapura hidup paling lama. 84,6 tahun. Sebagian besar kelompok ada di antara 80 dan 85. Lalu ada satu titik di bawah semuanya.",
+    "karakter": 163,
+    "hedef_karakter": 130
+   }
+  ]
+ }
+]
