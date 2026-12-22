@@ -989,7 +989,7 @@ shorts:
     segments:
       - id: j01
         role: hook
-        say: "Japan pays less than a third of America's health bill."
+        say: "America's health bill is 3.2 times Japan's."
         visual:
           type: rank
           title: "Health spending per person, 2022 (US$)"
@@ -1085,7 +1085,7 @@ shorts:
         visual: {type: slam, lines: ["US HEALTH BILL:", "2.7X SINCE 2000"], colors: [text, red], sizes: [130, 170], times: [0.05, 0.6]}
       - id: t02
         role: build
-        say: "$4,549 per person in 2000. $12,434 in 2022."
+        say: "$4,549 per person in 2000."
         visual:
           type: line
           title: "USA: health spending per person (US$)"
@@ -1100,6 +1100,11 @@ shorts:
           value_fmt: "${:,.0f}"
           ticker: true
           series: [{dataset: gapminder_health, entity: USA, column: hsp, color: red}]
+      - id: t02b
+        role: build
+        say: "$12,434 in 2022."
+        visual: {type: counter, value: {claim: us_hsp}, from: 4549, prefix: "$", kicker: "USA, 2022", label: "per person, per year",
+                 color: red, anim: 0.8}
       - id: t03
         role: turn
         say: "Life expectancy over the same years? 76.8. Then 77.6."
