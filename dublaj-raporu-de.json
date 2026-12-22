@@ -1,0 +1,56 @@
+[
+ {
+  "key": "short-1-netherlands",
+  "lang": "de",
+  "ok": false,
+  "audio": "is/short-1-netherlands-dublaj.de.m4a",
+  "srt": "is/short-1-netherlands-altyazi.de.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "n05 (+0.6 sn)"
+  ],
+  "duration": 22.303,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: n05 (+0.6 sn) — kısaltın (hedef karakter: n04 ≤25, n05 ≤40)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "n04",
+    "metin": "Heute ist er 20-mal so groß.",
+    "karakter": 28,
+    "hedef_karakter": 25
+   },
+   {
+    "bolum": "n05",
+    "metin": "Spanien liegt bei 21,8. Deutschland bei 17,9.",
+    "karakter": 45,
+    "hedef_karakter": 40
+   }
+  ]
+ },
+ {
+  "key": "short-2-hungary",
+  "lang": "de",
+  "ok": true,
+  "audio": "is/short-2-hungary-dublaj.de.m4a",
+  "srt": "is/short-2-hungary-altyazi.de.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 26.19,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "g02",
+    "metin": "27,3 % im Jahr 2025.",
+    "karakter": 20,
+    "hedef_karakter": 18
+   }
+  ]
+ }
+]
