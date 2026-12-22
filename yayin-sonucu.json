@@ -39,6 +39,23 @@
         "pt"
       ],
       "kucuk_resim": true
+    },
+    "short-2-since-2000": {
+      "id": "z20gJlpp2rM",
+      "tur": "short",
+      "baslik": "US health spending: 2.7x since 2000. Life expectancy: +0.8 years #shorts",
+      "gizlilik": "private",
+      "yayin_utc": "2026-12-26T11:00:00Z",
+      "studio": "https://studio.youtube.com/video/z20gJlpp2rM/edit",
+      "yuklendi_utc": "2026-12-22T18:39:15Z",
+      "uyarilar": [
+        "pt altyazısı yüklenemedi: captions.insert: HTTP 403 quotaExceeded The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>."
+      ],
+      "altyazi": true,
+      "ceviri_altyazi": [
+        "es"
+      ],
+      "kucuk_resim": true
     }
   }
 }
