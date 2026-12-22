@@ -9,6 +9,9 @@ başlıkla bulunur. Denetimler:
 - **Konu serisi:** aynı aileden art arda 3'ten fazla Short (21 Aralık kuralı).
 - **Uzun video:** 7 günlük pencerede hiç uzun video yoksa uyarı (salı + cuma üretimi haftada 2 uzun video hedefler).
 
+V23: `--oner N --aile X` yeni bir paketin N Short'u için boş yuvaları önerir (02:00 ve 14:00 TR, en az 24 saat
+sonra; çakışma yok, aynı aileden seri 3'ü geçmez). Öneri yalnız yazılır; yükleme ya da kuyruğa ekleme ayrı adımdır.
+
 Hiçbir şey değiştirmez; çıktı `build/takvim.md`.
 """
 from __future__ import annotations
@@ -101,6 +104,45 @@ def check(slots: list[Slot], start: dt.datetime, days: int = 14) -> dict:
     return {"baslangic": start.isoformat(), "gun": days, "video": len(slots), "sorunlar": problems, "gunler": rows}
 
 
+YUVALAR_TR = (2, 14)
+ONCE_SAAT = 24
+
+
+def _series_ok(slots: list[Slot], new: Slot) -> bool:
+    shorts = sorted([s for s in slots if s.kind == "short"] + [new], key=lambda s: s.when)
+    run, prev = 0, None
+    for s in shorts:
+        run = run + 1 if prev and prev.family == s.family and s.family != "bilinmeyen" else 1
+        prev = s
+        if run > SERI_EN_COK:
+            return False
+    return True
+
+
+def suggest(slots: list[Slot], start: dt.datetime, n: int, family: str, horizon_days: int = 21) -> list[dt.datetime]:
+    """Yeni Short'lar için boş yuvalar (UTC), en erkenden başlayarak."""
+    taken = list(slots)
+    out = []
+    first = (start + dt.timedelta(hours=ONCE_SAAT)).astimezone(ISTANBUL)
+    for i in range(horizon_days + 2):
+        day = first.date() + dt.timedelta(days=i)
+        for h in YUVALAR_TR:
+            t = dt.datetime(day.year, day.month, day.day, h, 0, tzinfo=ISTANBUL)
+            if t < first:
+                continue
+            tu = t.astimezone(dt.timezone.utc)
+            if any(abs((s.when - tu).total_seconds()) < CAKISMA_DK * 60 for s in taken):
+                continue
+            cand = Slot(tu, f"yeni {len(out) + 1}", "short", family, "öneri")
+            if not _series_ok(taken, cand):
+                continue
+            taken.append(cand)
+            out.append(tu)
+            if len(out) == n:
+                return out
+    return out
+
+
 def render_markdown(res: dict) -> str:
     lines = [f"# Yayın takvimi ({res['gun']} gün, {res['video']} zamanlanmış video)", ""]
     lines += [f"- ⚠ {p}" for p in res["sorunlar"]] or ["- Sorun yok."]
@@ -113,7 +155,7 @@ def render_markdown(res: dict) -> str:
 
 
 def calistir(days: int = 14, queue: Path | None = None, offline: bool = False, out: Path | None = None,
-             now: dt.datetime | None = None, client=None) -> int:
+             now: dt.datetime | None = None, client=None, suggest_n: int = 0, family: str = "bilinmeyen") -> int:
     import json
     from . import config
     from .ozgunluk import load_registry
@@ -132,10 +174,18 @@ def calistir(days: int = 14, queue: Path | None = None, offline: bool = False, o
             slots += from_channel(vids, fam_of)
         except (ApiError, MissingCredentials) as err:
             print("Kanal okunamadı, yalnız kuyrukla:", err)
-    res = check(slots, now or dt.datetime.now(dt.timezone.utc), days)
+    start = now or dt.datetime.now(dt.timezone.utc)
+    res = check(slots, start, days)
     out = out or config.BUILD_DIR / "takvim.md"
     out.parent.mkdir(parents=True, exist_ok=True)
     md = render_markdown(res)
+    if suggest_n:
+        found = suggest(slots, start, suggest_n, family)
+        md += (f"\n## Önerilen yuvalar ({family} ailesinden {suggest_n} Short)\n\n"
+               + "\n".join(f"- {t.astimezone(ISTANBUL):%Y-%m-%dT%H:%M} (TR)" for t in found)
+               + ("" if len(found) == suggest_n else f"\n- {suggest_n - len(found)} Short için 3 hafta içinde uygun yuva yok")
+               + "\n\nYükleme: her Short için `python -m hat yayinla <paket> --yalniz <öğe> --zaman <yuva>` "
+                 "(Ekrem'in onayıyla).\n")
     out.write_text(md, encoding="utf-8")
     print(md)
     return 0
