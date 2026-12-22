@@ -139,3 +139,12 @@ Kanal "Plot Twist Data" adıyla açılmıştı; aynı adlı başka kanallar oldu
   gerçek altyazı 77. sn'de buldu; ±10 sn'lik fark 75–105 sn penceresi için yeterli. Ses girişi (Ekrem) eklenirse
   zamanlar 10–20 sn kayar; kesin denetim render sonrası V15'tir.
 - **Uyarı, hata değil:** cuma üretimi durmaz; sonuç `hat ozgunluk` çıktısında görünür.
+
+## Radar: aile performansı (V21, 22.12.2026)
+
+- **Endeks türüne göre:** Short ve uzun videonun günlük izlenmesi kendi türünün ortancasına bölünür; böylece çok
+  Short'lu bir aile haksız öne çıkmaz.
+- **Sınırlı etki (×0,7–×1,5, en az 3 olgun video):** az veriyle tek bir viral Short bütün radarı çevirmesin. İlk
+  ölçümde (21.12) şehir ve güneş Short'ları diğerlerinin 3–8 katıydı; bu çarpan onları en çok ×1,5 öne alır.
+- **Takvime 9 yeni kayıt:** yüksek gelirli ailelerden (work, tech, health, money) yayın ve BM günleri; aylar
+  geçmiş yıllara göre yaklaşıktır.

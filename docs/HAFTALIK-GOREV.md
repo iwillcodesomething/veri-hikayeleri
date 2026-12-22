@@ -22,7 +22,9 @@ python -m hat beceriler             # gizli iwillcodesomething/mizah-duygu (main
 #    + raporlar dalında tutma-kurallari.md (V1, izlenme eğrisinden çıkan kurallar): senaryoyu bu kurallara göre yaz;
 #      dosya yoksa ya da "Henüz eğri verisi yok" diyorsa FORMAT-V3 yeter.
 export HAT_RADAR_DURUM=/mnt/project-files/youtube/radar-durum.json   # V3: veri deposu durumunun ortak kopyası
-python -m hat radar                 # V3: build/radar.md — yaklaşan yayın/gün, değişen veri deposu, aile ağırlığı
+git fetch -q origin raporlar && git worktree add -q /tmp/raporlar origin/raporlar   # V21: haftalık raporlar
+python -m hat radar --rapor /tmp/raporlar   # V3 + V21: build/radar.md — yaklaşan yayın/gün, değişen veri deposu,
+                                    # aile ağırlığı × kanalın kendi aile performansı (en az 3 olgun video olan ailelerde)
 # 1. Konuyu radar.md'nin ilk sırasından seç (gerekçe tabloda). Radarın önerdiği yeni aday KONULAR.md'de yoksa ekle.
 #    Radar yoksa: docs/KONULAR.md'den sıradaki konuyu seç (yapılanlar: v2-korea, v2-earth-peak). Satırdaki kanca türü / küçük resim
 #    kalıbı / temayı kullan; rapor bir aileyi öne çıkarıyorsa o aileden sıradakini al.

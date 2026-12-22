@@ -64,3 +64,59 @@ def test_real_radar_file_loads():
     r = radar.load_radar()
     assert r["yayinlar"] and r["gunler"] and r["depolar"]
     assert radar.upcoming(r, dt.date(2027, 3, 1), 365)
+
+
+# ------------------------------------------------------------------ V21: aile performansı
+
+def _v21_report():
+    rows = []
+    for i in range(4):   # energy Short'ları ortancanın 3 katı izleniyor
+        rows.append({"baslik": f"E{i} #shorts", "tur": "short", "yayin": "2026-12-20", "views": 3000})
+        rows.append({"baslik": f"P{i} #shorts", "tur": "short", "yayin": "2026-12-20", "views": 500})
+    rows.append({"baslik": "H0 #shorts", "tur": "short", "yayin": "2026-12-20", "views": 100})
+    rows.append({"baslik": "Young #shorts", "tur": "short", "yayin": "2027-01-16", "views": 9000})
+    return {"donem": ["2026-12-21", "2027-01-17"], "videolar": rows}
+
+
+def _v21_done():
+    return ([{"title": f"E{i} #shorts", "family": "energy", "kind": "short"} for i in range(4)]
+            + [{"title": f"P{i} #shorts", "family": "population", "kind": "short"} for i in range(4)]
+            + [{"title": "H0 #shorts", "family": "health", "kind": "short"},
+               {"title": "Young #shorts", "family": "health", "kind": "short"}])
+
+
+def test_family_performance_index_and_clamp():
+    from hat import radar
+    perf = radar.family_performance(_v21_report(), _v21_done())
+    assert set(perf) == {"energy", "population"}          # health: 1 olgun video, eşik 3
+    assert perf["energy"]["endeks"] == 6.0 and perf["energy"]["carpan"] == 1.5   # üst sınır
+    assert perf["population"]["carpan"] == 1.0                                   # ortanca
+    assert radar.family_performance(None, _v21_done()) == {}
+    low = _v21_report()
+    for r in low["videolar"]:
+        if r["baslik"].startswith("P"):
+            r["views"] = 50
+    low["videolar"] += [{"baslik": f"X{i} #shorts", "tur": "short", "yayin": "2026-12-20", "views": 500}
+                        for i in range(3)]
+    assert radar.family_performance(low, _v21_done())["population"]["carpan"] == 0.7  # alt sınır
+
+
+def test_family_performance_changes_ranking():
+    from hat import radar
+    t1 = radar.Topic("Coal per person", ["energy"], "KONULAR #1")
+    t2 = radar.Topic("Wages since 2000", ["money"], "KONULAR #2")
+    cfg = {"aile_agirligi": {"energy": 2, "money": 3}}
+    base = radar.score([t1, t2], cfg, dt.date(2027, 1, 19), [], [])
+    assert base[0].title == "Wages since 2000"
+    t1 = radar.Topic("Coal per person", ["energy"], "KONULAR #1")
+    t2 = radar.Topic("Wages since 2000", ["money"], "KONULAR #2")
+    perf = {"energy": {"n": 4, "endeks": 3.0, "carpan": 1.5}}
+    ranked = radar.score([t1, t2], cfg, dt.date(2027, 1, 19), [], [], perf)
+    assert ranked[0].title == "Coal per person" and any("kanal verisi" in r for r in ranked[0].reasons)
+
+
+def test_radar_markdown_shows_insufficient_family_data():
+    from hat import radar
+    md = radar.render_markdown({"tarih": "2027-01-19", "konular": [], "takvim": [], "depolar": {}, "degisen": [],
+                                "cevrimici": False, "aile_performansi": {}})
+    assert "Veri yetersiz" in md
