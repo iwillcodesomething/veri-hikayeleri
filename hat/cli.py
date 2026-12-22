@@ -81,6 +81,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--canli", action="store_true")
     p.add_argument("--kayit", default=None, help="puan kaydı (varsayılan data/vay-puanlari.yaml)")
     p.add_argument("--cikti", default=None)
+    p = sub.add_parser("karar-raporu", help="V18: 4 haftalık karar raporu (haftalık rapor klasöründen, salt okunur)")
+    p.add_argument("--rapor", default="build/raporlar", help="haftalık rapor klasörü")
+    p.add_argument("--cikti", default=None)
     p = sub.add_parser("onkontrol", help="V13: üretim/yükleme öncesi GitHub oturumu, dal, model, disk kontrolü")
     p.add_argument("tur", choices=["uretim", "yukleme"])
     p.add_argument("--dal", help="yükleme: paket dalı (paket/<ad>)")
@@ -122,6 +125,15 @@ def main(argv: list[str] | None = None) -> int:
             print(path)
         print(f"Karar: {res['karar']} — {res['gerekce']}")
         return 0
+    if args.cmd == "karar-raporu":
+        from pathlib import Path as _P
+        from . import karar_raporu as kr
+        res = kr.build(_P(args.rapor))
+        for path in kr.write(res, _P(args.cikti or args.rapor)):
+            print(path)
+        for a, b, c in res.get("kararlar", []):
+            print(f"- {a}: {b}")
+        return 3 if res.get("rapor_yok") else 0
     if args.cmd == "vay-kalibre":
         from pathlib import Path as _P
         from . import vay_kalibre as vk

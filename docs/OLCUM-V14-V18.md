@@ -66,3 +66,18 @@ neyin eksik olduğunu yazar; hiçbir araç eksik veriyi tahminle doldurmaz. Eşi
   yaramadığını gösterir); arası → ZAYIF İLİŞKİ.
 - **Durum (22.12.2026):** kayıt boş. 22 Aralık üretimindeki puanlar repoda yazılı değil; ilk kayıtlı puanlar cuma
   üretiminden gelecek. Haftada ~8 Short ile karar en erken 2 hafta sonra.
+
+## V18 — 4 haftalık karar raporu (`python -m hat karar-raporu`)
+
+- **Ne zaman:** ≈ 19 Ocak 2027 (kanal 20 Aralık'ta yayına girdi). Haftalık rapor iş akışı her pazartesi de yazar;
+  19 Ocak'takini Ekrem'e sohbetteki oturum getirir.
+- **Girdi:** `raporlar` dalındaki en yeni `<tarih>.json` (+ bir önceki, eğilim için), `tutma.json`, `dil-verisi.json`,
+  `data/vay-puanlari.yaml`. Eksik bölüm "veri yok", kararı VERİ YETERSİZ.
+- **Kurallar:**
+  - Kanal: 20.12.2026'daki 1 aboneden bu yana net ≥ 100 → HIZLANDIR; 20–99 → SÜRDÜR; < 20 → DEĞİŞTİR. (Ekrem'e
+    verilen tahmin 4 haftada 20–100 aboneydi; kural bu aralığa göre kuruldu.)
+  - YPP: son iki raporun uzun video saati farkından haftalık hız; eşiğe kalan > 52 hafta (tahmin) ya da hız yok →
+    UZUN VİDEOYA AĞIRLIK VER; ≤ 52 → SÜRDÜR; tek rapor → VERİ YETERSİZ.
+  - Short formatı, uzun video, konu seçimi, diller: V14, V15, V17, V16 kararları aynen; dillerde "dublajı bırak"
+    çıkan dil varsa DİLLERİ DARALT.
+- **Şablon:** `docs/KARAR-RAPORU-SABLONU.md`.
