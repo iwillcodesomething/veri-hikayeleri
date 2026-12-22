@@ -68,12 +68,13 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: python3 -m hat yorumlar --cikti "$RUNNER_TEMP/raporlar"
 
-      # V14: Short tutma deneyi (aynı rapordan, ek API isteği yok)
-      - name: Short tutma deneyi
+      # V14 + V15: Short tutma deneyi ve uzun video tutma kararı (aynı rapordan, ek API isteği yok)
+      - name: Tutma deneyleri
         continue-on-error: true
         run: |
           python3 -m hat short-deney --rapor "$RUNNER_TEMP/raporlar"
-          cat "$RUNNER_TEMP/raporlar/short-deney.md" >> "$GITHUB_STEP_SUMMARY"
+          python3 -m hat uzun-tutma --rapor "$RUNNER_TEMP/raporlar"
+          cat "$RUNNER_TEMP/raporlar/short-deney.md" "$RUNNER_TEMP/raporlar/uzun-tutma.md" >> "$GITHUB_STEP_SUMMARY"
 
       # V10: tek sayfalık kanal paneli (statik HTML) → raporlar dalında panel.html
       - name: Kanal paneli

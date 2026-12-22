@@ -19,3 +19,15 @@ neyin eksik olduğunu yazar; hiçbir araç eksik veriyi tahminle doldurmaz. Eşi
   5. Aksi hâlde → BEKLE.
 - **Bilinen:** 22 Aralık sabahı eski formatın iki Short'u %32 ve %28 ölçüldü (sohbetteki rapordan). Bu sayılar
   araçta sabit değildir; karar her hafta rapordan yeniden hesaplanır.
+
+## V15 — Uzun video tutma (`python -m hat uzun-tutma`)
+
+- **Format kuralları (altyazının gerçek zamanlamasıyla):** başlıktaki ilk rakam ilk 30 sn'de söylenir (başlıkta rakam
+  yoksa herhangi bir rakam); 75–105 sn arasında soru ya da ilerisini vaat eden bir cümle ("But here's …", "the twist",
+  "wait" …). Kalite kapısında uyarı; `--kontrol <paket>` 1 döner.
+- **Ölçüt:** ortalama izlenme ≥ %25; 30. ve 90. saniyede kalan izleyici V1 eğrisinden (`tutma.json`).
+- **Sayılanlar:** en az 7 günlük, herkese açık, en az 50 izlenmeli uzun videolar; karar için en az 2.
+- **Karar:** < 2 video → VERİ YETERSİZ; ortalama ≥ %25 → SÜRDÜR; değilse eğriye göre: 30. sn'de kalan < %50 →
+  AÇILIŞI DÜZELT; 90. sn'de kalan / 30. sn'de kalan < 0,6 → 90. SANİYEYİ DÜZELT; aksi hâlde ORTAYI DÜZELT. Eğri
+  yoksa HEDEFİN ALTINDA (nerede kaybedildiği bilinmiyor).
+- **Sınır:** rakam yazıyla söylenirse ("forty-five") eşleşmez; senaryolar rakamı rakamla yazar.
