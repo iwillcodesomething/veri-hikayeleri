@@ -1,0 +1,70 @@
+[
+ {
+  "key": "short-1-netherlands",
+  "lang": "ar",
+  "ok": false,
+  "audio": "is/short-1-netherlands-dublaj.ar.m4a",
+  "srt": "is/short-1-netherlands-altyazi.ar.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "n02 (+1.0 sn)",
+   "n03 (+1.1 sn)",
+   "n05 (+1.1 sn)"
+  ],
+  "duration": 22.303,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: n02 (+1.0 sn), n03 (+1.1 sn), n05 (+1.1 sn) — kısaltın (hedef karakter: n02 ≤10, n03 ≤32, n05 ≤20)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "n02",
+    "metin": "وأستراليا؟ 19.6.",
+    "karakter": 16,
+    "hedef_karakter": 10
+   },
+   {
+    "bolum": "n03",
+    "metin": "قبل 10 أعوام، كانت هولندا 1.0% فقط.",
+    "karakter": 35,
+    "hedef_karakter": 32
+   },
+   {
+    "bolum": "n05",
+    "metin": "إسبانيا 21.8 وألمانيا 17.9",
+    "karakter": 26,
+    "hedef_karakter": 20
+   }
+  ]
+ },
+ {
+  "key": "short-2-hungary",
+  "lang": "ar",
+  "ok": true,
+  "audio": "is/short-2-hungary-dublaj.ar.m4a",
+  "srt": "is/short-2-hungary-altyazi.ar.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 26.19,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "g02",
+    "metin": "2025: 27.3%.",
+    "karakter": 12,
+    "hedef_karakter": 10
+   },
+   {
+    "bolum": "g03",
+    "metin": "59 ضعفًا، 10 أعوام",
+    "karakter": 18,
+    "hedef_karakter": 16
+   }
+  ]
+ }
+]
