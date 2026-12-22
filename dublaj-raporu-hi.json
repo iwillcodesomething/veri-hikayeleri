@@ -1,0 +1,97 @@
+[
+ {
+  "key": "short-1-netherlands",
+  "lang": "hi",
+  "ok": false,
+  "audio": "is/short-1-netherlands-dublaj.hi.m4a",
+  "srt": "is/short-1-netherlands-altyazi.hi.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "n05 (+1.1 sn)",
+   "n06 (+1.8 sn)",
+   "n07 (+1.8 sn)",
+   "son bölüm videonun sonunu geçiyor (+1.3 sn)"
+  ],
+  "duration": 22.303,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: n05 (+1.1 sn), n06 (+1.8 sn), n07 (+1.8 sn), son bölüm videonun sonunu geçiyor (+1.3 sn) — kısaltın (hedef karakter: n02 ≤25, n03 ≤38, n05 ≤25, n06 ≤36, n07 ≤56)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "n02",
+    "metin": "और धूप भरा ऑस्ट्रेलिया? 19.6।",
+    "karakter": 29,
+    "hedef_karakter": 25
+   },
+   {
+    "bolum": "n03",
+    "metin": "10 साल पहले डच आंकड़ा सिर्फ़ 1.0 प्रतिशत था।",
+    "karakter": 44,
+    "hedef_karakter": 38
+   },
+   {
+    "bolum": "n05",
+    "metin": "स्पेन 21.8 पर है। जर्मनी 17.9 पर।",
+    "karakter": 33,
+    "hedef_karakter": 25
+   },
+   {
+    "bolum": "n06",
+    "metin": "पैनलों को गर्म देश नहीं चाहिए। बस ढेर सारे पैनल।",
+    "karakter": 48,
+    "hedef_karakter": 36
+   },
+   {
+    "bolum": "n07",
+    "metin": "अगला देश कौन? सौर ऊर्जा की पूरी कहानी हमारे लंबे वीडियो में।",
+    "karakter": 60,
+    "hedef_karakter": 56
+   }
+  ]
+ },
+ {
+  "key": "short-2-hungary",
+  "lang": "hi",
+  "ok": false,
+  "audio": "is/short-2-hungary-dublaj.hi.m4a",
+  "srt": "is/short-2-hungary-altyazi.hi.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "g04 (+1.6 sn)",
+   "g05 (+1.6 sn)",
+   "g06 (+1.7 sn)",
+   "g07 (+1.9 sn)",
+   "son bölüm videonun sonunu geçiyor (+1.4 sn)"
+  ],
+  "duration": 26.19,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: g04 (+1.6 sn), g05 (+1.6 sn), g06 (+1.7 sn), g07 (+1.9 sn), son bölüm videonun sonunu geçiyor (+1.4 sn) — kısaltın (hedef karakter: g04 ≤54, g06 ≤47, g07 ≤60)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "g04",
+    "metin": "किसी बड़े बिजली उत्पादक का हिस्सा इससे ज़्यादा नहीं। चिली का भी नहीं, 25.1 पर।",
+    "karakter": 78,
+    "hedef_karakter": 54
+   },
+   {
+    "bolum": "g06",
+    "metin": "और यूरोप में कई देश पहले ही 10 प्रतिशत से ऊपर हैं।",
+    "karakter": 50,
+    "hedef_karakter": 47
+   },
+   {
+    "bolum": "g07",
+    "metin": "अगली बार चिली देखें? सौर ऊर्जा की पूरी कहानी हमारे लंबे वीडियो में।",
+    "karakter": 67,
+    "hedef_karakter": 60
+   }
+  ]
+ }
+]
