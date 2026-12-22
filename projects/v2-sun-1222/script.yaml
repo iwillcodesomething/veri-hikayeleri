@@ -107,7 +107,7 @@ shorts:
       - id: n02
         role: turn
         say: "Australia, with all its sunshine? 19.6."
-        visual: {type: globe, iso: AUS, from: [60, -10], zoom: 1.3, anim: 1.1, label: "AUSTRALIA", value: {claim: au_2025}, suffix: "%",
+        visual: {type: globe, iso: AUS, from: [60, -10], zoom: 1.3, anim: 1.1, hold: 0.9, label: "AUSTRALIA", value: {claim: au_2025}, suffix: "%",
                  title: "Solar share of electricity, 2025", color: orange}
       - id: n03
         role: build
@@ -125,6 +125,7 @@ shorts:
           xticks: [2015, 2020, 2025]
           value_fmt: "{:.1f}%"
           ticker: true
+          hold: 0.9
           series: [{dataset: owid_energy, entity: Netherlands, column: solar_share_elec, color: yellow}]
       - id: n04
         role: build
@@ -143,6 +144,7 @@ shorts:
           highlight: [Netherlands]
           value_fmt: "{:.1f}%"
           vmax: 25
+          hold: 0.8
       - id: n06
         role: context
         say: "Panels don't need a hot country. Just a lot of them."

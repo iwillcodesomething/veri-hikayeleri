@@ -662,7 +662,7 @@ long:
     - id: h23
       role: build
       chapter: "More money, almost no years"
-      say: "Is this just one odd year? Go back to the year 2000. Back then, the US spent $4,549 per person on health."
+      say: "Is this just one odd year? Go back to the year 2000. Back then, the US spent $4,549 per person."
       visual:
         type: line
         title: "USA: health spending per person (US$)"
