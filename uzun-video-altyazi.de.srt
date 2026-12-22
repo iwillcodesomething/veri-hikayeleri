@@ -1,0 +1,884 @@
+1
+00:00:00,040 --> 00:00:04,002
+12.434 Dollar pro Jahr
+und Kopf für Gesundheit.
+
+2
+00:00:04,122 --> 00:00:05,513
+Das ist die amerikanische Rechnung.
+
+3
+00:00:05,633 --> 00:00:08,715
+Japans Rechnung: 3.889 Dollar.
+
+4
+00:00:08,835 --> 00:00:10,391
+Jetzt rate mal, wer länger lebt.
+
+5
+00:00:10,471 --> 00:00:15,832
+Wer 2022 in den USA geboren wurde,
+konnte mit 77,6 Jahren rechnen.
+
+6
+00:00:15,952 --> 00:00:17,945
+In Japan mit 84,2.
+
+7
+00:00:18,065 --> 00:00:21,524
+Das Land, das weniger als ein Drittel
+zahlt, bekommt 6,6 Jahre mehr.
+
+8
+00:00:21,604 --> 00:00:23,399
+Japan ist keine seltsame Ausnahme.
+
+9
+00:00:23,519 --> 00:00:27,394
+Als wir alle Länder mit Daten nebeneinander legten, zeigte sich ein Muster, das man
+
+10
+00:00:27,414 --> 00:00:28,333
+kaum übersehen kann.
+
+11
+00:00:28,502 --> 00:00:30,126
+Kurz dazu, was wir zählen.
+
+12
+00:00:30,246 --> 00:00:34,695
+Gesundheitsausgaben heißt hier alles: staatliche Programme, Versicherungen und was
+
+13
+00:00:34,715 --> 00:00:38,946
+Menschen aus eigener Tasche zahlen,
+addiert und durch die Bevölkerung geteilt.
+
+14
+00:00:39,685 --> 00:00:43,936
+In diesem Video verfolgen wir zwei Zahlen
+pro Land: was es pro Kopf für Gesundheit
+
+15
+00:00:43,956 --> 00:00:46,176
+ausgibt und wie lange
+seine Menschen leben.
+
+16
+00:00:46,296 --> 00:00:50,309
+Am Ende siehst du das Land, dessen Rechnung der amerikanischen am nächsten kommt,
+
+17
+00:00:50,329 --> 00:00:51,554
+und was es dafür bekommt.
+
+18
+00:00:52,668 --> 00:00:53,613
+Zuerst die Rechnung.
+
+19
+00:00:53,733 --> 00:00:58,963
+Von den 190 Ländern, die Gesundheitsausgaben melden, sind die USA die Nummer 1.
+
+20
+00:00:59,838 --> 00:01:01,410
+Hier sind die fünf größten Zahler.
+
+21
+00:01:01,530 --> 00:01:05,572
+Die Schweiz ist Zweite, mit 10.963 Dollar.
+
+22
+00:01:05,692 --> 00:01:09,537
+Norwegen Dritter, mit 8.693 Dollar.
+
+23
+00:01:09,657 --> 00:01:11,202
+Danach fallen die Rechnungen schnell.
+
+24
+00:01:11,454 --> 00:01:14,291
+Auf der Karte stehen die USA
+allein im dunkelsten Farbton.
+
+25
+00:01:14,411 --> 00:01:20,066
+139 der 190 Länder geben weniger
+als ein Zehntel des US-Werts aus.
+
+26
+00:01:20,186 --> 00:01:22,619
+53 weniger als 1 Prozent davon.
+
+27
+00:01:22,862 --> 00:01:28,245
+Gemessen an der ganzen Wirtschaft lagen die US-Gesundheitsausgaben bei 16,5 Prozent
+
+28
+00:01:28,265 --> 00:01:28,766
+des BIP.
+
+29
+00:01:28,886 --> 00:01:32,552
+Etwa 1 von 6 Dollar aller Wirtschaftsleistung ging in die Gesundheit.
+
+30
+00:01:33,911 --> 00:01:36,109
+Liegt das nur daran,
+dass Amerika reich ist?
+
+31
+00:01:36,229 --> 00:01:36,838
+Zum Teil.
+
+32
+00:01:36,958 --> 00:01:40,793
+Aber auch als Anteil an der Wirtschaft
+kommt kein anderer großer Zahler heran.
+
+33
+00:01:40,913 --> 00:01:43,059
+Deutschland folgt mit 12,6 Prozent.
+
+34
+00:01:43,179 --> 00:01:44,551
+Frankreich mit 11,9.
+
+35
+00:01:44,801 --> 00:01:46,533
+Amerika zahlt also am meisten.
+
+36
+00:01:46,653 --> 00:01:50,569
+Wenn Geld Lebensjahre eins zu eins kaufen
+würde, müsste es auch am längsten leben.
+
+37
+00:01:50,689 --> 00:01:51,383
+Tut es nicht.
+
+38
+00:01:51,503 --> 00:01:52,345
+Nicht annähernd.
+
+39
+00:01:52,564 --> 00:01:58,916
+2022 konnten Menschen in 46 Ländern mit einem längeren Leben rechnen als in den USA.
+
+40
+00:01:59,036 --> 00:02:00,492
+Die USA kamen erst danach.
+
+41
+00:02:00,958 --> 00:02:02,357
+Die Spitze der Liste überrascht kaum.
+
+42
+00:02:02,477 --> 00:02:05,814
+Singapur, Japan, San Marino,
+die Schweiz, Liechtenstein.
+
+43
+00:02:05,934 --> 00:02:08,700
+Wohlhabende Orte, alle über 83 Jahren.
+
+44
+00:02:08,893 --> 00:02:10,560
+Jetzt verbinden wir die beiden Zahlen.
+
+45
+00:02:10,680 --> 00:02:14,441
+Hier ist jedes Land, Ausgaben
+unten, Lebenserwartung an der Seite.
+
+46
+00:02:14,561 --> 00:02:16,718
+Und hier die USA, allein ganz rechts.
+
+47
+00:02:18,222 --> 00:02:20,795
+Jeder Punkt über dieser Linie
+lebt länger als Amerika.
+
+48
+00:02:20,915 --> 00:02:22,840
+Jeder Punkt links davon gibt weniger aus.
+
+49
+00:02:22,960 --> 00:02:25,461
+Schau, wie viele in der Ecke
+landen, die beides schafft.
+
+50
+00:02:25,684 --> 00:02:27,128
+Schau, wer in dieser Ecke liegt.
+
+51
+00:02:27,248 --> 00:02:28,623
+Der Großteil Westeuropas.
+
+52
+00:02:28,743 --> 00:02:29,921
+Japan und Südkorea.
+
+53
+00:02:30,041 --> 00:02:31,287
+Australien und Kanada.
+
+54
+00:02:31,407 --> 00:02:33,984
+Golfstaaten wie Katar,
+Kuwait und die Emirate.
+
+55
+00:02:34,104 --> 00:02:36,874
+Und lateinamerikanische Länder
+wie Chile und Costa Rica.
+
+56
+00:02:37,083 --> 00:02:42,138
+Von den 46 Ländern, die länger leben
+als Amerika, melden 45 ihre Ausgaben.
+
+57
+00:02:42,258 --> 00:02:44,443
+Und alle 45 geben weniger aus.
+
+58
+00:02:44,563 --> 00:02:45,339
+Nicht die meisten.
+
+59
+00:02:45,459 --> 00:02:46,349
+Jedes einzelne.
+
+60
+00:02:46,429 --> 00:02:51,746
+Das fehlende Land ist Liechtenstein, ein
+winziger Staat ohne Ausgabenzahl für 2022.
+
+61
+00:02:51,866 --> 00:02:54,964
+Seine Lebenserwartung
+liegt bei 83,4 Jahren.
+
+62
+00:02:55,084 --> 00:02:57,750
+Vielleicht sind es also 46 von 46.
+
+63
+00:02:57,870 --> 00:02:59,610
+Wir zählen nur, was wir prüfen können.
+
+64
+00:02:59,843 --> 00:03:01,267
+Wie viel weniger geben sie aus?
+
+65
+00:03:01,387 --> 00:03:06,580
+Mehr als die Hälfte dieser 45 Länder, 36
+davon, gibt weniger als die Hälfte der
+
+66
+00:03:06,600 --> 00:03:07,636
+US-Rechnung aus.
+
+67
+00:03:07,831 --> 00:03:10,115
+25 geben weniger als ein Drittel aus.
+
+68
+00:03:10,235 --> 00:03:11,848
+Und 20 weniger als ein Viertel.
+
+69
+00:03:11,968 --> 00:03:15,170
+Länder, deren Menschen länger leben,
+mit einem Bruchteil des Geldes.
+
+70
+00:03:15,372 --> 00:03:21,396
+Spanien gibt 2.911 Dollar pro
+Kopf aus und erreicht 82,4 Jahre.
+
+71
+00:03:21,516 --> 00:03:25,421
+Südkorea 3.050 Dollar und 82,6.
+
+72
+00:03:25,541 --> 00:03:29,963
+Portugal 2.581 Dollar und 81,3.
+
+73
+00:03:30,239 --> 00:03:32,709
+Dieselben vier Länder,
+sortiert nach Lebensdauer.
+
+74
+00:03:32,829 --> 00:03:33,901
+Die Reihenfolge kippt.
+
+75
+00:03:34,021 --> 00:03:35,874
+Die größte Rechnung landet ganz unten.
+
+76
+00:03:36,078 --> 00:03:38,534
+Weiter unten in der
+Preisliste gilt es immer noch.
+
+77
+00:03:38,654 --> 00:03:44,510
+Chile gibt 1.547 Dollar aus
+und erreicht 79,6 Jahre.
+
+78
+00:03:44,630 --> 00:03:47,368
+China gibt 672 Dollar aus.
+
+79
+00:03:47,488 --> 00:03:49,612
+Weniger als ein Achtzehntel des US-Werts.
+
+80
+00:03:49,732 --> 00:03:52,521
+Und die Schätzung liegt bei 79,9 Jahren.
+
+81
+00:03:52,808 --> 00:03:53,905
+Und die näheren Nachbarn?
+
+82
+00:03:54,025 --> 00:03:59,836
+Großbritannien gibt 5.036 Dollar
+aus und erreicht 81,0 Jahre.
+
+83
+00:03:59,956 --> 00:04:05,354
+Kanada gibt 6.255 Dollar
+aus und erreicht 81,2.
+
+84
+00:04:05,474 --> 00:04:09,211
+Beide zahlen die Hälfte oder weniger
+und leben mehr als 3 Jahre länger.
+
+85
+00:04:09,504 --> 00:04:13,497
+Unsere Lesart: Der amerikanische Dollar
+kauft nicht, was Dollar anderswo kaufen.
+
+86
+00:04:13,617 --> 00:04:15,748
+Ausgaben zeigen, was ein System kostet.
+
+87
+00:04:15,868 --> 00:04:17,447
+Nicht, was die Menschen davon haben.
+
+88
+00:04:17,567 --> 00:04:19,839
+In dieser Grafik ist
+beides auseinandergefallen.
+
+89
+00:04:20,072 --> 00:04:24,202
+Anders gesagt: Mit dem, was Amerika für
+1 Person für Gesundheit ausgibt, könnte
+
+90
+00:04:24,222 --> 00:04:26,985
+Japan 3 Menschen versorgen
+und hätte noch Geld übrig.
+
+91
+00:04:27,105 --> 00:04:28,568
+Spanien könnte 4 versorgen.
+
+92
+00:04:28,776 --> 00:04:30,568
+Vielleicht ist das nur
+eine Momentaufnahme.
+
+93
+00:04:30,688 --> 00:04:32,450
+Also zurück ins Jahr 2000.
+
+94
+00:04:32,570 --> 00:04:37,657
+Damals gaben die USA 4.549 Dollar
+pro Kopf für Gesundheit aus.
+
+95
+00:04:37,949 --> 00:04:43,518
+2022 lag die Rechnung bei 12.434 Dollar.
+
+96
+00:04:43,638 --> 00:04:46,549
+Das 2,7-Fache in 22 Jahren.
+
+97
+00:04:46,852 --> 00:04:49,699
+Und die Lebenserwartung
+in denselben 22 Jahren?
+
+98
+00:04:49,819 --> 00:04:53,067
+Von 76,8 auf 77,6.
+
+99
+00:04:53,187 --> 00:04:54,776
+Ein Plus von 0,8 Jahren.
+
+100
+00:04:54,896 --> 00:04:56,277
+Weniger als ein einziges Jahr.
+
+101
+00:04:56,503 --> 00:04:58,013
+Ein Teil davon ist die Pandemie.
+
+102
+00:04:58,133 --> 00:04:59,119
+Also lassen wir sie weg.
+
+103
+00:04:59,239 --> 00:05:07,944
+Zwischen 2010 und 2019 stiegen die
+US-Ausgaben pro Kopf von 7.836 auf 10.546
+
+104
+00:05:07,964 --> 00:05:11,273
+Dollar, etwa 35 Prozent mehr.
+
+105
+00:05:11,393 --> 00:05:16,192
+Die Lebenserwartung
+ging von 78,7 auf 78,9.
+
+106
+00:05:16,312 --> 00:05:17,834
+Das sind 0,2 Jahre.
+
+107
+00:05:18,191 --> 00:05:25,457
+Japan ging in denselben Jahren
+von 2.751 auf 3.889 Dollar.
+
+108
+00:05:25,577 --> 00:05:30,378
+Und seine Lebenserwartung
+stieg von 81,3 auf 84,2.
+
+109
+00:05:30,498 --> 00:05:33,553
+2,9 Jahre mehr, bei einer
+viel kleineren Rechnung.
+
+110
+00:05:33,737 --> 00:05:35,322
+Auch der Rest der Welt kam voran.
+
+111
+00:05:35,442 --> 00:05:39,144
+2000 lebten 33 Länder länger als die USA.
+
+112
+00:05:39,264 --> 00:05:42,365
+2022 waren es 46.
+
+113
+00:05:42,635 --> 00:05:46,442
+Unsere Lesart: Seit 2000 haben die
+zusätzlichen amerikanischen Dollar kaum
+
+114
+00:05:46,462 --> 00:05:47,787
+zusätzliche Jahre gekauft.
+
+115
+00:05:47,907 --> 00:05:50,002
+Die Ausgaben stiegen,
+wie man es auch zeichnet.
+
+116
+00:05:50,122 --> 00:05:52,531
+Die Linie der Lebenserwartung
+kam kaum vom Boden weg.
+
+117
+00:05:52,748 --> 00:05:53,569
+Noch ein Blickwinkel.
+
+118
+00:05:53,689 --> 00:06:00,699
+1995, als die US-Lebenserwartung
+bei 75,9 lag, waren 30 Länder vorn.
+
+119
+00:06:00,819 --> 00:06:03,183
+Seitdem haben andere
+aufgeholt und überholt.
+
+120
+00:06:03,442 --> 00:06:04,730
+Chile im Jahr 2000.
+
+121
+00:06:04,850 --> 00:06:06,485
+Portugal 2001.
+
+122
+00:06:06,605 --> 00:06:08,146
+Südkorea 2002.
+
+123
+00:06:08,266 --> 00:06:09,835
+Slowenien 2006.
+
+124
+00:06:10,015 --> 00:06:11,994
+Dann Tschechien 2016.
+
+125
+00:06:12,114 --> 00:06:13,636
+China 2018.
+
+126
+00:06:13,756 --> 00:06:15,525
+Estland 2020.
+
+127
+00:06:16,054 --> 00:06:18,808
+Alle 7 lagen 2022 noch vorn.
+
+128
+00:06:18,928 --> 00:06:21,639
+Und alle 7 geben pro Kopf
+weniger aus als die USA.
+
+129
+00:06:21,759 --> 00:06:24,576
+Keines hat Amerika überholt,
+indem es mehr ausgab.
+
+130
+00:06:24,774 --> 00:06:25,851
+Ist Geld also egal?
+
+131
+00:06:25,971 --> 00:06:27,173
+Das wäre die falsche Lehre.
+
+132
+00:06:27,293 --> 00:06:28,877
+Schau auf die linke Seite der Grafik.
+
+133
+00:06:29,054 --> 00:06:33,172
+50 Länder geben weniger als 100
+Dollar pro Kopf und Jahr aus.
+
+134
+00:06:33,292 --> 00:06:35,197
+Keines erreicht 77 Jahre.
+
+135
+00:06:35,317 --> 00:06:39,590
+Wo Gesundheitsbudgets winzig sind, geht
+mehr Geld klar mit längerem Leben einher.
+
+136
+00:06:39,827 --> 00:06:40,989
+Aber der Anstieg flacht ab.
+
+137
+00:06:41,109 --> 00:06:44,572
+21 Länder geben mehr als
+4.000 Dollar pro Kopf aus.
+
+138
+00:06:44,692 --> 00:06:46,859
+Unter ihnen lebt man in
+Amerika am kürzesten.
+
+139
+00:06:46,979 --> 00:06:52,023
+Das nächstniedrigere, Monaco,
+mit 79,8, liegt 2,2 Jahre vorn.
+
+140
+00:06:52,235 --> 00:06:58,037
+Unter diesen 21 großen Zahlern lebt man
+in Singapur am längsten, 84,6 Jahre.
+
+141
+00:06:58,157 --> 00:07:00,898
+Die meisten liegen zwischen 80 und 85.
+
+142
+00:07:01,018 --> 00:07:03,177
+Und dann gibt es einen
+Punkt unter allen anderen.
+
+143
+00:07:03,414 --> 00:07:05,443
+Hier der stärkste Einwand gegen all das.
+
+144
+00:07:05,563 --> 00:07:08,143
+Lebenserwartung hängt nicht
+nur von der Versorgung ab.
+
+145
+00:07:08,263 --> 00:07:12,773
+Verkehrstote, Überdosen, Gewalt, Ernährung
+und Einkommensunterschiede verkürzen
+
+146
+00:07:12,793 --> 00:07:15,525
+Leben, und diese Daten
+können das nicht trennen.
+
+147
+00:07:16,801 --> 00:07:20,685
+Der Einwand ist berechtigt, und deshalb sind wir vorsichtig mit dem, was wir sagen.
+
+148
+00:07:20,805 --> 00:07:23,545
+Wir sagen nicht, dass amerikanische
+Ärzte schlechter sind.
+
+149
+00:07:23,665 --> 00:07:28,291
+Wir sagen: Das Land zahlt mehr als alle,
+und seine Menschen sterben trotzdem jünger
+
+150
+00:07:28,311 --> 00:07:29,298
+als in 46 anderen.
+
+151
+00:07:29,502 --> 00:07:30,878
+Jetzt das Versprechen vom Anfang.
+
+152
+00:07:30,998 --> 00:07:34,130
+Welches Land hat die Rechnung, die
+der amerikanischen am nächsten kommt?
+
+153
+00:07:34,250 --> 00:07:34,886
+Die Schweiz.
+
+154
+00:07:35,006 --> 00:07:39,145
+10.963 Dollar pro Kopf,
+die zweithöchste der Welt.
+
+155
+00:07:39,383 --> 00:07:43,516
+Das sind nur 1.471 Dollar
+weniger als in den USA.
+
+156
+00:07:43,636 --> 00:07:45,244
+Und was kauft die Schweizer Rechnung?
+
+157
+00:07:45,364 --> 00:07:48,381
+Eine Lebenserwartung von 83,7 Jahren.
+
+158
+00:07:48,501 --> 00:07:50,857
+6,1 Jahre länger als in Amerika.
+
+159
+00:07:51,109 --> 00:07:53,724
+Und die Schweiz gehört zu den
+reichsten Ländern der Erde.
+
+160
+00:07:53,844 --> 00:07:58,457
+Gemessen an ihrer Wirtschaft macht
+ihre Rechnung 11,7 Prozent des BIP aus.
+
+161
+00:07:58,577 --> 00:08:00,498
+Die amerikanische 16,5.
+
+162
+00:08:01,069 --> 00:08:08,430
+Norwegen, der drittgrößte Zahler,
+zahlt 8.693 Dollar und erreicht 82,5.
+
+163
+00:08:08,550 --> 00:08:12,737
+Selbst ganz oben in der Preisliste bekommt
+jeder andere große Zahler Jahre, die
+
+164
+00:08:12,757 --> 00:08:13,908
+Amerika nicht bekommt.
+
+165
+00:08:14,420 --> 00:08:18,105
+Unsere Lesart: Die amerikanische Lücke
+ist keine Geschichte von zu wenig Geld.
+
+166
+00:08:18,225 --> 00:08:22,261
+Unter den großen Zahlern liegt Amerika
+mehr als 2 Jahre hinter allen anderen.
+
+167
+00:08:22,381 --> 00:08:26,120
+Was auch immer diese Jahre kostet, mehr
+Ausgaben nach demselben Muster haben es
+
+168
+00:08:26,140 --> 00:08:26,787
+nicht behoben.
+
+169
+00:08:27,052 --> 00:08:28,194
+Wie belastbar ist das?
+
+170
+00:08:28,314 --> 00:08:29,098
+3 Grenzen.
+
+171
+00:08:29,218 --> 00:08:32,772
+Erstens werden Ausgaben zum Wechselkurs
+des jeweiligen Jahres in Dollar
+
+172
+00:08:32,792 --> 00:08:35,289
+umgerechnet, sie schwanken
+also mit den Währungen.
+
+173
+00:08:35,409 --> 00:08:43,647
+Japans Wert fiel von 4.483 Dollar 2021
+auf 3.889 im Jahr 2022, und so ein Sprung
+
+174
+00:08:43,667 --> 00:08:47,362
+hat nicht nur mit Gesundheit zu tun.
+
+175
+00:08:48,000 --> 00:08:51,753
+Zweitens ist 2022 noch
+von der Pandemie geprägt.
+
+176
+00:08:51,873 --> 00:08:56,844
+Die US-Lebenserwartung fiel 2021 auf 76,4.
+
+177
+00:08:56,964 --> 00:09:03,667
+Doch 2019, vor COVID, lag sie bei 78,9,
+und 41 Länder lebten schon länger.
+
+178
+00:09:03,787 --> 00:09:05,873
+Auch damals gaben die USA am meisten aus.
+
+179
+00:09:06,298 --> 00:09:09,292
+Drittens weichen Schätzungen der
+Lebenserwartung je nach Quelle ab.
+
+180
+00:09:09,412 --> 00:09:11,372
+Bei manchen Ländern um ein Jahr oder mehr.
+
+181
+00:09:11,492 --> 00:09:13,707
+Das könnte die genaue Zahl
+um ein paar verschieben.
+
+182
+00:09:13,827 --> 00:09:16,385
+Die USA bleiben trotzdem
+ganz rechts in der Grafik.
+
+183
+00:09:16,900 --> 00:09:18,313
+Und noch ein Wort zum Maß selbst.
+
+184
+00:09:18,433 --> 00:09:21,995
+Lebenserwartung bei Geburt ist keine
+Prognose für ein einzelnes Baby.
+
+185
+00:09:22,115 --> 00:09:25,725
+Sie zeigt, wie lange ein Neugeborenes
+lebte, wenn sich die Sterberaten dieses
+
+186
+00:09:25,745 --> 00:09:26,667
+Jahres nie änderten.
+
+187
+00:09:26,787 --> 00:09:29,698
+Eine Momentaufnahme, wie tödlich
+ein Jahr war, in jedem Alter.
+
+188
+00:09:29,965 --> 00:09:31,936
+Hier also die ganze
+Geschichte in 2 Zahlen.
+
+189
+00:09:32,056 --> 00:09:37,891
+Amerika gibt 12.434 Dollar pro Kopf für Gesundheit aus, mehr als jedes andere Land.
+
+190
+00:09:38,011 --> 00:09:41,233
+Und 45 Länder, die weniger
+ausgeben, leben länger.
+
+191
+00:09:41,492 --> 00:09:42,754
+Drei Dinge zum Mitnehmen.
+
+192
+00:09:42,874 --> 00:09:45,198
+Die USA geben am meisten
+für Gesundheit aus.
+
+193
+00:09:45,318 --> 00:09:48,716
+Jedes Land mit Daten, das
+länger lebt, gibt weniger aus.
+
+194
+00:09:48,836 --> 00:09:53,447
+Und seit 2000 brachten die zusätzlichen US-Ausgaben weniger als ein Jahr mehr Leben.
+
+195
+00:09:53,944 --> 00:09:58,492
+Wenn du in den USA lebst: Welches dieser
+45 Länder hat dich am meisten überrascht?
+
+196
+00:09:58,612 --> 00:10:01,544
+Und wenn nicht: Was kostet ein
+Jahr Gesundheitsversorgung bei dir?
+
+197
+00:10:01,664 --> 00:10:02,845
+Schreib es in die Kommentare.
+
+198
+00:10:03,073 --> 00:10:06,722
+Jede Zahl hier stammt aus offenen Daten,
+die Quellen stehen in der Beschreibung.
+
+199
+00:10:06,842 --> 00:10:09,787
+Wenn das nützlich war, abonniere
+den Kanal für das nächste Video.
