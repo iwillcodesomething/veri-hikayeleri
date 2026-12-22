@@ -1,0 +1,191 @@
+{
+  "surum": 1,
+  "dosyalar": [
+    {
+      "ad": "ceviri-kontrolu.md",
+      "boyut": 1711,
+      "sha256": "9d7e99e88c035c4a88cff3814ce51da84d480b6c29af85c7cc382a7932d97290",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-netherlands-altyazi.ar.srt",
+      "boyut": 666,
+      "sha256": "7949ccda9a51e3d09ef6d329140727bc437c13e10a66e01938d1e8040c28408f",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-netherlands-altyazi.de.srt",
+      "boyut": 750,
+      "sha256": "cf7c01de3bc9cecd082334dda6cf9a8fedf989f25860b44cf87b440cd0094e89",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-netherlands-altyazi.en.srt",
+      "boyut": 800,
+      "sha256": "e55f17445bbaa13edad9a81908bf5493dd148973be20331ca1902726b0b30025",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-netherlands-altyazi.es.srt",
+      "boyut": 690,
+      "sha256": "4fa86c08ea001dcfc2e6fe9a18dedf4f1bbf381f7b3fcb17aa031f0463e6c7be",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-netherlands-altyazi.fr.srt",
+      "boyut": 774,
+      "sha256": "0a8cbe94c430bfac0c95a95394842dcbe2ceb66868c8ddf516b1d3af09148b72",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-netherlands-altyazi.hi.srt",
+      "boyut": 746,
+      "sha256": "152aa5b011fc307e6751571c152cbc49d4bda41012eeaaeec96965ba90a1bebb",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-netherlands-altyazi.id.srt",
+      "boyut": 656,
+      "sha256": "0fc21062b8ca887fe53e5f0220cc04197ba66c6278d72c624d215176bda08311",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-netherlands-altyazi.ja.srt",
+      "boyut": 794,
+      "sha256": "420782ed868fd362203d546d0f85b86288c962e2405cc9ff1e0e40552e5b5cdd",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-netherlands-altyazi.pt.srt",
+      "boyut": 677,
+      "sha256": "e27730c98fc8759975053a5d17bec5cf8dc7e25e40fe38c6e3836cbac5252659",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-netherlands-altyazi.ru.srt",
+      "boyut": 656,
+      "sha256": "87fd59bafb9b0bb63f484ecbf107e30558ef8ce96056ed7085ba075088d30884",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-netherlands-altyazi.tr.srt",
+      "boyut": 732,
+      "sha256": "837295a887462a0c58c5b1854fdedc089bad69177342a1d0e2e4ade73d7e4c33",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-netherlands-kapak.png",
+      "boyut": 1970610,
+      "sha256": "57e75fc17edcd3e67468773bc222843ccffba80f60704be6b01d205ddc9d4c6d",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-netherlands-yerel.json",
+      "boyut": 1433,
+      "sha256": "f2e8089b63b837a587a3fbb5674ccbccd853c33a1d142e2a72b65ee02bff80f2",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-netherlands-yukleme-metni.txt",
+      "boyut": 1331,
+      "sha256": "bb2cdef00ebda1648cf856523f01b523a278b77dd7c0a55ac8a59fa17074d6ff",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-netherlands.mp4",
+      "boyut": 11877783,
+      "sha256": "798544ed061cb3c34bb7a4b187f279b24ec29048af5e39c6cd477fbc3d449d19",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-hungary-altyazi.ar.srt",
+      "boyut": 679,
+      "sha256": "d71bbeae4a9e57e87f2e5e7a2ea4d637000d6adb4c4d2f6aaa3c05d0da585923",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-hungary-altyazi.de.srt",
+      "boyut": 638,
+      "sha256": "2db14aab894350c92ca42babf12df629a81d6bb84bc9a36b7cfdc67c9f751009",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-hungary-altyazi.en.srt",
+      "boyut": 799,
+      "sha256": "2de1e47d7227f06ad93661e1194b407432f54eba7b8d5f3d5b27a67768288a30",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-hungary-altyazi.es.srt",
+      "boyut": 680,
+      "sha256": "6cf3477302c7a421243ec4b222cdc6c0731d15cd15af7c27dcf46868ebacfbe5",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-hungary-altyazi.fr.srt",
+      "boyut": 708,
+      "sha256": "f6c3550a7088983da28ce3218ab35ac89b3eb765ee910394a55922bc115341db",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-hungary-altyazi.hi.srt",
+      "boyut": 904,
+      "sha256": "d167978f2f14f714ab9c9ead05ea41f32bc4b86797e16c09e752bca70f1cb102",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-hungary-altyazi.id.srt",
+      "boyut": 654,
+      "sha256": "f69b514c8b27e798608341f62797839b7c2181a63f574366631080df982bbbae",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-hungary-altyazi.ja.srt",
+      "boyut": 751,
+      "sha256": "6c2df2cc46843cc212b6044e56158367a88c43bdccca6306f6cad35c79905af2",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-hungary-altyazi.pt.srt",
+      "boyut": 674,
+      "sha256": "89360189d3f47d98540d742e15ab1160f5c2911d37450b1b4bd27d457b699be9",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-hungary-altyazi.ru.srt",
+      "boyut": 928,
+      "sha256": "d5887801e32165e7ffd483892c2a2eae94e8a4026d0c7bc6dd9cdbceea2ff3cc",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-hungary-altyazi.tr.srt",
+      "boyut": 679,
+      "sha256": "2a20c3a5628a30444fa6c05480307f663b31c3dd0367aafb8552111dd654e322",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-hungary-kapak.png",
+      "boyut": 2079303,
+      "sha256": "941b2b5932aa5d58bafbd0d4e3f68aeb28514f68c8b6b206536d14c4bfd80b0a",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-hungary-yerel.json",
+      "boyut": 1245,
+      "sha256": "16f3338476a46f079bf8943031544362b49de0ee553b250b8322266580e351e0",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-hungary-yukleme-metni.txt",
+      "boyut": 1318,
+      "sha256": "32cf5f28f3b87a08a694486ed4f394bcfb5585f55d0ae98e118b14210b050b69",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-hungary.mp4",
+      "boyut": 12815776,
+      "sha256": "79c9f19feb9ead864e98f97c2252345884a10b5eb95679e7ee0eaa0bf7b55bc7",
+      "parcalar": []
+    }
+  ]
+}
