@@ -1,0 +1,163 @@
+[
+ {
+  "key": "short-1-japan",
+  "lang": "hi",
+  "ok": false,
+  "audio": "is/short-1-japan-dublaj.hi.m4a",
+  "srt": "is/short-1-japan-altyazi.hi.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "j01 (+1.5 sn)",
+   "j02 (+2.1 sn)",
+   "j03 (+2.2 sn)",
+   "j03b (+0.7 sn)",
+   "j04 (+1.3 sn)",
+   "j05 (+1.7 sn)",
+   "j05b (+1.5 sn)",
+   "j06 (+1.2 sn)",
+   "j06b (+2.8 sn)",
+   "j07 (+3.2 sn)",
+   "son bölüm videonun sonunu geçiyor (+2.6 sn)"
+  ],
+  "duration": 28.373,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: j01 (+1.5 sn), j02 (+2.1 sn), j03 (+2.2 sn), j03b (+0.7 sn), j04 (+1.3 sn), j05 (+1.7 sn), j05b (+1.5 sn), j06 (+1.2 sn), j06b (+2.8 sn), j07 (+3.2 sn), son bölüm videonun sonunu geçiyor (+2.6 sn) — kısaltın (hedef karakter: j01 ≤38, j02 ≤18, j05 ≤45, j05b ≤10, j06 ≤13, j06b ≤54, j07 ≤45)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "j01",
+    "metin": "जापान अमेरिका के स्वास्थ्य बिल का एक तिहाई से भी कम चुकाता है।",
+    "karakter": 62,
+    "hedef_karakter": 38
+   },
+   {
+    "bolum": "j02",
+    "metin": "और 6.6 साल ज़्यादा जीता है।",
+    "karakter": 27,
+    "hedef_karakter": 18
+   },
+   {
+    "bolum": "j05",
+    "metin": "जन्म के समय जीवन प्रत्याशा: अमेरिका में 77.6 साल।",
+    "karakter": 49,
+    "hedef_karakter": 45
+   },
+   {
+    "bolum": "j05b",
+    "metin": "जापान में 84.2।",
+    "karakter": 15,
+    "hedef_karakter": 10
+   },
+   {
+    "bolum": "j06",
+    "metin": "और जापान अकेला नहीं।",
+    "karakter": 20,
+    "hedef_karakter": 13
+   },
+   {
+    "bolum": "j06b",
+    "metin": "45 देश अमेरिका से ज़्यादा जीते हैं, और सभी कम खर्च करते हैं।",
+    "karakter": 60,
+    "hedef_karakter": 54
+   },
+   {
+    "bolum": "j07",
+    "metin": "सभी 45 देशों के साथ पूरी कहानी हमारे लंबे वीडियो में।",
+    "karakter": 53,
+    "hedef_karakter": 45
+   }
+  ]
+ },
+ {
+  "key": "short-2-since-2000",
+  "lang": "hi",
+  "ok": false,
+  "audio": "is/short-2-since-2000-dublaj.hi.m4a",
+  "srt": "is/short-2-since-2000-altyazi.hi.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "t03b (+1.3 sn)",
+   "t05 (+0.8 sn)",
+   "t05b (+1.1 sn)",
+   "t06 (+1.9 sn)",
+   "t06b (+1.7 sn)",
+   "t07 (+1.3 sn)",
+   "son bölüm videonun sonunu geçiyor (+0.8 sn)"
+  ],
+  "duration": 37.422,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: t03b (+1.3 sn), t05 (+0.8 sn), t05b (+1.1 sn), t06 (+1.9 sn), t06b (+1.7 sn), t07 (+1.3 sn), son bölüm videonun sonunu geçiyor (+0.8 sn) — kısaltın (hedef karakter: t01 ≤39, t03 ≤41, t03b ≤14, t05b ≤11, t06 ≤43)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "t01",
+    "metin": "2000 से अमेरिका का स्वास्थ्य बिल 2.7 गुना बढ़ा।",
+    "karakter": 47,
+    "hedef_karakter": 39
+   },
+   {
+    "bolum": "t03",
+    "metin": "उन्हीं सालों में जीवन प्रत्याशा? 76.8। फिर 77.6।",
+    "karakter": 48,
+    "hedef_karakter": 41
+   },
+   {
+    "bolum": "t03b",
+    "metin": "सिर्फ़ 0.8 साल की बढ़त।",
+    "karakter": 23,
+    "hedef_karakter": 14
+   },
+   {
+    "bolum": "t05b",
+    "metin": "और 2.9 साल पाए।",
+    "karakter": 15,
+    "hedef_karakter": 11
+   },
+   {
+    "bolum": "t06",
+    "metin": "ये हर साल के डॉलर हैं, महंगाई के हिसाब से समायोजित नहीं।",
+    "karakter": 56,
+    "hedef_karakter": 43
+   }
+  ]
+ },
+ {
+  "key": "short-3-china",
+  "lang": "hi",
+  "ok": false,
+  "audio": "is/short-3-china-dublaj.hi.m4a",
+  "srt": "is/short-3-china-altyazi.hi.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "c04 (+1.6 sn)",
+   "son bölüm videonun sonunu geçiyor (+1.0 sn)"
+  ],
+  "duration": 31.046,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: c04 (+1.6 sn), son bölüm videonun sonunu geçiyor (+1.0 sn) — kısaltın (hedef karakter: c01 ≤37, c04 ≤36)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "c01",
+    "metin": "सेहत पर हर साल, प्रति व्यक्ति 672 डॉलर।",
+    "karakter": 39,
+    "hedef_karakter": 37
+   },
+   {
+    "bolum": "c04",
+    "metin": "चिली 1,547 डॉलर खर्च करता है और 79.6 तक पहुंचता है।",
+    "karakter": 51,
+    "hedef_karakter": 36
+   }
+  ]
+ }
+]
