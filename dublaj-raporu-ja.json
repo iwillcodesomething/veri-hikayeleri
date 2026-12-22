@@ -1,0 +1,74 @@
+[
+ {
+  "key": "short-1-japan",
+  "lang": "ja",
+  "ok": true,
+  "audio": "is/short-1-japan-dublaj.ja.m4a",
+  "srt": "is/short-1-japan-altyazi.ja.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 28.492,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "j02",
+    "metin": "そして、6.6年長生きです。",
+    "karakter": 14,
+    "hedef_karakter": 13
+   },
+   {
+    "bolum": "j03b",
+    "metin": "どの国よりも多い額です。",
+    "karakter": 12,
+    "hedef_karakter": 9
+   }
+  ]
+ },
+ {
+  "key": "short-2-since-2000",
+  "lang": "ja",
+  "ok": true,
+  "audio": "is/short-2-since-2000-dublaj.ja.m4a",
+  "srt": "is/short-2-since-2000-altyazi.ja.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 37.136,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "t05b",
+    "metin": "それでも2.9年伸びました。",
+    "karakter": 14,
+    "hedef_karakter": 12
+   }
+  ]
+ },
+ {
+  "key": "short-3-china",
+  "lang": "ja",
+  "ok": true,
+  "audio": "is/short-3-china-dublaj.ja.m4a",
+  "srt": "is/short-3-china-altyazi.ja.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 29.48,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "c04c",
+    "metin": "推計は出典で違っても、傾向は同じ。",
+    "karakter": 17,
+    "hedef_karakter": 13
+   }
+  ]
+ }
+]
