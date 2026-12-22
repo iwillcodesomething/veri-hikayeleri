@@ -1,0 +1,116 @@
+[
+ {
+  "key": "short-1-netherlands",
+  "lang": "ru",
+  "ok": false,
+  "audio": "is/short-1-netherlands-dublaj.ru.m4a",
+  "srt": "is/short-1-netherlands-altyazi.ru.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "n02 (+0.9 sn)",
+   "n03 (+0.8 sn)",
+   "n04 (+0.8 sn)",
+   "n05 (+1.6 sn)",
+   "n06 (+2.6 sn)",
+   "n07 (+3.2 sn)",
+   "son bölüm videonun sonunu geçiyor (+2.7 sn)"
+  ],
+  "duration": 22.303,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: n02 (+0.9 sn), n03 (+0.8 sn), n04 (+0.8 sn), n05 (+1.6 sn), n06 (+2.6 sn), n07 (+3.2 sn), son bölüm videonun sonunu geçiyor (+2.7 sn) — kısaltın (hedef karakter: n01 ≤51, n02 ≤30, n03 ≤47, n04 ≤21, n05 ≤24, n06 ≤39, n07 ≤66)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "n01",
+    "metin": "21,1 процента электроэнергии Нидерландов теперь даёт солнце.",
+    "karakter": 60,
+    "hedef_karakter": 51
+   },
+   {
+    "bolum": "n02",
+    "metin": "А Австралия, со всем её солнцем? 19,6.",
+    "karakter": 38,
+    "hedef_karakter": 30
+   },
+   {
+    "bolum": "n03",
+    "metin": "10 лет назад у Нидерландов было всего 1,0 процента.",
+    "karakter": 51,
+    "hedef_karakter": 47
+   },
+   {
+    "bolum": "n04",
+    "metin": "Сейчас в 20 раз больше.",
+    "karakter": 23,
+    "hedef_karakter": 21
+   },
+   {
+    "bolum": "n05",
+    "metin": "У Испании 21,8. У Германии 17,9.",
+    "karakter": 32,
+    "hedef_karakter": 24
+   },
+   {
+    "bolum": "n06",
+    "metin": "Панелям не нужна жаркая страна. Нужно просто много панелей.",
+    "karakter": 59,
+    "hedef_karakter": 39
+   },
+   {
+    "bolum": "n07",
+    "metin": "Какая страна следующая? Полная история солнечной энергии — в нашем длинном видео.",
+    "karakter": 81,
+    "hedef_karakter": 66
+   }
+  ]
+ },
+ {
+  "key": "short-2-hungary",
+  "lang": "ru",
+  "ok": true,
+  "audio": "is/short-2-hungary-dublaj.ru.m4a",
+  "srt": "is/short-2-hungary-altyazi.ru.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 26.19,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "g01",
+    "metin": "Венгрия: в 2015-м солнце давало 0,5 процента.",
+    "karakter": 45,
+    "hedef_karakter": 41
+   },
+   {
+    "bolum": "g02",
+    "metin": "27,3 процента в 2025-м.",
+    "karakter": 23,
+    "hedef_karakter": 20
+   },
+   {
+    "bolum": "g03",
+    "metin": "Это в 59 раз больше, за 10 лет.",
+    "karakter": 31,
+    "hedef_karakter": 27
+   },
+   {
+    "bolum": "g04",
+    "metin": "Ни у одного крупного производителя доля не выше. Даже у Чили — 25,1.",
+    "karakter": 68,
+    "hedef_karakter": 62
+   },
+   {
+    "bolum": "g07",
+    "metin": "Может, посмотрим на Чили? Полная история солнечной энергии — в нашем длинном видео.",
+    "karakter": 83,
+    "hedef_karakter": 70
+   }
+  ]
+ }
+]
