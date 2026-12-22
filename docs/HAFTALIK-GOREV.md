@@ -11,6 +11,8 @@ Zamanlanmış görev **Format V3** ile her çalışmada 1 uzun video + 3 Short �
 git clone https://github.com/iwillcodesomething/veri-hikayeleri && cd veri-hikayeleri
 python3 -m venv venv && . venv/bin/activate && pip install -r requirements.txt
 python -m hat model                 # Kokoro ses modeli (~350 MB)
+python -m hat onkontrol uretim --beceriler   # V13: GitHub oturumu, dal, model, disk, ffmpeg. HATA varsa üretime
+                                    # başlama; çıktıdaki tek satırlık çözümü uygula ya da durumu sohbete yaz.
 export HAT_OZGUNLUK=/mnt/project-files/youtube/ozgunluk-kaydi.json   # önceki tüm videoların parmak izi (ortak klasör)
 test -f "$HAT_OZGUNLUK" || cp data/ozgunluk-kaydi.json "$HAT_OZGUNLUK"
 python -m hat beceriler             # gizli iwillcodesomething/mizah-duygu (main) → .beceriler/ (git'e girmez).

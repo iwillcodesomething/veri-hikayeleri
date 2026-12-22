@@ -80,3 +80,13 @@ Kanal "Plot Twist Data" adıyla açılmıştı; aynı adlı başka kanallar oldu
   açılmaz; zamanlı yükleme her zaman `private` + `publishAt`.
 - **Otomatik çalışma kapalı başlar:** kuyruğa yalnız onay kaydı olan öğeler girer, ama zamanlanmış gerçek çalışma
   yine de `KUYRUK_OTOMATIK=evet` depo değişkenine bağlı; açmak Ekrem'in kararı.
+
+## Ön kontrol (V13, 22.12.2026)
+
+- **Neden:** 22 Aralık 09:30'daki zamanlanmış yeniden deneme, oturumun GitHub erişimi geçersizken başladı; sorun
+  ancak "video dosyasına ulaşılamadı" olarak ortaya çıktı. Ön kontrol işin ilk adımıdır ve aynı durumu ilk satırda
+  "GitHub oturumu geçersiz" diye adlandırır.
+- **`git ls-remote`, API değil:** yalnız okuma, kota ve ek izin yok; kimlik istemi kapalı (`GIT_TERMINAL_PROMPT=0`),
+  oturum sorusunda takılmaz. Hata metni oturum / depo görünmüyor / ağ diye ayrılır; çözüm satırı buna göre.
+- **Beceri deposu uyarıdır, hata değil:** `hat viral` danışma amaçlı; erişilemezse üretim sürer.
+- **Disk eşiği:** üretim 6 GB (uzun video ara kareleri + ses), yükleme paketin 3 katı (parçalar + birleştirilmiş dosya).

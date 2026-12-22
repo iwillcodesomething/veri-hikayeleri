@@ -60,12 +60,33 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--rapor", default="build/raporlar", help="haftalık rapor klasörü (<tarih>.json, tutma.json)")
     p.add_argument("--cikti", help="varsayılan: <rapor>/panel.html")
     sub.add_parser("beceriler", help="gizli mizah-duygu beceri deposunu .beceriler/ altına al (git'e girmez)")
+    p = sub.add_parser("onkontrol", help="V13: üretim/yükleme öncesi GitHub oturumu, dal, model, disk kontrolü")
+    p.add_argument("tur", choices=["uretim", "yukleme"])
+    p.add_argument("--dal", help="yükleme: paket dalı (paket/<ad>)")
+    p.add_argument("--dizin", help="yükleme: paket klasörü (disk hesabı için)")
+    p.add_argument("--yerel", action="store_true", help="yükleme bu makinede yapılacak (YouTube sırları gerekir)")
+    p.add_argument("--beceriler", action="store_true", help="üretim: gizli beceri deposu erişimini de dene")
+    p.add_argument("--uzak", help="depo adresi (varsayılan: origin, yoksa GitHub adresi)")
     from .yayin.cli import add_parsers, run
     add_parsers(sub)
     args = ap.parse_args(argv)
     if getattr(args, "yayin_cmd", None):
         return run(args)
 
+    if args.cmd == "onkontrol":
+        from . import onkontrol
+        from pathlib import Path as _P
+        remote = args.uzak
+        if not remote:
+            code, out, _ = onkontrol._run(["git", "remote", "get-url", "origin"], cwd=config.ROOT)
+            remote = out.strip() if code == 0 and out.strip() else onkontrol.DEPO
+        if args.tur == "uretim":
+            from .viral import DEPO as BECERI
+            res = onkontrol.uretim(config.ROOT, remote, beceri_depo=BECERI if args.beceriler else None)
+        else:
+            res = onkontrol.yukleme(args.dal, _P(args.dizin) if args.dizin else None, remote, args.yerel)
+        print(res.markdown())
+        return 1 if res.errors else 0
     if args.cmd == "veri":
         from .data import fetch
         for w in fetch(args.datasets or None, force=args.zorla):

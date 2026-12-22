@@ -60,6 +60,9 @@ jobs:
           [[ -z "$ZAMAN" || "$ZAMAN" =~ ^[0-9T:+Z\ .-]+$ ]] || { echo "Geçersiz zaman: $ZAMAN"; exit 1; }
           [[ -z "$YALNIZ" || "$YALNIZ" =~ ^[A-Za-z0-9,_-]+$ ]] || { echo "Geçersiz öğe listesi"; exit 1; }
 
+      - name: Ön kontrol (V13)
+        run: python3 -m hat onkontrol yukleme --dal "$PAKET"
+
       - name: ffmpeg (süre ve yön denetimi için)
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
 
