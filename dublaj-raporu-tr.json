@@ -1,0 +1,24 @@
+[
+ {
+  "key": "short-1-netherlands",
+  "lang": "tr",
+  "ok": true,
+  "audio": "is/short-1-netherlands-dublaj.tr.m4a",
+  "srt": "is/short-1-netherlands-altyazi.tr.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 24.903,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "n06",
+    "metin": "Panellerin sıcak bir ülkeye ihtiyacı yok. Sadece çok sayıda panele.",
+    "karakter": 67,
+    "hedef_karakter": 58
+   }
+  ]
+ }
+]
