@@ -1,0 +1,119 @@
+[
+ {
+  "key": "short-1-japan",
+  "lang": "de",
+  "ok": false,
+  "audio": "is/short-1-japan-dublaj.de.m4a",
+  "srt": "is/short-1-japan-altyazi.de.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "j01 (+0.6 sn)",
+   "j06 (+0.6 sn)",
+   "j06b (+0.8 sn)"
+  ],
+  "duration": 28.492,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: j01 (+0.6 sn), j06 (+0.6 sn), j06b (+0.8 sn) — kısaltın (hedef karakter: j01 ≤50, j05b ≤10, j06 ≤22, j06b ≤65)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "j01",
+    "metin": "Die US-Gesundheitsrechnung ist 3,2-mal so hoch wie Japans.",
+    "karakter": 58,
+    "hedef_karakter": 50
+   },
+   {
+    "bolum": "j05b",
+    "metin": "84,2 in Japan.",
+    "karakter": 14,
+    "hedef_karakter": 10
+   },
+   {
+    "bolum": "j06",
+    "metin": "Und Japan ist nicht allein.",
+    "karakter": 27,
+    "hedef_karakter": 22
+   },
+   {
+    "bolum": "j06b",
+    "metin": "45 Länder leben länger als Amerika, und jedes davon gibt weniger aus.",
+    "karakter": 69,
+    "hedef_karakter": 65
+   }
+  ]
+ },
+ {
+  "key": "short-2-since-2000",
+  "lang": "de",
+  "ok": true,
+  "audio": "is/short-2-since-2000-dublaj.de.m4a",
+  "srt": "is/short-2-since-2000-altyazi.de.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 37.136,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "t01",
+    "metin": "Seit 2000 wuchs Amerikas Gesundheitsrechnung auf das 2,7-Fache.",
+    "karakter": 63,
+    "hedef_karakter": 59
+   },
+   {
+    "bolum": "t05",
+    "metin": "Japan gab viel weniger aus: 3.889 Dollar im Jahr 2022.",
+    "karakter": 54,
+    "hedef_karakter": 51
+   }
+  ]
+ },
+ {
+  "key": "short-3-china",
+  "lang": "de",
+  "ok": false,
+  "audio": "is/short-3-china-dublaj.de.m4a",
+  "srt": "is/short-3-china-altyazi.de.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "c03 (+1.0 sn)",
+   "c04 (+0.8 sn)",
+   "c04c (+0.9 sn)",
+   "c05 (+1.7 sn)",
+   "c06 (+0.9 sn)",
+   "son bölüm videonun sonunu geçiyor (+0.3 sn)"
+  ],
+  "duration": 29.48,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: c03 (+1.0 sn), c04 (+0.8 sn), c04c (+0.9 sn), c05 (+1.7 sn), c06 (+0.9 sn), son bölüm videonun sonunu geçiyor (+0.3 sn) — kısaltın (hedef karakter: c01 ≤42, c03 ≤28, c05 ≤58)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "c01",
+    "metin": "672 Dollar pro Jahr für Gesundheit, pro Kopf.",
+    "karakter": 45,
+    "hedef_karakter": 42
+   },
+   {
+    "bolum": "c03",
+    "metin": "China, 79,9 Jahre. Die USA, 77,6.",
+    "karakter": 33,
+    "hedef_karakter": 28
+   },
+   {
+    "bolum": "c05",
+    "metin": "45 Länder leben länger als die USA, und alle 45 geben weniger aus.",
+    "karakter": 66,
+    "hedef_karakter": 58
+   }
+  ]
+ }
+]
