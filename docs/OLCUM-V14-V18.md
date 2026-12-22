@@ -45,3 +45,24 @@ neyin eksik olduğunu yazar; hiçbir araç eksik veriyi tahminle doldurmaz. Eşi
 - **İlk maliyet tablosu (22.12.2026, 162 parça raporu):** en pahalı diller Hintçe (18 parçanın 12'si ilk denemede
   sığmadı, 91 bölüm kısaltma istedi) ve Arapça (21'in 15'i, 75 bölüm); en ucuzu Fransızca (12'nin hiçbiri sığmazlık
   vermedi, 9 bölüm). Getiri verisi gelince düşük paylı ve pahalı diller ilk bırakılacak adaylardır.
+
+## V17 — "Vay be" puanı kalibrasyonu (`python -m hat vay-kalibre`)
+
+- **Puan (0–5) = karşılanan ölçüt sayısı.** Üretim konuyu seçerken, izlenme verisinden önce `data/vay-puanlari.yaml`'a
+  yazar; sonradan değiştirilmez, geriye dönük puan yazılmaz (yoksa kalibrasyon kendini doğrular).
+
+  | Ölçüt | Karşılanır, eğer |
+  |---|---|
+  | `rakam` | Tek bir rakam, ilk 2 saniyede söylenip ekrana sığıyor |
+  | `ters` | Çoğu izleyici yönünü yanlış tahmin eder (sezgiye ters) |
+  | `buyukluk` | En az 2 kat fark, ya da ilk / rekor / tek |
+  | `yakinlik` | İzleyicinin tanıdığı bir ülke, kişi ya da günlük şeyle karşılaştırma |
+  | `kaynak` | Tek resmi kaynak; ekranda çekince gerektirmiyor |
+
+- **Ölçüt:** günlük izlenme = izlenme / min(yaş, 28) gün; ayrıca ortalama izlenme yüzdesi. Short ve uzun ayrı.
+- **Karar (en az 8 puanlı, 3+ günlük, herkese açık video):** < 8 → VERİ YETERSİZ; Spearman(puan, günlük izlenme) ≥ 0,3
+  → PUAN İŞE YARIYOR ve eşik önerisi (puanı ≥ s olanların ortancası altındakilerin ≥ 1,5 katı olan en küçük s; her
+  iki tarafta en az 3 video; yoksa eşik 4 kalır); ≤ 0,1 → PUAN TAHMİN ETMİYOR (ölçüt tablosu hangisinin işe
+  yaramadığını gösterir); arası → ZAYIF İLİŞKİ.
+- **Durum (22.12.2026):** kayıt boş. 22 Aralık üretimindeki puanlar repoda yazılı değil; ilk kayıtlı puanlar cuma
+  üretiminden gelecek. Haftada ~8 Short ile karar en erken 2 hafta sonra.

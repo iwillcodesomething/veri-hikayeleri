@@ -34,6 +34,9 @@ python -m hat radar                 # V3: build/radar.md — yaklaşan yayın/g�
 #    /mnt/project-files/youtube/ses/<yeni-id>/ altında varsa voice_intro.file ile ver; yoksa video girişsiz üretilir.
 #    Başlık, kanca, Short metinleri, küçük resim yazısı ve "Our read" yazılırken .claude/skills/curvelore-metin/SKILL.md
 #    uygulanır (.beceriler/ altındaki viral-ortak + mizah-duygu, FORMAT-V3 §9). Becerilerden metin bu depoya kopyalanmaz.
+# V17: her parça (uzun + her Short) için data/vay-puanlari.yaml'a satır ekle: YouTube başlığı, ana rakam ve karşılanan
+#      ölçütler (rakam, ters, buyukluk, yakinlik, kaynak; docs/OLCUM-V14-V18.md §V17). Puan konu seçilirken yazılır,
+#      sonradan değiştirilmez; dalla birlikte main'e girer.
 python -m hat dogrula <yeni-id>      # her rakam veriyle eşleşmeli
 python -m hat ozgunluk <yeni-id>     # V3 kuralları + önceki videolarla benzerlik; ❌ varsa senaryoyu değiştir
 python -m hat viral <yeni-id>        # viral-ortak: başlık/açıklama/etiket + satış dili (danışma, build/<id>/viral-kontrol.md);

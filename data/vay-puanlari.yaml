@@ -1,0 +1,12 @@
+# V17: "vay be" puanları. Üretim oturumu her parça için konuyu seçerken (izlenme verisi gelmeden ÖNCE) yazar.
+# Puan = karşılanan ölçüt sayısı (0–5); ölçütlerin tanımı docs/OLCUM-V14-V18.md §V17. Sonradan değiştirilmez:
+# kalibrasyon ancak puan izlenmeden önce verildiyse anlamlıdır. Geriye dönük puan yazılmaz.
+#
+# Örnek satır:
+# - baslik: "Japan pays a third of America's health bill and lives 6.6 years longer #shorts"   # YouTube başlığıyla birebir
+#   proje: v3-health-spending
+#   parca: short-1-japan
+#   tarih: 2026-12-22
+#   rakam: "6.6 years"
+#   olcutler: [rakam, ters, buyukluk, yakinlik]   # karşılanan ölçütler; puan = sayısı
+puanlar: []
