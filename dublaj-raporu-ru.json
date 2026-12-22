@@ -1,0 +1,80 @@
+[
+ {
+  "key": "short-1-netherlands",
+  "lang": "ru",
+  "ok": false,
+  "audio": "is/short-1-netherlands-dublaj.ru.m4a",
+  "srt": "is/short-1-netherlands-altyazi.ru.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "n05 (+0.6 sn)"
+  ],
+  "duration": 22.303,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: n05 (+0.6 sn) — kısaltın (hedef karakter: n02 ≤24, n05 ≤21)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "n02",
+    "metin": "Солнечная Австралия? 19,6.",
+    "karakter": 26,
+    "hedef_karakter": 24
+   },
+   {
+    "bolum": "n05",
+    "metin": "Испания 21,8, Германия 17,9",
+    "karakter": 27,
+    "hedef_karakter": 21
+   }
+  ]
+ },
+ {
+  "key": "short-2-hungary",
+  "lang": "ru",
+  "ok": true,
+  "audio": "is/short-2-hungary-dublaj.ru.m4a",
+  "srt": "is/short-2-hungary-altyazi.ru.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 26.19,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "g01",
+    "metin": "Венгрия: в 2015-м солнце давало 0,5 процента.",
+    "karakter": 45,
+    "hedef_karakter": 41
+   },
+   {
+    "bolum": "g02",
+    "metin": "27,3 процента в 2025-м.",
+    "karakter": 23,
+    "hedef_karakter": 20
+   },
+   {
+    "bolum": "g03",
+    "metin": "Это в 59 раз больше, за 10 лет.",
+    "karakter": 31,
+    "hedef_karakter": 27
+   },
+   {
+    "bolum": "g04",
+    "metin": "Ни у одного крупного производителя доля не выше. Даже у Чили — 25,1.",
+    "karakter": 68,
+    "hedef_karakter": 62
+   },
+   {
+    "bolum": "g07",
+    "metin": "Может, посмотрим на Чили? Полная история солнечной энергии — в нашем длинном видео.",
+    "karakter": 83,
+    "hedef_karakter": 70
+   }
+  ]
+ }
+]
