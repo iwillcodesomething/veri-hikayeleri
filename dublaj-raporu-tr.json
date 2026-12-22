@@ -1,0 +1,39 @@
+[
+ {
+  "key": "short-1-netherlands",
+  "lang": "tr",
+  "ok": true,
+  "audio": "is/short-1-netherlands-dublaj.tr.m4a",
+  "srt": "is/short-1-netherlands-altyazi.tr.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 22.303,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "n06",
+    "metin": "Panellerin sıcak bir ülkeye ihtiyacı yok. Sadece çok sayıda panele.",
+    "karakter": 67,
+    "hedef_karakter": 60
+   }
+  ]
+ },
+ {
+  "key": "short-2-hungary",
+  "lang": "tr",
+  "ok": true,
+  "audio": "is/short-2-hungary-dublaj.tr.m4a",
+  "srt": "is/short-2-hungary-altyazi.tr.srt",
+  "preview": null,
+  "max_speed": 1.099,
+  "overflow": [],
+  "duration": 26.19,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": []
+ }
+]
