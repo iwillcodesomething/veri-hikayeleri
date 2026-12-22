@@ -1,0 +1,40 @@
+[
+ {
+  "key": "uzun-video",
+  "lang": "tr",
+  "ok": false,
+  "audio": "is/uzun-video-dublaj.tr.m4a",
+  "srt": "is/uzun-video-altyazi.tr.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "h13b (+2.1 sn)"
+  ],
+  "duration": 586.141,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: h13b (+2.1 sn) — kısaltın (hedef karakter: h04 ≤190, h13b ≤152, h47b ≤183)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "h04",
+    "metin": "Bu videoda her ülke için iki sayıyı izliyoruz. Kişi başına sağlığa ne harcadığı. Ve insanlarının ne kadar yaşadığı. Sonunda, faturası Amerika'nınkine en yakın ülkeyi göreceksiniz. Ve karşılığında ne aldığını.",
+    "karakter": 208,
+    "hedef_karakter": 190
+   },
+   {
+    "bolum": "h13b",
+    "metin": "O köşede kimler var, bakın. Batı Avrupa'nın çoğu. Japonya ve Güney Kore. Avustralya ve Kanada. Katar, Kuveyt ve BAE gibi Körfez ülkeleri. Ve Şili ile Kosta Rika gibi Latin Amerika ülkeleri.",
+    "karakter": 189,
+    "hedef_karakter": 152
+   },
+   {
+    "bolum": "h47b",
+    "metin": "Akılda kalacak üç şey. ABD sağlığa tüm ülkelerden çok harcıyor. Verisi olup ondan uzun yaşayan her ülke daha az harcıyor. Ve 2000'den beri fazladan Amerikan harcaması, bir yıldan az ek yaşam getirdi.",
+    "karakter": 199,
+    "hedef_karakter": 183
+   }
+  ]
+ }
+]
