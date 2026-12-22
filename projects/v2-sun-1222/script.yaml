@@ -192,7 +192,7 @@ shorts:
       - id: g02
         role: turn
         say: "27.3 percent in 2025."
-        visual: {type: globe, iso: HUN, from: [-30, 30], zoom: 2.2, anim: 1.0, label: "HUNGARY", value: {claim: hu_2025}, suffix: "%",
+        visual: {type: globe, iso: HUN, from: [-30, 30], zoom: 1.5, anim: 1.0, label: "HUNGARY", value: {claim: hu_2025}, suffix: "%",
                  title: "Solar share of electricity, 2025", color: yellow}
       - id: g03
         role: build
