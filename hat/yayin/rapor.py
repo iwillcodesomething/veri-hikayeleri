@@ -97,6 +97,8 @@ def collect(client: Client, days: int = 28, end: dt.date | None = None, retentio
             "tur": "short" if 0 < dur <= SHORT_MAX_SEC else "long",
             "sure_sn": dur,
             "toplam_izlenme": int(v.get("statistics", {}).get("viewCount", 0)),
+            "toplam_begeni": int(v.get("statistics", {}).get("likeCount", 0)),
+            "toplam_yorum": int(v.get("statistics", {}).get("commentCount", 0)),
             **{m: a.get(m, 0) for m in METRICS},
         })
     ranked = sorted((r for r in rows if r["views"]), key=lambda r: -r["views"])[:retention_top]

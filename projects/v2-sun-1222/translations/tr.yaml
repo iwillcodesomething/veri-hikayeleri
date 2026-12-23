@@ -1,0 +1,24 @@
+# Türkçe çeviri: v2-sun-1222 (2 Short)
+lang: "tr"
+name: "Türkçe"
+shorts:
+  short-1-netherlands:
+    title: "Hollanda mı Avustralya mı: güneşten kim daha çok elektrik alıyor? #shorts"
+    segs:
+      n01: "Hollanda elektriğinin yüzde 21,1'i artık güneşten geliyor."
+      n02: "Bunca güneşiyle Avustralya? 19,6."
+      n03: "10 yıl önce Hollanda'nın oranı yalnızca yüzde 1,0'dı."
+      n04: "Şimdi 20 kat büyük."
+      n05: "İspanya 21,8'de. Almanya 17,9'da."
+      n06: "Panellerin sıcak bir ülkeye ihtiyacı yok. Sadece çok sayıda panele."
+      n07: "Sıradaki ülke hangisi? Güneş enerjisinin tam hikâyesi uzun videomuzda."
+  short-2-hungary:
+    title: "Macaristan'ın güneş enerjisi 10 yılda 59 kat büyüdü #shorts"
+    segs:
+      g01: "Macaristan'da 2015'te güneşin payı yüzde 0,5'ti."
+      g02: "2025'te yüzde 27,3."
+      g03: "10 yılda 59 kat artış."
+      g04: "Hiçbir büyük üreticinin payı daha yüksek değil. 25,1 ile Şili'nin bile."
+      g05: "Her 100 birim elektriğin 27,3'ü artık güneşten geliyor."
+      g06: "Avrupa'da da birçok ülke şimdiden yüzde 10'un üzerinde."
+      g07: "Sırada Şili'ye mi bakalım? Güneş enerjisinin tam hikâyesi uzun videomuzda."
