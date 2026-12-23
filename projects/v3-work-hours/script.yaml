@@ -1,0 +1,753 @@
+# Format V3 — uzun video + 2 Short: "The Countries That Work the Least Produce the Most" (KONULAR.md #2, salı 5 Oca 2027 paketi)
+# Yapı: Hollanda 30,4 sa/hafta, saat başı 89,5 $ vs Hindistan 45,8 sa, 9,8 $ (kanca) → en çok çalışanlar → en az
+#       çalışanlar → saat başı üretim → desen (36 saatin altındaki 19 ülkeden 17'si 50 $ üstü; 40+ saat çalışan 34
+#       ülkeden 1'i) → ABD ve Almanya → istisnalar (Ruanda, BAE) → Kore (açık döngü: 2000'den beri haftalık saati en çok
+#       kısan ülke) → çekinceler → kapanış.
+# Veri: gapminder_work (ILOSTAT via Gapminder Systema Globalis). Kesit yılı 2023: iki serisi de olan 83 BM üyesi.
+#       gdp_hour ücret değildir; metinde "üretim / output per hour" diye geçer.
+id: v3-work-hours
+format: v3
+family: work
+hook_type: versus
+thumbnail_pattern: versus
+look: murekkep
+voice: am_puck
+speed: 1.12          # Shorts
+long_speed: 1.0
+datasets: [gapminder_work]
+music: {bpm: 88, seed: 105}
+music_db: -19
+caption_emphasis: [hours, week, hour, output, least, most, fewer, more]
+disclosure:
+  realistic_synthetic_people: false
+  real_person_likeness_or_voice: false
+  altered_real_events: false
+  realistic_synthetic_scenes: false
+
+angle:
+  thesis: "Across the 83 countries with data, the ones that work the fewest hours produce the most per hour, and almost no country that works 40 hours or more a week produces more than 50 dollars an hour. Long hours are mostly a sign of low output per hour, not of hard work paying off."
+  counterpoint: "The arrow mostly runs the other way: countries get rich through machines, skills and capital, and then can afford to work less. Rwanda works fewer hours than Germany and is still poor. Average hours also mix full-time and part-time workers, and output per hour is not pay."
+open_loop: {promise: w06, payoff: w37}
+voice_intro:
+  say: "I'm Ekrem. I build these videos from open data, and I work long weeks myself, so I wanted to see what the numbers say."
+
+title_options:
+  - "The Countries That Work the Least Produce the Most"
+  - "30 Hours vs 46 Hours: Who Really Works Harder?"
+  - "Working More Doesn't Make Countries Richer"
+tags: [working hours, productivity, work week, four day week, GDP per hour, Netherlands, India, South Korea, Germany,
+       ILO, ILOSTAT, Gapminder, data visualization, data story, Curvelore]
+hashtags: ["#work", "#productivity", "#dataviz"]
+
+thumbnail_long:
+  t: 30
+  visual:
+    type: rank
+    title: "Hours worked per week, 2023"
+    dataset: gapminder_work
+    column: hours
+    year: 2023
+    items: [{entity: India}, {entity: Netherlands}]
+    highlight: [Netherlands]
+    value_fmt: "{:.1f} h"
+    vmax: 50
+  overlay:
+    - {text: "$9.8 / hour", x: 0.25, y: 0.84, size: 84, w: 0.4, color: red}
+    - {text: "$89.5 / hour", x: 0.75, y: 0.84, size: 84, w: 0.4, color: yellow}
+thumbnail:
+  beat: h01
+  lines: ["30.4 HOURS", "$89.5 AN HOUR"]
+
+title_basis:
+  "30 Hours": [nl_h_round]
+  "46 Hours": [in_h_round]
+
+allowed_numbers:
+  "36": "Eşik: 'haftada 36 saatin altında' (n_lt36, n_lt36_50 iddialarının koşulu)"
+  "40": "Eşik: '40 saat ve üstü' (n_ge40 iddiası) ve '40 saatlik hafta' (assert'lerdeki bölen)"
+  "50": "Eşik: 'saatte 50 doları aşan' (n_lt36_50, n_ge40_50 iddialarının koşulu)"
+  "60": "Eşik: 'saatte 60 doları aşan' (n_rich60, n_rich_more_us iddialarının koşulu)"
+  "52": "Bir yıldaki hafta sayısı (hours sütununun tanımı: yıllık saat / 52)"
+  "800": "'yılda 800 saatten fazla' (in_nl_year assert'i: 15,45 × 52 = 803)"
+  "20": "'20 ekstra çalışma haftası' (in_nl_weeks assert'i: 803 / 40 = 20,1)"
+  "5": "'5 ekstra hafta' (us_de_weeks assert'i: 229 / 40 = 5,7)"
+  "2021": "Sabit 2021 doları (gdp_hour sütununun tanımı)"
+  "1": "Sayma sözcüğü ('1 of 34', 'number 1')"
+  "3": "'üç uyarı' (çekince sayısı)"
+  "4.0": "Lisans adı: CC BY 4.0"
+  "13": "'almost 13 hours' (kr_almost13 assert'i: 12,84)"
+  "11": "'almost 11 hours more' (tr_de_gap assert'i: 10,83)"
+  "35": "Harita lejandı aralık sınırı"
+  "45": "Harita lejandı aralık sınırı"
+
+claims:
+  # --- kanca: Hollanda vs Hindistan (2023)
+  nl_h: {dataset: gapminder_work, entity: Netherlands, year: 2023, column: hours, shown: "30.4"}
+  nl_h_round: {dataset: gapminder_work, entity: Netherlands, year: 2023, column: hours, shown: "30"}
+  nl_g: {dataset: gapminder_work, entity: Netherlands, year: 2023, column: gdp_hour, shown: "89.5"}
+  in_h: {dataset: gapminder_work, entity: India, year: 2023, column: hours, shown: "45.8"}
+  in_h_round: {dataset: gapminder_work, entity: India, year: 2023, column: hours, shown: "46"}
+  in_g: {dataset: gapminder_work, entity: India, year: 2023, column: gdp_hour, shown: "9.8"}
+  nl_in_x: {kind: derived, expr: "a / b", vars: {a: {dataset: gapminder_work, entity: Netherlands, year: 2023, column: gdp_hour}, b: {dataset: gapminder_work, entity: India, year: 2023, column: gdp_hour}}, shown: "9"}
+  in_nl_gap: {kind: derived, expr: "a - b", vars: {a: {dataset: gapminder_work, entity: India, year: 2023, column: hours}, b: {dataset: gapminder_work, entity: Netherlands, year: 2023, column: hours}}, shown: "15"}
+  in_nl_year:
+    kind: assert
+    says: "India's extra weekly hours over the Netherlands add up to more than 800 hours a year (x 52)"
+    expr: "g * 52 > 800"
+    vars: {g: {claim: in_nl_gap}}
+  in_nl_weeks:
+    kind: assert
+    says: "That is more than 20 extra 40-hour weeks"
+    expr: "g * 52 / 40 > 20"
+    vars: {g: {claim: in_nl_gap}}
+  n2023: {kind: count, dataset: gapminder_work, year: 2023, where: "un_state > 0 and hours >= 0 and gdp_hour >= 0", shown: "83"}
+  nl_rank: {kind: rank, dataset: gapminder_work, entity: Netherlands, year: 2023, column: hours, ascending: true, strict: true, where: "un_state > 0 and gdp_hour >= 0", shown: "1"}
+  # --- en çok çalışanlar
+  jo_h: {dataset: gapminder_work, entity: Jordan, year: 2023, column: hours, shown: "48.8"}
+  jo_rank: {kind: rank, dataset: gapminder_work, entity: Jordan, year: 2023, column: hours, strict: true, where: "un_state > 0 and gdp_hour >= 0", shown: "1"}
+  ae_h: {dataset: gapminder_work, entity: UAE, year: 2023, column: hours, shown: "48.7"}
+  ae_g: {dataset: gapminder_work, entity: UAE, year: 2023, column: gdp_hour, shown: "42.4"}
+  mn_h: {dataset: gapminder_work, entity: Mongolia, year: 2023, column: hours, shown: "47.2"}
+  ir_h: {dataset: gapminder_work, entity: Iran, year: 2023, column: hours, shown: "46.8"}
+  bd_h: {dataset: gapminder_work, entity: Bangladesh, year: 2023, column: hours, shown: "46.0"}
+  bd_g: {dataset: gapminder_work, entity: Bangladesh, year: 2023, column: gdp_hour, shown: "8.2"}
+  tr_h: {dataset: gapminder_work, entity: Turkey, year: 2023, column: hours, shown: "44.2"}
+  tr_g: {dataset: gapminder_work, entity: Turkey, year: 2023, column: gdp_hour, shown: "39.4"}
+  mx_h: {dataset: gapminder_work, entity: Mexico, year: 2023, column: hours, shown: "42.5"}
+  mx_g: {dataset: gapminder_work, entity: Mexico, year: 2023, column: gdp_hour, shown: "22.2"}
+  # --- en az çalışanlar
+  rw_h: {dataset: gapminder_work, entity: Rwanda, year: 2023, column: hours, shown: "31.1"}
+  rw_g: {dataset: gapminder_work, entity: Rwanda, year: 2023, column: gdp_hour, shown: "5.6"}
+  rw_rank: {kind: rank, dataset: gapminder_work, entity: Rwanda, year: 2023, column: hours, ascending: true, strict: true, where: "un_state > 0 and gdp_hour >= 0", shown: "2"}
+  no_h: {dataset: gapminder_work, entity: Norway, year: 2023, column: hours, shown: "32.8"}
+  no_g: {dataset: gapminder_work, entity: Norway, year: 2023, column: gdp_hour, shown: "122.3"}
+  dk_h: {dataset: gapminder_work, entity: Denmark, year: 2023, column: hours, shown: "32.9"}
+  dk_g: {dataset: gapminder_work, entity: Denmark, year: 2023, column: gdp_hour, shown: "94.1"}
+  de_h: {dataset: gapminder_work, entity: Germany, year: 2023, column: hours, shown: "33.4"}
+  de_g: {dataset: gapminder_work, entity: Germany, year: 2023, column: gdp_hour, shown: "78.4"}
+  # --- saat başı üretim
+  lu_g: {dataset: gapminder_work, entity: Luxembourg, year: 2023, column: gdp_hour, shown: "160.9"}
+  lu_rank: {kind: rank, dataset: gapminder_work, entity: Luxembourg, year: 2023, column: gdp_hour, strict: true, where: "un_state > 0 and hours >= 0", shown: "1"}
+  ie_g: {dataset: gapminder_work, entity: Ireland, year: 2023, column: gdp_hour, shown: "140.9"}
+  kh_g: {dataset: gapminder_work, entity: Cambodia, year: 2023, column: gdp_hour, shown: "3.7"}
+  kh_rank: {kind: rank, dataset: gapminder_work, entity: Cambodia, year: 2023, column: gdp_hour, ascending: true, strict: true, where: "un_state > 0 and hours >= 0", shown: "1"}
+  kh_h: {dataset: gapminder_work, entity: Cambodia, year: 2023, column: hours, shown: "42.5"}
+  # --- desen
+  n_lt36: {kind: count, dataset: gapminder_work, year: 2023, where: "un_state > 0 and gdp_hour >= 0 and hours >= 0 and hours < 36", shown: "19"}
+  n_lt36_50: {kind: count, dataset: gapminder_work, year: 2023, where: "un_state > 0 and hours >= 0 and hours < 36 and gdp_hour > 50", shown: "17"}
+  n_ge40: {kind: count, dataset: gapminder_work, year: 2023, where: "un_state > 0 and gdp_hour >= 0 and hours >= 40", shown: "34"}
+  n_ge40_50: {kind: count, dataset: gapminder_work, year: 2023, where: "un_state > 0 and hours >= 40 and gdp_hour > 50", shown: "1"}
+  bn_h: {dataset: gapminder_work, entity: Brunei, year: 2023, column: hours, shown: "45.2"}
+  bn_g: {dataset: gapminder_work, entity: Brunei, year: 2023, column: gdp_hour, shown: "68.8"}
+  # --- ABD ve Almanya
+  us_h: {dataset: gapminder_work, entity: USA, year: 2023, column: hours, shown: "37.8"}
+  us_g: {dataset: gapminder_work, entity: USA, year: 2023, column: gdp_hour, shown: "77.7"}
+  us_de_gap: {kind: derived, expr: "a - b", vars: {a: {dataset: gapminder_work, entity: USA, year: 2023, column: hours}, b: {dataset: gapminder_work, entity: Germany, year: 2023, column: hours}}, shown: "4.4"}
+  us_de_weeks:
+    kind: assert
+    says: "Americans' extra weekly hours over Germans add up to more than 5 extra 40-hour weeks a year"
+    expr: "g * 52 / 40 > 5"
+    vars: {g: {claim: us_de_gap}}
+  us_de_same:
+    kind: assert
+    says: "US and German output per hour are within 1 dollar of each other ('about the same')"
+    expr: "abs(a - b) < 1"
+    vars:
+      a: {dataset: gapminder_work, entity: USA, year: 2023, column: gdp_hour}
+      b: {dataset: gapminder_work, entity: Germany, year: 2023, column: gdp_hour}
+  n_rich60: {kind: count, dataset: gapminder_work, year: 2023, where: "un_state > 0 and hours >= 0 and gdp_hour > 60", shown: "21"}
+  n_rich_more_us: {kind: count, dataset: gapminder_work, year: 2023, where: "un_state > 0 and gdp_hour > 60 and hours > 37.8", shown: "2"}
+  us1976: {dataset: gapminder_work, entity: USA, year: 1976, column: hours, shown: "38.7"}
+  de1992: {dataset: gapminder_work, entity: Germany, year: 1992, column: hours, shown: "39.2"}
+  # --- Kore (açık döngü)
+  kr2000: {dataset: gapminder_work, entity: South Korea, year: 2000, column: hours, shown: "50.7"}
+  kr2024: {dataset: gapminder_work, entity: South Korea, year: 2024, column: hours, shown: "37.9"}
+  kr_cut: {kind: derived, expr: "a - b", vars: {a: {dataset: gapminder_work, entity: South Korea, year: 2000, column: hours}, b: {dataset: gapminder_work, entity: South Korea, year: 2024, column: hours}}, shown: "12.8"}
+  kr_cut_rank: {kind: span_rank, dataset: gapminder_work, entity: South Korea, column: hours, start: 2000, end: 2024, ascending: true, where: "un_state > 0", shown: "1"}
+  kr_g2005: {dataset: gapminder_work, entity: South Korea, year: 2005, column: gdp_hour, shown: "26.7"}
+  kr_g2024: {dataset: gapminder_work, entity: South Korea, year: 2024, column: gdp_hour, shown: "48.6"}
+  kr_double:
+    kind: assert
+    says: "South Korea's output per hour 2005 → 2024 grew between 1.7 and 2 times ('almost doubled')"
+    expr: "b / a > 1.7 and b / a < 2"
+    vars:
+      a: {dataset: gapminder_work, entity: South Korea, year: 2005, column: gdp_hour}
+      b: {dataset: gapminder_work, entity: South Korea, year: 2024, column: gdp_hour}
+  kr2024_vs_us:
+    kind: assert
+    says: "In 2024 South Korea's weekly hours are within 0.5 of the USA's ('about the same as Americans')"
+    expr: "abs(k - u) < 0.5"
+    vars:
+      k: {dataset: gapminder_work, entity: South Korea, year: 2024, column: hours}
+      u: {dataset: gapminder_work, entity: USA, year: 2024, column: hours}
+
+  kr_almost13:
+    kind: assert
+    says: "South Korea's cut of 12.8 hours rounds to 'almost 13'"
+    expr: "x > 12.5 and x < 13"
+    vars: {x: {claim: kr_cut}}
+  lu_kh_40:
+    kind: assert
+    says: "One hour in Luxembourg produces more than 40 hours' output in Cambodia (2023)"
+    expr: "a / b > 40"
+    vars:
+      a: {dataset: gapminder_work, entity: Luxembourg, year: 2023, column: gdp_hour}
+      b: {dataset: gapminder_work, entity: Cambodia, year: 2023, column: gdp_hour}
+  tr_de_gap:
+    kind: assert
+    says: "Turkey works between 10.5 and 11 more hours a week than Germany (2023): 'almost 11'"
+    expr: "t - d > 10.5 and t - d < 11"
+    vars:
+      t: {dataset: gapminder_work, entity: Turkey, year: 2023, column: hours}
+      d: {dataset: gapminder_work, entity: Germany, year: 2023, column: hours}
+  tr_de_half:
+    kind: assert
+    says: "Turkey's output per hour is between 45% and 55% of Germany's (2023): 'about half'"
+    expr: "t / d > 0.45 and t / d < 0.55"
+    vars:
+      t: {dataset: gapminder_work, entity: Turkey, year: 2023, column: gdp_hour}
+      d: {dataset: gapminder_work, entity: Germany, year: 2023, column: gdp_hour}
+
+  nl2000: {dataset: gapminder_work, entity: Netherlands, year: 2000, column: hours, shown: "31.5"}
+
+long:
+  title: "The Countries That Work the Least Produce the Most"
+  description: |
+    In 2023, people in the Netherlands worked 30.4 hours a week on average, the fewest of the 83 countries with data, and produced $89.5 for every hour worked. In India, people worked 45.8 hours and produced $9.8 an hour. Of the 19 countries that work under 36 hours a week, 17 produce more than $50 an hour; of the 34 that work 40 hours or more, only 1 does. Since 2000, South Korea cut its working week by 12.8 hours, more than any other country in the data, and almost doubled its output per hour.
+
+    Hours: total yearly hours worked per employed person divided by 52, part-time included (ILOSTAT). Output per hour: GDP per hour worked, constant 2021 US dollars (ILOSTAT modelled estimates). Output per hour is not pay. Compiled by Gapminder, CC BY 4.0. This video compares countries; it is not career or financial advice.
+  segments:
+    # ---------- 1. Two countries
+    - id: w01
+      role: hook
+      chapter: "Two countries"
+      say: "30.4 hours a week. That's how long the average worker in the Netherlands works. In India: 45.8 hours. And here is the twist. For every hour worked, the Netherlands produces 89.5 dollars. India, 9.8."
+      visual:
+        type: rank
+        title: "Hours worked per week, 2023"
+        dataset: gapminder_work
+        column: hours
+        year: 2023
+        items: [{entity: India}, {entity: Netherlands}]
+        highlight: [Netherlands]
+        value_fmt: "{:.1f} h"
+        vmax: 50
+        anim: 1.0
+    - id: w02
+      role: build
+      say: "About 15 more hours every week in India. Over a year, that's more than 800 extra hours. More than 20 extra 40-hour weeks."
+      visual: {type: counter, value: {claim: in_nl_gap}, from: 0, suffix: " h", kicker: "INDIA VS NETHERLANDS, 2023", label: "extra hours worked every week",
+               color: red, anim: 1.2}
+    - id: w03
+      role: turn
+      say: "And yet each Dutch hour produces about 9 times as much. Fewer hours, far more output."
+      visual: {type: slam, lines: ["FEWER HOURS.", "9 × THE OUTPUT."], colors: [text, yellow], sizes: [150, 170], times: [0.1, 1.0]}
+    - id: w04
+      role: context
+      say: "Two numbers drive this whole video. The first is hours: all the hours a country's workers put in over a year, divided by 52 weeks. Full-time and part-time, all mixed in."
+      visual: {type: slam, lines: ["HOURS PER WEEK:", "YEARLY HOURS ÷ 52.", "PART-TIME INCLUDED."], colors: [muted, text, yellow], sizes: [120, 130, 120], times: [0.1, 0.9, 1.8]}
+    - id: w05
+      role: context
+      say: "The second is output per hour: everything a country produces, its GDP, divided by every hour worked. In constant 2021 dollars. It is not a wage. It's what an hour of work turns into."
+      visual: {type: slam, lines: ["OUTPUT PER HOUR:", "GDP ÷ HOURS WORKED.", "NOT A WAGE."], colors: [muted, text, red], sizes: [120, 130, 140], times: [0.1, 0.9, 1.8]}
+    - id: w05b
+      role: context
+      say: "Why does this matter to you? Because almost everyone has heard the same advice: work harder, put in the hours, and it will pay off. At the level of whole countries, we can actually check that. So let's."
+      visual: {type: slam, lines: ["\"WORK HARDER\"?", "LET'S CHECK."], colors: [text, yellow], sizes: [150, 160], times: [0.1, 1.0]}
+    - id: w06
+      role: question
+      say: "Put those two side by side for 83 countries and a pattern appears that's hard to unsee. And stay to the end, because one country cut its working week more than any other since 2000, and its output per hour still almost doubled. Can you guess which one?"
+      visual:
+        type: map
+        title: "Hours worked per week, 2023"
+        dataset: gapminder_work
+        column: hours
+        year: 2023
+        bins: [0, 35, 40, 45, 80]
+        colors: [cyan, yellow, orange, red]
+        legend: ["under 35", "35–40", "40–45", "45 or more"]
+    # ---------- 2. Who works the most
+    - id: w07
+      role: build
+      chapter: "Who works the most"
+      say: "Start with the longest weeks. Number 1 in 2023 is Jordan, at 48.8 hours. The UAE, 48.7. Mongolia, 47.2. Iran, 46.8."
+      visual:
+        type: rank
+        title: "Hours worked per week, 2023: the longest"
+        dataset: gapminder_work
+        column: hours
+        year: 2023
+        auto: {n: 6, where: "un_state > 0 and gdp_hour >= 0"}
+        value_fmt: "{:.1f} h"
+        vmax: 50
+    - id: w08
+      role: build
+      say: "Bangladesh, 46.0 hours, producing 8.2 dollars an hour. India, 45.8. Turkey, 44.2 hours and 39.4 dollars an hour."
+      visual:
+        type: rank
+        title: "Output per hour worked, 2023 (constant 2021 $)"
+        dataset: gapminder_work
+        column: gdp_hour
+        year: 2023
+        items: [{entity: Turkey}, {entity: India}, {entity: Bangladesh}]
+        highlight: [Bangladesh]
+        value_fmt: "${:.1f}"
+        vmax: 50
+    - id: w09
+      role: context
+      say: "Mexico, 42.5 hours, 22.2 dollars. These are not lazy countries. These are people working longer weeks than almost anyone in Europe."
+      visual: {type: globe, iso: MEX, from: [-100, 20], zoom: 1.6, anim: 1.0, label: "MEXICO, 2023", value: {claim: mx_h}, suffix: " h",
+               title: "Hours worked per week", color: orange}
+    - id: w09b
+      role: context
+      say: "Behind these averages are real days. Six-day weeks in shops and workshops. Second jobs. Long commutes that don't even count as work. When a country averages 46 hours, plenty of people work far longer than that."
+      visual: {type: slam, lines: ["SIX-DAY WEEKS.", "SECOND JOBS.", "LONG COMMUTES."], colors: [muted, text, orange], sizes: [130, 130, 130], times: [0.1, 0.9, 1.7]}
+    - id: w09c
+      role: build
+      say: "Take Turkey next to Germany. Turks work almost 11 hours more every week. And each Turkish hour produces about half as much as a German one. More time in, less out of every hour."
+      visual:
+        type: rank
+        title: "Hours worked per week, 2023"
+        dataset: gapminder_work
+        column: hours
+        year: 2023
+        items: [{entity: Turkey}, {entity: Germany}]
+        highlight: [Turkey]
+        value_fmt: "{:.1f} h"
+        vmax: 50
+    - id: w10
+      role: take
+      say: "And that's the first uncomfortable fact. In the data, long weeks are mostly a sign that each hour produces little, not that the hard work is paying off."
+      visual: {type: slam, lines: ["LONG WEEKS", "≠ HIGH OUTPUT."], colors: [text, red], sizes: [160, 160], times: [0.1, 1.0]}
+    # ---------- 3. Who works the least
+    - id: w11
+      role: build
+      chapter: "Who works the least"
+      say: "Now the other end. The fewest hours of all 83: the Netherlands, 30.4. Then Rwanda, 31.1. Keep Rwanda in mind, we'll come back to it."
+      visual:
+        type: rank
+        title: "Hours worked per week, 2023: the shortest"
+        dataset: gapminder_work
+        column: hours
+        year: 2023
+        items: [{entity: Netherlands}, {entity: Rwanda}, {entity: Norway}, {entity: Denmark}, {entity: Germany}]
+        highlight: [Netherlands]
+        value_fmt: "{:.1f} h"
+        vmax: 50
+    - id: w12
+      role: build
+      say: "Then Norway, 32.8 hours a week. Denmark, 32.9. Germany, 33.4. And look at what their hours produce: Norway, 122.3 dollars an hour. Denmark, 94.1. Germany, 78.4."
+      visual:
+        type: rank
+        title: "Output per hour worked, 2023 (constant 2021 $)"
+        dataset: gapminder_work
+        column: gdp_hour
+        year: 2023
+        items: [{entity: Norway}, {entity: Denmark}, {entity: Germany}]
+        highlight: [Norway]
+        value_fmt: "${:.1f}"
+        vmax: 130
+    - id: w13
+      role: context
+      say: "In the Netherlands a lot of people work part-time, by choice. That pulls the average down. But even full-time Dutch weeks are not long by world standards."
+      visual: {type: slam, lines: ["PART-TIME,", "BY CHOICE."], colors: [text, cyan], sizes: [150, 160], times: [0.1, 0.9]}
+    # ---------- 4. What an hour is worth
+    - id: w13b
+      role: context
+      say: "And these are not countries where nobody works. Norway runs oil platforms and fish farms. Germany builds cars and machines for the whole world. Denmark ships goods across every ocean. They just do it in fewer hours."
+      visual:
+        type: map
+        title: "Output per hour worked, 2023 (constant 2021 $)"
+        dataset: gapminder_work
+        column: gdp_hour
+        year: 2023
+        bins: [0, 15, 40, 70, 400]
+        colors: [red, orange, cyan, yellow]
+        legend: ["under $15", "$15–40", "$40–70", "over $70"]
+    - id: w14
+      role: build
+      chapter: "What an hour is worth"
+      say: "So let's look at output per hour on its own. Number 1 is Luxembourg, 160.9 dollars. Then Ireland, 140.9."
+      visual:
+        type: rank
+        title: "Output per hour worked, 2023 (constant 2021 $)"
+        dataset: gapminder_work
+        column: gdp_hour
+        year: 2023
+        auto: {n: 5, where: "un_state > 0 and hours >= 0"}
+        value_fmt: "${:.1f}"
+        vmax: 170
+    - id: w15
+      role: caveat
+      say: "Both of those are inflated. Big companies book profits there, so GDP looks huge next to the hours people actually work. Treat them as outliers."
+      visual: {type: slam, lines: ["LUXEMBOURG, IRELAND:", "PROFITS BOOKED THERE.", "OUTLIERS."], colors: [muted, text, orange], sizes: [120, 120, 150], times: [0.1, 1.0, 2.0]}
+    - id: w16
+      role: build
+      say: "At the bottom: Cambodia, 3.7 dollars an hour, the lowest in the data. And Cambodians work 42.5 hours a week."
+      visual: {type: globe, iso: KHM, from: [105, 12], zoom: 2.2, anim: 1.0, label: "CAMBODIA, 2023", value: {claim: kh_g}, prefix: "$",
+               title: "Output per hour worked", color: red}
+    - id: w16b
+      role: build
+      say: "Put the two ends together. One hour of work in Luxembourg produces more than 40 hours of work in Cambodia. Same hour on the clock. A completely different result."
+      visual: {type: slam, lines: ["1 HOUR IN LUXEMBOURG", "> 40 HOURS IN CAMBODIA"], colors: [yellow, red], sizes: [120, 120], times: [0.1, 1.2]}
+    - id: w17
+      role: context
+      say: "Think about what an hour means in each place. In one, a worker runs a machine that does the work of fifty people. In the other, the worker is the machine."
+      visual: {type: slam, lines: ["ONE RUNS THE MACHINE.", "ONE IS THE MACHINE."], colors: [text, red], sizes: [130, 140], times: [0.1, 1.2]}
+    # ---------- 5. The pattern
+    - id: w18
+      role: payoff
+      chapter: "The pattern"
+      say: "Now the pattern. There are 19 countries where people work under 36 hours a week. In 17 of them, an hour of work produces more than 50 dollars."
+      visual: {type: counter, value: {claim: n_lt36_50}, from: 0, kicker: "UNDER 36 HOURS A WEEK", label: "of 19 countries produce over $50 an hour",
+               color: cyan, anim: 1.0}
+    - id: w19
+      role: payoff
+      say: "And there are 34 countries where people work 40 hours or more. How many of them produce more than 50 dollars an hour? Just 1."
+      visual: {type: counter, value: {claim: n_ge40_50}, from: 34, kicker: "40 HOURS A WEEK OR MORE", label: "of 34 countries produce over $50 an hour",
+               color: red, anim: 1.2}
+    - id: w20
+      role: context
+      say: "That 1 is Brunei: 45.2 hours, 68.8 dollars an hour. A small country that sits on oil and gas. Not exactly a model for anyone else."
+      visual: {type: globe, iso: BRN, from: [115, 4], zoom: 2.8, anim: 1.0, label: "BRUNEI, 2023", value: {claim: bn_g}, prefix: "$",
+               title: "Output per hour worked", color: yellow}
+    - id: w21
+      role: build
+      say: "Put every country on one chart and you see it. The short-week countries cluster where output is high. The long-week countries cluster where it's low."
+      visual:
+        type: rank
+        title: "Output per hour worked, 2023 (constant 2021 $)"
+        dataset: gapminder_work
+        column: gdp_hour
+        year: 2023
+        items: [{entity: Netherlands}, {entity: Germany}, {entity: USA}, {entity: Turkey}, {entity: Mexico}, {entity: India}]
+        highlight: [Netherlands, India]
+        value_fmt: "${:.1f}"
+        vmax: 100
+    - id: w22
+      role: take
+      say: "Our take: the hardest-working countries, by hours, are not where work pays the most. If anything, it's the opposite."
+      visual: {type: slam, lines: ["MOST HOURS,", "LEAST PER HOUR."], colors: [text, yellow], sizes: [160, 160], times: [0.1, 1.0]}
+    # ---------- 6. America and Germany
+    - id: w22b
+      role: context
+      say: "Notice what that means for a single worker. Moving from one of these countries to another, the same person, with the same effort, could produce many times as much in an hour. The difference is the tools, the roads, the power grid and the companies around them."
+      visual: {type: slam, lines: ["SAME PERSON.", "SAME EFFORT.", "DIFFERENT TOOLS."], colors: [muted, text, yellow], sizes: [130, 130, 140], times: [0.1, 0.9, 1.7]}
+    - id: w23
+      role: build
+      chapter: "America and Germany"
+      say: "Here's a comparison closer to home for many of you. Americans work 37.8 hours a week. Germans, 33.4. That's 4.4 hours more every week."
+      visual:
+        type: rank
+        title: "Hours worked per week, 2023"
+        dataset: gapminder_work
+        column: hours
+        year: 2023
+        items: [{entity: USA}, {entity: Germany}]
+        highlight: [USA]
+        value_fmt: "{:.1f} h"
+        vmax: 50
+    - id: w24
+      role: build
+      say: "Over a year, that's more than 5 extra 40-hour weeks. And output per hour? America 77.7 dollars, Germany 78.4. About the same."
+      visual: {type: slam, lines: ["USA: $77.7 / HOUR", "GERMANY: $78.4 / HOUR"], colors: [orange, cyan], sizes: [120, 120], times: [0.1, 1.0]}
+    - id: w25
+      role: context
+      say: "In fact, of the 21 countries that produce more than 60 dollars an hour, only 2 work longer weeks than Americans: Brunei and Israel."
+      visual: {type: counter, value: {claim: n_rich_more_us}, from: 21, kicker: "COUNTRIES OVER $60 AN HOUR", label: "work longer weeks than Americans",
+               color: orange, anim: 1.0}
+    - id: w26
+      role: build
+      say: "And the American week has barely moved. In 1976 it was 38.7 hours. In 2023, 37.8. Germany went from 39.2 hours in 1992 to 33.4."
+      visual:
+        type: line
+        title: "Hours worked per week"
+        start: 1976
+        end: 2023
+        anim: 5
+        ymin: 30
+        ymax: 42
+        yticks: [30, 35, 40]
+        xticks: [1976, 2000, 2023]
+        value_fmt: "{:.1f} h"
+        series:
+          - {dataset: gapminder_work, entity: USA, column: hours, color: orange, label: "USA"}
+          - {dataset: gapminder_work, entity: Germany, column: hours, color: cyan, label: "Germany"}
+    - id: w27
+      role: context
+      say: "That doesn't mean Germans are better at their jobs. It means the gains from better tools went into shorter weeks in one country, and into more output in the other."
+      visual: {type: slam, lines: ["SAME OUTPUT PER HOUR.", "DIFFERENT CHOICE."], colors: [text, yellow], sizes: [120, 150], times: [0.1, 1.2]}
+    # ---------- 7. The exceptions
+    - id: w27b
+      role: context
+      say: "Some people call that the American choice: take the gains as more stuff. Europe more often took them as more time off. Neither shows up as a better or worse worker in this data. It shows up in hours."
+      visual: {type: slam, lines: ["MORE STUFF,", "OR MORE TIME?"], colors: [orange, cyan], sizes: [150, 150], times: [0.1, 1.0]}
+    - id: w28
+      role: turn
+      chapter: "The exceptions"
+      say: "Now, the exceptions. Remember Rwanda? 31.1 hours a week, the second shortest in the data. And 5.6 dollars an hour."
+      visual: {type: globe, iso: RWA, from: [30, -2], zoom: 2.6, anim: 1.0, label: "RWANDA, 2023", value: {claim: rw_g}, prefix: "$",
+               title: "Output per hour worked", color: red}
+    - id: w29
+      role: caveat
+      say: "So working less does not make a country rich. In a poorer country, a short average week can simply mean there isn't enough paid work to go around. That is not a comfortable four-day week. It is people who would work more if they could."
+      visual: {type: slam, lines: ["FEWER HOURS", "≠ RICH."], colors: [text, red], sizes: [160, 170], times: [0.1, 0.9]}
+    - id: w30
+      role: context
+      say: "And the UAE: 48.7 hours, and still 42.4 dollars an hour. Many of those hours are worked by migrant workers on long shifts."
+      visual: {type: globe, iso: ARE, from: [54, 24], zoom: 2.6, anim: 1.0, label: "UAE, 2023", value: {claim: ae_h}, suffix: " h",
+               title: "Hours worked per week", color: orange}
+    - id: w31
+      role: take
+      say: "So the arrow mostly runs the other way. Countries don't get rich by working less. They get rich through machines, skills and roads, and then they can afford to work less."
+      visual: {type: slam, lines: ["RICH FIRST.", "SHORTER WEEKS LATER."], colors: [yellow, text], sizes: [160, 130], times: [0.1, 1.0]}
+    - id: w32
+      role: context
+      say: "Which brings us to the country I promised you. The one that cut its week the most."
+      visual: {type: slam, lines: ["THE BIGGEST CUT", "SINCE 2000?"], colors: [text, yellow], sizes: [140, 160], times: [0.1, 0.9]}
+    # ---------- 8. The biggest cut
+    - id: w33
+      role: build
+      chapter: "The biggest cut"
+      say: "In 2000, workers in this country put in 50.7 hours a week. More than anyone in Jordan does today."
+      visual: {type: counter, value: {claim: kr2000}, from: 0, suffix: " h", kicker: "2000", label: "hours worked per week",
+               color: red, anim: 1.0}
+    - id: w34
+      role: build
+      say: "Long nights at the office, Saturdays at work, a culture famous for it."
+      visual: {type: slam, lines: ["LATE NIGHTS.", "SATURDAYS.", "EVERY WEEK."], colors: [muted, text, red], sizes: [130, 130, 140], times: [0.1, 0.8, 1.6]}
+    - id: w35
+      role: build
+      say: "By 2024: 37.9 hours. About the same as Americans."
+      visual:
+        type: line
+        title: "Hours worked per week"
+        start: 2000
+        end: 2024
+        anim: 4
+        ymin: 30
+        ymax: 52
+        yticks: [30, 40, 50]
+        xticks: [2000, 2012, 2024]
+        value_fmt: "{:.1f} h"
+        series: [{dataset: gapminder_work, entity: South Korea, column: hours, color: yellow, label: "?"}]
+    - id: w36
+      role: build
+      say: "Meanwhile, its output per hour went from 26.7 dollars in 2005 to 48.6 in 2024. Almost doubled."
+      visual:
+        type: line
+        title: "Output per hour worked (constant 2021 $)"
+        start: 2005
+        end: 2024
+        anim: 4
+        ymin: 0
+        ymax: 60
+        yticks: [0, 20, 40, 60]
+        xticks: [2005, 2015, 2024]
+        value_fmt: "${:.1f}"
+        series: [{dataset: gapminder_work, entity: South Korea, column: gdp_hour, color: yellow, label: "?"}]
+    - id: w37
+      role: payoff
+      say: "The country is South Korea. It cut its working week by 12.8 hours since 2000, more than any other country in the data. And its hours got more valuable, not less."
+      visual: {type: globe, iso: KOR, from: [127, 36], zoom: 2.4, anim: 1.0, label: "SOUTH KOREA, 2000 → 2024", value: {claim: kr_cut}, prefix: "−", suffix: " h",
+               title: "Cut in weekly working hours", color: yellow}
+    - id: w38
+      role: context
+      say: "Korea limited working hours by law, step by step, and its economy moved toward industries where machines do more of the work. The hours fell and the output per hour rose, together. One did not stop the other."
+      visual: {type: milestones, start: 1998, end: 2026, color: yellow, gaps: false,
+               items: [{label: "50.7 H", year: 2000, color: red}, {label: "$26.7 / H", year: 2005, color: orange}, {label: "37.9 H · $48.6 / H", year: 2024}]}
+    # ---------- 9. How sure we are
+    - id: w38b
+      role: take
+      say: "That's the part we find most hopeful. Long hours are not a law of nature. A country that worked some of the longest weeks on Earth brought them down by almost 13 hours, and got richer per hour while doing it."
+      visual: {type: slam, lines: ["NOT A LAW", "OF NATURE."], colors: [text, yellow], sizes: [160, 170], times: [0.1, 0.9]}
+    - id: w39
+      role: caveat
+      chapter: "How sure we are"
+      say: "Before you quote any of this, three cautions. First, hours are averages over everyone with a job. A country full of part-timers looks short, even if full-timers work long weeks."
+      visual: {type: slam, lines: ["AVERAGES.", "PART-TIME COUNTS TOO."], colors: [orange, text], sizes: [150, 130], times: [0.1, 1.0]}
+    - id: w40
+      role: caveat
+      say: "Second, output per hour is not pay. It's GDP divided by hours, and in places like Ireland it's pushed up by company profits. A Dutch worker does not earn 89.5 dollars an hour."
+      visual: {type: slam, lines: ["OUTPUT", "IS NOT", "PAY."], colors: [text, muted, red], sizes: [160, 120, 160], times: [0.1, 0.8, 1.5]}
+    - id: w41
+      role: caveat
+      say: "Third, countries count hours with different surveys, in different years. Only 83 countries have both numbers for 2023. Trust the big gaps, not the decimals."
+      visual: {type: slam, lines: ["83 COUNTRIES.", "TRUST THE BIG GAPS."], colors: [text, yellow], sizes: [140, 130], times: [0.1, 1.2]}
+    # ---------- 10. What it adds up to
+    - id: w42
+      role: close
+      chapter: "What it adds up to"
+      say: "So, the whole story. The Netherlands: 30.4 hours, 89.5 dollars an hour. India: 45.8 hours, 9.8 dollars. 17 of 19 short-week countries above 50 dollars, and 1 of 34 long-week countries. And South Korea, proof that a country can cut its hours and still get more out of each one."
+      visual: {type: slam, lines: ["30.4 H → $89.5", "45.8 H → $9.8", "KOREA: −12.8 H"], colors: [cyan, red, yellow], sizes: [130, 130, 130], times: [0.1, 1.4, 2.8]}
+    - id: w43
+      role: close
+      say: "How many hours did you work last week? And would you trade some pay for a shorter week? Tell us in the comments, along with your country. We read every one."
+      visual: {type: slam, lines: ["YOUR HOURS", "LAST WEEK?"], colors: [text, yellow], sizes: [150, 170], times: [0.1, 0.9]}
+    - id: w44
+      role: close
+      say: "Every number here comes from open data, and the sources are in the description. If this was useful, subscribe for the next one."
+      visual: {type: endcard, text: "Data: ILOSTAT via Gapminder", hide_source: true, hold: 6}
+
+shorts:
+  - id: short-1-dutch
+    title: "30.4 hours a week: the shortest working week of 83 countries #shorts"
+    cover_lines: ["30.4 HOURS", "A WEEK"]
+    description: |
+      In 2023, people in the Netherlands worked 30.4 hours a week on average, the fewest of the 83 countries with data. Each hour produced $89.5 of output. In India, people worked 45.8 hours a week, and each hour produced $9.8.
+
+      Data: ILOSTAT via Gapminder (CC BY 4.0). Hours: yearly hours per employed person divided by 52, part-time included. Output per hour: GDP per hour worked, constant 2021 US dollars. Output per hour is not pay.
+    segments:
+      - id: h01
+        role: hook
+        say: "30.4 hours a week. That's the average Dutch working week, the shortest of 83 countries."
+        visual: {type: counter, value: {claim: nl_h}, from: 0, suffix: " h", kicker: "NETHERLANDS, 2023", label: "hours worked per week",
+                 color: cyan, anim: 1.0}
+      - id: h02
+        role: build
+        say: "Most of the world works far longer."
+        visual:
+          type: map
+          title: "Hours worked per week, 2023"
+          dataset: gapminder_work
+          column: hours
+          year: 2023
+          bins: [0, 35, 40, 45, 80]
+          colors: [cyan, yellow, orange, red]
+          legend: ["under 35", "35–40", "40–45", "45 or more"]
+          highlight: [NLD]
+      - id: h03
+        role: context
+        say: "And it's not new. In 2000 it was already 31.5 hours."
+        visual: {type: milestones, start: 1996, end: 2027, color: cyan, gaps: false,
+                 items: [{label: "31.5 H", year: 2000, color: orange}, {label: "30.4 H", year: 2023}]}
+      - id: h04
+        role: build
+        say: "Picture a 40-hour week. The Dutch fill about 30 of those hours. Many work part-time, by choice."
+        visual: {type: people, total: 40, cols: 8, from: 0, to: {claim: nl_h_round}, color: cyan,
+                 title: "Out of a 40-hour week, hours the average Dutch worker puts in"}
+      - id: h05
+        role: turn
+        say: "But each of those hours produces 89.5 dollars of output."
+        visual: {type: counter, value: {claim: nl_g}, from: 0, prefix: "$", kicker: "NETHERLANDS, 2023", label: "output per hour worked",
+                 color: yellow, anim: 1.0}
+      - id: h06
+        role: build
+        say: "And output per hour kept climbing, while the week stayed short."
+        visual:
+          type: line
+          title: "Netherlands: output per hour worked (constant 2021 $)"
+          start: 2005
+          end: 2023
+          anim: 2.6
+          ymin: 0
+          ymax: 100
+          yticks: [0, 50, 100]
+          xticks: [2005, 2014, 2023]
+          value_fmt: "${:.1f}"
+          series: [{dataset: gapminder_work, entity: Netherlands, column: gdp_hour, color: yellow}]
+      - id: h07
+        role: context
+        say: "In India, people work 45.8 hours a week."
+        visual: {type: counter, value: {claim: in_h}, from: 0, suffix: " h", kicker: "INDIA, 2023", label: "hours worked per week",
+                 color: red, anim: 1.0}
+      - id: h08
+        role: payoff
+        say: "And each hour produces 9.8 dollars. About 9 times less."
+        visual:
+          type: rank
+          title: "Output per hour worked, 2023 (constant 2021 $)"
+          dataset: gapminder_work
+          column: gdp_hour
+          year: 2023
+          items: [{entity: Netherlands}, {entity: India}]
+          highlight: [India]
+          value_fmt: "${:.1f}"
+          vmax: 100
+          anim: 0.9
+      - id: h09
+        role: close
+        say: "Why do the shortest weeks produce the most? The full story is below."
+        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
+
+  - id: short-2-usa
+    title: "Americans work 4.4 hours more a week than Germans. Same output per hour #shorts"
+    cover_lines: ["+4.4 HOURS", "SAME OUTPUT"]
+    description: |
+      In 2023, Americans worked 37.8 hours a week on average and Germans 33.4: 4.4 hours more every week, more than 5 extra 40-hour weeks a year. Output per hour worked was about the same: $77.7 in the US, $78.4 in Germany. Of the 21 countries producing more than $60 an hour, only 2 work longer weeks than Americans.
+
+      Data: ILOSTAT via Gapminder (CC BY 4.0). Output per hour is GDP per hour worked in constant 2021 US dollars, not pay.
+    segments:
+      - id: u01
+        role: hook
+        say: "4.4 hours. That's how much longer Americans work every week than Germans."
+        visual: {type: counter, value: {claim: us_de_gap}, from: 0, prefix: "+", suffix: " h", kicker: "USA VS GERMANY, 2023", label: "extra hours worked every week",
+                 color: orange, anim: 1.0}
+      - id: u02
+        role: build
+        say: "Germany's week kept shrinking. America's barely moved."
+        visual:
+          type: line
+          title: "Hours worked per week"
+          start: 1992
+          end: 2023
+          anim: 2.6
+          ymin: 30
+          ymax: 42
+          yticks: [30, 35, 40]
+          xticks: [1992, 2008, 2023]
+          value_fmt: "{:.1f} h"
+          series:
+            - {dataset: gapminder_work, entity: USA, column: hours, color: orange, label: "USA"}
+            - {dataset: gapminder_work, entity: Germany, column: hours, color: cyan, label: "Germany"}
+      - id: u03
+        role: context
+        say: "Americans worked 38.7 hours in 1976. And 37.8 in 2023."
+        visual: {type: milestones, start: 1972, end: 2027, color: orange, gaps: false,
+                 items: [{label: "38.7 H", year: 1976}, {label: "37.8 H", year: 2023}]}
+      - id: u04
+        role: build
+        say: "Germans: 33.4 hours."
+        visual: {type: globe, iso: DEU, from: [10, 51], zoom: 2.4, anim: 1.0, label: "GERMANY, 2023", value: {claim: de_h}, suffix: " h",
+                 title: "Hours worked per week", color: cyan}
+      - id: u05
+        role: build
+        say: "Over a year, that gap is more than 5 extra 40-hour weeks."
+        visual:
+          type: map
+          title: "Hours worked per week, 2023"
+          dataset: gapminder_work
+          column: hours
+          year: 2023
+          bins: [0, 35, 40, 45, 80]
+          colors: [cyan, yellow, orange, red]
+          legend: ["under 35", "35–40", "40–45", "45 or more"]
+          highlight: [USA, DEU]
+      - id: u06
+        role: turn
+        say: "So what does an American hour produce? 77.7 dollars."
+        visual: {type: counter, value: {claim: us_g}, from: 0, prefix: "$", kicker: "USA, 2023", label: "output per hour worked",
+                 color: orange, anim: 1.0}
+      - id: u07
+        role: payoff
+        say: "A German hour: 78.4. About the same."
+        visual:
+          type: rank
+          title: "Output per hour worked, 2023 (constant 2021 $)"
+          dataset: gapminder_work
+          column: gdp_hour
+          year: 2023
+          items: [{entity: USA}, {entity: Germany}]
+          highlight: [Germany]
+          value_fmt: "${:.1f}"
+          vmax: 100
+          anim: 0.9
+      - id: u08
+        role: context
+        say: "Of the 21 countries producing over 60 dollars an hour, only 2 work longer weeks than Americans."
+        visual: {type: counter, value: {claim: n_rich_more_us}, from: 21, kicker: "COUNTRIES OVER $60 AN HOUR", label: "work longer weeks than Americans",
+                 color: orange, anim: 1.0}
+      - id: u09
+        role: close
+        say: "More stuff, or more time off? The full story is below."
+        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}

@@ -1,0 +1,201 @@
+# Format V2 — 2 Short (güneş serisi, salı 5 Oca 2027 paketi): Şili elektriğinin %25,1'i güneşten (2025; 10 TWh'yi
+# aşan 78 ülke içinde 2.), 2015'te %1,7; güneş 2023'te kömürü geçti. Vietnam'da güneş elektriği 2018 → 2021 1.000
+# kattan fazla arttı, sonra durdu (2025: 23,0 TWh, payı %7,4).
+# Veri: owid_energy (Ember + Energy Institute via OWID), 2025 son yıl.
+id: v2-solar-0105
+format: v2
+look: bordo
+voice: am_puck
+speed: 1.12
+datasets: [owid_energy]
+music: {bpm: 102, seed: 117}
+music_db: -17
+caption_emphasis: [sun, solar, coal, times, stopped, desert]
+disclosure:
+  realistic_synthetic_people: false
+  real_person_likeness_or_voice: false
+  altered_real_events: false
+  realistic_synthetic_scenes: false
+
+tags: [solar power, solar energy, Chile, Vietnam, Atacama, coal, renewable energy, electricity, energy transition,
+       Ember, Our World in Data, data visualization, shorts]
+hashtags: ["#shorts", "#solar", "#energy", "#dataviz"]
+
+thumbnail:
+  beat: c01
+  lines: ["25.1% SOLAR", "CHILE"]
+
+title_basis:
+  "25.1%": [cl2025]
+  "1,000 times in 3 years": [vn_x, vn_over1000]
+
+allowed_numbers:
+  "4.0": "Lisans adı: CC BY 4.0"
+  "100": "Kişi ızgarası: 100 birim elektrikten (cl2025_round, vn2021_round ile doğrulanır)"
+  "1": "Sayma sözcüğü"
+  "10": "Eşik: yılda 10 TWh'den fazla üreten ülkeler (cl_rank iddiasının where koşulu)"
+  "1000": "'more than 1,000 times' (vn_over1000 assert'i: 1.307 kat)"
+  "3": "2018 ile 2021 arası yıl sayısı (vn_x iddiasının yılları)"
+
+claims:
+  # --- Şili
+  cl2025: {dataset: owid_energy, entity: Chile, year: 2025, column: solar_share_elec, shown: "25.1"}
+  cl2025_round: {dataset: owid_energy, entity: Chile, year: 2025, column: solar_share_elec, shown: "25"}
+  cl2015: {dataset: owid_energy, entity: Chile, year: 2015, column: solar_share_elec, shown: "1.7"}
+  cl_rank: {kind: rank, dataset: owid_energy, entity: Chile, year: 2025, column: solar_share_elec, strict: true, where: "electricity_generation > 10", shown: "2"}
+  n_cmp: {kind: count, dataset: owid_energy, year: 2025, where: "electricity_generation > 10 and solar_share_elec >= 0", shown: "78"}
+  cl_coal2015: {dataset: owid_energy, entity: Chile, year: 2015, column: coal_share_elec, shown: "37.4"}
+  cl_coal2025: {dataset: owid_energy, entity: Chile, year: 2025, column: coal_share_elec, shown: "17.8"}
+  cl_pass: {kind: first_year, from: 2000, vars: {s: {dataset: owid_energy, entity: Chile, column: solar_share_elec}, c: {dataset: owid_energy, entity: Chile, column: coal_share_elec}}, cond: "s > c", shown: "2023"}
+  # --- Vietnam
+  vn_twh2018: {dataset: owid_energy, entity: Vietnam, year: 2018, column: solar_electricity, shown: "0.02"}
+  vn_twh2021: {dataset: owid_energy, entity: Vietnam, year: 2021, column: solar_electricity, shown: "26.1"}
+  vn_twh2025: {dataset: owid_energy, entity: Vietnam, year: 2025, column: solar_electricity, shown: "23.0"}
+  vn_x: {kind: derived, expr: "b / a", vars: {a: {dataset: owid_energy, entity: Vietnam, year: 2018, column: solar_electricity}, b: {dataset: owid_energy, entity: Vietnam, year: 2021, column: solar_electricity}}, shown: "1307"}
+  vn_over1000:
+    kind: assert
+    says: "Vietnam's solar electricity grew more than 1,000 times from 2018 to 2021"
+    expr: "x > 1000"
+    vars: {x: {claim: vn_x}}
+  vn2018: {dataset: owid_energy, entity: Vietnam, year: 2018, column: solar_share_elec, shown: "0.01"}
+  vn2021: {dataset: owid_energy, entity: Vietnam, year: 2021, column: solar_share_elec, shown: "10.3"}
+  vn2021_round: {dataset: owid_energy, entity: Vietnam, year: 2021, column: solar_share_elec, shown: "10"}
+  vn2025: {dataset: owid_energy, entity: Vietnam, year: 2025, column: solar_share_elec, shown: "7.4"}
+  us2025: {dataset: owid_energy, entity: United States, year: 2025, column: solar_share_elec, shown: "8.6"}
+  vn_below_us:
+    kind: assert
+    says: "Vietnam's solar share in 2025 is below the USA's"
+    expr: "v < u"
+    vars:
+      v: {dataset: owid_energy, entity: Vietnam, year: 2025, column: solar_share_elec}
+      u: {dataset: owid_energy, entity: United States, year: 2025, column: solar_share_elec}
+
+shorts:
+  - id: short-1-chile
+    title: "Chile now gets 25.1% of its electricity from the sun #shorts"
+    cover_lines: ["25.1% SOLAR", "CHILE"]
+    description: |
+      In 2025, solar made 25.1% of Chile's electricity, the 2nd highest share of the 78 countries that generate more than 10 terawatt-hours a year. In 2015 it was 1.7%. Solar passed coal in Chile in 2023; coal fell from 37.4% in 2015 to 17.8% in 2025.
+
+      Full story: https://youtu.be/IpHkXKfqcAc
+
+      Data: Ember and Energy Institute, via Our World in Data (CC BY 4.0). Shares of total electricity generation.
+    segments:
+      - id: c01
+        role: hook
+        say: "25.1 percent. That's how much of Chile's electricity came from the sun in 2025."
+        visual: {type: counter, value: {claim: cl2025}, from: 0, suffix: "%", kicker: "CHILE, 2025", label: "of electricity from solar",
+                 color: yellow, anim: 1.0}
+      - id: c02
+        role: build
+        say: "Number 2 of 78 countries that make serious amounts of power."
+        visual: {type: globe, iso: CHL, from: [-71, -30], zoom: 1.6, anim: 1.0, label: "CHILE, 2025", value: {claim: cl2025}, suffix: "%",
+                 title: "Solar share of electricity", color: yellow}
+      - id: c03
+        role: turn
+        say: "Ten years earlier: 1.7 percent."
+        visual: {type: counter, value: {claim: cl2015}, from: 0, suffix: "%", kicker: "CHILE, 2015", label: "of electricity from solar",
+                 color: red, anim: 0.8}
+      - id: c05
+        role: context
+        say: "The secret: the Atacama, one of the sunniest deserts on Earth."
+        visual: {type: slam, lines: ["THE ATACAMA.", "SUN, ALL YEAR."], colors: [text, yellow], sizes: [150, 150], times: [0.05, 0.7]}
+      - id: c06
+        role: build
+        say: "Coal fell from 37.4 percent to 17.8."
+        visual: {type: counter, value: {claim: cl_coal2025}, from: 37.4, suffix: "%", kicker: "CHILE, 2015 → 2025", label: "of electricity from coal",
+                 color: red, anim: 1.0}
+      - id: c04
+        role: build
+        say: "Today, out of every 100 units of power, about 25 come from sunlight."
+        visual: {type: people, total: 100, cols: 10, from: 0, to: {claim: cl2025_round}, color: yellow,
+                 title: "Out of every 100 units of Chile's electricity, from solar (2025)"}
+      - id: c07
+        role: payoff
+        say: "Watch the lines cross. Solar passed coal in 2023."
+        visual:
+          type: line
+          title: "Chile: share of electricity"
+          start: 2015
+          end: 2025
+          anim: 2.6
+          ymin: 0
+          ymax: 40
+          yticks: [0, 20, 40]
+          yfmt: "{:g}%"
+          xticks: [2015, 2020, 2025]
+          value_fmt: "{:.1f}%"
+          series:
+            - {dataset: owid_energy, entity: Chile, column: coal_share_elec, color: red, label: "Coal"}
+            - {dataset: owid_energy, entity: Chile, column: solar_share_elec, color: yellow, label: "Solar"}
+      - id: c08
+        role: context
+        say: "1.7 percent, then sun beats coal, then 25.1."
+        visual: {type: milestones, start: 2012, end: 2028, color: yellow, gaps: false,
+                 items: [{label: "1.7%", year: 2015, color: orange}, {label: "SUN > COAL", year: 2023}, {label: "25.1%", year: 2025}]}
+      - id: c09
+        role: close
+        say: "Who is next? The full solar story is in our long video."
+        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
+
+  - id: short-2-vietnam
+    title: "Vietnam's solar power grew more than 1,000 times in 3 years. Then it stopped #shorts"
+    cover_lines: ["×1,000 IN 3 YEARS", "THEN IT STOPPED"]
+    description: |
+      In 2018, Vietnam made 0.02 terawatt-hours of electricity from solar, 0.01% of its power. In 2021 it made 26.1 TWh, more than 1,000 times as much and 10.3% of its electricity. Then growth stopped: in 2025 solar made 23.0 TWh, and its share fell to 7.4%, below the United States (8.6%).
+
+      Full story: https://youtu.be/IpHkXKfqcAc
+
+      Data: Ember and Energy Institute, via Our World in Data (CC BY 4.0).
+    segments:
+      - id: v01
+        role: hook
+        say: "More than 1,000 times. That's how much Vietnam's solar power grew in just 3 years."
+        visual: {type: counter, value: {claim: vn_twh2021}, from: 0.02, suffix: " TWh", kicker: "VIETNAM SOLAR, 2018 → 2021", label: "electricity from solar",
+                 color: yellow, anim: 1.0}
+      - id: v02
+        role: build
+        say: "In 2018, solar made 0.01 percent of Vietnam's power. Practically nothing."
+        visual: {type: globe, iso: VNM, from: [106, 16], zoom: 2.2, anim: 1.0, label: "VIETNAM, 2018", value: {claim: vn2018}, suffix: "%",
+                 title: "Solar share of electricity", color: red}
+      - id: v03
+        role: turn
+        say: "By 2021: 10.3 percent."
+        visual: {type: counter, value: {claim: vn2021}, from: 0.01, suffix: "%", kicker: "VIETNAM, 2021", label: "solar share of electricity",
+                 color: yellow, anim: 0.9}
+      - id: v04
+        role: build
+        say: "From 0.02 terawatt-hours to 26.1. Rooftops and fields filled up almost overnight."
+        visual: {type: slam, lines: ["0.02 TWh → 26.1 TWh", "IN 3 YEARS."], colors: [yellow, text], sizes: [120, 150], times: [0.05, 0.8]}
+      - id: v05
+        role: build
+        say: "About 10 of every 100 units of power, from the sun."
+        visual: {type: people, total: 100, cols: 10, from: 0, to: {claim: vn2021_round}, color: yellow,
+                 title: "Out of every 100 units of Vietnam's electricity, from solar (2021)"}
+      - id: v06
+        role: payoff
+        say: "Then it stopped. In 2025, solar made 23.0 terawatt-hours. Less than in 2021."
+        visual: {type: slam, lines: ["THEN:", "IT STOPPED."], colors: [muted, red], sizes: [130, 190], times: [0.05, 0.6]}
+      - id: v07
+        role: context
+        say: "And as demand kept growing, its share fell to 7.4 percent."
+        visual: {type: milestones, start: 2016, end: 2027, color: yellow, gaps: false,
+                 items: [{label: "0.01%", year: 2018, color: red}, {label: "10.3%", year: 2021}, {label: "7.4%", year: 2025, color: orange}]}
+      - id: v08
+        role: context
+        say: "Now below the United States, at 8.6."
+        visual:
+          type: rank
+          title: "Solar share of electricity, 2025"
+          dataset: owid_energy
+          column: solar_share_elec
+          year: 2025
+          items: [{entity: United States}, {entity: Vietnam}]
+          highlight: [Vietnam]
+          value_fmt: "{:.1f}%"
+          vmax: 12
+          anim: 0.9
+      - id: v09
+        role: close
+        say: "A boom needs wires, not just panels. The full solar story is in our long video."
+        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
