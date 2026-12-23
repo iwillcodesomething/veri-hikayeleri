@@ -123,3 +123,12 @@ Kanal "Plot Twist Data" adıyla açılmıştı; aynı adlı başka kanallar oldu
 - **Kayıt ayrı dosyada, başlıkla eşlenir:** senaryo biçiminden bağımsız; haftalık rapordaki başlıkla birebir eşleşir.
 - **Geriye dönük puan yok:** daha önce yayımlanan Short'ların izlenmesi bilindiği için onlara şimdi puan vermek
   sonucu kendisi üretir. Kayıt boş başladı.
+
+## Karar raporu (V18, 22.12.2026)
+
+- **Kararlar kurala bağlı:** her konu için eşik yazılı (docs/OLCUM-V14-V18.md §V18); rapor yorum yapmaz, kuralı
+  uygular. Kanal eşikleri Ekrem'e verilen 4 haftalık tahmine (20–100 abone) göre kuruldu.
+- **YPP hızı iki rapordan:** Analytics 12 aylık toplamı veriyor; haftalık hız ardışık iki raporun farkı. Tek raporla
+  hız hesaplanmaz, "tahmin" etiketi doğrusal hesabı işaret eder.
+- **Her hafta çalışır:** 19 Ocak'ı beklemeden her pazartesi `karar-raporu.md` yazılır; 19 Ocak'taki karar
+  görüşmesi aynı dosyaya dayanır.

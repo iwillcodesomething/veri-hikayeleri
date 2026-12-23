@@ -95,6 +95,20 @@ jobs:
           python3 -m hat dil-getirisi --canli --dublaj-git . --cikti "$RUNNER_TEMP/raporlar"
           cat "$RUNNER_TEMP/raporlar/dil-getirisi.md" >> "$GITHUB_STEP_SUMMARY"
 
+      # V18: karar raporu (aynı klasördeki çıktılardan; ek API isteği yok). Eğilim için bir önceki rapor raporlar
+      # dalından alınır.
+      - name: Karar raporu
+        continue-on-error: true
+        run: |
+          if git fetch -q --depth=1 origin refs/heads/raporlar; then
+            onceki=$(git ls-tree --name-only FETCH_HEAD | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2}[.]json$' | sort | tail -n 1)
+            if [[ -n "$onceki" && ! -f "$RUNNER_TEMP/raporlar/$onceki" ]]; then
+              git show "FETCH_HEAD:$onceki" > "$RUNNER_TEMP/raporlar/$onceki"
+            fi
+          fi
+          python3 -m hat karar-raporu --rapor "$RUNNER_TEMP/raporlar"
+          cat "$RUNNER_TEMP/raporlar/karar-raporu.md" >> "$GITHUB_STEP_SUMMARY"
+
       # V10: tek sayfalık kanal paneli (statik HTML) → raporlar dalında panel.html
       - name: Kanal paneli
         continue-on-error: true
