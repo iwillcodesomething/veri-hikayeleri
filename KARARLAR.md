@@ -90,3 +90,10 @@ Kanal "Plot Twist Data" adıyla açılmıştı; aynı adlı başka kanallar oldu
   oturum sorusunda takılmaz. Hata metni oturum / depo görünmüyor / ağ diye ayrılır; çözüm satırı buna göre.
 - **Beceri deposu uyarıdır, hata değil:** `hat viral` danışma amaçlı; erişilemezse üretim sürer.
 - **Disk eşiği:** üretim 6 GB (uzun video ara kareleri + ses), yükleme paketin 3 katı (parçalar + birleştirilmiş dosya).
+
+## Short tutma deneyi (V14, 22.12.2026)
+
+- **Ek API yok:** araç haftalık rapor JSON'unu okur; haftalık iş akışında raporun hemen ardından çalışır.
+- **Olgunluk süzgeci:** Analytics 2–3 gün gecikmeli; 3 günlük olmayan Short'lar sayılmaz.
+  Az izlenmeli videoların yüzdesi gürültülü olduğu için 30 izlenme alt sınırı var.
+- **"Fark var" ölçütü 2 standart hata:** küçük örneklemde kesin istatistik iddiası yerine sade ve tekrar edilebilir.
