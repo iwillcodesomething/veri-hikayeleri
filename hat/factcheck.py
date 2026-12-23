@@ -166,6 +166,18 @@ def evaluate(claim: dict, claims: dict | None = None) -> float:
     if kind == "count":
         df = _country_rows(claim["dataset"], claim["year"])
         return float(sum(bool(safe_eval(claim["where"], r.to_dict())) for _, r in df.iterrows()))
+    if kind == "share":
+        # percent of the total `weight` (e.g. pop) living in countries where `cond` holds; `where` limits the set
+        df = _country_rows(claim["dataset"], claim["year"])
+        if claim.get("where"):
+            df = df[[bool(safe_eval(claim["where"], r.to_dict())) for _, r in df.iterrows()]]
+        wcol = claim.get("weight", "pop")
+        df = df.dropna(subset=[wcol])
+        total = float(df[wcol].sum())
+        if total <= 0:
+            raise data.DataError("ağırlık toplamı sıfır")
+        hit = [bool(safe_eval(claim["cond"], r.to_dict())) for _, r in df.iterrows()]
+        return float(df.loc[hit, wcol].sum()) / total * 100
     raise ValueError(f"bilinmeyen iddia türü {kind}")
 
 

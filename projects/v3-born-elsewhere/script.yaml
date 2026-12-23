@@ -1,0 +1,684 @@
+# Format V3 — uzun video + 3 Short: "How Long Would You Live If Born Elsewhere?" (KONULAR.md #5, salı 29 Ara 2026 paketi)
+# Yapı: aynı bebek, iki ülke (Singapur 85,4 / Orta Afrika Cumh. 55,0) → harita → komşular (ABD–Kanada, Rusya–Finlandiya,
+#       iki Kore) → 1800 (bugünün en kötüsü 1800'ün en iyisini geçiyor) → fark 1950'de zirve yaptı, sonra daraldı →
+#       en hızlı yakalayanlar (Botsvana, Ruanda) → tek ada (açık döngü: Haiti / Dominik Cumh. 12 yıl) → çekinceler → kapanış.
+# Veri: gapminder_fasttrack, sütun lex (Gapminder yaşam beklentisi). 2023 son tahmin yılı; sonrası projeksiyon.
+# Ülke kümesi: BM üyesi ve o yıl nüfusu 1 milyonun üstünde (2023'te 157).
+id: v3-born-elsewhere
+format: v3
+family: health
+hook_type: map
+thumbnail_pattern: map
+look: grafit
+voice: am_puck
+speed: 1.12          # Shorts
+long_speed: 1.0
+datasets: [gapminder_fasttrack]
+music: {bpm: 86, seed: 57}
+music_db: -19
+caption_emphasis: [years, longer, shorter, island, neighbours, gap, every]
+disclosure:
+  realistic_synthetic_people: false
+  real_person_likeness_or_voice: false
+  altered_real_events: false
+  realistic_synthetic_scenes: false
+
+angle:
+  thesis: "Where a baby is born still decides up to 30 years of expected life, but unlike income, this gap has been shrinking since 1950: today even the country with the shortest lives beats the best country of 1800 by 15.0 years."
+  counterpoint: "Life expectancy estimates for poor countries and for early years are rough, and the number is a snapshot of one year's death rates, not a forecast for any baby. That is why we compare only gaps of several years, name the countries behind every extreme, and stop at 2023, the latest estimate that is not a projection."
+open_loop: {promise: b05, payoff: b40}
+voice_intro:
+  say: "I'm Ekrem. I build these videos from open data. This one is about the luck of where we are born."
+
+title_options:
+  - "How Long Would You Live If Born Elsewhere?"
+  - "Same Island, 12 Years Apart: Where Birth Decides Your Lifespan"
+  - "Born in Singapore: 85.4 Years. Born in Central Africa: 55.0"
+tags: [life expectancy, lifespan, how long will I live, Singapore, Haiti, Dominican Republic, Botswana, Russia,
+       Finland, global health, Gapminder, data visualization, data story, Curvelore]
+hashtags: ["#lifeexpectancy", "#health", "#dataviz"]
+
+thumbnail_long:
+  t: 30
+  visual:
+    type: map
+    title: "Life expectancy at birth, 2023 (years)"
+    dataset: gapminder_fasttrack
+    column: lex
+    year: 2023
+    bins: [0, 60, 70, 80, 100]
+    colors: [red, orange, cyan, yellow]
+    legend: ["under 60", "60–70", "70–80", "over 80"]
+  overlay:
+    - {text: "85.4", x: 0.80, y: 0.30, size: 120, w: 0.30, color: yellow}
+    - {text: "55.0", x: 0.20, y: 0.72, size: 120, w: 0.30, color: red}
+thumbnail:
+  beat: i01
+  lines: ["SAME ISLAND", "12 YEARS APART"]
+
+title_basis:
+  "Born Elsewhere": [gap2023, sg_top, cf_bottom]
+  "Same Island, 12 Years Apart": [ht_dr_gap]
+  "85.4 Years": [sg2023]
+  "55.0": [cf2023]
+
+allowed_numbers:
+  "100": "Harita lejandı üst sınırı ve kişi ızgarası (100 bebekten)"
+  "60": "Harita lejandı / eşik: 'under 60' (n_under60 iddiasının koşulu)"
+  "70": "Harita lejandı aralık sınırı ve eşik: 'over 70' (n_over70_* iddialarının koşulu)"
+  "80": "Harita lejandı / eşik: 'over 80' (n_over80 iddiasının koşulu)"
+  "1": "Sayma sözcüğü ('number 1', '1 island')"
+  "2": "Sayma sözcüğü ('2 countries')"
+  "4.0": "Lisans adı: CC BY 4.0"
+  "10": "Eşik: '10 yıldan fazla kazanan' (n_gain10 iddiasının koşulu)"
+
+claims:
+  # --- aynı bebek, iki ülke
+  sg2023: {dataset: gapminder_fasttrack, entity: Singapore, year: 2023, column: lex, shown: "85.4"}
+  cf2023: {dataset: gapminder_fasttrack, entity: Central African Republic, year: 2023, column: lex, shown: "55.0"}
+  sg_top: {kind: rank, dataset: gapminder_fasttrack, entity: Singapore, year: 2023, column: lex, strict: true, where: "un_state > 0 and pop > 1000000", shown: "1"}
+  cf_bottom: {kind: rank, dataset: gapminder_fasttrack, entity: Central African Republic, year: 2023, column: lex, ascending: true, strict: true, where: "un_state > 0 and pop > 1000000", shown: "1"}
+  gap2023:
+    kind: derived
+    expr: "a - b"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: Singapore, year: 2023, column: lex}
+      b: {dataset: gapminder_fasttrack, entity: Central African Republic, year: 2023, column: lex}
+    shown: "30.4"
+  ch2023: {dataset: gapminder_fasttrack, entity: Switzerland, year: 2023, column: lex, shown: "84.4"}
+  ss2023: {dataset: gapminder_fasttrack, entity: South Sudan, year: 2023, column: lex, shown: "56.4"}
+  # --- harita
+  n2023: {kind: count, dataset: gapminder_fasttrack, year: 2023, where: "un_state > 0 and pop > 1000000 and lex > 0", shown: "157"}
+  n_over80: {kind: count, dataset: gapminder_fasttrack, year: 2023, where: "un_state > 0 and pop > 1000000 and lex > 80", shown: "31"}
+  n_under60: {kind: count, dataset: gapminder_fasttrack, year: 2023, where: "un_state > 0 and pop > 1000000 and lex > 0 and lex < 60", shown: "6"}
+  w2023: {dataset: gapminder_fasttrack, entity: World, year: 2023, column: lex, shown: "74.0"}
+  jp2023: {dataset: gapminder_fasttrack, entity: Japan, year: 2023, column: lex, shown: "84.1"}
+  ng2023: {dataset: gapminder_fasttrack, entity: Nigeria, year: 2023, column: lex, shown: "64.5"}
+  # --- komşular
+  us2023: {dataset: gapminder_fasttrack, entity: USA, year: 2023, column: lex, shown: "78.5"}
+  ca2023: {dataset: gapminder_fasttrack, entity: Canada, year: 2023, column: lex, shown: "81.9"}
+  us_ca_gap: {kind: derived, expr: "c - u", vars: {c: {dataset: gapminder_fasttrack, entity: Canada, year: 2023, column: lex}, u: {dataset: gapminder_fasttrack, entity: USA, year: 2023, column: lex}}, shown: "3.4"}
+  ru2023: {dataset: gapminder_fasttrack, entity: Russia, year: 2023, column: lex, shown: "73.2"}
+  fi2023: {dataset: gapminder_fasttrack, entity: Finland, year: 2023, column: lex, shown: "81.7"}
+  ru_fi_gap: {kind: derived, expr: "f - r", vars: {f: {dataset: gapminder_fasttrack, entity: Finland, year: 2023, column: lex}, r: {dataset: gapminder_fasttrack, entity: Russia, year: 2023, column: lex}}, shown: "8.5"}
+  ru2000: {dataset: gapminder_fasttrack, entity: Russia, year: 2000, column: lex, shown: "65.8"}
+  fi2000: {dataset: gapminder_fasttrack, entity: Finland, year: 2000, column: lex, shown: "77.9"}
+  ru_fi_gap2000: {kind: derived, expr: "f - r", vars: {f: {dataset: gapminder_fasttrack, entity: Finland, year: 2000, column: lex}, r: {dataset: gapminder_fasttrack, entity: Russia, year: 2000, column: lex}}, shown: "12.1"}
+  kp2023: {dataset: gapminder_fasttrack, entity: North Korea, year: 2023, column: lex, shown: "73.7"}
+  kr2023: {dataset: gapminder_fasttrack, entity: South Korea, year: 2023, column: lex, shown: "83.4"}
+  korea_gap: {kind: derived, expr: "s - n", vars: {s: {dataset: gapminder_fasttrack, entity: South Korea, year: 2023, column: lex}, n: {dataset: gapminder_fasttrack, entity: North Korea, year: 2023, column: lex}}, shown: "9.7"}
+  # --- 1800
+  be1800: {dataset: gapminder_fasttrack, entity: Belgium, year: 1800, column: lex, shown: "40.0"}
+  be_top1800: {kind: rank, dataset: gapminder_fasttrack, entity: Belgium, year: 1800, column: lex, strict: true, where: "un_state > 0 and pop > 1000000", shown: "1"}
+  w1800: {dataset: gapminder_fasttrack, entity: World, year: 1800, column: lex, shown: "30.6"}
+  worst_beats_best:
+    kind: derived
+    expr: "c - b"
+    vars:
+      c: {dataset: gapminder_fasttrack, entity: Central African Republic, year: 2023, column: lex}
+      b: {dataset: gapminder_fasttrack, entity: Belgium, year: 1800, column: lex}
+    shown: "15.0"
+  n_below_best1800: {kind: count, dataset: gapminder_fasttrack, year: 2023, where: "un_state > 0 and pop > 1000000 and lex > 0 and lex <= 40", shown: "0"}
+  # --- fark: 1950'de zirve, sonra daralma
+  ye1800: {dataset: gapminder_fasttrack, entity: Yemen, year: 1800, column: lex, shown: "23.4"}
+  ye_bottom1800: {kind: rank, dataset: gapminder_fasttrack, entity: Yemen, year: 1800, column: lex, ascending: true, strict: true, where: "un_state > 0 and pop > 1000000", shown: "1"}
+  gap1800: {kind: derived, expr: "a - b", vars: {a: {dataset: gapminder_fasttrack, entity: Belgium, year: 1800, column: lex}, b: {dataset: gapminder_fasttrack, entity: Yemen, year: 1800, column: lex}}, shown: "16.6"}
+  no_top1950: {kind: rank, dataset: gapminder_fasttrack, entity: Norway, year: 1950, column: lex, strict: true, where: "un_state > 0 and pop > 1000000", shown: "1"}
+  kp_bottom1950: {kind: rank, dataset: gapminder_fasttrack, entity: North Korea, year: 1950, column: lex, ascending: true, strict: true, where: "un_state > 0 and pop > 1000000", shown: "1"}
+  no1950: {dataset: gapminder_fasttrack, entity: Norway, year: 1950, column: lex, shown: "71.9"}
+  kp1950: {dataset: gapminder_fasttrack, entity: North Korea, year: 1950, column: lex, shown: "27.2"}
+  gap1950: {kind: derived, expr: "a - b", vars: {a: {dataset: gapminder_fasttrack, entity: Norway, year: 1950, column: lex}, b: {dataset: gapminder_fasttrack, entity: North Korea, year: 1950, column: lex}}, shown: "44.7"}
+  jp_top2000: {kind: rank, dataset: gapminder_fasttrack, entity: Japan, year: 2000, column: lex, strict: true, where: "un_state > 0 and pop > 1000000", shown: "1"}
+  zm_bottom2000: {kind: rank, dataset: gapminder_fasttrack, entity: Zambia, year: 2000, column: lex, ascending: true, strict: true, where: "un_state > 0 and pop > 1000000", shown: "1"}
+  gap2000: {kind: derived, expr: "a - b", vars: {a: {dataset: gapminder_fasttrack, entity: Japan, year: 2000, column: lex}, b: {dataset: gapminder_fasttrack, entity: Zambia, year: 2000, column: lex}}, shown: "38.2"}
+  w1950: {dataset: gapminder_fasttrack, entity: World, year: 1950, column: lex, shown: "51.8"}
+  w2000: {dataset: gapminder_fasttrack, entity: World, year: 2000, column: lex, shown: "68.2"}
+  # --- en hızlı yakalayanlar
+  bw2000: {dataset: gapminder_fasttrack, entity: Botswana, year: 2000, column: lex, shown: "48.8"}
+  bw2023: {dataset: gapminder_fasttrack, entity: Botswana, year: 2023, column: lex, shown: "70.1"}
+  bw_gain: {kind: derived, expr: "b - a", vars: {a: {dataset: gapminder_fasttrack, entity: Botswana, year: 2000, column: lex}, b: {dataset: gapminder_fasttrack, entity: Botswana, year: 2023, column: lex}}, shown: "21.3"}
+  bw_gain_round: {kind: derived, expr: "b - a", vars: {a: {dataset: gapminder_fasttrack, entity: Botswana, year: 2000, column: lex}, b: {dataset: gapminder_fasttrack, entity: Botswana, year: 2023, column: lex}}, shown: "21"}
+  bw_gain_rank: {kind: span_rank, dataset: gapminder_fasttrack, entity: Botswana, column: lex, start: 2000, end: 2023, where: "un_state > 0 and pop > 1000000", shown: "1"}
+  rw2000: {dataset: gapminder_fasttrack, entity: Rwanda, year: 2000, column: lex, shown: "43.8"}
+  rw2023: {dataset: gapminder_fasttrack, entity: Rwanda, year: 2023, column: lex, shown: "64.7"}
+  rw_gain: {kind: derived, expr: "b - a", vars: {a: {dataset: gapminder_fasttrack, entity: Rwanda, year: 2000, column: lex}, b: {dataset: gapminder_fasttrack, entity: Rwanda, year: 2023, column: lex}}, shown: "20.9"}
+  w2019: {dataset: gapminder_fasttrack, entity: World, year: 2019, column: lex, shown: "74.0"}
+  w2021: {dataset: gapminder_fasttrack, entity: World, year: 2021, column: lex, shown: "72.1"}
+  # --- tek ada (açık döngü)
+  ht2023: {dataset: gapminder_fasttrack, entity: Haiti, year: 2023, column: lex, shown: "61.0"}
+  dr2023: {dataset: gapminder_fasttrack, entity: Dominican Republic, year: 2023, column: lex, shown: "73.0"}
+  ht_dr_gap: {kind: derived, expr: "d - h", vars: {d: {dataset: gapminder_fasttrack, entity: Dominican Republic, year: 2023, column: lex}, h: {dataset: gapminder_fasttrack, entity: Haiti, year: 2023, column: lex}}, shown: "12.0"}
+  ht_dr_gap_round: {kind: derived, expr: "d - h", vars: {d: {dataset: gapminder_fasttrack, entity: Dominican Republic, year: 2023, column: lex}, h: {dataset: gapminder_fasttrack, entity: Haiti, year: 2023, column: lex}}, shown: "12"}
+  ht_pop: {dataset: gapminder_fasttrack, entity: Haiti, year: 2023, column: pop, scale: 1.0e+6, shown: "11.6"}
+  dr_pop: {dataset: gapminder_fasttrack, entity: Dominican Republic, year: 2023, column: pop, scale: 1.0e+6, shown: "11.3"}
+  ht2010: {dataset: gapminder_fasttrack, entity: Haiti, year: 2010, column: lex, shown: "31.0"}
+  ht1950: {dataset: gapminder_fasttrack, entity: Haiti, year: 1950, column: lex, shown: "39.2"}
+  dr1950: {dataset: gapminder_fasttrack, entity: Dominican Republic, year: 1950, column: lex, shown: "55.6"}
+
+  gap2023_round:
+    kind: derived
+    expr: "a - b"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: Singapore, year: 2023, column: lex}
+      b: {dataset: gapminder_fasttrack, entity: Central African Republic, year: 2023, column: lex}
+    shown: "30"
+  jp_ng_gap: {kind: derived, expr: "j - n", vars: {j: {dataset: gapminder_fasttrack, entity: Japan, year: 2023, column: lex}, n: {dataset: gapminder_fasttrack, entity: Nigeria, year: 2023, column: lex}}, shown: "19.6"}
+  w_x:
+    kind: derived
+    expr: "b / a"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: World, year: 1800, column: lex}
+      b: {dataset: gapminder_fasttrack, entity: World, year: 2023, column: lex}
+    shown: "2.4"
+  n_gain10: {kind: count_pair, dataset: gapminder_fasttrack, column: lex, a: 2000, b: 2023, where: "un_state > 0 and pop > 1000000", cond: "b - a > 10", shown: "24"}
+  n_fell: {kind: count_pair, dataset: gapminder_fasttrack, column: lex, a: 2000, b: 2023, where: "un_state > 0 and pop > 1000000", cond: "b < a", shown: "6"}
+  ru_gain: {kind: derived, expr: "b - a", vars: {a: {dataset: gapminder_fasttrack, entity: Russia, year: 2000, column: lex}, b: {dataset: gapminder_fasttrack, entity: Russia, year: 2023, column: lex}}, shown: "7.4"}
+  fi_gain: {kind: derived, expr: "b - a", vars: {a: {dataset: gapminder_fasttrack, entity: Finland, year: 2000, column: lex}, b: {dataset: gapminder_fasttrack, entity: Finland, year: 2023, column: lex}}, shown: "3.8"}
+  n_over80_2000: {kind: count, dataset: gapminder_fasttrack, year: 2000, where: "un_state > 0 and pop > 1000000 and lex > 80", shown: "2"}
+  n_over80_1990: {kind: count, dataset: gapminder_fasttrack, year: 1990, where: "un_state > 0 and pop > 1000000 and lex > 80", shown: "0"}
+  n_over70_1950: {kind: count, dataset: gapminder_fasttrack, year: 1950, where: "un_state > 0 and pop > 1000000 and lex > 70", shown: "4"}
+  n_over70_2023: {kind: count, dataset: gapminder_fasttrack, year: 2023, where: "un_state > 0 and pop > 1000000 and lex > 70", shown: "106"}
+  n1950: {kind: count, dataset: gapminder_fasttrack, year: 1950, where: "un_state > 0 and pop > 1000000 and lex > 0", shown: "130"}
+  ht_dr_gap1950: {kind: derived, expr: "d - h", vars: {d: {dataset: gapminder_fasttrack, entity: Dominican Republic, year: 1950, column: lex}, h: {dataset: gapminder_fasttrack, entity: Haiti, year: 1950, column: lex}}, shown: "16.4"}
+long:
+  title: "How Long Would You Live If Born Elsewhere?"
+  description: |
+    A baby born in Singapore in 2023 could expect 85.4 years of life. In the Central African Republic: 55.0. That is a gap of 30.4 years, decided by a place of birth. Even next door the gap can be large: 8.5 years between Russia and Finland, 9.7 between North and South Korea, and 12.0 between Haiti and the Dominican Republic, two countries on one island. The good news: the gap peaked around 1950 at 44.7 years and has been shrinking since, and today even the country with the shortest lives beats the best country of 1800 by 15.0 years.
+
+    Life expectancy at birth is Gapminder's estimate (CC BY 4.0), compiled from the UN, the Human Mortality Database and historical sources. Countries: UN members with more than a million people in that year. Figures for 1800 are historical estimates; 2023 is the latest year that is not a projection.
+  segments:
+    # ---------- 1. Same baby, two places
+    - id: b01
+      role: hook
+      chapter: "Same baby, two places"
+      say: "30 years. That is how much the place you are born can change the life you can expect. Same baby. Same first breath. Different country. So how long would you live if you were born somewhere else?"
+      visual: {type: counter, value: {claim: gap2023}, from: 0, suffix: " yrs", kicker: "LIFE EXPECTANCY GAP, 2023",
+               label: "between two countries", color: yellow, anim: 1.2}
+    - id: b02
+      role: build
+      say: "Born in Singapore in 2023, a baby could expect 85.4 years. The longest of any country with more than a million people."
+      visual: {type: globe, iso: SGP, from: [60, 10], zoom: 2.4, anim: 1.0, label: "SINGAPORE", value: {claim: sg2023}, suffix: " yrs",
+               title: "Life expectancy at birth, 2023", color: yellow}
+    - id: b03
+      role: build
+      say: "Born in the Central African Republic, 55.0. The shortest. A difference of 30.4 years."
+      visual: {type: globe, iso: CAF, from: [80, 10], zoom: 1.8, anim: 1.0, label: "CENTRAL AFRICAN REP.", value: {claim: cf2023}, suffix: " yrs",
+               title: "Life expectancy at birth, 2023", color: red}
+    - id: b04
+      role: context
+      say: "Life expectancy at birth sounds like a prediction. It isn't, quite. It is how long a newborn would live if the death rates of that one year stayed the same for its whole life. So it is a picture of how safe a country is, at every age, right now."
+      visual: {type: slam, lines: ["NOT A FORECAST.", "A SNAPSHOT", "OF ONE YEAR."], colors: [text, muted, yellow], sizes: [130, 120, 130], times: [0.1, 1.2, 2.0]}
+    - id: b04b
+      role: context
+      say: "That is why the number moves so much with child deaths. When a country stops losing babies to diarrhoea, measles and malaria, its life expectancy jumps, even if nothing changes for adults. Keep that in mind as we go, because it explains most of the big gaps you are about to see."
+      visual: {type: people, total: 100, cols: 10, from: 100, to: {claim: cf2023}, color: red,
+               title: "Central African Republic: life expectancy at birth, 2023"}
+    - id: b05
+      role: question
+      say: "In this video we go around the world with that number. Neighbours that are years apart. A gap that is closing. And by the end, two countries that share one island, where a newborn's life expectancy differs by more than a decade."
+      visual:
+        type: map
+        title: "Life expectancy at birth, 2023 (years)"
+        dataset: gapminder_fasttrack
+        column: lex
+        year: 2023
+        bins: [0, 60, 70, 80, 100]
+        colors: [red, orange, cyan, yellow]
+        legend: ["under 60", "60–70", "70–80", "over 80"]
+    # ---------- 2. The map
+    - id: b06
+      role: build
+      chapter: "The map of how long we live"
+      say: "Start with the whole map. We compare 157 countries, every UN member with more than a million people. In 31 of them, a newborn can expect more than 80 years."
+      visual: {type: counter, value: {claim: n_over80}, from: 0, kicker: "COUNTRIES, 2023", label: "life expectancy over 80", color: yellow, anim: 1.0}
+    - id: b07
+      role: build
+      say: "In 6, it is under 60. And the world as a whole sits at 74.0."
+      visual: {type: counter, value: {claim: n_under60}, from: 0, kicker: "COUNTRIES, 2023", label: "life expectancy under 60", color: red, anim: 1.0}
+    - id: b07b
+      role: context
+      say: "Over 80 sounds normal now. It isn't old news. In 1990, not one of these countries had reached 80. In 2000, only 2 had. Today, 31. Some of the biggest changes on this map happened within the lifetime of most people watching."
+      visual: {type: milestones, start: 1985, end: 2028, color: yellow, gaps: false,
+               items: [{label: "0 OVER 80", year: 1990, color: muted}, {label: "2 OVER 80", year: 2000}, {label: "31 OVER 80", year: 2023}]}
+    - id: b08
+      role: context
+      say: "The top of the list is crowded. Singapore at 85.4. Switzerland at 84.4. Japan at 84.1. The bottom is mostly in Africa. South Sudan, 56.4. Nigeria, the continent's biggest country, 64.5."
+      visual:
+        type: rank
+        title: "Life expectancy at birth, 2023 (years)"
+        dataset: gapminder_fasttrack
+        column: lex
+        year: 2023
+        items: [{entity: Singapore}, {entity: Switzerland}, {entity: Japan}, {entity: Nigeria}, {entity: South Sudan}, {entity: Central African Republic, label: "C. African Rep."}]
+        highlight: [Singapore, Central African Republic]
+        value_fmt: "{:.1f}"
+        vmax: 90
+    - id: b08b
+      role: build
+      say: "Put two big countries side by side. A baby in Japan can expect 84.1 years. A baby in Nigeria, 64.5. That is 19.6 years. Almost two decades, decided before the baby has done anything at all."
+      visual: {type: counter, value: {claim: jp_ng_gap}, from: 0, suffix: " yrs", kicker: "JAPAN VS NIGERIA, 2023",
+               label: "84.1 vs 64.5", color: orange, anim: 1.0}
+    - id: b09
+      role: question
+      say: "So is it simply rich countries against poor ones? Partly. But the most surprising gaps are not across oceans. They are across a single border."
+      visual: {type: slam, lines: ["NOT ACROSS OCEANS.", "ACROSS BORDERS."], colors: [text, yellow], sizes: [130, 150], times: [0.1, 1.4]}
+    # ---------- 3. Next door
+    - id: b10
+      role: build
+      chapter: "Next door"
+      say: "Take the longest border between two rich countries. In the USA, life expectancy is 78.5. In Canada, 81.9. Cross the border, gain 3.4 years."
+      visual:
+        type: rank
+        title: "Life expectancy at birth, 2023 (years)"
+        dataset: gapminder_fasttrack
+        column: lex
+        year: 2023
+        items: [{entity: Canada}, {entity: USA}]
+        highlight: [USA]
+        value_fmt: "{:.1f}"
+        vmax: 90
+    - id: b10b
+      role: context
+      say: "That gap is not about money. The USA is the richer of the two, and in an earlier video we saw it spends the most on health of any country. Life expectancy is shaped by far more than a health budget: accidents, overdoses, diet, and who can see a doctor when it matters."
+      visual: {type: slam, lines: ["RICHER.", "SPENDS MORE.", "LIVES SHORTER."], colors: [text, text, red], sizes: [140, 140, 150], times: [0.1, 0.9, 1.8]}
+    - id: b11
+      role: build
+      say: "Now Russia and Finland. They share a forest, a climate, and a long history. Russia: 73.2. Finland: 81.7. That is 8.5 years."
+      visual:
+        type: rank
+        title: "Life expectancy at birth, 2023 (years)"
+        dataset: gapminder_fasttrack
+        column: lex
+        year: 2023
+        items: [{entity: Finland}, {entity: Russia}]
+        highlight: [Russia]
+        value_fmt: "{:.1f}"
+        vmax: 90
+    - id: b12
+      role: context
+      say: "And that gap has actually shrunk. In 2000, it was 12.1 years: 65.8 in Russia against 77.9 in Finland. Both countries gained since then. Finland plus 3.8 years, Russia plus 7.4. Russia is catching up, but slowly."
+      visual:
+        type: line
+        title: "Life expectancy at birth (years)"
+        start: 2000
+        end: 2023
+        anim: 5
+        ymin: 60
+        ymax: 85
+        yticks: [60, 70, 80]
+        xticks: [2000, 2010, 2023]
+        value_fmt: "{:.1f}"
+        series:
+          - {dataset: gapminder_fasttrack, entity: Finland, column: lex, color: cyan, label: "Finland"}
+          - {dataset: gapminder_fasttrack, entity: Russia, column: lex, color: red, label: "Russia"}
+    - id: b13
+      role: build
+      say: "Then the two Koreas. One people, one language, divided after the Second World War. North Korea: 73.7. South Korea: 83.4. A gap of 9.7 years."
+      visual: {type: slam, lines: ["NORTH 73.7", "SOUTH 83.4", "9.7 YEARS"], colors: [red, cyan, yellow], sizes: [130, 130, 170], times: [0.1, 1.0, 2.0]}
+    - id: b14
+      role: take
+      say: "Our read: geography is not destiny here. These neighbours share weather, genes and history. What differs is everything people build: health care, food, roads, how dangerous daily life is. The border is just where those choices change."
+      visual: {type: slam, lines: ["SAME WEATHER.", "SAME GENES.", "DIFFERENT YEARS."], colors: [text, text, yellow], sizes: [130, 130, 150], times: [0.1, 1.0, 1.9]}
+    # ---------- 4. Before any of this
+    - id: b15
+      role: build
+      chapter: "Before any of this"
+      say: "To see how far everyone has come, go back to 1800. The best country in the data with more than a million people was Belgium. Life expectancy: 40.0 years."
+      visual:
+        type: map
+        title: "Life expectancy at birth, 1800 (years)"
+        dataset: gapminder_fasttrack
+        column: lex
+        year: 1800
+        bins: [0, 60, 70, 80, 100]
+        colors: [red, orange, cyan, yellow]
+        legend: ["under 60", "60–70", "70–80", "over 80"]
+    - id: b16
+      role: build
+      say: "The world average was 30.6. Not because most adults died young. Because so many children never reached their fifth birthday."
+      visual: {type: counter, value: {claim: w1800}, from: 0, suffix: " yrs", kicker: "THE WORLD, 1800", label: "life expectancy at birth", color: red, anim: 1.0}
+    - id: b17
+      role: turn
+      say: "Now compare that with the bottom of today's list. The Central African Republic, at 55.0, beats the best country of 1800 by 15.0 years. In 2023, not a single country in our list is at or below Belgium's 40.0 from 1800."
+      visual: {type: slam, lines: ["WORST TODAY: 55.0", "BEST IN 1800: 40.0", "+15.0 YEARS"], colors: [red, muted, yellow], sizes: [120, 120, 170], times: [0.1, 1.2, 2.4]}
+    # ---------- 5. The gap that shrank
+    - id: b17b
+      role: context
+      say: "Think about what that means. The world average went from 30.6 years to 74.0. 2.4 times as long. No other number in our data has improved that much for that many people. And most of it happened in the last hundred years."
+      visual: {type: counter, value: {claim: w_x}, from: 1, suffix: "x", kicker: "THE WORLD, 1800 → 2023", label: "life expectancy at birth",
+               color: yellow, anim: 1.0}
+    - id: b18
+      role: build
+      chapter: "The gap that shrank"
+      say: "But how fast did the rest catch up? Let's track the gap between the best and the worst country. In 1800 it was 16.6 years: Belgium against Yemen, at 23.4."
+      visual: {type: counter, value: {claim: gap1800}, from: 0, suffix: " yrs", kicker: "BEST VS WORST COUNTRY, 1800",
+               label: "Belgium vs Yemen", color: orange, anim: 1.0}
+    - id: b19
+      role: build
+      say: "By 1950, it had exploded to 44.7 years. Norway was at 71.9. North Korea, in the middle of the Korean War, was at 27.2."
+      visual: {type: counter, value: {claim: gap1950}, from: 16.6, suffix: " yrs", kicker: "BEST VS WORST COUNTRY, 1950",
+               label: "Norway vs North Korea", color: red, anim: 1.0}
+    - id: b19b
+      role: context
+      say: "Why so wide in 1950? Rich countries had already beaten the big killers of children with clean water, vaccines and antibiotics. Much of the world had not yet. For a few decades, medicine raced ahead in some places and barely arrived in others."
+      visual: {type: slam, lines: ["MEDICINE ARRIVED", "IN SOME PLACES", "FIRST."], colors: [text, muted, orange], sizes: [130, 120, 150], times: [0.1, 1.0, 1.8]}
+    - id: b20
+      role: build
+      say: "Then it started to close. 38.2 years in 2000, between Japan and Zambia. And 30.4 in 2023."
+      visual: {type: milestones, start: 1780, end: 2040, color: yellow, gaps: false,
+               items: [{label: "16.6", year: 1800, color: orange}, {label: "44.7", year: 1950, color: red}, {label: "38.2", year: 2000}, {label: "30.4", year: 2023}]}
+    - id: b21
+      role: context
+      say: "Meanwhile the world average climbed from 51.8 in 1950 to 68.2 in 2000, and 74.0 in 2023."
+      visual:
+        type: line
+        title: "The world: life expectancy at birth (years)"
+        start: 1800
+        end: 2023
+        anim: 6
+        ymin: 0
+        ymax: 90
+        yticks: [0, 30, 60, 90]
+        xticks: [1800, 1900, 1950, 2023]
+        value_fmt: "{:.1f}"
+        series: [{dataset: gapminder_fasttrack, entity: World, column: lex, color: yellow}]
+    - id: b21b
+      role: build
+      say: "Here is the same story in one more number. In 1950, only 4 of 130 countries had a life expectancy above 70. In 2023, 106 of 157 do. Seventy used to be a rich-country number. Now it is the normal one."
+      visual: {type: counter, value: {claim: n_over70_2023}, from: 4, kicker: "COUNTRIES ABOVE 70 YEARS", label: "4 in 1950 → 106 in 2023",
+               color: yellow, anim: 1.2}
+    - id: b22
+      role: take
+      say: "Our read: this is the opposite of the money story. In our last video, the income gap between the richest and poorest country kept growing for two centuries. The life gap peaked around 1950 and has been closing ever since. Vaccines, clean water and antibiotics spread faster than wealth did. Protecting a child from measles takes a vaccine, not a fortune."
+      visual: {type: slam, lines: ["MONEY: GAP GREW.", "LIFE: GAP SHRANK."], colors: [muted, yellow], sizes: [140, 150], times: [0.1, 1.6]}
+    # ---------- 6. Fastest catch-up
+    - id: b23
+      role: build
+      chapter: "The fastest catch-up"
+      say: "Who closed it fastest? Since 2000, no country with more than a million people gained more than Botswana. From 48.8 years to 70.1. Plus 21.3 years, in just over two decades."
+      visual:
+        type: line
+        title: "Botswana: life expectancy at birth (years)"
+        start: 1990
+        end: 2023
+        anim: 5
+        ymin: 40
+        ymax: 80
+        yticks: [40, 60, 80]
+        xticks: [1990, 2000, 2023]
+        value_fmt: "{:.1f}"
+        series: [{dataset: gapminder_fasttrack, entity: Botswana, column: lex, color: yellow}]
+    - id: b24
+      role: context
+      say: "In 2000, Botswana was deep in the HIV epidemic. As treatment arrived, the line turned around. Almost a full year of life expectancy gained, every year."
+      visual: {type: counter, value: {claim: bw_gain}, from: 0, prefix: "+", suffix: " yrs", kicker: "BOTSWANA, 2000 → 2023",
+               label: "48.8 → 70.1", color: yellow, anim: 1.0}
+    - id: b25
+      role: build
+      say: "Right behind it: Rwanda. From 43.8 years in 2000 to 64.7 in 2023. Plus 20.9."
+      visual: {type: globe, iso: RWA, from: [60, 0], zoom: 2.4, anim: 1.0, label: "RWANDA, 2023", value: {claim: rw2023}, suffix: " yrs",
+               title: "Life expectancy at birth", color: cyan}
+    - id: b25b
+      role: build
+      say: "They were not alone. Since 2000, 24 of our 157 countries gained more than 10 years of life expectancy. Most of them in Africa. Only 6 ended lower than where they started."
+      visual: {type: counter, value: {claim: n_gain10}, from: 0, kicker: "COUNTRIES, 2000 → 2023", label: "gained more than 10 years",
+               color: yellow, anim: 1.0}
+    - id: b26
+      role: caveat
+      say: "Progress is not a straight line. When COVID hit, the world average fell from 74.0 in 2019 to 72.1 in 2021, before it recovered."
+      visual:
+        type: line
+        title: "The world: life expectancy at birth (years)"
+        start: 2010
+        end: 2023
+        anim: 4
+        ymin: 68
+        ymax: 76
+        yticks: [68, 72, 76]
+        xticks: [2010, 2019, 2023]
+        value_fmt: "{:.1f}"
+        series: [{dataset: gapminder_fasttrack, entity: World, column: lex, color: orange}]
+    # ---------- 7. One island
+    - id: b27
+      role: question
+      chapter: "One island"
+      say: "Which brings us to the border we promised. Two countries. One island in the Caribbean. Almost the same number of people. Which one would you guess lives longer?"
+      visual: {type: slam, lines: ["ONE ISLAND.", "TWO COUNTRIES."], colors: [text, yellow], sizes: [150, 150], times: [0.1, 1.0]}
+    - id: b28
+      role: build
+      say: "Haiti has 11.6 million people. The Dominican Republic, 11.3 million. They share the island of Hispaniola."
+      visual: {type: people, total: 100, cols: 10, from: 100, to: {claim: ht2023}, color: orange,
+               title: "Haiti: life expectancy at birth, 2023"}
+    - id: b40
+      role: payoff
+      say: "Life expectancy in the Dominican Republic: 73.0. In Haiti: 61.0. 12.0 years apart, on the same island."
+      visual:
+        type: rank
+        title: "Life expectancy at birth, 2023 (years)"
+        dataset: gapminder_fasttrack
+        column: lex
+        year: 2023
+        items: [{entity: Dominican Republic}, {entity: Haiti}]
+        highlight: [Haiti]
+        value_fmt: "{:.1f}"
+        vmax: 90
+    - id: b41
+      role: context
+      say: "The gap is old. In 1950, it was 55.6 against 39.2. And in 2010, the year of the earthquake, Haiti's estimate fell to 31.0 before it recovered."
+      visual:
+        type: line
+        title: "Life expectancy at birth (years)"
+        start: 1950
+        end: 2023
+        anim: 5
+        ymin: 20
+        ymax: 80
+        yticks: [20, 50, 80]
+        xticks: [1950, 1980, 2010, 2023]
+        value_fmt: "{:.1f}"
+        series:
+          - {dataset: gapminder_fasttrack, entity: Dominican Republic, column: lex, color: cyan, label: "Dominican Rep."}
+          - {dataset: gapminder_fasttrack, entity: Haiti, column: lex, color: red, label: "Haiti"}
+    - id: b41b
+      role: context
+      say: "Twelve years is not an abstract number. It is the difference between a grandparent who meets their grandchildren and one who doesn't. On Hispaniola, that difference is a short drive away."
+      visual: {type: people, total: 100, cols: 10, from: 100, to: {claim: dr2023}, color: cyan,
+               title: "Dominican Republic: life expectancy at birth, 2023"}
+    - id: b42
+      role: take
+      say: "Our read: if one island can hold a 12-year gap, the gap is not about nature. It is about what happens after birth. And that is the hopeful part, because what people build, people can change."
+      visual: {type: slam, lines: ["NOT NATURE.", "WHAT WE BUILD."], colors: [text, yellow], sizes: [160, 160], times: [0.1, 1.2]}
+    # ---------- 8. How sure we are
+    - id: b43
+      role: caveat
+      chapter: "How sure we are"
+      say: "Three warnings before you share this. First, many of these numbers are estimates. Countries with weak death records, and every country in 1800, are modelled, not counted. Trust gaps of several years, not the decimals."
+      visual: {type: slam, lines: ["ESTIMATES.", "TRUST THE GAPS,", "NOT THE DECIMALS."], colors: [orange, text, text], sizes: [140, 120, 120], times: [0.1, 1.1, 2.0]}
+    - id: b44
+      role: caveat
+      say: "Second, an average at birth mixes everything: babies, accidents, old age. A low number often means many child deaths, not short adult lives."
+      visual: {type: slam, lines: ["LOW AVERAGE", "OFTEN MEANS", "CHILD DEATHS."], colors: [text, muted, red], sizes: [140, 110, 140], times: [0.1, 1.0, 1.8]}
+    - id: b45
+      role: caveat
+      say: "Third, the dataset runs past 2023, but those years are projections, so we stop at 2023. And this is about countries, not about you. Your own life expectancy depends on far more than a passport."
+      visual: {type: slam, lines: ["STOPS AT 2023.", "COUNTRIES, NOT PEOPLE."], colors: [text, yellow], sizes: [130, 120], times: [0.1, 1.5]}
+    # ---------- 9. What it adds up to
+    - id: b45b
+      role: caveat
+      say: "And one more. Sudden disasters show up as deep dips in a single year, like a war or an earthquake. Those dips are real, but they say little about how long a baby born the next year will live."
+      visual: {type: slam, lines: ["ONE BAD YEAR", "IS NOT", "A LIFETIME."], colors: [text, muted, yellow], sizes: [150, 110, 150], times: [0.1, 0.9, 1.6]}
+    - id: b46
+      role: close
+      chapter: "What it adds up to"
+      say: "So, the whole story. Where you are born can still mean 30.4 years. Next door, it can mean 8.5, 9.7, or 12.0. But the gap has been shrinking since 1950, and even the shortest lives today are longer than the best of 1800."
+      visual: {type: slam, lines: ["UP TO 30.4 YEARS.", "SHRINKING SINCE 1950.", "WORST TODAY > BEST 1800."], colors: [yellow, text, cyan], sizes: [120, 110, 110], times: [0.1, 1.6, 3.0]}
+    - id: b46b
+      role: close
+      say: "And if you remember one number from this video, make it this one. In 1990, no country had reached 80. Today 31 have. The map of how long we live is still being redrawn, and most of the change is coming from the places that started last."
+      visual: {type: slam, lines: ["1990: 0 OVER 80.", "TODAY: 31."], colors: [muted, yellow], sizes: [140, 170], times: [0.1, 1.3]}
+    - id: b47
+      role: close
+      say: "Which border surprised you most? And what is the gap between your country and its neighbour? Look it up, it takes a minute, and tell us in the comments. We read every one, and the best ones shape the next video."
+      visual: {type: slam, lines: ["YOUR COUNTRY", "VS NEXT DOOR?"], colors: [text, yellow], sizes: [160, 160], times: [0.1, 0.9]}
+    - id: b48
+      role: close
+      say: "Every number here comes from open data, and the sources are in the description. If this was useful, subscribe for the next one."
+      visual: {type: endcard, text: "Data: Gapminder (UN, Human Mortality Database)", hide_source: true, hold: 6}
+
+shorts:
+  - id: short-1-one-island
+    title: "Same island, 12 years apart: Haiti vs the Dominican Republic #shorts"
+    cover_lines: ["SAME ISLAND", "12 YEARS APART"]
+    description: |
+      Haiti and the Dominican Republic share the island of Hispaniola and have almost the same population (11.6 and 11.3 million). In 2023, life expectancy at birth was 73.0 years in the Dominican Republic and 61.0 in Haiti: 12.0 years apart. In 1950 it was 55.6 against 39.2.
+
+      Life expectancy: Gapminder (CC BY 4.0), compiled from the UN and other sources. Estimates.
+    segments:
+      - id: i01
+        role: hook
+        say: "12 years. Same island, two countries."
+        visual: {type: slam, lines: ["12 YEARS", "ONE ISLAND"], colors: [yellow, text], sizes: [230, 150], times: [0.05, 0.6]}
+      - id: i02
+        role: build
+        say: "Haiti and the Dominican Republic share Hispaniola. Almost the same number of people: 11.6 and 11.3 million."
+        visual: {type: globe, iso: HTI, from: [40, 30], zoom: 3.0, anim: 1.0, label: "HISPANIOLA", value: {claim: ht_pop}, suffix: "M",
+                 title: "Haiti, population 2023", color: orange}
+      - id: i03
+        role: turn
+        say: "Life expectancy in the Dominican Republic: 73.0."
+        visual: {type: slam, lines: ["DOMINICAN REP.", "73.0 YEARS"], colors: [text, cyan], sizes: [130, 200], times: [0.05, 0.6]}
+      - id: i04
+        role: payoff
+        say: "In Haiti: 61.0."
+        visual:
+          type: rank
+          title: "Life expectancy at birth, 2023 (years)"
+          dataset: gapminder_fasttrack
+          column: lex
+          year: 2023
+          items: [{entity: Dominican Republic, label: "Dominican Rep."}, {entity: Haiti}]
+          highlight: [Haiti]
+          value_fmt: "{:.1f}"
+          vmax: 90
+          anim: 0.9
+      - id: i05
+        role: build
+        say: "And the gap is old: 55.6 against 39.2 back in 1950. In 2010, the earthquake year, Haiti fell to 31.0."
+        visual: {type: milestones, start: 1935, end: 2038, color: cyan, gaps: false,
+                 items: [{label: "GAP 16.4", year: 1950, color: orange}, {label: "HAITI 31.0", year: 2010, color: red}, {label: "GAP 12.0", year: 2023}]}
+      - id: i06
+        role: context
+        say: "Same sun, same soil. 12 years apart."
+        visual: {type: people, total: 100, cols: 10, from: {claim: dr2023}, to: {claim: ht2023}, color: orange,
+                 title: "Years of life expected: Dominican Rep. → Haiti"}
+      - id: i07
+        role: close
+        say: "Which other borders split lives like this? The full story is below."
+        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
+
+  - id: short-2-botswana
+    title: "Botswana gained 21 years of life expectancy since 2000 #shorts"
+    cover_lines: ["+21.3 YEARS", "SINCE 2000"]
+    description: |
+      Life expectancy at birth in Botswana went from 48.8 years in 2000, during the HIV epidemic, to 70.1 in 2023: 21.3 years more, the biggest gain of any UN member with more than a million people. Rwanda was second, from 43.8 to 64.7.
+
+      Life expectancy: Gapminder (CC BY 4.0), compiled from the UN and other sources. Estimates.
+    segments:
+      - id: w01
+        role: hook
+        say: "Plus 21 years. No country gained more life since 2000."
+        visual: {type: counter, value: {claim: bw_gain}, from: 0, prefix: "+", suffix: " yrs", kicker: "BOTSWANA, 2000 → 2023",
+                 label: "life expectancy at birth", color: yellow, anim: 1.0}
+      - id: w02
+        role: build
+        say: "Botswana, in southern Africa. In 2000, a newborn could expect 48.8 years."
+        visual: {type: counter, value: {claim: bw2000}, from: 70.1, suffix: " yrs", kicker: "BOTSWANA, 2000", label: "life expectancy at birth",
+                 color: red, anim: 1.0}
+      - id: w03
+        role: context
+        say: "The HIV epidemic was at its worst."
+        visual:
+          type: map
+          title: "Life expectancy at birth, 2000 (years)"
+          dataset: gapminder_fasttrack
+          column: lex
+          year: 2000
+          bins: [0, 60, 70, 80, 100]
+          colors: [red, orange, cyan, yellow]
+          legend: ["under 60", "60–70", "70–80", "over 80"]
+          highlight: [BWA]
+      - id: w04
+        role: turn
+        say: "Then treatment arrived, and the line turned. By 2023: 70.1 years."
+        visual:
+          type: line
+          title: "Botswana: life expectancy at birth (years)"
+          start: 1990
+          end: 2023
+          anim: 2.6
+          ymin: 40
+          ymax: 80
+          yticks: [40, 60, 80]
+          xticks: [1990, 2000, 2023]
+          value_fmt: "{:.1f}"
+          ticker: true
+          series: [{dataset: gapminder_fasttrack, entity: Botswana, column: lex, color: yellow}]
+      - id: w05
+        role: build
+        say: "Rwanda was close behind: from 43.8 to 64.7."
+        visual:
+          type: rank
+          title: "Life expectancy at birth, 2023 (years)"
+          dataset: gapminder_fasttrack
+          column: lex
+          year: 2023
+          items: [{entity: Botswana}, {entity: Rwanda}]
+          highlight: [Botswana]
+          value_fmt: "{:.1f}"
+          vmax: 90
+          anim: 0.9
+      - id: w06
+        role: context
+        say: "Almost a year of life gained, every year."
+        visual: {type: people, total: 100, cols: 10, from: {claim: bw2000}, to: {claim: bw2023}, color: yellow,
+                 title: "Botswana: years of life expected, 2000 → 2023"}
+      - id: w07
+        role: close
+        say: "Where does your country stand? Full story below."
+        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
+
+  - id: short-3-russia-finland
+    title: "Russia and Finland are neighbours. Their lives are 8.5 years apart #shorts"
+    cover_lines: ["RUSSIA 73.2", "FINLAND 81.7"]
+    description: |
+      In 2023, life expectancy at birth was 81.7 years in Finland and 73.2 in Russia: 8.5 years apart across one border. In 2000 the gap was 12.1 years (77.9 against 65.8), so it has shrunk, but it is still among the widest between neighbours.
+
+      Life expectancy: Gapminder (CC BY 4.0), compiled from the UN and other sources. Estimates.
+    segments:
+      - id: f01
+        role: hook
+        say: "8.5 years. That's the gap across the Russia–Finland border."
+        visual: {type: slam, lines: ["8.5 YEARS", "ONE BORDER"], colors: [yellow, text], sizes: [220, 150], times: [0.05, 0.6]}
+      - id: f02
+        role: build
+        say: "A baby born in Finland can expect 81.7 years."
+        visual: {type: people, total: 100, cols: 10, from: 0, to: {claim: fi2023}, color: cyan,
+                 title: "Finland: years of life expected at birth, 2023"}
+      - id: f03
+        role: turn
+        say: "Across the border, in Russia: 73.2."
+        visual: {type: counter, value: {claim: ru2023}, from: 81.7, suffix: " yrs", kicker: "RUSSIA, 2023", label: "life expectancy at birth",
+                 color: red, anim: 0.9}
+      - id: f04
+        role: build
+        say: "Same forests, same winters, the same long nights."
+        visual: {type: slam, lines: ["SAME FORESTS.", "SAME WINTERS."], colors: [text, text], sizes: [140, 140], times: [0.05, 0.7]}
+      - id: f05
+        role: context
+        say: "In 2000 the gap was even wider: 12.1 years. Russia has gained, but it has not caught up."
+        visual: {type: milestones, start: 1995, end: 2028, color: yellow, gaps: false,
+                 items: [{label: "GAP 12.1 YRS", year: 2000, color: red}, {label: "GAP 8.5 YRS", year: 2023}]}
+      - id: f06
+        role: close
+        say: "And there's a border with an even bigger gap than this one. The full story is below."
+        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}

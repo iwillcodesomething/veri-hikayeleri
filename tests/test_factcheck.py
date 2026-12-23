@@ -48,3 +48,13 @@ def test_uncovered_number_is_reported(tmp_path):
 def test_pilots_fully_verified(name):
     rep = check_project(load_project(name))
     assert rep.ok, rep.markdown()
+
+
+def test_share_kind_weights_by_population():
+    from hat import factcheck as F
+    c = {"kind": "share", "dataset": "gapminder_fasttrack", "year": 2023, "where": "un_state > 0 and tfr > 0",
+         "cond": "tfr < 2.1"}
+    v = F.evaluate(c)
+    assert 50 < v < 80
+    c["cond"] = "tfr < 0"
+    assert F.evaluate(c) == 0.0
