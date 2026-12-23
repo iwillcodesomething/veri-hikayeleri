@@ -286,6 +286,8 @@ class Globe(Beat):
             if "value" in s:
                 v = f"{s.get('prefix', '')}{ctx.shown(s['value'])}{s.get('suffix', '')}"
                 vy = cy - R * 0.62
+                if ctx.vertical:  # zoom büyütünce rakam başlığın üstüne binmesin
+                    vy = max(vy, ctx.title_y + 160 * u)
                 text(canvas, v, ctx.W / 2, vy, "black", 200 * u, s.get("value_color", "yellow"), stroke=int(10 * u),
                      glow=int(16 * u), alpha=glow_a, scale=back_out((t - an * 0.75) / 0.28))
 
@@ -528,6 +530,8 @@ class Map(Beat):
         self.add_credit(data.credit(ds).short)
         self.add_credit("map: Natural Earth")
         df = data.table(ds)
+        if "iso3" not in df.columns and "iso_code" in df.columns:  # OWID tabloları: ISO kodu iso_code sütununda
+            df = df.assign(iso3=df.iso_code.where(~df.iso_code.astype(str).str.startswith("OWID")))
         if "change" in s:
             a, b = (int(x) for x in s["change"])
             va = df[df.year == a].set_index("iso3")[colm]
@@ -707,8 +711,119 @@ class Milestones(Beat):
                          "text", alpha=clamp(q * 2) * 0.85)
 
 
+class Scatter(Beat):
+    """Countries as dots: x and y from one dataset and year. One country lit; an optional shaded zone
+    ("spend less, live longer") is drawn relative to that country's own dot, so the zone is computed, not typed."""
+
+    def prepare(self):
+        s = self.spec
+        ds, year = s["dataset"], int(s["year"])
+        self.add_credit(data.credit(ds).short)
+        df = _country_rows(ds, year).dropna(subset=[s["x"], s["y"]])
+        if s.get("where"):
+            df = df[[bool(safe_eval(s["where"], r.to_dict())) for _, r in df.fillna(float("nan")).iterrows()]]
+        self.logx = bool(s.get("log_x", False))
+        sx = float(s.get("x_scale", 1))
+        self.pts = [(r.entity, float(r[s["x"]]) / sx, float(r[s["y"]])) for _, r in df.iterrows()]
+        if self.logx:
+            self.pts = [p for p in self.pts if p[1] > 0]
+        self.pts.sort(key=lambda p: p[1])  # dots appear left to right
+        xs = [p[1] for p in self.pts]
+        ys = [p[2] for p in self.pts]
+        self.xa, self.xb = float(s.get("xmin", min(xs))), float(s.get("xmax", max(xs)))
+        self.ya, self.yb = float(s.get("ymin", min(ys))), float(s.get("ymax", max(ys)))
+        self.hl = list(s.get("highlight", []))
+        self.ref = s.get("ref")
+        self.ref_pt = next(((x, y) for e, x, y in self.pts if e == self.ref), None)
+        if self.ref and self.ref_pt is None:
+            raise data.DataError(f"{self.ref} serpme grafiğinde yok")
+
+    def _tx(self, v):
+        if self.logx:
+            return (math.log10(v) - math.log10(self.xa)) / (math.log10(self.xb) - math.log10(self.xa))
+        return (v - self.xa) / (self.xb - self.xa)
+
+    def draw(self, canvas, t, dur):
+        ctx, u, s = self.ctx, self.u, self.spec
+        self.title(canvas, t)
+        x0, y0, x1, y1 = ctx.zone
+        zh = y1 - y0
+        bx0, bx1 = ctx.W * (0.13 if ctx.vertical else 0.10), ctx.W * 0.93
+        by0, by1 = y0 + 0.10 * zh, y1 - (0.12 if ctx.vertical else 0.13) * zh
+
+        def X(v):
+            return bx0 + clamp(self._tx(v), -0.02, 1.02) * (bx1 - bx0)
+
+        def Y(v):
+            return by1 - (v - self.ya) / (self.yb - self.ya) * (by1 - by0)
+
+        an = self.anim(dur, 1.6)
+        ss = SS((0, int(by0 - 40 * u), ctx.W, int(by1 + 20 * u)), 2)
+        for yv in s.get("yticks", []):
+            ss.line([(bx0, Y(yv)), (bx1, Y(yv))], C["dim"], 2 * u, 0.5)
+        # zone: up and to the left of the reference dot
+        zq = clamp((t - float(s.get("zone_at", 99))) / 0.5)
+        if self.ref_pt and zq > 0:
+            rx, ry = X(self.ref_pt[0]), Y(self.ref_pt[1])
+            ss.rect((bx0, by0, rx, ry), col(s.get("zone_color", "green")), alpha=0.16 * zq)
+        if self.ref_pt and s.get("guides", True):
+            gq = clamp((t - an * 0.8) / 0.4)
+            if gq > 0:
+                rx, ry = X(self.ref_pt[0]), Y(self.ref_pt[1])
+                ss.dashed([(bx0, ry), (bx0 + (bx1 - bx0) * gq, ry)], C["muted"], 3 * u, dash=16, gap=12, alpha=0.8)
+                ss.dashed([(rx, by1), (rx, by1 - (by1 - by0) * gq)], C["muted"], 3 * u, dash=16, gap=12, alpha=0.8)
+        n = len(self.pts)
+        base = col(s.get("color", "muted" if self.ref else "cyan"))
+        zone_c = col(s.get("zone_dot_color", "green"))
+        later = []
+        for k, (e, xv, yv) in enumerate(self.pts):
+            q = clamp((t - 0.1 - an * k / max(n, 1)) / 0.2)
+            if q <= 0:
+                continue
+            if e in self.hl:
+                later.append((e, xv, yv, q))
+                continue
+            c = base
+            if self.ref_pt and zq > 0 and xv < self.ref_pt[0] and yv > self.ref_pt[1]:
+                c = tuple(int(a + (b - a) * zq) for a, b in zip(base, zone_c))
+            ss.circle(X(xv), Y(yv), 9 * u * back_out(q), c, 0.85)
+        for e, xv, yv, q in later:
+            hc = col("red") if e == self.ref else col(s.get("hl_color", "yellow"))
+            pulse = 1 + 0.25 * (0.5 + 0.5 * math.sin(t * 8)) if e == self.ref else 1.0
+            ss.circle(X(xv), Y(yv), 26 * u * pulse, hc, 0.25)
+            ss.circle(X(xv), Y(yv), 15 * u * back_out(q), hc)
+        ss.blit(canvas, glow=4 * u)
+        for yv in s.get("yticks", []):
+            text(canvas, s.get("yfmt", "{:g}").format(yv), bx0 - 12 * u, Y(yv), "semi", 32 * u, "muted", anchor="rm")
+        for xv in s.get("xticks", []):
+            text(canvas, s.get("xfmt", "{:g}").format(xv), X(xv), by1 + 34 * u, "semi", 32 * u, "muted")
+        if s.get("xlabel"):
+            text(canvas, s["xlabel"], (bx0 + bx1) / 2, by1 + 82 * u, "bold", 34 * u, "muted")
+        if s.get("ylabel"):
+            text(canvas, s["ylabel"], bx0, by0 - 26 * u, "bold", 34 * u, "muted", anchor="lm")
+        if self.ref_pt and zq > 0 and s.get("zone_label"):
+            zs = fit_size(s["zone_label"], "black", (X(self.ref_pt[0]) - bx0) * 0.92, 60 * u)
+            text(canvas, s["zone_label"], (bx0 + X(self.ref_pt[0])) / 2, by0 + 50 * u, "black", zs,
+                 s.get("zone_color", "green"), stroke=int(6 * u), alpha=zq)
+        for lab in s.get("labels", []):
+            hit = next(((xv, yv) for e, xv, yv in self.pts if e == lab["entity"]), None)
+            if hit is None:
+                continue
+            k = [p[0] for p in self.pts].index(lab["entity"])
+            q = clamp((t - 0.25 - an * k / max(n, 1)) / 0.25)
+            if q <= 0:
+                continue
+            big = lab["entity"] == self.ref
+            ax = lab.get("anchor", "lb")
+            dx = float(lab.get("dx", 18 if ax.startswith("l") else -18)) * u
+            dy = float(lab.get("dy", -14)) * u
+            text(canvas, lab.get("text", lab["entity"]), X(hit[0]) + dx, Y(hit[1]) + dy, "black",
+                 float(lab.get("size", 58 if big else 42)) * u, "red" if big else lab.get("color", "text"),
+                 stroke=int(6 * u), alpha=q, anchor=ax)
+
+
 BEATS = {"map": Map, "shares": Shares, "milestones": Milestones, "people": People, "counter": Counter, "globe": Globe, "rank": Rank, "line": Line, "slam": Slam,
-         "endcard": Endcard}
+         "endcard": Endcard, "scatter": Scatter}
 
 
 def make_beat(spec: dict, ctx: Ctx) -> Beat:
