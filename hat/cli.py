@@ -95,6 +95,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--kuyruk", help="V12 kuyruk dosyası (yüklenmemiş onaylı öğeler)")
     p.add_argument("--cevrimdisi", action="store_true", help="kanalı okuma, yalnız kuyruk")
     p.add_argument("--cikti", help="varsayılan build/takvim.md")
+    p.add_argument("--oner", type=int, default=0, help="V23: bu kadar yeni Short için boş yuva öner")
+    p.add_argument("--aile", default="bilinmeyen", help="V23: önerilecek Short'ların konu ailesi (seri kuralı için)")
     p = sub.add_parser("onkontrol", help="V13: üretim/yükleme öncesi GitHub oturumu, dal, model, disk kontrolü")
     p.add_argument("tur", choices=["uretim", "yukleme"])
     p.add_argument("--dal", help="yükleme: paket dalı (paket/<ad>)")
@@ -140,7 +142,7 @@ def main(argv: list[str] | None = None) -> int:
         from pathlib import Path as _P
         from .takvim import calistir as takvim
         return takvim(args.gun, _P(args.kuyruk) if args.kuyruk else None, args.cevrimdisi,
-                      _P(args.cikti) if args.cikti else None)
+                      _P(args.cikti) if args.cikti else None, suggest_n=args.oner, family=args.aile)
     if args.cmd == "saat-plani":
         import datetime as _dt
         from pathlib import Path as _P

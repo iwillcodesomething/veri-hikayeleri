@@ -13,6 +13,8 @@ python3 -m venv venv && . venv/bin/activate && pip install -r requirements.txt
 python -m hat model                 # Kokoro ses modeli (~350 MB)
 python -m hat takvim                # V22: önümüzdeki 14 gün: boş Short yuvaları, çakışma, aynı konudan seri
                                     # (yuva seçimini ve konu çeşitliliğini buna göre yap; salt okunur)
+                                    # V23: paket hazırken `python -m hat takvim --oner <Short sayısı> --aile <aile>`
+                                    # yayın onayı mesajındaki takvim önerisini verir
 python -m hat onkontrol uretim --beceriler   # V13: GitHub oturumu, dal, model, disk, ffmpeg. HATA varsa üretime
                                     # başlama; çıktıdaki tek satırlık çözümü uygula ya da durumu sohbete yaz.
 export HAT_OZGUNLUK=/mnt/project-files/youtube/ozgunluk-kaydi.json   # önceki tüm videoların parmak izi (ortak klasör)

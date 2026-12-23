@@ -32,7 +32,8 @@ sürüm ayrı dal + taslak PR (bir öncekinin üstüne yığılı), testler yeş
 | V19 | `v18/v19-senaryo-rakam` | #28 (taslak) |
 | V20 | `v18/v20-saat-plani` | #29 (taslak) |
 | V21 | `v18/v21-radar-aile` | #30 (taslak) |
-| V22 | `v18/v22-takvim` | taslak |
+| V22 | `v18/v22-takvim` | #31 (taslak) |
+| V23 | `v18/v23-yuva-oner` | taslak |
 
 Birleştirme önerisi: sırayla #21 → … → V18; her PR bir öncekinin üstüne yığılıdır, en alttaki main'e alınınca bir
 sonrakinin tabanı main'e çevrilir. Haftalık rapor iş akışındaki yeni adımlar main'e girdikten sonraki ilk pazartesi
@@ -47,4 +48,5 @@ Ekrem'in "beklemeden geliştirmeye devam" isteğiyle; aynı kurallar, her sürü
 | **V19** Senaryoda başlık rakamı | V15 kurallarını render öncesine taşır: senaryodan tahmini zamanlama (~150 kelime/dk × hız) ile başlık rakamı ilk 30 sn'de mi, 75–105 sn arasında kanca var mı; Short başlığındaki rakam ilk ~3 sn'de mi. `hat ozgunluk`'ta uyarı. | Sağlık videosunun gerçek senaryosu, gerçek altyazıyla aynı sonucu veriyor (45 ilk 30 sn'de yok; kanca 83. sn, altyazıda 77.). | `python -m hat ozgunluk <id>` |
 | **V20** YPP saat planı | Uzun video izlenme saatinin haftalık hızı, 12 ayda eşiğe gereken hız ve üç kaldıraçla senaryolar (haftalık uzun video, izlenme/video, ortalama izleme süresi); uzun videolara trafiğin nereden geldiği (Shorts, arama, öneri). | Veri yoksa "veri yetersiz"; hesap testte. | `python -m hat saat-plani` |
 | **V21** Konu radarı: aile performansı | Radar puanına kanalın kendi verisi eklenir: konu ailesi başına günlük izlenme (videolar başlık/projeyle aileye eşlenir). | Veri yoksa ağırlık değişmez; testte. | `python -m hat radar` |
+| **V23** Yuva önerisi | Yeni paketin N Short'u için boş 02:00/14:00 yuvaları; çakışma ve 3'lü konu serisi kuralına uyar. | Dolu yuva atlanır, seriyi bozan yuva önerilmez (testte). | `python -m hat takvim --oner N --aile X` |
 | **V22** Yayın takvimi denetimi | Önümüzdeki 14 günün zamanlanmış videoları (kanal + kuyruk): aynı saate iki video, boş gün, aynı konudan art arda 3'ten fazla Short. Salt okunur. | Çakışma, boşluk ve seri testte; ağ yoksa yalnız kuyrukla çalışır. | `python -m hat takvim` |

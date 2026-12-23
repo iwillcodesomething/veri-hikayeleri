@@ -60,3 +60,22 @@ def test_calistir_offline_with_queue(tmp_path, capsys):
     out = tmp_path / "takvim.md"
     assert T.calistir(5, q, offline=True, out=out, now=START) == 0
     assert "kuyruk" in out.read_text() and "1 zamanlanmış video" in out.read_text()
+
+
+# ------------------------------------------------------------------ V23: yuva önerisi
+
+def test_suggest_skips_taken_slots_and_respects_series():
+    taken = [slot(24, 14, fam="health"), slot(25, 2, fam="health"), slot(25, 14, fam="health")]
+    # 3 sağlık Short'u art arda: araya başka aile girmeden 4. sağlık Short'u hiçbir yuvaya konmaz
+    assert T.suggest(taken, START, 3, "health") == []
+    out2 = T.suggest(taken, START, 2, "energy")
+    assert [t.astimezone(T.ISTANBUL).strftime("%d %H") for t in out2] == ["26 02", "26 14"]  # dolu yuvalar atlandı
+    mixed = taken + [slot(26, 2, fam="energy")]
+    assert [t.astimezone(T.ISTANBUL).strftime("%d %H") for t in T.suggest(mixed, START, 1, "health")] == ["26 14"]
+
+
+def test_calistir_prints_suggestions(tmp_path):
+    out = tmp_path / "t.md"
+    T.calistir(5, None, offline=True, out=out, now=START, suggest_n=2, family="energy")
+    md = out.read_text()
+    assert "Önerilen yuvalar" in md and "2026-12-24T14:00 (TR)" in md and "2026-12-25T02:00 (TR)" in md
