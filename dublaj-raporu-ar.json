@@ -1,0 +1,30 @@
+[
+ {
+  "key": "uzun-video",
+  "lang": "ar",
+  "ok": true,
+  "audio": "is/uzun-video-dublaj.ar.m4a",
+  "srt": "is/uzun-video-altyazi.ar.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 586.141,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "h08",
+    "metin": "وكحصة من الاقتصاد؟ 16.5 بالمئة من الناتج. نحو 1 من كل 6 دولارات ذهب للصحة.",
+    "karakter": 74,
+    "hedef_karakter": 67
+   },
+   {
+    "bolum": "h08b",
+    "metin": "هل لأن أمريكا غنية فقط؟ جزئيًا. لكن حتى كحصة من الاقتصاد، لا يقترب منها منفق كبير. تليها ألمانيا بـ 12.6 بالمئة، ثم فرنسا 11.9.",
+    "karakter": 127,
+    "hedef_karakter": 120
+   }
+  ]
+ }
+]
