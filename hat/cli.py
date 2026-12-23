@@ -37,6 +37,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--tarih", help="bu tarihe göre (YYYY-MM-DD); varsayılan bugün")
     p.add_argument("--cevrimdisi", action="store_true", help="veri depolarına bakma")
     p.add_argument("--kaydetme", action="store_true", help="data/radar-durum.json'u güncelleme")
+    p.add_argument("--rapor", help="V21: haftalık rapor JSON'u ya da klasörü (aile performansı; varsayılan build/raporlar)")
     p = sub.add_parser("ceviri", help="V5: çeviri rakam kapısı + çeviri altyazıları + yerelleştirilmiş başlık/açıklama")
     p.add_argument("proje")
     p.add_argument("--dizin", help="paket klasörü (İngilizce SRT'lerin olduğu yer); varsayılan build/<id>/")
@@ -253,7 +254,7 @@ def main(argv: list[str] | None = None) -> int:
         return calistir(args.proje)
     if args.cmd == "radar":
         from .radar import calistir as radar
-        return radar(args.tarih, args.cevrimdisi, not args.kaydetme)
+        return radar(args.tarih, args.cevrimdisi, not args.kaydetme, args.rapor)
     if args.cmd == "ceviri":
         from .ceviri import calistir as ceviri
         return ceviri(args.proje, args.dizin)
