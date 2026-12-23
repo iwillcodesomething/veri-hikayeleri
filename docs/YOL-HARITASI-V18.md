@@ -1,0 +1,25 @@
+# Curvelore yol haritası V12–V18
+
+V1–V11 tamam (`docs/YOL-HARITASI-V10.md`, V11 dublaj). Bu harita üretimi ve yüklemeyi sağlamlaştırır, sonra
+kanalın gerçek verisiyle formatı ölçer ve 4 haftalık karara hazırlar. Kurallar V10 haritasıyla aynı: harici API yok
+(yalnız kanalın YouTube Data + Analytics API'si), kanala otomatik yazma yok (`--gercek` + Ekrem'in onayı), her
+sürüm ayrı dal + taslak PR (bir öncekinin üstüne yığılı), testler yeşil.
+
+**Veri kuralı (V14–V17):** veri yetersizse araç bunu açıkça yazar ve sayı üretmez. Eşikler araçların içinde sabittir;
+"veri yetersiz" bir sonuçtur, hata değildir.
+
+| Sürüm | Ne | Kabul ölçütü | Komut |
+|---|---|---|---|
+| **V12** Kota farkında yayın kuyruğu | Onaylı paket öğeleri `kuyruk.json`'a girer; her video adım adım (video → altyazılar → küçük resim) yürür. Tahmini harcama defteri sığmayacak adımı hiç denemez; `quotaExceeded` gelince kalan iş bir sonraki kota sıfırlanmasına (Pasifik gece yarısı) ertelenir. Kaçan yayın zamanı tam gün kaydırılır. | `quotaExceeded` sonrası iş ertesi güne kayar; aynı gün yeniden çalıştırma istek göndermez; ertesi gün yalnız eksikler yüklenir; paket sonucu, kuyruk kaydı ve kanal başlığı üçlü denetimiyle çift yükleme olmaz (testte sahte kota sayacıyla). | `python -m hat kuyruk ekle|durum|calistir|dallar|iptal` · iş akışı "Yayin kuyrugu" |
+| **V13** Ön kontrol | Üretim ve yükleme öncesi: GitHub erişimi (oturum, depo, paket dalı), dal, ses modeli, disk, ffmpeg, Python paketleri, YouTube sırları. Her sorun için tek satırlık çözüm. | 22 Aralık sabahki "GitHub oturumu geçersiz" hatası testte yakalanır (git'in gerçek hata metinleriyle). | `python -m hat onkontrol uretim|yukleme` |
+| **V14** Short tutma deneyi | Eski ve yeni format Short'larının ortalama izlenme yüzdesi; yazılı karar kuralı (en az 5 Short ve 3 günlük olgunluk; hedef ≥ %50). | Veri yoksa "veri yetersiz" der; kural testte örnek veriyle her dalda doğru kararı verir. | `python -m hat short-deney` |
+| **V15** Uzun video tutma | Senaryo/altyazı denetimi: ana rakam ilk 30 sn'de, 75–105 sn arasında yeniden kanca. Ölçüm: ortalama izlenme ≥ %25, 30. ve 90. saniyede kalan izleyici. | Kalite kapısı kuralı testte; ölçüm veri yoksa "veri yetersiz". | `python -m hat uzun-tutma` |
+| **V16** Dil getirisi | Ülke → dil eşlemesiyle yerelleştirilmiş videolarda her dilin izlenme payı; dublaj işlerinin süre/kısaltma maliyeti; dil başına tut/bırak önerisi. | Veri yoksa "veri yetersiz"; eşleme ve öneri kuralı testte. | `python -m hat dil-getirisi` |
+| **V17** "Vay be" puanı kalibrasyonu | Üretimde verilen 1–5 puanın gerçek izlenme ve tutmayla ilişkisi (sıra korelasyonu, puan kovası tablosu), eşik önerisi. | En az 8 puanlı yayımlanmış video yoksa "veri yetersiz"; korelasyon testte. | `python -m hat vay-kalibre` |
+| **V18** 4 haftalık karar raporu | ~19 Ocak için tek sayfa: YPP ilerlemesi, büyüme, V14–V17 sonuçları ve her karar için yazılı kural (sürdür / değiştir / bırak). | Şablon örnek veriyle eksiksiz dolar; eksik veri "veri yok" yazılır. | `python -m hat karar-raporu` |
+
+## Durum
+
+| Sürüm | Dal | PR |
+|---|---|---|
+| V12 | `v18/v12-kuyruk` | taslak |

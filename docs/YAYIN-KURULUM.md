@@ -102,6 +102,23 @@ Bu yüzden araç, PR'lar `main`'e birleştirildiğinde kullanılabilir hâle gel
 
 ---
 
+## Kota dolunca: yayın kuyruğu (V12)
+
+Günlük kota 10.000 birim; Pasifik gece yarısı (İstanbul 11:00, yaz saatinde 10:00) sıfırlanır. Tahmini maliyet:
+uzun video ~6.050 birim (yükleme 1.600 + 11 altyazı × 400 + küçük resim 50), Short ~2.850 birim (en + es + pt).
+Bir paket tek güne sığmıyorsa onaylı paket kuyruğa eklenir:
+
+```
+python -m hat kuyruk --kuyruk kuyruk.json ekle <paket-klasörü> --dal paket/<ad> --zaman 2026-12-27T14:00 \
+    --takvim v3 --onay "Ekrem 22.12 21:10: yayınla"
+python -m hat kuyruk --kuyruk kuyruk.json durum      # hangi öğe hangi kota gününe düşüyor
+```
+
+`kuyruk.json` `kuyruk` dalına konur; "Yayin kuyrugu" iş akışı vadesi gelen paket dallarını indirir ve
+`kuyruk calistir` yürütür. Daha önce `hat yayinla` ile yüklenmiş öğeler kuyrukta yeniden yüklenmez; yalnız sonuç
+dosyasındaki uyarılarda eksik kalan adımlar (örn. "pt altyazısı yüklenemedi") kuyruğa girer. Her gün 11:20'deki
+zamanlanmış çalışma `KUYRUK_OTOMATIK=evet` depo değişkeni yoksa yalnız deneme yapar.
+
 ## Sık karşılaşılanlar
 
 - **`invalid_grant`**: Refresh token düşmüş. En sık neden uygulamanın "Test" durumunda kalması (3.4. adım). Yayınlayıp

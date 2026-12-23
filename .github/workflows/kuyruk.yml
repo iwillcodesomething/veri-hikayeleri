@@ -1,0 +1,108 @@
+# V12: kota farkında yayın kuyruğu. Kuyruk dosyası `kuyruk` dalında (kuyruk.json).
+# Vadesi gelen öğelerin paket dalları indirilir, birleştirilir ve `python -m hat kuyruk calistir` yürütülür.
+# Kota dolarsa kalan öğeler bir sonraki sıfırlanmaya (Pasifik gece yarısı, İstanbul 10:10/11:10) ertelenir.
+#
+# Elle çalıştırma: "gercek" işaretlenmezse yalnız deneme (hiçbir şey gönderilmez).
+# Zamanlanmış çalışma (her gün 11:20 TR): yalnız depo değişkeni KUYRUK_OTOMATIK == "evet" ise gerçek yükleme yapar;
+# değişken yoksa deneme yapar ve özet yazar. Değişkeni açmak Ekrem'in kararıdır (kuyruğa yalnız onaylı öğeler girer).
+name: Yayin kuyrugu
+
+on:
+  schedule:
+    - cron: "20 8 * * *"
+  workflow_dispatch:
+    inputs:
+      gercek:
+        description: "GERÇEKTEN yükle (işaretsizse yalnız deneme)"
+        type: boolean
+        default: false
+      butce:
+        description: "Bugün kuyruğun harcayabileceği tahmini kota birimi"
+        required: false
+        default: "9000"
+
+concurrency:
+  group: youtube-yukleme  # yayinla.yml ile aynı: iki yükleme aynı anda çalışmaz
+  cancel-in-progress: false
+
+permissions:
+  contents: write  # yalnız kuyruk dalına ve paket dallarındaki yayin-sonucu.json'a yazılır
+
+jobs:
+  kuyruk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      GERCEK_GIRDI: ${{ inputs.gercek }}
+      BUTCE: ${{ inputs.butce || '9000' }}
+      OTOMATIK: ${{ vars.KUYRUK_OTOMATIK }}
+      OLAY: ${{ github.event_name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Mod
+        run: |
+          [[ "$BUTCE" =~ ^[0-9]{1,5}$ ]] || { echo "Geçersiz bütçe: $BUTCE"; exit 1; }
+          gercek=false
+          if [[ "$OLAY" == "workflow_dispatch" && "$GERCEK_GIRDI" == "true" ]]; then gercek=true; fi
+          if [[ "$OLAY" == "schedule" && "$OTOMATIK" == "evet" ]]; then gercek=true; fi
+          echo "GERCEK=$gercek" >> "$GITHUB_ENV"
+          echo "Mod: gercek=$gercek"
+
+      - name: Kuyruğu indir
+        run: |
+          if git fetch -q --depth=1 origin refs/heads/kuyruk; then
+            git worktree add -q "$RUNNER_TEMP/kuyruk" FETCH_HEAD
+          else
+            echo "kuyruk dalı yok; yapılacak iş yok"; echo "BOS=1" >> "$GITHUB_ENV"
+          fi
+
+      - name: ffmpeg
+        if: env.BOS != '1'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+
+      - name: Paketleri indir ve doğrula
+        if: env.BOS != '1'
+        run: |
+          : > "$RUNNER_TEMP/paketler.txt"
+          python3 -m hat kuyruk --kuyruk "$RUNNER_TEMP/kuyruk/kuyruk.json" dallar > "$RUNNER_TEMP/dallar.txt"
+          while read -r dal; do
+            [[ "$dal" =~ ^paket/[A-Za-z0-9._-]+$ ]] || { echo "Geçersiz dal: $dal"; exit 1; }
+            hedef="$RUNNER_TEMP/p/${dal#paket/}"
+            git fetch -q --depth=1 origin "refs/heads/${dal}"
+            git worktree add -q "$hedef" FETCH_HEAD
+            python3 -m hat paket-birlestir "$hedef"
+            echo "${dal}=${hedef}" >> "$RUNNER_TEMP/paketler.txt"
+          done < "$RUNNER_TEMP/dallar.txt"
+
+      - name: Kuyruğu yürüt
+        if: env.BOS != '1'
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          set -o pipefail
+          args=(--kuyruk "$RUNNER_TEMP/kuyruk/kuyruk.json" calistir --butce "$BUTCE")
+          while read -r satir; do args+=(--paket "$satir"); done < "$RUNNER_TEMP/paketler.txt"
+          [[ "$GERCEK" == "true" ]] && args+=(--gercek)
+          python3 -m hat kuyruk "${args[@]}" | tee "$RUNNER_TEMP/cikti.txt"
+
+      - name: Sonuçları dallara yaz
+        if: always() && env.BOS != '1' && env.GERCEK == 'true'
+        run: |
+          bot=(-c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com")
+          while IFS='=' read -r dal hedef; do
+            [[ -f "$hedef/yayin-sonucu.json" ]] || continue
+            ( cd "$hedef" && git add yayin-sonucu.json && \
+              { git "${bot[@]}" commit -q -m "Yayın sonucu (kuyruk)" && git push -q origin "HEAD:refs/heads/${dal}"; } || true )
+          done < "$RUNNER_TEMP/paketler.txt"
+          cd "$RUNNER_TEMP/kuyruk"
+          git add kuyruk.json
+          git "${bot[@]}" commit -q -m "Kuyruk durumu" || exit 0
+          git push -q origin "HEAD:refs/heads/kuyruk"
+
+      - name: Özet
+        if: always()
+        run: |
+          { echo '```'; cat "$RUNNER_TEMP/cikti.txt" 2>/dev/null || echo "kuyruk boş"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
