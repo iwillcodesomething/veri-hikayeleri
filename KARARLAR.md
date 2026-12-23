@@ -106,3 +106,12 @@ Kanal "Plot Twist Data" adıyla açılmıştı; aynı adlı başka kanallar oldu
 - **İlk bulgu:** 22 Aralık uzun videosu "45 Countries Outlive America…" başlıktaki 45'i ilk kez 2:26'da söylüyor
   (ilk 30 sn'de 12.434 $, 77,6 ve 84,2 var). 77. saniyedeki soru yeniden kanca kuralını karşılıyor. Sonraki
   senaryolarda başlık rakamı kancaya alınmalı.
+
+## Dil getirisi (V16, 22.12.2026)
+
+- **Ülke vekili, dürüst etiketle:** Analytics API'de altyazı ya da ses dili kırılımı yok. Ülke kırılımı tek açık veri;
+  yalnız dilin açık çoğunluk olduğu ülkeler sayılır (İsviçre, Belçika, Kanada gibi çok dilli ülkeler dışarıda).
+- **Maliyet git'ten:** dublaj işleri raporlarını zaten `dublaj-cikti/*` dallarına yazıyor; GitHub API'si ya da
+  Actions süreleri okunmadı. Haftalık iş akışı bu dalları sığ (depth 1) alır.
+- **Bırakma kuralı dublaj içindir:** yerel başlık ve altyazı neredeyse bedava (kota dışında); düşük paylı dilde
+  bile kalır. Bırakılan, dublaj sesi üretimidir.

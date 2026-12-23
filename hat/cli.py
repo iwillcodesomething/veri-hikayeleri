@@ -70,6 +70,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--cikti", default=None)
     p.add_argument("--paket", action="append", default=[], help="ölçümde V15 kurallarını denetlemek için paket klasörü")
     p.add_argument("--kontrol", help="yalnız bu paketin uzun videosunu V15 kurallarına göre denetle")
+    p = sub.add_parser("dil-getirisi", help="V16: dil başına izlenme payı (ülke vekili) ve dublaj maliyeti (salt okunur)")
+    p.add_argument("--veri", default="build/raporlar/dil-verisi.json", help="önceden toplanmış veri")
+    p.add_argument("--canli", action="store_true", help="veriyi o an topla (Analytics + 1 Data API birimi)")
+    p.add_argument("--gun", type=int, default=28)
+    p.add_argument("--dublaj-git", help="dublaj-cikti/* dalları alınmış yerel klon (maliyet tablosu için)")
+    p.add_argument("--cikti", default="build/raporlar")
     p = sub.add_parser("onkontrol", help="V13: üretim/yükleme öncesi GitHub oturumu, dal, model, disk kontrolü")
     p.add_argument("tur", choices=["uretim", "yukleme"])
     p.add_argument("--dal", help="yükleme: paket dalı (paket/<ad>)")
@@ -110,6 +116,30 @@ def main(argv: list[str] | None = None) -> int:
         for path in mod.write(res, out):
             print(path)
         print(f"Karar: {res['karar']} — {res['gerekce']}")
+        return 0
+    if args.cmd == "dil-getirisi":
+        import json as _json
+        from pathlib import Path as _P
+        from . import dil_getirisi as dg
+        raw = None
+        if args.canli:
+            from .yayin.cli import _client
+            from .yayin.google import ApiError, MissingCredentials
+            try:
+                raw = dg.collect(_client(), days=args.gun)
+            except (ApiError, MissingCredentials) as err:
+                print("VERİ ALINAMADI:", err)
+                return 3
+            data = raw
+        else:
+            if not _P(args.veri).is_file():
+                print(f"VERİ YOK: {args.veri} (önce --canli ile toplayın; haftalık rapor iş akışı yazar)")
+                return 3
+            data = _json.loads(_P(args.veri).read_text(encoding="utf-8"))
+        reports = dg.dub_reports_from_git(_P(args.dublaj_git)) if args.dublaj_git else []
+        res = dg.analyze(data, reports)
+        for path in dg.write(res, _P(args.cikti), raw):
+            print(path)
         return 0
     if args.cmd == "onkontrol":
         from . import onkontrol

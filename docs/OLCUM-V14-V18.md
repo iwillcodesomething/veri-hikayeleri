@@ -31,3 +31,17 @@ neyin eksik olduğunu yazar; hiçbir araç eksik veriyi tahminle doldurmaz. Eşi
   AÇILIŞI DÜZELT; 90. sn'de kalan / 30. sn'de kalan < 0,6 → 90. SANİYEYİ DÜZELT; aksi hâlde ORTAYI DÜZELT. Eğri
   yoksa HEDEFİN ALTINDA (nerede kaybedildiği bilinmiyor).
 - **Sınır:** rakam yazıyla söylenirse ("forty-five") eşleşmez; senaryolar rakamı rakamla yazar.
+
+## V16 — Dil getirisi ve dublaj verimliliği (`python -m hat dil-getirisi`)
+
+- **Getiri (vekil):** Analytics altyazı/ses dili kırılımı vermediği için ülke kırılımı. Her dil için dilin açık
+  çoğunluk olduğu ülkeler (`LANG_COUNTRIES`); pay = o dilde yerel başlığı olan videolarda bu ülkelerden gelen izlenme /
+  aynı videoların toplam izlenmesi. Altyazının açıldığını göstermez.
+- **Maliyet:** `dublaj-cikti/*` dallarındaki dublaj raporları: parça sayısı, ilk denemede sığmayan parça, yeniden
+  deneme, kısaltma istenen bölüm, en yüksek hızlandırma, konuşma tanıma hata oranı (ölçüldüyse).
+- **Karar (dil başına):** dönemde toplam izlenme < 1.000 → VERİ YETERSİZ; pay ≥ %3 → TUT, DUBLAJ ÖNCELİKLİ;
+  %1–3 → TUT (altyazı yeter); < %1 ve dilin en eski videosu ≥ 28 günlük → DUBLAJI BIRAK; aksi hâlde İZLE.
+- **Sınır:** dublaj ses kanalı kanalda henüz açık değil; dublajın kendi getirisi ölçülemez.
+- **İlk maliyet tablosu (22.12.2026, 162 parça raporu):** en pahalı diller Hintçe (18 parçanın 12'si ilk denemede
+  sığmadı, 91 bölüm kısaltma istedi) ve Arapça (21'in 15'i, 75 bölüm); en ucuzu Fransızca (12'nin hiçbiri sığmazlık
+  vermedi, 9 bölüm). Getiri verisi gelince düşük paylı ve pahalı diller ilk bırakılacak adaylardır.

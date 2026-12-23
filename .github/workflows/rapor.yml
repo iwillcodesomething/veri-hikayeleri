@@ -76,6 +76,18 @@ jobs:
           python3 -m hat uzun-tutma --rapor "$RUNNER_TEMP/raporlar"
           cat "$RUNNER_TEMP/raporlar/short-deney.md" "$RUNNER_TEMP/raporlar/uzun-tutma.md" >> "$GITHUB_STEP_SUMMARY"
 
+      # V16: dil getirisi (ülke vekili) ve dublaj maliyeti; dublaj raporları dublaj-cikti/* dallarından okunur
+      - name: Dil getirisi
+        continue-on-error: true
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          git fetch -q --depth=1 origin '+refs/heads/dublaj-cikti/*:refs/remotes/origin/dublaj-cikti/*' || true
+          python3 -m hat dil-getirisi --canli --dublaj-git . --cikti "$RUNNER_TEMP/raporlar"
+          cat "$RUNNER_TEMP/raporlar/dil-getirisi.md" >> "$GITHUB_STEP_SUMMARY"
+
       # V10: tek sayfalık kanal paneli (statik HTML) → raporlar dalında panel.html
       - name: Kanal paneli
         continue-on-error: true
