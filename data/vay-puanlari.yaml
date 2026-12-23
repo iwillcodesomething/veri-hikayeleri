@@ -66,3 +66,46 @@ puanlar:
     tarih: 2026-12-23
     rakam: "938 million"
     olcutler: [rakam, ters, buyukluk, yakinlik, kaynak]   # ters: kırsal hâlâ büyüyor, rekor
+  # Salı 29.12.2026 paketi — puanlar 23.12.2026'da, video üretilmeden ve izlenme verisi yokken yazıldı.
+  - baslik: "How Long Would You Live If Born Elsewhere?"
+    proje: v3-born-elsewhere
+    parca: v3-born-elsewhere
+    tarih: 2026-12-23
+    rakam: "30 years"
+    olcutler: [rakam, buyukluk, yakinlik]   # buyukluk: en uzun ve en kısa ülke (rekor); ters değil; kaynak: tahmin
+  - baslik: "Same island, 12 years apart: Haiti vs the Dominican Republic #shorts"
+    proje: v3-born-elsewhere
+    parca: short-1-one-island
+    tarih: 2026-12-23
+    rakam: "12 years"
+    olcutler: [rakam, ters, yakinlik, kaynak]
+  - baslik: "Botswana gained 21 years of life expectancy since 2000 #shorts"
+    proje: v3-born-elsewhere
+    parca: short-2-botswana
+    tarih: 2026-12-23
+    rakam: "+21.3 years"
+    olcutler: [rakam, ters, buyukluk, kaynak]   # buyukluk: en büyük artış (rekor)
+  - baslik: "Russia and Finland are neighbours. Their lives are 8.5 years apart #shorts"
+    proje: v3-born-elsewhere
+    parca: short-3-russia-finland
+    tarih: 2026-12-23
+    rakam: "8.5 years"
+    olcutler: [rakam, ters, yakinlik, kaynak]
+  - baslik: "67% of people now live where families have fewer than 2.1 kids #shorts"
+    proje: v2-fertility-1229
+    parca: short-1-two-thirds
+    tarih: 2026-12-23
+    rakam: "67%"
+    olcutler: [rakam, ters, buyukluk, kaynak]   # 1960: %3,7
+  - baslik: "Iran went from 6.6 children per woman to 2.0 in 20 years #shorts"
+    proje: v2-fertility-1229
+    parca: short-2-iran
+    tarih: 2026-12-23
+    rakam: "6.6 → 2.0"
+    olcutler: [rakam, ters, buyukluk, yakinlik, kaynak]
+  - baslik: "India now has fewer than 2.1 children per woman #shorts"
+    proje: v2-fertility-1229
+    parca: short-3-india
+    tarih: 2026-12-23
+    rakam: "1.98"
+    olcutler: [rakam, ters, buyukluk, yakinlik, kaynak]   # buyukluk: ilk kez 2,1'in altında (2020)

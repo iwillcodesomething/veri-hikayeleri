@@ -1,0 +1,254 @@
+# Format V2 — 3 Short (doğurganlık serisi, salı 29 Ara 2026 paketi): insanlığın %67,1'i kadın başına 2,1'in altındaki
+# ülkelerde (1960: %3,7); İran 20 yılda 6,6 → 2,0; Hindistan 2020'den beri 2,1'in altında.
+# Veri: gapminder_fasttrack, sütun tfr (UN WPP 2024 via Gapminder) ve pop. 2023 son tahmin yılı; sonrası projeksiyon.
+# Uzun video yok; "full story" yerine kanaldaki nüfus uzun videosu (The Day Earth Stops Growing) açıklamada.
+id: v2-fertility-1229
+format: v2
+look: gece
+voice: am_puck
+speed: 1.12
+datasets: [gapminder_fasttrack]
+music: {bpm: 94, seed: 71}
+music_db: -17
+caption_emphasis: [children, half, two thirds, below, twenty, record]
+disclosure:
+  realistic_synthetic_people: false
+  real_person_likeness_or_voice: false
+  altered_real_events: false
+  realistic_synthetic_scenes: false
+
+tags: [fertility rate, birth rate, children per woman, replacement level, population, Iran, India, demographics,
+       UN World Population Prospects, Gapminder, data visualization, shorts]
+hashtags: ["#shorts", "#population", "#fertility", "#dataviz"]
+
+thumbnail:
+  beat: p01
+  lines: ["67% OF HUMANITY", "BELOW 2.1"]
+
+title_basis:
+  "67% of people": [share2023_round]
+  "6.6 children per woman to 2.0 in 20 years": [ir1980_round, ir2000, ir_below_first]
+  "fewer than 2.1 children per woman": [in2023, in_below_first]
+
+allowed_numbers:
+  "2024": "Kaynak adı: UN World Population Prospects 2024"
+  "2.1": "Yerine koyma düzeyi eşiği (kadın başına 2,1 çocuk; share/first_year iddialarının koşulu)"
+  "4.0": "Lisans adı: CC BY 4.0"
+  "100": "Kişi ızgarası: 100 kişiden (share2023 ile doğrulanır)"
+  "1": "Sayma sözcüğü"
+  "2": "Sayma: '2 parents' (yerine koyma düzeyinin açıklaması)"
+  "3": "Harita lejandı aralık sınırı (3)"
+  "20": "1980 ile 2000 arası yıl sayısı (ir1980 ve ir2000 iddialarının yılları)"
+  "6": "'more than 1 in 6' kesri; in_world_share ile doğrulanır"
+  "5": "Harita lejandı aralık sınırı (5)"
+
+claims:
+  # --- insanlığın payı
+  share1960: {kind: share, dataset: gapminder_fasttrack, year: 1960, where: "un_state > 0 and tfr > 0", cond: "tfr < 2.1", shown: "3.7"}
+  share1990: {kind: share, dataset: gapminder_fasttrack, year: 1990, where: "un_state > 0 and tfr > 0", cond: "tfr < 2.1", shown: "23.3"}
+  share2000: {kind: share, dataset: gapminder_fasttrack, year: 2000, where: "un_state > 0 and tfr > 0", cond: "tfr < 2.1", shown: "45.8"}
+  share2023: {kind: share, dataset: gapminder_fasttrack, year: 2023, where: "un_state > 0 and tfr > 0", cond: "tfr < 2.1", shown: "67.1"}
+  share2023_round: {kind: share, dataset: gapminder_fasttrack, year: 2023, where: "un_state > 0 and tfr > 0", cond: "tfr < 2.1", shown: "67"}
+  two_thirds:
+    kind: assert
+    says: "In 2023 between 66% and 68% of people in UN member states lived where fertility is below 2.1 ('two thirds')"
+    expr: "s > 66 and s < 68"
+    vars: {s: {claim: share2023}}
+  w_tfr1960: {dataset: gapminder_fasttrack, entity: World, year: 1960, column: tfr, shown: "4.74"}
+  w_tfr2023: {dataset: gapminder_fasttrack, entity: World, year: 2023, column: tfr, shown: "2.18"}
+  # --- İran
+  ir1980: {dataset: gapminder_fasttrack, entity: Iran, year: 1980, column: tfr, shown: "6.63"}
+  ir1980_round: {dataset: gapminder_fasttrack, entity: Iran, year: 1980, column: tfr, shown: "6.6"}
+  ir1990: {dataset: gapminder_fasttrack, entity: Iran, year: 1990, column: tfr, shown: "4.93"}
+  ir2000: {dataset: gapminder_fasttrack, entity: Iran, year: 2000, column: tfr, shown: "2.0"}
+  ir2023: {dataset: gapminder_fasttrack, entity: Iran, year: 2023, column: tfr, shown: "1.7"}
+  ir_below_first: {kind: first_year, from: 1950, vars: {t: {dataset: gapminder_fasttrack, entity: Iran, column: tfr}}, cond: "t < 2.1", shown: "1999"}
+  ir_x: {kind: derived, expr: "a / b", vars: {a: {dataset: gapminder_fasttrack, entity: Iran, year: 1980, column: tfr}, b: {dataset: gapminder_fasttrack, entity: Iran, year: 2000, column: tfr}}, shown: "3.3"}
+  us2023: {dataset: gapminder_fasttrack, entity: USA, year: 2023, column: tfr, shown: "1.62"}
+  # --- Hindistan
+  in1960: {dataset: gapminder_fasttrack, entity: India, year: 1960, column: tfr, shown: "5.91"}
+  in2000: {dataset: gapminder_fasttrack, entity: India, year: 2000, column: tfr, shown: "3.35"}
+  in2023: {dataset: gapminder_fasttrack, entity: India, year: 2023, column: tfr, shown: "1.98"}
+  in_below_first: {kind: first_year, from: 1950, vars: {t: {dataset: gapminder_fasttrack, entity: India, column: tfr}}, cond: "t < 2.1", shown: "2020"}
+  in_pop: {dataset: gapminder_fasttrack, entity: India, year: 2023, column: pop, scale: 1.0e+9, shown: "1.44"}
+  in_world_share:
+    kind: assert
+    says: "India's 2023 population is more than 1/6 and less than 1/5 of the world's"
+    expr: "i / w > 1 / 6 and i / w < 1 / 5"
+    vars:
+      i: {dataset: gapminder_fasttrack, entity: India, year: 2023, column: pop}
+      w: {dataset: gapminder_fasttrack, entity: World, year: 2023, column: pop}
+  in_pop_top: {kind: rank, dataset: gapminder_fasttrack, entity: India, year: 2023, column: pop, strict: true, where: "un_state > 0", shown: "1"}
+
+shorts:
+  - id: short-1-two-thirds
+    title: "67% of people now live where families have fewer than 2.1 kids #shorts"
+    cover_lines: ["67% OF HUMANITY", "BELOW 2.1"]
+    description: |
+      In 2023, 67.1% of people in UN member states lived in countries where the average woman has fewer than 2.1 children, the level needed for each generation to replace the last. In 1960 it was 3.7%; in 1990, 23.3%; in 2000, 45.8%. The world average fell from 4.74 children per woman in 1960 to 2.18 in 2023.
+
+      Full story of world population: https://youtu.be/FFLgXHLtjtQ
+
+      Data: UN World Population Prospects 2024 (estimates), via Gapminder (CC BY 4.0).
+    segments:
+      - id: p01
+        role: hook
+        say: "67 percent of humanity now lives in countries with fewer than 2.1 children per woman."
+        visual: {type: people, total: 100, cols: 10, from: 0, to: {claim: share2023}, color: cyan,
+                 title: "Out of every 100 people, living below 2.1 children per woman (2023)"}
+      - id: p02
+        role: context
+        say: "2.1 is the replacement level: about 2 children to replace 2 parents, plus a little extra."
+        visual: {type: slam, lines: ["2.1", "= REPLACEMENT"], colors: [yellow, text], sizes: [260, 130], times: [0.05, 0.6]}
+      - id: p03
+        role: turn
+        say: "In 1960, only 3.7 percent of people lived below that line."
+        visual:
+          type: map
+          title: "Children per woman, 1960"
+          dataset: gapminder_fasttrack
+          column: tfr
+          year: 1960
+          bins: [0, 2.1, 3, 5, 10]
+          colors: [cyan, yellow, orange, red]
+          legend: ["< 2.1", "2.1-3", "3-5", "> 5"]
+      - id: p04
+        role: build
+        say: "1990: 23.3. 2000: 45.8. 2023: 67.1. Two thirds of us."
+        visual: {type: milestones, start: 1955, end: 2030, color: cyan, gaps: false,
+                 items: [{label: "3.7%", year: 1960, color: orange}, {label: "23.3%", year: 1990}, {label: "45.8%", year: 2000}, {label: "67.1%", year: 2023}]}
+      - id: p05
+        role: build
+        say: "The world average fell from 4.74 children per woman to 2.18."
+        visual:
+          type: line
+          title: "The world: children per woman"
+          start: 1960
+          end: 2023
+          anim: 2.6
+          ymin: 0
+          ymax: 6
+          yticks: [0, 2, 4, 6]
+          xticks: [1960, 1990, 2023]
+          value_fmt: "{:.2f}"
+          ticker: true
+          series: [{dataset: gapminder_fasttrack, entity: World, column: tfr, color: yellow}]
+      - id: p06
+        role: close
+        say: "So when does the world stop growing? That story is linked below."
+        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
+
+  - id: short-2-iran
+    title: "Iran went from 6.6 children per woman to 2.0 in 20 years #shorts"
+    cover_lines: ["6.6 → 2.0", "IN 20 YEARS"]
+    description: |
+      In 1980, the average woman in Iran had 6.63 children. By 2000 it was 2.0, and it fell below the replacement level of 2.1 in 1999. In 2023 it was 1.7, close to the United States (1.62).
+
+      Full story of world population: https://youtu.be/FFLgXHLtjtQ
+
+      Data: UN World Population Prospects 2024 (estimates), via Gapminder (CC BY 4.0).
+    segments:
+      - id: r01
+        role: hook
+        say: "6.6 children per woman in 1980. 2.0 by 2000. That's Iran."
+        visual: {type: counter, value: {claim: ir2000}, from: 6.63, kicker: "IRAN, 1980 → 2000", label: "children per woman",
+                 color: yellow, anim: 1.4}
+      - id: r02
+        role: build
+        say: "In 1980, the average woman in Iran had 6.63 children."
+        visual: {type: globe, iso: IRN, from: [20, 40], zoom: 1.8, anim: 1.0, label: "IRAN, 1980", value: {claim: ir1980},
+                 title: "Children per woman", color: orange}
+      - id: r03
+        role: turn
+        say: "Ten years later, 4.93. Ten more, 2.0. It crossed the replacement line in 1999."
+        visual:
+          type: line
+          title: "Iran: children per woman"
+          start: 1970
+          end: 2023
+          anim: 2.6
+          ymin: 0
+          ymax: 7
+          yticks: [0, 2, 4, 6]
+          xticks: [1970, 1990, 2023]
+          value_fmt: "{:.2f}"
+          series: [{dataset: gapminder_fasttrack, entity: Iran, column: tfr, color: yellow}]
+      - id: r04
+        role: build
+        say: "A fall of more than three times in just twenty years."
+        visual: {type: people, total: 7, cols: 7, from: {claim: ir1980}, to: {claim: ir2000}, color: yellow,
+                 title: "Iran: children per woman, 1980 → 2000"}
+      - id: r05
+        role: context
+        say: "Today it's 1.7. The USA is at 1.62."
+        visual:
+          type: map
+          title: "Children per woman, 2023"
+          dataset: gapminder_fasttrack
+          column: tfr
+          year: 2023
+          bins: [0, 2.1, 3, 5, 10]
+          colors: [cyan, yellow, orange, red]
+          legend: ["< 2.1", "2.1-3", "3-5", "> 5"]
+          highlight: [IRN, USA]
+      - id: r06
+        role: close
+        say: "Where is your country on this list? The full population story is linked below."
+        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
+
+  - id: short-3-india
+    title: "India now has fewer than 2.1 children per woman #shorts"
+    cover_lines: ["INDIA: 1.98", "BELOW 2.1"]
+    description: |
+      India, the world's most populous country (1.44 billion people in 2023), fell below the replacement level of 2.1 children per woman in 2020. In 2023 the average was 1.98. In 1960 it was 5.91, and in 2000, 3.35.
+
+      Full story of world population: https://youtu.be/FFLgXHLtjtQ
+
+      Data: UN World Population Prospects 2024 (estimates), via Gapminder (CC BY 4.0).
+    segments:
+      - id: n01
+        role: hook
+        say: "India now has fewer than 2.1 children per woman."
+        visual: {type: counter, value: {claim: in2023}, from: 5.91, kicker: "INDIA, 2023", label: "children per woman", color: cyan, anim: 1.2}
+      - id: n02
+        role: build
+        say: "The most populous country on Earth. 1.44 billion people."
+        visual: {type: globe, iso: IND, from: [40, 20], zoom: 1.6, anim: 1.0, label: "INDIA, 2023", value: {claim: in_pop}, suffix: "B",
+                 title: "Population", color: orange}
+      - id: n03
+        role: turn
+        say: "In 1960, the average woman in India had 5.91 children. In 2000, 3.35."
+        visual:
+          type: line
+          title: "India: children per woman"
+          start: 1960
+          end: 2023
+          anim: 2.6
+          ymin: 0
+          ymax: 7
+          yticks: [0, 2, 4, 6]
+          xticks: [1960, 1990, 2023]
+          value_fmt: "{:.2f}"
+          series: [{dataset: gapminder_fasttrack, entity: India, column: tfr, color: yellow}]
+      - id: n04
+        role: payoff
+        say: "In 2020, it crossed the replacement line. By 2023: 1.98."
+        visual: {type: people, total: 6, cols: 6, from: {claim: in1960}, to: {claim: in2023}, color: cyan,
+                 title: "India: children per woman, 1960 → 2023"}
+      - id: n05
+        role: context
+        say: "When India crossed that line, more than 1 in 6 people on Earth crossed with it."
+        visual:
+          type: map
+          title: "Children per woman, 2023"
+          dataset: gapminder_fasttrack
+          column: tfr
+          year: 2023
+          bins: [0, 2.1, 3, 5, 10]
+          colors: [cyan, yellow, orange, red]
+          legend: ["< 2.1", "2.1-3", "3-5", "> 5"]
+          highlight: [IND]
+      - id: n06
+        role: close
+        say: "So when does the world's population peak? The full story is linked below."
+        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
