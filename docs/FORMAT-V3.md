@@ -47,6 +47,9 @@ Bu yüzden V3'ün iki ekseni var: uzun video saati (§2) ve özgünlük (§3).
 Kurallar (kapı kontrol eder, `hat/ozgunluk.py`):
 - **Süre 10–14 dk hedef**, kapı 9–16 dk (V2: 8–12). Hedef, 1.500–2.100 kelime (`long_speed: 1.0` ≈ 150 kelime/dk).
 - **En az 6 bölüm; hiçbir bölüm 2,5 dk'yı geçmez.** Her bölüm rakam ya da soruyla açılır (V2 kuralı).
+- **V15: başlıktaki ana rakam ilk 30 sn'de söylenir; 75–105 sn arasında yeniden kanca** (soru ya da "But here's
+  …" gibi ilerisini vaat eden cümle). Kapı bunları altyazının gerçek zamanlamasıyla denetler, şimdilik **uyarı** verir
+  (`hat/uzun_tutma.py`; paket için `python -m hat uzun-tutma --kontrol <klasör>`). Hedef: ortalama izlenme ≥ %25.
 - **Açık döngü (`open_loop`):** İlk %20'de bir soru ya da söz verilir ("At the end you'll see the one country that
   breaks this pattern"), son üçte birde cevaplanır. İzleyicinin sona kadar kalma sebebi budur.
 - **Short'lar uzun videoya yönlendirir:** kapanış kartında `text: "Full story: link below"`, `button: "WATCH"`.

@@ -284,6 +284,9 @@ def long_timing_checks(g, project, lg: dict) -> None:
     last = (lg.get("shots") or [0.0])[-1]
     g.add(grp, f"Son kart ≥ {END_CARD_MIN:.0f} sn (Studio'da bitiş ekranı için)", last >= END_CARD_MIN,
           f"{last:.1f} sn; kısaysa kapanış bölümüne hold ekle")
+    if lg.get("srt") and project.long is not None:  # V15: ana rakam ilk 30 sn'de, 90. sn civarı yeniden kanca (uyarı)
+        from .uzun_tutma import gate_checks
+        gate_checks(g, project.long.title, lg["srt"])
 
 
 def describe_v3(project) -> str:

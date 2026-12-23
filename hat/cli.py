@@ -64,6 +64,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--rapor", default="build/raporlar", help="haftalık rapor JSON'u ya da klasörü")
     p.add_argument("--canli", action="store_true", help="raporu dosyadan değil, o an API'den oku")
     p.add_argument("--cikti", default=None, help="varsayılan: rapor klasörü")
+    p = sub.add_parser("uzun-tutma", help="V15: uzun video tutma ölçümü; --kontrol ile paket kuralı denetimi")
+    p.add_argument("--rapor", default="build/raporlar")
+    p.add_argument("--canli", action="store_true")
+    p.add_argument("--cikti", default=None)
+    p.add_argument("--paket", action="append", default=[], help="ölçümde V15 kurallarını denetlemek için paket klasörü")
+    p.add_argument("--kontrol", help="yalnız bu paketin uzun videosunu V15 kurallarına göre denetle")
     p = sub.add_parser("onkontrol", help="V13: üretim/yükleme öncesi GitHub oturumu, dal, model, disk kontrolü")
     p.add_argument("tur", choices=["uretim", "yukleme"])
     p.add_argument("--dal", help="yükleme: paket dalı (paket/<ad>)")
@@ -77,17 +83,30 @@ def main(argv: list[str] | None = None) -> int:
     if getattr(args, "yayin_cmd", None):
         return run(args)
 
-    if args.cmd == "short-deney":
+    if args.cmd in ("short-deney", "uzun-tutma"):
         from pathlib import Path as _P
         from .olcum import live_report, load_report
+        if args.cmd == "uzun-tutma" and args.kontrol:
+            from .uzun_tutma import check_package
+            ok, text = check_package(_P(args.kontrol))
+            print(text)
+            return 0 if ok else 1
         try:
             data = live_report() if args.canli else load_report(_P(args.rapor))
         except (FileNotFoundError, OSError) as err:
             print("RAPOR YOK:", err)
             return 3
         out = _P(args.cikti) if args.cikti else (_P(args.rapor) if _P(args.rapor).is_dir() else _P(args.rapor).parent)
-        from . import short_deney as mod
-        res = mod.analyze(data)
+        if args.cmd == "short-deney":
+            from . import short_deney as mod
+            res = mod.analyze(data)
+        else:
+            from . import uzun_tutma as mod
+            from .yayin.paket import discover
+            srts = {i.title: i.srt.read_text(encoding="utf-8") for f in args.paket
+                    for i in discover(_P(f), use_probe=False) if i.kind == "long" and i.srt}
+            rdir = _P(args.rapor) if _P(args.rapor).is_dir() else _P(args.rapor).parent
+            res = mod.measure(data, mod.load_curves(rdir), srts)
         for path in mod.write(res, out):
             print(path)
         print(f"Karar: {res['karar']} — {res['gerekce']}")

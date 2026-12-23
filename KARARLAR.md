@@ -97,3 +97,12 @@ Kanal "Plot Twist Data" adıyla açılmıştı; aynı adlı başka kanallar oldu
 - **Olgunluk süzgeci:** Analytics 2–3 gün gecikmeli; 3 günlük olmayan Short'lar sayılmaz.
   Az izlenmeli videoların yüzdesi gürültülü olduğu için 30 izlenme alt sınırı var.
 - **"Fark var" ölçütü 2 standart hata:** küçük örneklemde kesin istatistik iddiası yerine sade ve tekrar edilebilir.
+
+## Uzun video tutma (V15, 22.12.2026)
+
+- **Ek API yok:** haftalık rapor + V1'in `tutma.json` eğrisi; 30. ve 90. saniyede kalan izleyici eğriden okunur.
+  7 günlük olmayan ve 50 izlenmenin altındaki uzun videolar sayılmaz.
+- **V15 kuralları önce uyarı:** cuma üretimi durmasın diye kapıda uyarı; iki hafta veriyle sonra hata yapılabilir.
+- **İlk bulgu:** 22 Aralık uzun videosu "45 Countries Outlive America…" başlıktaki 45'i ilk kez 2:26'da söylüyor
+  (ilk 30 sn'de 12.434 $, 77,6 ve 84,2 var). 77. saniyedeki soru yeniden kanca kuralını karşılıyor. Sonraki
+  senaryolarda başlık rakamı kancaya alınmalı.
