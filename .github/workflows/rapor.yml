@@ -106,6 +106,21 @@ jobs:
           python3 -m hat saat-plani --trafik --rapor "$RUNNER_TEMP/raporlar"
           cat "$RUNNER_TEMP/raporlar/saat-plani.md" >> "$GITHUB_STEP_SUMMARY"
 
+      # V22: önümüzdeki 14 günün yayın takvimi (çakışma, boş gün, konu serisi); Data API okuma, 3 birim
+      - name: Yayın takvimi
+        continue-on-error: true
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          kuyruk_arg=()
+          if git fetch -q --depth=1 origin refs/heads/kuyruk; then
+            git show FETCH_HEAD:kuyruk.json > "$RUNNER_TEMP/kuyruk.json" && kuyruk_arg=(--kuyruk "$RUNNER_TEMP/kuyruk.json")
+          fi
+          python3 -m hat takvim "${kuyruk_arg[@]}" --cikti "$RUNNER_TEMP/raporlar/takvim.md"
+          cat "$RUNNER_TEMP/raporlar/takvim.md" >> "$GITHUB_STEP_SUMMARY"
+
       # V18: karar raporu (aynı klasördeki çıktılardan; ek API isteği yok). Eğilim için bir önceki rapor raporlar
       # dalından alınır.
       - name: Karar raporu
