@@ -102,6 +102,24 @@
       "bytes": 6706,
       "fetched_at": "2026-12-22T23:38:37Z"
     },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--systema_globalis/master/countries-etc-datapoints/ddf--datapoints--internet_users--by--geo--time.csv": {
+      "dataset": "gapminder_digital",
+      "sha256": "a68c136dd3e8463b52f474de1d845765a183c04a3a61310fa87b2773421d2438",
+      "bytes": 95604,
+      "fetched_at": "2026-12-23T07:23:36Z"
+    },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--systema_globalis/master/countries-etc-datapoints/ddf--datapoints--cell_phones_per_100_people--by--geo--time.csv": {
+      "dataset": "gapminder_digital",
+      "sha256": "d1d93e1b300111579ee00990111d229de1a852f853881187550b67086630e89c",
+      "bytes": 160575,
+      "fetched_at": "2026-12-23T07:23:37Z"
+    },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--systema_globalis/master/countries-etc-datapoints/ddf--datapoints--inflation_annual_percent--by--geo--time.csv": {
+      "dataset": "gapminder_digital",
+      "sha256": "098e63eabb4745922653feb0f9cfe7cda6018c8a0a8b4f4d440a73bf6249fcd8",
+      "bytes": 192100,
+      "fetched_at": "2026-12-23T07:23:37Z"
+    },
     "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--systema_globalis/master/countries-etc-datapoints/ddf--datapoints--total_health_spending_per_person_us--by--geo--time.csv": {
       "dataset": "gapminder_health",
       "sha256": "e54ecd528ff0f3e77d529eeaa8a634becf694594ef4a7aed53f4c941e3ca6108",

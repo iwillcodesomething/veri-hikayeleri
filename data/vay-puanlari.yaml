@@ -109,3 +109,51 @@ puanlar:
     tarih: 2026-12-23
     rakam: "1.98"
     olcutler: [rakam, ters, buyukluk, yakinlik, kaynak]   # buyukluk: ilk kez 2,1'in altında (2020)
+  - baslik: "South Korea: 0.02% online in 1990. 97.9% now #shorts"
+    proje: v3-internet
+    parca: short-1-korea
+    tarih: 2026-12-23
+    rakam: "0.02% → 97.9%"
+    olcutler: [rakam, ters, buyukluk, kaynak]   # bir kuşakta neredeyse hiç kimseden herkese
+  - baslik: "India has almost 3 times as many internet users as the USA #shorts"
+    proje: v3-internet
+    parca: short-2-india
+    tarih: 2026-12-23
+    rakam: "942 M vs 327 M"
+    olcutler: [rakam, ters, buyukluk, yakinlik, kaynak]   # ters: oranda geride, sayıda 2,9 kat önde
+  - baslik: "2.15 billion people are still offline #shorts"
+    proje: v3-internet
+    parca: short-3-offline
+    tarih: 2026-12-23
+    rakam: "2.15 B"
+    olcutler: [rakam, ters, buyukluk, kaynak]   # ters: sinyal var (Uganda 83,2 hat/100), internet yok (%9)
+  - baslik: "The UAE has 203 phone lines for every 100 people #shorts"
+    proje: v2-phones-0101
+    parca: short-1-uae
+    tarih: 2026-12-23
+    rakam: "203"
+    olcutler: [rakam, ters, buyukluk, kaynak]   # 1. sıra; kişi başı 2'den fazla hat
+  - baslik: "Bangladesh: 0.2 phone lines per 100 people in 2000. Now 108 #shorts"
+    proje: v2-phones-0101
+    parca: short-2-bangladesh
+    tarih: 2026-12-23
+    rakam: "0.2 → 108"
+    olcutler: [rakam, ters, buyukluk, kaynak]
+  - baslik: "In 2024, the sun passed coal in EU electricity #shorts"
+    proje: v2-solar-0101
+    parca: short-1-eu
+    tarih: 2026-12-23
+    rakam: "11.1% vs 9.8%"
+    olcutler: [rakam, ters, yakinlik, kaynak]   # ilk yıl; 2015'te kömür 24,6, güneş 3,5
+  - baslik: "Solar power grew almost 11 times in 10 years #shorts"
+    proje: v2-solar-0101
+    parca: short-2-world
+    tarih: 2026-12-23
+    rakam: "10.9x"
+    olcutler: [rakam, buyukluk, yakinlik, kaynak]
+  - baslik: "Brazil: solar went from 0.01% of its power to 11.8% in 10 years #shorts"
+    proje: v2-solar-0101
+    parca: short-3-brazil
+    tarih: 2026-12-23
+    rakam: "0.01% → 11.8%"
+    olcutler: [rakam, ters, buyukluk, kaynak]   # artık Çin ve Hindistan'ın oranının üstünde
