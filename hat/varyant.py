@@ -22,10 +22,10 @@ from .ozgunluk import (ALLOWED_CAPS, SENSATIONAL, THUMB_MIN_BITS, TITLE_MAX, ham
 
 MOBILE_MAX = 60       # karakter: mobil ana sayfada kesilmeden görünen yaklaşık uzunluk
 HARD_MAX = 70
-AUTO_TYPES = ("counter", "map", "rank", "shares", "people", "milestones", "globe", "line", "slam")
+AUTO_TYPES = ("counter", "map", "rank", "shares", "people", "milestones", "globe", "line", "slam", "scatter")
 TEXT_VISUALS = {"counter", "slam"}   # sahnenin kendisi büyük yazı: üst yazı eklenmez (çakışır)
 PATTERN_OF = {"counter": "big_number", "slam": "big_number", "map": "map", "globe": "map", "rank": "rank",
-              "shares": "chart", "people": "chart", "line": "chart", "milestones": "before_after"}
+              "shares": "chart", "people": "chart", "line": "chart", "milestones": "before_after", "scatter": "chart"}
 LETTERS = "ABC"
 
 

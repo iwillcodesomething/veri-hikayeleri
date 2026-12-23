@@ -1,0 +1,116 @@
+# Format V2 — 1 Short (şehir serisi): Nijerya'nın şehirleri artık tüm Japonya'dan kalabalık.
+# "Full story" bağlantısı: Pilot 2 uzun videosu (The Year Humanity Became Urban), açıklamaya elle yazılı.
+id: v2-cities-1222
+format: v2
+look: grafit
+voice: am_puck
+speed: 1.12
+datasets: [gapminder_urban]
+music: {bpm: 98, seed: 44}
+music_db: -17
+caption_emphasis: [cities, more, japan, times]
+disclosure:
+  realistic_synthetic_people: false
+  real_person_likeness_or_voice: false
+  altered_real_events: false
+  realistic_synthetic_scenes: false
+
+tags: [Nigeria, cities, urbanization, urban population, Japan, Africa, population, World Bank, Gapminder,
+       data visualization, shorts]
+hashtags: ["#shorts", "#nigeria", "#cities", "#dataviz"]
+
+thumbnail:
+  beat: u01
+  lines: ["NIGERIA'S CITIES", "> ALL OF JAPAN"]
+
+title_basis:
+  "more people than all of Japan": [ng_beats_jp]
+
+allowed_numbers:
+  "4.0": "Lisans adı: CC BY 4.0"
+
+claims:
+  ng_urban_2024: {dataset: gapminder_urban, entity: Nigeria, year: 2024, column: urban_pop, scale: 1.0e+6, shown: "146.5"}
+  jp_total_2024: {dataset: gapminder_urban, entity: Japan, year: 2024, column: total_pop, scale: 1.0e+6, shown: "124"}
+  ng_urban_1960: {dataset: gapminder_urban, entity: Nigeria, year: 1960, column: urban_pop, scale: 1.0e+6, shown: "6.4"}
+  ng_pct_2024: {dataset: gapminder_urban, entity: Nigeria, year: 2024, column: urban_pct, shown: "63"}
+  ng_pct_1960: {dataset: gapminder_urban, entity: Nigeria, year: 1960, column: urban_pct, shown: "14"}
+  ng_beats_jp:
+    kind: assert
+    says: "Nigeria's urban population in 2024 is larger than Japan's total population in 2024"
+    expr: "n > j"
+    vars:
+      n: {dataset: gapminder_urban, entity: Nigeria, year: 2024, column: urban_pop}
+      j: {dataset: gapminder_urban, entity: Japan, year: 2024, column: total_pop}
+  ng_x:
+    kind: derived
+    expr: "b / a"
+    vars:
+      a: {dataset: gapminder_urban, entity: Nigeria, year: 1960, column: urban_pop}
+      b: {dataset: gapminder_urban, entity: Nigeria, year: 2024, column: urban_pop}
+    floor: true
+    shown: "22"
+
+shorts:
+  - id: short-1-nigeria
+    title: "Nigeria's cities now hold more people than all of Japan #shorts"
+    cover_lines: ["NIGERIA'S CITIES", "> ALL OF JAPAN"]
+    description: |
+      In 2024, about 146.5 million people lived in Nigeria's cities and towns. Japan's entire population was about 124 million. In 1960, Nigeria's urban population was 6.4 million, more than 22 times smaller. Nigeria went from 14% urban to 63% urban over the same years.
+
+      Full story: https://youtu.be/WsGSRIEBJVY
+
+      Data: World Bank, World Development Indicators (UN World Urbanization Prospects ratios), compiled by Gapminder (CC BY 4.0). "Urban" follows each country's own definition.
+    segments:
+      - id: u01
+        role: hook
+        say: "146.5 million people now live in Nigeria's cities."
+        visual: {type: globe, iso: NGA, from: [-40, 20], zoom: 1.6, anim: 1.1, label: "NIGERIA, URBAN", value: {claim: ng_urban_2024}, suffix: "M",
+                 title: "People in cities and towns, 2024", color: yellow}
+      - id: u02
+        role: turn
+        say: "That's more than all of Japan: about 124 million."
+        visual: {type: globe, iso: JPN, from: [60, 30], zoom: 1.8, anim: 1.0, label: "JAPAN, EVERYONE", value: {claim: jp_total_2024}, suffix: "M",
+                 title: "Total population, 2024", color: red}
+      - id: u03
+        role: build
+        say: "In 1960, Nigeria's cities held just 6.4 million."
+        visual:
+          type: line
+          title: "Nigeria: people in cities and towns, millions"
+          start: 1960
+          end: 2024
+          anim: 2.4
+          ymin: 0
+          ymax: 160
+          yticks: [0, 50, 100, 150]
+          xticks: [1960, 1990, 2024]
+          value_fmt: "{:.1f}"
+          ticker: true
+          suffix: "M"
+          series: [{dataset: gapminder_urban, entity: Nigeria, column: urban_pop, scale: 1.0e+6, color: yellow}]
+      - id: u04
+        role: build
+        say: "More than 22 times smaller."
+        visual: {type: counter, value: {claim: ng_x}, from: 1, prefix: "> ", suffix: "x", kicker: "NIGERIA'S CITIES, 1960 → 2024",
+                 color: yellow, anim: 0.8}
+      - id: u05
+        role: context
+        say: "Back then, 14 percent of Nigerians were urban. Now, 63."
+        visual:
+          type: line
+          title: "Nigeria: share of people in cities and towns"
+          start: 1960
+          end: 2024
+          anim: 2.0
+          ymin: 0
+          ymax: 80
+          yticks: [0, 20, 40, 60]
+          yfmt: "{:g}%"
+          xticks: [1960, 1990, 2024]
+          value_fmt: "{:.0f}%"
+          series: [{dataset: gapminder_urban, entity: Nigeria, column: urban_pct, color: cyan}]
+      - id: u06
+        role: close
+        say: "Which city near you grew the fastest? The full story is in our long video."
+        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}

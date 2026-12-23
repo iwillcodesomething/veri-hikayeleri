@@ -119,6 +119,18 @@
       "sha256": "098e63eabb4745922653feb0f9cfe7cda6018c8a0a8b4f4d440a73bf6249fcd8",
       "bytes": 192100,
       "fetched_at": "2026-12-23T07:23:37Z"
+    },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--systema_globalis/master/countries-etc-datapoints/ddf--datapoints--total_health_spending_per_person_us--by--geo--time.csv": {
+      "dataset": "gapminder_health",
+      "sha256": "e54ecd528ff0f3e77d529eeaa8a634becf694594ef4a7aed53f4c941e3ca6108",
+      "bytes": 82376,
+      "fetched_at": "2026-12-22T15:50:56Z"
+    },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--systema_globalis/master/countries-etc-datapoints/ddf--datapoints--total_health_spending_percent_of_gdp--by--geo--time.csv": {
+      "dataset": "gapminder_health",
+      "sha256": "5c3315f8c433297ccc813e616e8066b9cc25f0b9f1b0426309b55123b98659a1",
+      "bytes": 74468,
+      "fetched_at": "2026-12-22T15:50:56Z"
     }
   }
 }
