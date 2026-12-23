@@ -1,0 +1,278 @@
+# Format V2 — 3 Short (enerji serisi, cuma 26 Ara 2026 paketi): İngiltere'de kömür %39,2 → %0,1;
+# Danimarka elektriğinin %57,7'si rüzgârdan; Yunanistan kömür %64,8 → %4,7, güneş kömürü geçti.
+# "Full story" bağlantısı: Pilot 1 uzun videosu (Solar Just Passed Wind), açıklamaya elle yazılı.
+# Veri: owid_energy (Ember + Energy Institute via OWID), 2025 son tam yıl.
+id: v2-energy-1226
+format: v2
+look: grafit
+voice: am_puck
+speed: 1.12
+datasets: [owid_energy]
+music: {bpm: 100, seed: 52}
+music_db: -17
+caption_emphasis: [coal, wind, sun, more, times, zero]
+disclosure:
+  realistic_synthetic_people: false
+  real_person_likeness_or_voice: false
+  altered_real_events: false
+  realistic_synthetic_scenes: false
+
+tags: [coal, coal power, wind power, solar power, United Kingdom, Britain, Denmark, Greece, electricity,
+       energy transition, Ember, Our World in Data, data visualization, shorts]
+hashtags: ["#shorts", "#energy", "#electricity", "#dataviz"]
+
+thumbnail:
+  beat: b01
+  lines: ["COAL: 39.2%", "→ 0.1%"]
+
+title_basis:
+  "coal made 39% of Britain's power": [uk_coal_2012]
+  "Now it's 0.1%": [uk_coal_2025]
+  "58% of its electricity from wind": [dk_wind_2025, dk_rank]
+  "65% to 4.7%": [gr_coal_2000_round, gr_coal_2025]
+
+allowed_numbers:
+  "4.0": "Lisans adı: CC BY 4.0"
+  "10": "Eşik: yılda 10 TWh'den fazla elektrik üreten ülkeler (dk_rank, gr_solar_rank iddialarının where koşulu)"
+  "1": "Sayma sözcüğü ('number 1')"
+  "1000": "Kişi ızgarası: 1.000 birimde (uk_coal_per1000 ile doğrulanır)"
+  "392": "Kişi ızgarası başlangıcı: 1.000 birimde 392 (uk_coal_2012 = 39,2% ile aynı)"
+  "30": "Harita lejandı aralık sınırı (30%)"
+  "40": "Harita lejandı aralık sınırı (40%)"
+  "50": "Eşik: 'WIND OVER 50%' (dk_wind_half iddiasının koşulu)"
+  "70": "Harita lejandı aralık sınırı (70%)"
+  "5": "Harita lejandı aralık sınırı (5%)"
+  "20": "Harita lejandı aralık sınırı (20%)"
+  "100": "Kişi ızgarası başlığı: 'her 100 birim elektrikten' (dk_wind_2025 ile doğrulanır)"
+
+claims:
+  # --- İngiltere
+  uk_coal_2012: {dataset: owid_energy, entity: United Kingdom, year: 2012, column: coal_share_elec, shown: "39.2"}
+  uk_coal_2012_round: {dataset: owid_energy, entity: United Kingdom, year: 2012, column: coal_share_elec, shown: "39"}
+  uk_coal_peak: {kind: peak_year, dataset: owid_energy, entity: United Kingdom, column: coal_share_elec, from: 2000, to: 2025, shown: "2012"}
+  uk_coal_2025: {dataset: owid_energy, entity: United Kingdom, year: 2025, column: coal_share_elec, shown: "0.1"}
+  uk_coal_2015: {dataset: owid_energy, entity: United Kingdom, year: 2015, column: coal_share_elec, shown: "22.4"}
+  uk_coal_2019: {dataset: owid_energy, entity: United Kingdom, year: 2019, column: coal_share_elec, shown: "2.1"}
+  uk_coal_per1000:
+    kind: derived
+    expr: "c * 10"
+    vars: {c: {dataset: owid_energy, entity: United Kingdom, year: 2025, column: coal_share_elec}}
+    shown: "1"
+  uk_under10: {kind: first_year, from: 2000, vars: {c: {dataset: owid_energy, entity: United Kingdom, column: coal_share_elec}}, cond: "c < 10", shown: "2016"}
+  uk_under1: {kind: first_year, from: 2000, vars: {c: {dataset: owid_energy, entity: United Kingdom, column: coal_share_elec}}, cond: "c < 1", shown: "2024"}
+  uk_wind_2012: {dataset: owid_energy, entity: United Kingdom, year: 2012, column: wind_share_elec, shown: "5.5"}
+  uk_wind_2025: {dataset: owid_energy, entity: United Kingdom, year: 2025, column: wind_share_elec, shown: "29.4"}
+  uk_years:
+    kind: assert
+    says: "Coal was below 1% of UK electricity in 2025 ('almost nothing')"
+    expr: "c < 1"
+    vars: {c: {dataset: owid_energy, entity: United Kingdom, year: 2025, column: coal_share_elec}}
+  # --- Danimarka
+  dk_wind_2025: {dataset: owid_energy, entity: Denmark, year: 2025, column: wind_share_elec, shown: "57.7"}
+  dk_wind_2025_round: {dataset: owid_energy, entity: Denmark, year: 2025, column: wind_share_elec, shown: "58"}
+  dk_rank: {kind: rank, dataset: owid_energy, entity: Denmark, year: 2025, column: wind_share_elec, strict: true, where: "electricity_generation > 10", shown: "1"}
+  dk_wind_2000: {dataset: owid_energy, entity: Denmark, year: 2000, column: wind_share_elec, shown: "11.8"}
+  dk_coal_2000: {dataset: owid_energy, entity: Denmark, year: 2000, column: coal_share_elec, shown: "46.5"}
+  dk_coal_2025: {dataset: owid_energy, entity: Denmark, year: 2025, column: coal_share_elec, shown: "2.7"}
+  dk_fossil_2025: {dataset: owid_energy, entity: Denmark, year: 2025, column: fossil_share_elec, shown: "8.8"}
+  dk_wind_passes_coal: {kind: first_year, from: 2000, vars: {w: {dataset: owid_energy, entity: Denmark, column: wind_share_elec}, c: {dataset: owid_energy, entity: Denmark, column: coal_share_elec}}, cond: "w > c", shown: "2014"}
+  dk_wind_half: {kind: first_year, from: 2000, vars: {w: {dataset: owid_energy, entity: Denmark, column: wind_share_elec}}, cond: "w > 50", shown: "2019"}
+  dk_coal_under5: {kind: first_year, from: 2000, vars: {c: {dataset: owid_energy, entity: Denmark, column: coal_share_elec}}, cond: "c < 5", shown: "2024"}
+  dk_more_than_half:
+    kind: assert
+    says: "Wind made more than half of Denmark's electricity in 2025"
+    expr: "w > 50"
+    vars: {w: {dataset: owid_energy, entity: Denmark, year: 2025, column: wind_share_elec}}
+  # --- Yunanistan
+  gr_coal_2000: {dataset: owid_energy, entity: Greece, year: 2000, column: coal_share_elec, shown: "64.8"}
+  gr_coal_2000_round: {dataset: owid_energy, entity: Greece, year: 2000, column: coal_share_elec, shown: "65"}
+  gr_coal_2025: {dataset: owid_energy, entity: Greece, year: 2025, column: coal_share_elec, shown: "4.7"}
+  gr_solar_2025: {dataset: owid_energy, entity: Greece, year: 2025, column: solar_share_elec, shown: "22.2"}
+  gr_solar_2010: {dataset: owid_energy, entity: Greece, year: 2010, column: solar_share_elec, shown: "0.3"}
+  gr_solar_rank: {kind: rank, dataset: owid_energy, entity: Greece, year: 2025, column: solar_share_elec, strict: true, where: "electricity_generation > 10", shown: "3"}
+  gr_solar_passes_coal: {kind: first_year, from: 2000, vars: {s: {dataset: owid_energy, entity: Greece, column: solar_share_elec}, c: {dataset: owid_energy, entity: Greece, column: coal_share_elec}}, cond: "s > c", shown: "2022"}
+  gr_coal_under10: {kind: first_year, from: 2000, vars: {c: {dataset: owid_energy, entity: Greece, column: coal_share_elec}}, cond: "c < 10", shown: "2021"}
+  gr_coal_x:
+    kind: derived
+    expr: "a / b"
+    vars:
+      a: {dataset: owid_energy, entity: Greece, year: 2000, column: coal_share_elec}
+      b: {dataset: owid_energy, entity: Greece, year: 2025, column: coal_share_elec}
+    floor: true
+    shown: "13"
+
+shorts:
+  - id: short-1-britain-coal
+    title: "In 2012, coal made 39% of Britain's power. Now it's 0.1% #shorts"
+    cover_lines: ["COAL: 39.2%", "→ 0.1%"]
+    description: |
+      Coal made 39.2% of the United Kingdom's electricity in 2012, its highest share since 2000. By 2015 it was 22.4%, by 2019 2.1%, and in 2025 just 0.1%. Wind went from 5.5% to 29.4% over the same years.
+
+      Full story: https://youtu.be/IpHkXKfqcAc
+
+      Data: Ember and Energy Institute, via Our World in Data (CC BY 4.0). Shares of total electricity generation.
+    segments:
+      - id: b01
+        role: hook
+        say: "In 2012, coal made 39.2 percent of Britain's electricity."
+        visual:
+          type: line
+          title: "UK: coal share of electricity"
+          start: 2000
+          end: 2012
+          anim: 2.2
+          ymin: 0
+          ymax: 45
+          yticks: [0, 20, 40]
+          yfmt: "{:g}%"
+          xticks: [2000, 2006, 2012]
+          value_fmt: "{:.1f}%"
+          ticker: true
+          series: [{dataset: owid_energy, entity: United Kingdom, column: coal_share_elec, color: red}]
+      - id: b02
+        role: context
+        say: "That was its highest share this century. The country that started the coal age was burning more of it, not less."
+        visual: {type: slam, lines: ["2012:", "COAL AT ITS PEAK"], colors: [muted, red], sizes: [130, 140], times: [0.05, 0.6]}
+      - id: b03
+        role: turn
+        say: "Then it fell. Under 10 percent by 2016. Under 1 percent by 2024."
+        visual:
+          type: milestones
+          gaps: false
+          start: 2008
+          end: 2027
+          color: cyan
+          items:
+            - {label: "COAL PEAK", year: {claim: uk_coal_peak}, color: red}
+            - {label: "UNDER 10%", year: {claim: uk_under10}}
+            - {label: "UNDER 1%", year: {claim: uk_under1}}
+      - id: b04
+        role: payoff
+        say: "In 2025: 0.1 percent. About 1 in every 1,000 units of electricity."
+        visual: {type: people, total: 1000, cols: 40, from: 392, to: {claim: uk_coal_per1000}, color: red,
+                 title: "UK electricity from coal, per 1,000 units (2025)"}
+      - id: b05
+        role: build
+        say: "What replaced it? Wind, mostly. From 5.5 percent in 2012 to 29.4 percent in 2025."
+        visual: {type: slam, lines: ["WIND", "5.5% → 29.4%"], colors: [cyan, text], sizes: [200, 130], times: [0.05, 0.7]}
+      - id: b06
+        role: context
+        say: "13 years. From more than a third of the grid to almost nothing."
+        visual: {type: slam, lines: ["13 YEARS.", "39.2% → 0.1%"], colors: [text, yellow], sizes: [170, 150], times: [0.05, 0.8]}
+      - id: b07
+        role: close
+        say: "Who is next to quit coal? The full story of the power switch is in our long video."
+        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
+
+  - id: short-2-denmark-wind
+    title: "Denmark gets 58% of its electricity from wind #shorts"
+    cover_lines: ["57.7% WIND", "NUMBER 1"]
+    description: |
+      In 2025, wind turbines made 57.7% of Denmark's electricity, the highest wind share of any country that generates more than 10 terawatt-hours a year. In 2000 it was 11.8%. Coal went from 46.5% to 2.7%, and all fossil fuels together made just 8.8% of Danish electricity in 2025.
+
+      Full story: https://youtu.be/IpHkXKfqcAc
+
+      Data: Ember and Energy Institute, via Our World in Data (CC BY 4.0). Shares of total electricity generation.
+    segments:
+      - id: d01
+        role: hook
+        say: "58 percent of Denmark's electricity now comes from wind."
+        visual: {type: counter, value: {claim: dk_wind_2025_round}, from: 0, suffix: "%", kicker: "DENMARK, 2025", label: "of electricity from wind",
+                 color: cyan, anim: 1.0}
+      - id: d02
+        role: build
+        say: "57.7, to be exact. More than half of every unit."
+        visual: {type: people, total: 100, cols: 10, from: 100, to: {claim: dk_wind_2025}, color: cyan,
+                 title: "Out of every 100 units of Danish electricity"}
+      - id: d03
+        role: build
+        say: "No other big electricity producer gets more from the wind."
+        visual:
+          type: rank
+          title: "Wind share of electricity, 2025"
+          dataset: owid_energy
+          column: wind_share_elec
+          year: 2025
+          items: [{entity: Denmark}, {entity: Ireland}, {entity: United Kingdom}, {entity: Germany}]
+          highlight: [Denmark]
+          value_fmt: "{:.1f}%"
+          vmax: 65
+          anim: 0.9
+      - id: d04
+        role: turn
+        say: "In 2000, coal made 46.5 percent and wind 11.8. Wind passed coal in 2014. It passed half the grid in 2019."
+        visual:
+          type: milestones
+          gaps: false
+          start: 2008
+          end: 2030
+          color: cyan
+          items:
+            - {label: "WIND > COAL", year: {claim: dk_wind_passes_coal}}
+            - {label: "WIND > 50%", year: {claim: dk_wind_half}}
+            - {label: "COAL < 5%", year: {claim: dk_coal_under5}, color: red}
+      - id: d05
+        role: payoff
+        say: "Coal is now 2.7 percent. All fossil fuels together: 8.8."
+        visual: {type: globe, iso: DNK, from: [-20, 30], zoom: 2.6, anim: 1.0, label: "DENMARK, 2025", value: {claim: dk_fossil_2025}, suffix: "%",
+                 title: "Fossil fuel share of electricity", color: cyan}
+      - id: d06
+        role: close
+        say: "Wind passed coal in Denmark years ago. How the rest of the world is catching up is in our long video."
+        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
+
+  - id: short-3-greece-coal
+    title: "Greece: coal went from 65% of its power to 4.7% #shorts"
+    cover_lines: ["COAL 64.8%", "→ 4.7%"]
+    description: |
+      In 2000, coal (mostly lignite) made 64.8% of Greece's electricity. In 2025 it made 4.7%. Solar went from 0.3% in 2010 to 22.2% in 2025, the third-highest solar share of any country that generates more than 10 terawatt-hours a year. Solar first passed coal in Greece in 2022.
+
+      Full story: https://youtu.be/IpHkXKfqcAc
+
+      Data: Ember and Energy Institute, via Our World in Data (CC BY 4.0). Shares of total electricity generation.
+    segments:
+      - id: e01
+        role: hook
+        say: "In 2000, coal made 65 percent of Greece's electricity."
+        visual: {type: globe, iso: GRC, from: [0, 30], zoom: 2.2, anim: 1.0, label: "GREECE, 2000", value: {claim: gr_coal_2000}, suffix: "%",
+                 title: "Coal share of electricity", color: red}
+      - id: e02
+        role: build
+        say: "64.8, to be exact. Almost two thirds of the grid."
+        visual: {type: people, total: 100, cols: 10, from: 0, to: {claim: gr_coal_2000}, color: red,
+                 title: "Out of every 100 units of Greek electricity, from coal (2000)"}
+      - id: e03
+        role: turn
+        say: "Then it fell. Under 10 percent in 2021. And in 2022, the sun passed coal."
+        visual:
+          type: milestones
+          gaps: false
+          start: 2015
+          end: 2027
+          color: yellow
+          items:
+            - {label: "COAL < 10%", year: {claim: gr_coal_under10}, color: red}
+            - {label: "SUN > COAL", year: {claim: gr_solar_passes_coal}}
+      - id: e04
+        role: build
+        say: "In 2025, coal made 4.7 percent. 13 times smaller. Solar: 0.3 percent in 2010, 22.2 in 2025."
+        visual: {type: counter, value: {claim: gr_solar_2025}, from: 0.3, suffix: "%", kicker: "GREECE, 2025", label: "of electricity from solar",
+                 color: yellow, anim: 1.0}
+      - id: e05
+        role: context
+        say: "Greece now ranks number 3 for solar among big producers."
+        visual:
+          type: rank
+          title: "Solar share of electricity, 2025"
+          dataset: owid_energy
+          column: solar_share_elec
+          year: 2025
+          auto: {n: 4, where: "electricity_generation > 10"}
+          highlight: [Greece]
+          value_fmt: "{:.1f}%"
+          vmax: 32
+          anim: 0.9
+      - id: e06
+        role: close
+        say: "Which country quits coal next? The full story of the switch is in our long video."
+        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}

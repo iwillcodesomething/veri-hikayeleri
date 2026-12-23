@@ -25,8 +25,10 @@ def rep(rows):
     return {"donem": ["2026-12-21", REP_END], "videolar": rows}
 
 
-def test_empty_registry_file_is_insufficient():
-    scores = V.load_scores()
+def test_empty_registry_file_is_insufficient(tmp_path):
+    f = tmp_path / "vay.yaml"
+    f.write_text("puanlar: []\n", encoding="utf-8")
+    scores = V.load_scores(f)
     assert scores == []
     res = V.analyze(rep([row(1, 100)]), scores)
     assert res["gruplar"]["short"]["karar"] == olcum.VERI_YETERSIZ
@@ -68,3 +70,14 @@ def test_cli(tmp_path, capsys):
     (tmp_path / "2027-01-17.json").write_text(json.dumps(rep([row(1, 10)])))
     assert main(["vay-kalibre", "--rapor", str(tmp_path)]) == 0
     assert "VERİ YETERSİZ" in capsys.readouterr().out
+
+
+def test_real_registry_is_valid():
+    """data/vay-puanlari.yaml: geçerli ölçütler, tekrarsız başlıklar, Short'larda üretim eşiği (≥ 4)."""
+    scores = V.load_scores()
+    titles = [r["baslik"] for r in scores]
+    assert len(titles) == len(set(titles))
+    for r in scores:
+        assert 0 <= r["puan"] <= 5 and r.get("tarih") and r.get("proje") and r.get("parca")
+        if "#shorts" in r["baslik"]:
+            assert r["puan"] >= 4, r["baslik"]

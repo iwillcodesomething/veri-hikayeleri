@@ -1,0 +1,219 @@
+# Format V2 — 2 Short (şehir serisi, cuma 26 Ara 2026 paketi): Çin'in şehirlerine 1980'den beri 738 milyon kişi
+# eklendi (ABD nüfusunun iki katından fazla); Hindistan'ın kırsalı 938 milyon, hâlâ büyüyor.
+# "Full story" bağlantısı: Pilot 2 uzun videosu (The Year Humanity Became Urban), açıklamaya elle yazılı.
+# Veri: gapminder_urban (Dünya Bankası WDI via Gapminder), 2024 son yıl.
+id: v2-cities-1226
+format: v2
+look: murekkep
+voice: am_puck
+speed: 1.12
+datasets: [gapminder_urban]
+music: {bpm: 96, seed: 63}
+music_db: -17
+caption_emphasis: [million, cities, countryside, more, twice, record]
+disclosure:
+  realistic_synthetic_people: false
+  real_person_likeness_or_voice: false
+  altered_real_events: false
+  realistic_synthetic_scenes: false
+
+tags: [China, India, cities, urbanization, urban population, rural population, countryside, population,
+       World Bank, Gapminder, data visualization, shorts]
+hashtags: ["#shorts", "#china", "#india", "#dataviz"]
+
+thumbnail:
+  beat: z01
+  lines: ["+738 MILLION", "CITY DWELLERS"]
+
+title_basis:
+  "738 million people": [cn_added]
+  "938 million people": [in_rural_2024]
+
+allowed_numbers:
+  "4.0": "Lisans adı: CC BY 4.0"
+  "100": "Kişi ızgarası: 100 kişiden (in_urban_pct ile doğrulanır)"
+  "1": "Sayma sözcüğü"
+  "44": "1980 ile 2024 arası yıl sayısı (cn_per_day iddiasının böleni)"
+  "25": "Harita lejandı aralık sınırı (25%)"
+  "50": "Harita lejandı aralık sınırı (50%)"
+  "75": "Harita lejandı aralık sınırı (75%)"
+
+claims:
+  # --- Çin
+  cn_urban_1980: {dataset: gapminder_urban, entity: China, year: 1980, column: urban_pop, scale: 1.0e+6, shown: "190"}
+  cn_urban_2024: {dataset: gapminder_urban, entity: China, year: 2024, column: urban_pop, scale: 1.0e+6, shown: "928"}
+  cn_added:
+    kind: derived
+    expr: "(b - a) / 1000000"
+    vars:
+      a: {dataset: gapminder_urban, entity: China, year: 1980, column: urban_pop}
+      b: {dataset: gapminder_urban, entity: China, year: 2024, column: urban_pop}
+    shown: "738"
+  us_total_2024: {dataset: gapminder_urban, entity: USA, year: 2024, column: total_pop, scale: 1.0e+6, shown: "340"}
+  cn_more_than_2us:
+    kind: assert
+    says: "China's urban population grew by more than twice the total US population (1980→2024 vs US 2024)"
+    expr: "(b - a) > 2 * u"
+    vars:
+      a: {dataset: gapminder_urban, entity: China, year: 1980, column: urban_pop}
+      b: {dataset: gapminder_urban, entity: China, year: 2024, column: urban_pop}
+      u: {dataset: gapminder_urban, entity: USA, year: 2024, column: total_pop}
+  cn_pct_1980: {dataset: gapminder_urban, entity: China, year: 1980, column: urban_pct, shown: "19"}
+  cn_pct_2024: {dataset: gapminder_urban, entity: China, year: 2024, column: urban_pct, shown: "66"}
+  cn_per_day:
+    kind: derived
+    expr: "(b - a) / (44 * 365)"
+    vars:
+      a: {dataset: gapminder_urban, entity: China, year: 1980, column: urban_pop}
+      b: {dataset: gapminder_urban, entity: China, year: 2024, column: urban_pop}
+    floor: true
+    shown: "45,000"
+  # --- Hindistan
+  in_rural_2024: {dataset: gapminder_urban, entity: India, year: 2024, column: rural_pop, scale: 1.0e+6, shown: "938"}
+  in_rural_1960: {dataset: gapminder_urban, entity: India, year: 1960, column: rural_pop, scale: 1.0e+6, shown: "358"}
+  in_rural_peak: {kind: peak_year, dataset: gapminder_urban, entity: India, column: rural_pop, shown: "2024"}
+  in_urban_pct: {dataset: gapminder_urban, entity: India, year: 2024, column: urban_pct, shown: "35"}
+  in_bigger_than_3:
+    kind: assert
+    says: "India's rural population in 2024 is larger than the populations of the USA, Indonesia and Pakistan combined"
+    expr: "r > u + i + p"
+    vars:
+      r: {dataset: gapminder_urban, entity: India, year: 2024, column: rural_pop}
+      u: {dataset: gapminder_urban, entity: USA, year: 2024, column: total_pop}
+      i: {dataset: gapminder_urban, entity: Indonesia, year: 2024, column: total_pop}
+      p: {dataset: gapminder_urban, entity: Pakistan, year: 2024, column: total_pop}
+  n_bigger: {kind: count, dataset: gapminder_urban, year: 2024, where: "total_pop > 937610594", shown: "2"}
+  in_anchor:
+    kind: assert
+    says: "India's rural population 2024 is between 937.6 and 937.7 million (the threshold used in n_bigger)"
+    expr: "r > 937600000 and r < 937700000"
+    vars: {r: {dataset: gapminder_urban, entity: India, year: 2024, column: rural_pop}}
+  in_rural_x:
+    kind: derived
+    expr: "b / a"
+    vars:
+      a: {dataset: gapminder_urban, entity: India, year: 1960, column: rural_pop}
+      b: {dataset: gapminder_urban, entity: India, year: 2024, column: rural_pop}
+    shown: "2.6"
+
+shorts:
+  - id: short-1-china-cities
+    title: "China's cities gained 738 million people since 1980 #shorts"
+    cover_lines: ["+738 MILLION", "CITY DWELLERS"]
+    description: |
+      In 1980, about 190 million people in China lived in cities. In 2024, about 928 million did: 738 million more, more than twice the whole population of the United States (340 million). The urban share went from 19% to 66%.
+
+      Full story: https://youtu.be/WsGSRIEBJVY
+
+      Data: World Bank World Development Indicators (urban and total population), via Gapminder (CC BY 4.0).
+    segments:
+      - id: z01
+        role: hook
+        say: "Since 1980, China's cities have gained 738 million people."
+        visual: {type: slam, lines: ["CHINA'S CITIES", "+738 MILLION"], colors: [text, yellow], sizes: [130, 190], times: [0.05, 0.6]}
+      - id: z02
+        role: build
+        say: "In 1980, about 190 million Chinese lived in cities. In 2024, 928 million."
+        visual:
+          type: line
+          title: "China: people living in cities (millions)"
+          start: 1980
+          end: 2024
+          anim: 2.6
+          ymin: 0
+          ymax: 1000
+          yticks: [0, 500, 1000]
+          xticks: [1980, 2000, 2024]
+          value_fmt: "{:,.0f}M"
+          ticker: true
+          series: [{dataset: gapminder_urban, entity: China, column: urban_pop, scale: 1.0e+6, color: yellow}]
+      - id: z03
+        role: build
+        say: "Out of every 100 people in China, 19 lived in cities in 1980. Today, 66."
+        visual: {type: people, total: 100, cols: 10, from: 19, to: {claim: cn_pct_2024}, color: yellow,
+                 title: "Out of every 100 people in China, living in cities"}
+      - id: z04
+        role: turn
+        say: "The increase alone is more than twice the whole population of the United States. That's about 340 million people."
+        visual: {type: globe, iso: USA, from: [20, 30], zoom: 1.2, anim: 1.0, label: "USA, 2024", value: {claim: us_total_2024}, suffix: "M",
+                 title: "Total population", color: orange}
+      - id: z05
+        role: build
+        say: "On average, more than 45,000 new city dwellers every single day, for 44 years."
+        visual:
+          type: line
+          title: "China's city dwellers vs all Americans (millions)"
+          start: 1980
+          end: 2024
+          anim: 2.6
+          ymin: 0
+          ymax: 1000
+          yticks: [0, 500, 1000]
+          xticks: [1980, 2000, 2024]
+          value_fmt: "{:,.0f}M"
+          series:
+            - {dataset: gapminder_urban, entity: China, column: urban_pop, scale: 1.0e+6, color: yellow, label: "China"}
+            - {dataset: gapminder_urban, entity: USA, column: total_pop, scale: 1.0e+6, color: orange, label: "USA"}
+      - id: z07
+        role: close
+        say: "Where did all those people come from? The full story of the urban world is in our long video."
+        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
+
+  - id: short-2-india-countryside
+    title: "India's countryside alone has 938 million people #shorts"
+    cover_lines: ["938 MILLION", "IN THE COUNTRYSIDE"]
+    description: |
+      In 2024, about 938 million people in India lived outside cities, a record high and more than the populations of the United States, Indonesia and Pakistan combined. Only two countries in the world have more people in total: China and India itself. In 1960, India's rural population was about 358 million. Today 35% of Indians live in cities.
+
+      Full story: https://youtu.be/WsGSRIEBJVY
+
+      Data: World Bank World Development Indicators (urban and total population), via Gapminder (CC BY 4.0).
+    segments:
+      - id: r01
+        role: hook
+        say: "938 million people live in India's countryside."
+        visual: {type: globe, iso: IND, from: [40, 20], zoom: 1.6, anim: 1.0, label: "RURAL INDIA, 2024", value: {claim: in_rural_2024}, suffix: "M",
+                 title: "People living outside cities", color: yellow}
+      - id: r02
+        role: turn
+        say: "That is more than the USA, Indonesia and Pakistan combined."
+        visual:
+          type: rank
+          title: "Total population, 2024"
+          dataset: gapminder_urban
+          column: total_pop
+          year: 2024
+          items: [{entity: USA}, {entity: Indonesia}, {entity: Pakistan}]
+          value_fmt: "{:,.0f}M"
+          scale: 1.0e+6
+          vmax: 400
+          anim: 0.9
+      - id: r03
+        role: build
+        say: "Only 2 countries on Earth have more people in total: China, and India itself."
+        visual: {type: slam, lines: ["BIGGER THAN", "EVERY COUNTRY", "BUT 2"], colors: [text, text, yellow], sizes: [130, 130, 190], times: [0.05, 0.6, 1.2]}
+      - id: r04
+        role: build
+        say: "And it is still growing. 358 million in 1960. 938 million now: 2.6 times as many, and a record."
+        visual:
+          type: line
+          title: "India: people living outside cities (millions)"
+          start: 1960
+          end: 2024
+          anim: 2.6
+          ymin: 0
+          ymax: 1000
+          yticks: [0, 500, 1000]
+          xticks: [1960, 1990, 2024]
+          value_fmt: "{:,.0f}M"
+          ticker: true
+          series: [{dataset: gapminder_urban, entity: India, column: rural_pop, scale: 1.0e+6, color: yellow}]
+      - id: r05
+        role: context
+        say: "Out of every 100 Indians, only 35 live in cities."
+        visual: {type: counter, value: {claim: in_urban_pct}, from: 0, suffix: "%", kicker: "INDIA, 2024", label: "of people live in cities",
+                 color: cyan, anim: 1.0}
+      - id: r06
+        role: close
+        say: "The world went urban. India mostly hasn't, yet. The full story is in our long video."
+        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
