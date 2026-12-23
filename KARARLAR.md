@@ -115,3 +115,11 @@ Kanal "Plot Twist Data" adıyla açılmıştı; aynı adlı başka kanallar oldu
   Actions süreleri okunmadı. Haftalık iş akışı bu dalları sığ (depth 1) alır.
 - **Bırakma kuralı dublaj içindir:** yerel başlık ve altyazı neredeyse bedava (kota dışında); düşük paylı dilde
   bile kalır. Bırakılan, dublaj sesi üretimidir.
+
+## "Vay be" puanı (V17, 22.12.2026)
+
+- **Puan bir sayım:** beş evet/hayır ölçütü; iki oturum aynı konuya aynı puanı verir. Serbest 1–5 yargısı
+  kalibre edilemezdi.
+- **Kayıt ayrı dosyada, başlıkla eşlenir:** senaryo biçiminden bağımsız; haftalık rapordaki başlıkla birebir eşleşir.
+- **Geriye dönük puan yok:** daha önce yayımlanan Short'ların izlenmesi bilindiği için onlara şimdi puan vermek
+  sonucu kendisi üretir. Kayıt boş başladı.

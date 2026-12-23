@@ -76,6 +76,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--gun", type=int, default=28)
     p.add_argument("--dublaj-git", help="dublaj-cikti/* dalları alınmış yerel klon (maliyet tablosu için)")
     p.add_argument("--cikti", default="build/raporlar")
+    p = sub.add_parser("vay-kalibre", help="V17: 'vay be' puanı ile gerçek izlenme ilişkisi ve eşik önerisi (salt okunur)")
+    p.add_argument("--rapor", default="build/raporlar")
+    p.add_argument("--canli", action="store_true")
+    p.add_argument("--kayit", default=None, help="puan kaydı (varsayılan data/vay-puanlari.yaml)")
+    p.add_argument("--cikti", default=None)
     p = sub.add_parser("onkontrol", help="V13: üretim/yükleme öncesi GitHub oturumu, dal, model, disk kontrolü")
     p.add_argument("tur", choices=["uretim", "yukleme"])
     p.add_argument("--dal", help="yükleme: paket dalı (paket/<ad>)")
@@ -116,6 +121,22 @@ def main(argv: list[str] | None = None) -> int:
         for path in mod.write(res, out):
             print(path)
         print(f"Karar: {res['karar']} — {res['gerekce']}")
+        return 0
+    if args.cmd == "vay-kalibre":
+        from pathlib import Path as _P
+        from . import vay_kalibre as vk
+        from .olcum import live_report, load_report
+        try:
+            scores = vk.load_scores(_P(args.kayit) if args.kayit else vk.KAYIT)
+            data = live_report() if args.canli else load_report(_P(args.rapor))
+        except (FileNotFoundError, OSError, ValueError) as err:
+            print("OKUNAMADI:", err)
+            return 3
+        out = _P(args.cikti) if args.cikti else (_P(args.rapor) if _P(args.rapor).is_dir() else _P(args.rapor).parent)
+        res = vk.analyze(data, scores)
+        for path in vk.write(res, out):
+            print(path)
+        print("Short:", res["gruplar"]["short"]["karar"], "| Uzun:", res["gruplar"]["long"]["karar"])
         return 0
     if args.cmd == "dil-getirisi":
         import json as _json
