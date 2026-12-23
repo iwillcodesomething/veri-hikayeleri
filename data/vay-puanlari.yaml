@@ -9,4 +9,60 @@
 #   tarih: 2026-12-22
 #   rakam: "6.6 years"
 #   olcutler: [rakam, ters, buyukluk, yakinlik]   # karşılanan ölçütler; puan = sayısı
-puanlar: []
+puanlar:
+  # Cuma 26.12.2026 paketi — puanlar 23.12.2026'da, video üretilmeden ve izlenme verisi yokken yazıldı.
+  # Üretim kuralı: Short'larda puan ≥ 4. Uzun video kurala tabi değil, kalibrasyon için yazıldı.
+  - baslik: "You'd Be 16 Times Poorer in 1800"
+    proje: v3-money-1800
+    parca: v3-money-1800
+    tarih: 2026-12-23
+    rakam: "16x"
+    olcutler: [rakam, buyukluk, yakinlik]   # ters değil; kaynak: 1800 tahmini, ekranda çekince gerekiyor
+  - baslik: "7 countries aren't even twice as rich as in 1800 #shorts"
+    proje: v3-money-1800
+    parca: short-1-seven
+    tarih: 2026-12-23
+    rakam: "7"
+    olcutler: [rakam, ters, buyukluk, yakinlik]   # kaynak: 1800 tahmini
+  - baslik: "1960: Ghana was richer than South Korea. Now Korea is 7.4x richer #shorts"
+    proje: v3-money-1800
+    parca: short-2-korea-ghana
+    tarih: 2026-12-23
+    rakam: "7.4x"
+    olcutler: [ters, buyukluk, yakinlik, kaynak]   # rakam değil: ilk 2 sn'de yıl var, ana rakam sonra
+  - baslik: "What Burundi earns in a year, Singapore earns in 2.3 days #shorts"
+    proje: v3-money-1800
+    parca: short-3-two-days
+    tarih: 2026-12-23
+    rakam: "2.3 days"
+    olcutler: [rakam, buyukluk, yakinlik, kaynak]
+  - baslik: "In 2012, coal made 39% of Britain's power. Now it's 0.1% #shorts"
+    proje: v2-energy-1226
+    parca: short-1-britain-coal
+    tarih: 2026-12-23
+    rakam: "39.2% → 0.1%"
+    olcutler: [rakam, ters, buyukluk, yakinlik, kaynak]   # ters: 2012 bu yüzyılın zirvesi
+  - baslik: "Denmark gets 58% of its electricity from wind #shorts"
+    proje: v2-energy-1226
+    parca: short-2-denmark-wind
+    tarih: 2026-12-23
+    rakam: "58%"
+    olcutler: [rakam, buyukluk, yakinlik, kaynak]   # ters değil: Danimarka-rüzgâr bilinen bir eşleşme
+  - baslik: "Greece: coal went from 65% of its power to 4.7% #shorts"
+    proje: v2-energy-1226
+    parca: short-3-greece-coal
+    tarih: 2026-12-23
+    rakam: "65% → 4.7%"
+    olcutler: [rakam, buyukluk, yakinlik, kaynak]   # ters değil: düşüş yönü beklenen
+  - baslik: "China's cities gained 738 million people since 1980 #shorts"
+    proje: v2-cities-1226
+    parca: short-1-china-cities
+    tarih: 2026-12-23
+    rakam: "738 million"
+    olcutler: [rakam, buyukluk, yakinlik, kaynak]
+  - baslik: "India's countryside alone has 938 million people #shorts"
+    proje: v2-cities-1226
+    parca: short-2-india-countryside
+    tarih: 2026-12-23
+    rakam: "938 million"
+    olcutler: [rakam, ters, buyukluk, yakinlik, kaynak]   # ters: kırsal hâlâ büyüyor, rekor

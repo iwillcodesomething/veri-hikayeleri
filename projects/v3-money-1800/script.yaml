@@ -1,0 +1,976 @@
+# Format V3 — uzun video + 3 Short: "You'd Be 16 Times Poorer in 1800" (KONULAR.md #4, cuma 26 Ara 2026 paketi)
+# Yapı: 16 kat (kanca) → yüzyılda ikiye bile katlanmadı → çizgi kırılıyor (2000 sonrası) → en zengin/en yoksul farkı
+#       13,5 → 156 kat → iki katına bile çıkamayan 7 ülke → geriye gidenler (Çin 1800→1950) → Kore ile Gana yer
+#       değiştiriyor → en uzağa tırmanan (açık döngü: Singapur ×120) → ne kadar emin olabiliriz → kapanış.
+# Veri: gapminder_fasttrack, sütun gdp = Gapminder GDP per capita v32 (PPP, 2021 sabit uluslararası $; Dünya Bankası
+#       WDI + Maddison Project + IMF). 2024 ve sonrası projeksiyon/tahmin: yalnız 2023'e kadar kullanılır.
+# Ülke kümesi: BM üyesi ve o yıl nüfusu 1 milyonun üstünde (2023'te 157, 1800'de 76).
+id: v3-money-1800
+format: v3
+family: money
+hook_type: you
+thumbnail_pattern: big_number
+look: bordo
+voice: am_puck
+speed: 1.12          # Shorts
+long_speed: 1.0
+datasets: [gapminder_fasttrack]
+music: {bpm: 84, seed: 41}
+music_db: -19
+caption_emphasis: [times, richer, poorer, double, gap, only, flipped, alone]
+disclosure:
+  realistic_synthetic_people: false
+  real_person_likeness_or_voice: false
+  altered_real_events: false
+  realistic_synthetic_scenes: false
+
+angle:
+  thesis: "The world did not simply get rich after 1800. Getting rich became possible, and it arrived at very different times in different places, so the gap between the richest and poorest country grew from 13.5 times to 156 times."
+  counterpoint: "Income figures for 1800 are reconstructions with wide error margins, and an average says nothing about how income is shared inside a country. That is why we compare only big, stable patterns (a doubling, a 10-fold gap), name the countries behind every extreme, and stop at 2023, the latest year that is not a projection."
+open_loop: {promise: m05, payoff: m38}
+voice_intro:
+  say: "I'm Ekrem. I build these videos from open data. This one changed how I think about the word rich."
+
+title_options:
+  - "You'd Be 16 Times Poorer in 1800"
+  - "Your Income in 1800: $3.23 a Day"
+  - "The Richest Country Is 156 Times Richer Than the Poorest"
+tags: [economic history, GDP per capita, income per person, 1800, world economy, rich and poor countries,
+       South Korea, Ghana, Singapore, China, Gapminder, data visualization, data story, Curvelore]
+hashtags: ["#economics", "#history", "#dataviz"]
+
+thumbnail_long:
+  t: 30
+  visual: {type: counter, value: {claim: world_x}, from: 1, suffix: "x", kicker: "AVERAGE INCOME PER PERSON",
+           label: "1800 → TODAY", color: yellow, anim: 1.0}
+  overlay:
+    - {text: "$3 A DAY", x: 0.22, y: 0.80, size: 92, w: 0.36, color: red}
+    - {text: "$52 A DAY", x: 0.78, y: 0.80, size: 92, w: 0.36, color: yellow}
+thumbnail:
+  beat: s01
+  lines: ["7 COUNTRIES", "NOT EVEN 2X"]
+
+title_basis:
+  "16 Times Poorer in 1800": [world_x]
+  "$3.23 a Day": [day1800]
+  "156 Times Richer Than the Poorest": [gap2023, sg_rank2023, bi_poorest2023]
+
+allowed_numbers:
+  "2021": "Fiyat tabanı: 2021 sabit uluslararası doları (veri tanımı)"
+  "100": "Eşik: '100 kattan fazla büyüyen tek ülke' (only_one_100 iddiasının koşulu) ve 'yüz yıl' (1800→1900)"
+  "23": "2000 ile 2023 arası yıl sayısı (r_2000s iddiasının üssü) ve Kore 2023 sırası (kr_rank2023)"
+  "150": "1800 ile 1950 arası yıl sayısı (iki iddianın yılları)"
+  "45": "1978 ile 2023 arası yıl sayısı (cn_x iddiasının yılları)"
+  "2": "Sayma: 'iki katı' eşiği (under2 iddiasının koşulu b / a < 2)"
+  "4.0": "Lisans adı: CC BY 4.0"
+  "32": "Gapminder GDP veri sürümü (version 32)"
+  "1": "Sayma sözcüğü ('number 1', '1 country')"
+  "3": "Ekrandaki '> 3 × 150 YEARS' ifadesi; more_than_150y iddiasıyla doğrulanır"
+  "10": "Eşik: '10 kattan fazla zenginleşen' (n_over_10x iddiasının koşulu) ve '10-fold gap' (genel çekince ifadesi)"
+
+claims:
+  # --- 16 kat
+  w1800: {dataset: gapminder_fasttrack, entity: World, year: 1800, column: gdp, shown: "1,181"}
+  w2023: {dataset: gapminder_fasttrack, entity: World, year: 2023, column: gdp, shown: "19,107"}
+  world_x:
+    kind: derived
+    expr: "b / a"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: World, year: 1800, column: gdp}
+      b: {dataset: gapminder_fasttrack, entity: World, year: 2023, column: gdp}
+    shown: "16"
+  day1800:
+    kind: derived
+    expr: "a / 365"
+    vars: {a: {dataset: gapminder_fasttrack, entity: World, year: 1800, column: gdp}}
+    shown: "3.23"
+  day2023:
+    kind: derived
+    expr: "a / 365"
+    vars: {a: {dataset: gapminder_fasttrack, entity: World, year: 2023, column: gdp}}
+    shown: "52"
+  # --- yüzyılda ikiye bile katlanmadı
+  w1900: {dataset: gapminder_fasttrack, entity: World, year: 1900, column: gdp, shown: "2,285"}
+  w1950: {dataset: gapminder_fasttrack, entity: World, year: 1950, column: gdp, shown: "3,716"}
+  w2000: {dataset: gapminder_fasttrack, entity: World, year: 2000, column: gdp, shown: "10,997"}
+  w_1800s_x:
+    kind: derived
+    expr: "b / a"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: World, year: 1800, column: gdp}
+      b: {dataset: gapminder_fasttrack, entity: World, year: 1900, column: gdp}
+    shown: "1.9"
+  r_1800s:
+    kind: derived
+    expr: "((b / a) ** (1 / 100) - 1) * 100"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: World, year: 1800, column: gdp}
+      b: {dataset: gapminder_fasttrack, entity: World, year: 1900, column: gdp}
+    shown: "0.66"
+  r_2000s:
+    kind: derived
+    expr: "((b / a) ** (1 / 23) - 1) * 100"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: World, year: 2000, column: gdp}
+      b: {dataset: gapminder_fasttrack, entity: World, year: 2023, column: gdp}
+    shown: "2.4"
+  almost_four_x:
+    kind: assert
+    says: "Yearly growth 2000–2023 is between 3.5 and 4 times the yearly growth of 1800–1900 ('almost four times as fast')"
+    expr: "((d / c) ** (1 / 23) - 1) / ((b / a) ** (1 / 100) - 1) > 3.5 and ((d / c) ** (1 / 23) - 1) / ((b / a) ** (1 / 100) - 1) < 4"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: World, year: 1800, column: gdp}
+      b: {dataset: gapminder_fasttrack, entity: World, year: 1900, column: gdp}
+      c: {dataset: gapminder_fasttrack, entity: World, year: 2000, column: gdp}
+      d: {dataset: gapminder_fasttrack, entity: World, year: 2023, column: gdp}
+  more_than_150y:
+    kind: assert
+    says: "The rise 2000→2023 is more than three times the rise 1800→1950 (but less than four times)"
+    expr: "(d - c) > 3 * (b - a) and (d - c) < 4 * (b - a)"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: World, year: 1800, column: gdp}
+      b: {dataset: gapminder_fasttrack, entity: World, year: 1950, column: gdp}
+      c: {dataset: gapminder_fasttrack, entity: World, year: 2000, column: gdp}
+      d: {dataset: gapminder_fasttrack, entity: World, year: 2023, column: gdp}
+  double_then:
+    kind: derived
+    expr: "log(2) / log((b / a) ** (1 / 100))"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: World, year: 1800, column: gdp}
+      b: {dataset: gapminder_fasttrack, entity: World, year: 1900, column: gdp}
+    shown: "105"
+  double_now:
+    kind: derived
+    expr: "log(2) / log((b / a) ** (1 / 23))"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: World, year: 2000, column: gdp}
+      b: {dataset: gapminder_fasttrack, entity: World, year: 2023, column: gdp}
+    shown: "29"
+  # --- en zengin / en yoksul (BM üyesi, o yıl nüfusu > 1 milyon)
+  n1800: {kind: count, dataset: gapminder_fasttrack, year: 1800, where: "un_state > 0 and pop > 1000000 and gdp > 0", shown: "76"}
+  n2023: {kind: count, dataset: gapminder_fasttrack, year: 2023, where: "un_state > 0 and pop > 1000000 and gdp > 0", shown: "157"}
+  nl1800: {dataset: gapminder_fasttrack, entity: Netherlands, year: 1800, column: gdp, shown: "5,588"}
+  cd1800: {dataset: gapminder_fasttrack, entity: "Congo, Dem. Rep.", year: 1800, column: gdp, shown: "414"}
+  nl_richest1800: {kind: rank, dataset: gapminder_fasttrack, entity: Netherlands, year: 1800, column: gdp, strict: true, where: "un_state > 0 and pop > 1000000", shown: "1"}
+  cd_poorest1800: {kind: rank, dataset: gapminder_fasttrack, entity: "Congo, Dem. Rep.", year: 1800, column: gdp, ascending: true, strict: true, where: "un_state > 0 and pop > 1000000", shown: "1"}
+  gap1800:
+    kind: derived
+    expr: "a / b"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: Netherlands, year: 1800, column: gdp}
+      b: {dataset: gapminder_fasttrack, entity: "Congo, Dem. Rep.", year: 1800, column: gdp}
+    shown: "13.5"
+  us1900: {dataset: gapminder_fasttrack, entity: USA, year: 1900, column: gdp, shown: "10,734"}
+  mz1900: {dataset: gapminder_fasttrack, entity: Mozambique, year: 1900, column: gdp, shown: "546"}
+  us_richest1900: {kind: rank, dataset: gapminder_fasttrack, entity: USA, year: 1900, column: gdp, strict: true, where: "un_state > 0 and pop > 1000000", shown: "1"}
+  mz_poorest1900: {kind: rank, dataset: gapminder_fasttrack, entity: Mozambique, year: 1900, column: gdp, ascending: true, strict: true, where: "un_state > 0 and pop > 1000000", shown: "1"}
+  gap1900:
+    kind: derived
+    expr: "a / b"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: USA, year: 1900, column: gdp}
+      b: {dataset: gapminder_fasttrack, entity: Mozambique, year: 1900, column: gdp}
+    shown: "19.7"
+  us1950: {dataset: gapminder_fasttrack, entity: USA, year: 1950, column: gdp, shown: "18,798"}
+  mz1950: {dataset: gapminder_fasttrack, entity: Mozambique, year: 1950, column: gdp, shown: "525"}
+  us_richest1950: {kind: rank, dataset: gapminder_fasttrack, entity: USA, year: 1950, column: gdp, strict: true, where: "un_state > 0 and pop > 1000000", shown: "1"}
+  mz_poorest1950: {kind: rank, dataset: gapminder_fasttrack, entity: Mozambique, year: 1950, column: gdp, ascending: true, strict: true, where: "un_state > 0 and pop > 1000000", shown: "1"}
+  gap1950:
+    kind: derived
+    expr: "a / b"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: USA, year: 1950, column: gdp}
+      b: {dataset: gapminder_fasttrack, entity: Mozambique, year: 1950, column: gdp}
+    shown: "35.8"
+  sg2023: {dataset: gapminder_fasttrack, entity: Singapore, year: 2023, column: gdp, shown: "129,555"}
+  bi2023: {dataset: gapminder_fasttrack, entity: Burundi, year: 2023, column: gdp, shown: "829"}
+  sg_rank2023: {kind: rank, dataset: gapminder_fasttrack, entity: Singapore, year: 2023, column: gdp, strict: true, where: "un_state > 0 and pop > 1000000", shown: "1"}
+  bi_poorest2023: {kind: rank, dataset: gapminder_fasttrack, entity: Burundi, year: 2023, column: gdp, ascending: true, strict: true, where: "un_state > 0 and pop > 1000000", shown: "1"}
+  gap2023:
+    kind: derived
+    expr: "a / b"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: Singapore, year: 2023, column: gdp}
+      b: {dataset: gapminder_fasttrack, entity: Burundi, year: 2023, column: gdp}
+    shown: "156"
+  nl_anchor:
+    kind: assert
+    says: "Netherlands 1800 is between $5,587 and $5,588 (the threshold used in n_below_nl1800)"
+    expr: "n > 5587 and n < 5588"
+    vars: {n: {dataset: gapminder_fasttrack, entity: Netherlands, year: 1800, column: gdp}}
+  n_below_nl1800: {kind: count, dataset: gapminder_fasttrack, year: 2023, where: "un_state > 0 and pop > 1000000 and gdp > 0 and gdp < 5587", shown: "42"}
+  # --- iki katına bile çıkamayan 7 ülke
+  under2: {kind: count_pair, dataset: gapminder_fasttrack, column: gdp, a: 1800, b: 2023, where: "un_state > 0 and pop > 1000000", cond: "b / a < 2", shown: "7"}
+  bi1800: {dataset: gapminder_fasttrack, entity: Burundi, year: 1800, column: gdp, shown: "620"}
+  bi_x: {kind: derived, expr: "b / a", vars: {a: {dataset: gapminder_fasttrack, entity: Burundi, year: 1800, column: gdp}, b: {dataset: gapminder_fasttrack, entity: Burundi, year: 2023, column: gdp}}, shown: "1.34"}
+  kp_x: {kind: derived, expr: "b / a", vars: {a: {dataset: gapminder_fasttrack, entity: North Korea, year: 1800, column: gdp}, b: {dataset: gapminder_fasttrack, entity: North Korea, year: 2023, column: gdp}}, shown: "1.45"}
+  ye_x: {kind: derived, expr: "b / a", vars: {a: {dataset: gapminder_fasttrack, entity: Yemen, year: 1800, column: gdp}, b: {dataset: gapminder_fasttrack, entity: Yemen, year: 2023, column: gdp}}, shown: "1.48"}
+  so_x: {kind: derived, expr: "b / a", vars: {a: {dataset: gapminder_fasttrack, entity: Somalia, year: 1800, column: gdp}, b: {dataset: gapminder_fasttrack, entity: Somalia, year: 2023, column: gdp}}, shown: "1.51"}
+  lr_x: {kind: derived, expr: "b / a", vars: {a: {dataset: gapminder_fasttrack, entity: Liberia, year: 1800, column: gdp}, b: {dataset: gapminder_fasttrack, entity: Liberia, year: 2023, column: gdp}}, shown: "1.52"}
+  ss_x: {kind: derived, expr: "b / a", vars: {a: {dataset: gapminder_fasttrack, entity: South Sudan, year: 1800, column: gdp}, b: {dataset: gapminder_fasttrack, entity: South Sudan, year: 2023, column: gdp}}, shown: "1.54"}
+  cf_x: {kind: derived, expr: "b / a", vars: {a: {dataset: gapminder_fasttrack, entity: Central African Republic, year: 1800, column: gdp}, b: {dataset: gapminder_fasttrack, entity: Central African Republic, year: 2023, column: gdp}}, shown: "1.99"}
+  n_over_10x: {kind: count_pair, dataset: gapminder_fasttrack, column: gdp, a: 1800, b: 2023, where: "un_state > 0 and pop > 1000000", cond: "b / a > 10", shown: "92"}
+  # --- geriye gidenler
+  cn1800: {dataset: gapminder_fasttrack, entity: China, year: 1800, column: gdp, shown: "1,237"}
+  cn1950: {dataset: gapminder_fasttrack, entity: China, year: 1950, column: gdp, shown: "849"}
+  cn_drop:
+    kind: derived
+    expr: "(1 - b / a) * 100"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: China, year: 1800, column: gdp}
+      b: {dataset: gapminder_fasttrack, entity: China, year: 1950, column: gdp}
+    shown: "31"
+  in1800: {dataset: gapminder_fasttrack, entity: India, year: 1800, column: gdp, shown: "1,381"}
+  in1950: {dataset: gapminder_fasttrack, entity: India, year: 1950, column: gdp, shown: "1,197"}
+  n_backwards: {kind: count_pair, dataset: gapminder_fasttrack, column: gdp, a: 1800, b: 1950, where: "un_state > 0 and pop > 1000000", cond: "b < a", shown: "5"}
+  cn1978: {dataset: gapminder_fasttrack, entity: China, year: 1978, column: gdp, shown: "988"}
+  cn2023: {dataset: gapminder_fasttrack, entity: China, year: 2023, column: gdp, shown: "22,687"}
+  cn_x:
+    kind: derived
+    expr: "b / a"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: China, year: 1978, column: gdp}
+      b: {dataset: gapminder_fasttrack, entity: China, year: 2023, column: gdp}
+    shown: "23"
+  # --- Kore ve Gana
+  kr1960: {dataset: gapminder_fasttrack, entity: South Korea, year: 1960, column: gdp, shown: "1,763"}
+  gh1960: {dataset: gapminder_fasttrack, entity: Ghana, year: 1960, column: gdp, shown: "2,664"}
+  kr2023: {dataset: gapminder_fasttrack, entity: South Korea, year: 2023, column: gdp, shown: "50,414"}
+  gh2023: {dataset: gapminder_fasttrack, entity: Ghana, year: 2023, column: gdp, shown: "6,809"}
+  kr_gh:
+    kind: derived
+    expr: "k / g"
+    vars:
+      k: {dataset: gapminder_fasttrack, entity: South Korea, year: 2023, column: gdp}
+      g: {dataset: gapminder_fasttrack, entity: Ghana, year: 2023, column: gdp}
+    shown: "7.4"
+  n1960: {kind: count, dataset: gapminder_fasttrack, year: 1960, where: "un_state > 0 and pop > 1000000 and gdp > 0", shown: "135"}
+  kr_rank1960: {kind: rank, dataset: gapminder_fasttrack, entity: South Korea, year: 1960, column: gdp, where: "un_state > 0 and pop > 1000000", shown: "108"}
+  kr_rank2023: {kind: rank, dataset: gapminder_fasttrack, entity: South Korea, year: 2023, column: gdp, where: "un_state > 0 and pop > 1000000", shown: "23"}
+  # --- en uzağa tırmanan (açık döngü)
+  us1800: {dataset: gapminder_fasttrack, entity: USA, year: 1800, column: gdp, shown: "3,399"}
+  us2023: {dataset: gapminder_fasttrack, entity: USA, year: 2023, column: gdp, shown: "74,159"}
+  us_x: {kind: derived, expr: "b / a", vars: {a: {dataset: gapminder_fasttrack, entity: USA, year: 1800, column: gdp}, b: {dataset: gapminder_fasttrack, entity: USA, year: 2023, column: gdp}}, shown: "21.8"}
+  sg1800: {dataset: gapminder_fasttrack, entity: Singapore, year: 1800, column: gdp, shown: "1,082"}
+  sg_x:
+    kind: derived
+    expr: "b / a"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: Singapore, year: 1800, column: gdp}
+      b: {dataset: gapminder_fasttrack, entity: Singapore, year: 2023, column: gdp}
+    shown: "120"
+  only_one_100: {kind: count_pair, dataset: gapminder_fasttrack, column: gdp, a: 1800, b: 2023, where: "un_state > 0 and pop > 1000000", cond: "b / a > 100", shown: "1"}
+  sg_only_100:
+    kind: assert
+    says: "Singapore grew more than 100 times from 1800 to 2023 (so it is the one country counted in only_one_100)"
+    expr: "b / a > 100"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: Singapore, year: 1800, column: gdp}
+      b: {dataset: gapminder_fasttrack, entity: Singapore, year: 2023, column: gdp}
+  sg_below_world1800:
+    kind: assert
+    says: "Singapore's 1800 income per person was below the world average in 1800"
+    expr: "s < w"
+    vars:
+      s: {dataset: gapminder_fasttrack, entity: Singapore, year: 1800, column: gdp}
+      w: {dataset: gapminder_fasttrack, entity: World, year: 1800, column: gdp}
+
+  sg_days:
+    kind: derived
+    expr: "365 / (s / b)"
+    vars:
+      s: {dataset: gapminder_fasttrack, entity: Singapore, year: 2023, column: gdp}
+      b: {dataset: gapminder_fasttrack, entity: Burundi, year: 2023, column: gdp}
+    shown: "2.3"
+  bi_share1800:
+    kind: derived
+    expr: "b / w * 100"
+    vars:
+      b: {dataset: gapminder_fasttrack, entity: Burundi, year: 1800, column: gdp}
+      w: {dataset: gapminder_fasttrack, entity: World, year: 1800, column: gdp}
+    shown: "52"
+  bi_share2023:
+    kind: derived
+    expr: "b / w * 100"
+    vars:
+      b: {dataset: gapminder_fasttrack, entity: Burundi, year: 2023, column: gdp}
+      w: {dataset: gapminder_fasttrack, entity: World, year: 2023, column: gdp}
+    shown: "4.3"
+  in2023: {dataset: gapminder_fasttrack, entity: India, year: 2023, column: gdp, shown: "9,302"}
+  in_x:
+    kind: derived
+    expr: "b / a"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: India, year: 1950, column: gdp}
+      b: {dataset: gapminder_fasttrack, entity: India, year: 2023, column: gdp}
+    shown: "7.8"
+  gh_x:
+    kind: derived
+    expr: "b / a"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: Ghana, year: 1960, column: gdp}
+      b: {dataset: gapminder_fasttrack, entity: Ghana, year: 2023, column: gdp}
+    shown: "2.6"
+  kr_x:
+    kind: derived
+    expr: "b / a"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: South Korea, year: 1960, column: gdp}
+      b: {dataset: gapminder_fasttrack, entity: South Korea, year: 2023, column: gdp}
+    shown: "28.6"
+  om_x: {kind: derived, expr: "b / a", vars: {a: {dataset: gapminder_fasttrack, entity: Oman, year: 1800, column: gdp}, b: {dataset: gapminder_fasttrack, entity: Oman, year: 2023, column: gdp}}, shown: "80"}
+  us_world1800:
+    kind: derived
+    expr: "u / w"
+    vars:
+      u: {dataset: gapminder_fasttrack, entity: USA, year: 1800, column: gdp}
+      w: {dataset: gapminder_fasttrack, entity: World, year: 1800, column: gdp}
+    shown: "2.9"
+  ae1980: {dataset: gapminder_fasttrack, entity: UAE, year: 1980, column: gdp, shown: "86,120"}
+  ae_richest1980: {kind: rank, dataset: gapminder_fasttrack, entity: UAE, year: 1980, column: gdp, strict: true, where: "un_state > 0 and pop > 1000000", shown: "1"}
+  mz_poorest1980: {kind: rank, dataset: gapminder_fasttrack, entity: Mozambique, year: 1980, column: gdp, ascending: true, strict: true, where: "un_state > 0 and pop > 1000000", shown: "1"}
+  gap1980:
+    kind: derived
+    expr: "a / b"
+    vars:
+      a: {dataset: gapminder_fasttrack, entity: UAE, year: 1980, column: gdp}
+      b: {dataset: gapminder_fasttrack, entity: Mozambique, year: 1980, column: gdp}
+    shown: "168"
+long:
+  title: "You'd Be 16 Times Poorer in 1800"
+  description: |
+    In 1800, average income per person on Earth was about $1,181 a year, roughly $3.23 a day in today's prices. In 2023 it was $19,107, about $52 a day: 16 times as much. But the average hides the real story. In 1800 the richest country with more than a million people had 13.5 times the income of the poorest. In 2023 the gap was 156 times. 7 countries are not even twice as rich as they were in 1800, and one country grew 120 times.
+
+    Income here is GDP per person, adjusted for prices (purchasing power parity, constant 2021 international dollars), from Gapminder's GDP per capita dataset, version 32 (based on the World Bank, the Maddison Project and the IMF), CC BY 4.0. Countries: UN members with more than a million people in that year. Figures for 1800 are historical estimates; 2023 is the latest year that is not a projection.
+  segments:
+    # ---------- 1. Sixteen times
+    - id: m01
+      role: hook
+      chapter: "Sixteen times"
+      say: "You'd be 16 times poorer in 1800. That is what the data says about the average person on Earth. Not a king, not a farmer. The average."
+      visual: {type: counter, value: {claim: world_x}, from: 1, suffix: "x", kicker: "AVERAGE INCOME PER PERSON, 1800 → 2023",
+               label: "the world, adjusted for prices", color: yellow, anim: 1.2}
+    - id: m02
+      role: build
+      say: "In 1800, the average income per person in the world was $1,181 a year. That is about $3.23 a day."
+      visual: {type: counter, value: {claim: day1800}, from: 0, prefix: "$", kicker: "THE WORLD, 1800",
+               label: "income per person, per day", color: red, anim: 1.0}
+    - id: m03
+      role: build
+      say: "In 2023 it was $19,107. About $52 a day."
+      visual: {type: counter, value: {claim: day2023}, from: 3.23, prefix: "$", kicker: "THE WORLD, 2023",
+               label: "income per person, per day", color: yellow, anim: 1.0}
+    - id: m04
+      role: context
+      say: "And these are not old prices. Every dollar in this video is the same dollar: 2021 money, adjusted so that it buys about the same amount everywhere. So $3.23 in 1800 means what $3.23 buys today. A coffee, maybe. For a whole day."
+      visual: {type: slam, lines: ["SAME DOLLAR.", "EVERY YEAR.", "EVERY COUNTRY."], colors: [text, text, yellow], sizes: [140, 140, 140], times: [0.1, 1.0, 1.9]}
+    - id: m04b
+      role: context
+      say: "One more definition, because it matters. Income here means everything a country produces in a year, divided by everyone who lives there. Babies, retirees, everyone. So it is not a salary. It is the size of the whole pie, cut into equal slices."
+      visual: {type: slam, lines: ["EVERYTHING PRODUCED", "÷ EVERYONE"], colors: [text, yellow], sizes: [130, 150], times: [0.1, 1.3]}
+    - id: m05
+      role: question
+      say: "But that average hides the real story. A few countries grew more than 100 times. Seven are not even twice as rich as they were in 1800. By the end of this video, you'll know which country climbed the furthest, and how many times richer it got."
+      visual:
+        type: map
+        title: "Income per person, 2023 (2021 $, adjusted for prices)"
+        dataset: gapminder_fasttrack
+        column: gdp
+        year: 2023
+        bins: [0, 2000, 10000, 40000, 1000000]
+        colors: [red, orange, cyan, yellow]
+        legend: ["under $2k", "$2k–10k", "$10k–40k", "over $40k"]
+    - id: m06
+      role: context
+      say: "So how did the world get from $3.23 a day to $52? Not the way most people think. It started slowly. Very slowly."
+      visual:
+        type: line
+        title: "The world: income per person (2021 $)"
+        start: 1800
+        end: 1900
+        anim: 4
+        ymin: 0
+        ymax: 20000
+        yticks: [0, 10000, 20000]
+        yfmt: "${:,.0f}"
+        xticks: [1800, 1850, 1900]
+        value_fmt: "${:,.0f}"
+        series: [{dataset: gapminder_fasttrack, entity: World, column: gdp, color: red}]
+    # ---------- 2. A century to double
+    - id: m07
+      role: build
+      chapter: "A century that didn't double"
+      say: "From 1800 to 1900, the world's average income went from $1,181 to $2,285. A whole century. How much richer did people get? Not even double. 1.9 times."
+      visual: {type: counter, value: {claim: w_1800s_x}, from: 1, suffix: "x", kicker: "THE WORLD, 1800 → 1900",
+               label: "$1,181 → $2,285", color: red, anim: 1.0}
+    - id: m08
+      role: build
+      say: "That is growth of 0.66 percent a year. At that pace, income doubles roughly every 105 years. Nobody would notice it in one lifetime. Your grandchildren would live almost the way you did."
+      visual: {type: slam, lines: ["+0.66% A YEAR", "DOUBLES EVERY", "105 YEARS"], colors: [text, muted, red], sizes: [140, 110, 170], times: [0.1, 1.2, 1.9]}
+    - id: m09
+      role: build
+      say: "By 1950, the average was $3,716. Two world wars and a great depression later, the line was still only creeping."
+      visual:
+        type: line
+        title: "The world: income per person (2021 $)"
+        start: 1800
+        end: 1950
+        anim: 4
+        ymin: 0
+        ymax: 20000
+        yticks: [0, 10000, 20000]
+        yfmt: "${:,.0f}"
+        xticks: [1800, 1900, 1950]
+        value_fmt: "${:,.0f}"
+        series: [{dataset: gapminder_fasttrack, entity: World, column: gdp, color: red}]
+    - id: m10
+      role: turn
+      say: "So when did the line actually bend? Look at what happens next. By 2000, $10,997. By 2023, $19,107."
+      visual:
+        type: line
+        title: "The world: income per person (2021 $)"
+        start: 1800
+        end: 2023
+        anim: 6
+        ymin: 0
+        ymax: 20000
+        yticks: [0, 10000, 20000]
+        yfmt: "${:,.0f}"
+        xticks: [1800, 1900, 1950, 2000]
+        value_fmt: "${:,.0f}"
+        series: [{dataset: gapminder_fasttrack, entity: World, column: gdp, color: yellow}]
+    - id: m11
+      role: build
+      say: "From 2000 to 2023, average income grew 2.4 percent a year. Almost four times as fast as in the 1800s. At that pace, income doubles in about 29 years. Less than one generation."
+      visual: {type: slam, lines: ["+2.4% A YEAR", "DOUBLES EVERY", "29 YEARS"], colors: [text, muted, yellow], sizes: [140, 110, 170], times: [0.1, 1.2, 1.9]}
+    - id: m12
+      role: build
+      say: "Here is another way to see it. In just the 23 years after 2000, the average rose by more than three times as much as in the 150 years from 1800 to 1950."
+      visual: {type: slam, lines: ["23 YEARS", "> 3 × 150 YEARS"], colors: [yellow, text], sizes: [170, 130], times: [0.1, 1.4]}
+    # ---------- 3. The gap that grew
+    - id: m12b
+      role: context
+      say: "And even in 1800, the richest places were not that far ahead of everyone else. The USA had $3,399 a year per person. That is 2.9 times the world average. Keep that number in mind. It is about to look tiny."
+      visual: {type: counter, value: {claim: us_world1800}, from: 1, suffix: "x", kicker: "USA VS WORLD AVERAGE, 1800",
+               label: "$3,399 vs $1,181", color: orange, anim: 0.9}
+    - id: m13
+      role: context
+      chapter: "The gap that grew"
+      say: "But nobody lives in the average. So let's look at the two ends. We take every UN member with more than a million people, and compare the richest with the poorest."
+      visual:
+        type: map
+        title: "Income per person, 1800 (2021 $, adjusted for prices)"
+        dataset: gapminder_fasttrack
+        column: gdp
+        year: 1800
+        bins: [0, 2000, 10000, 40000, 1000000]
+        colors: [red, orange, cyan, yellow]
+        legend: ["under $2k", "$2k–10k", "$10k–40k", "over $40k"]
+    - id: m14
+      role: build
+      say: "In 1800, there are 76 such countries in the data. The richest was the Netherlands, at $5,588 a year. The poorest was DR Congo, at $414."
+      visual:
+        type: rank
+        title: "Income per person, 1800 (2021 $)"
+        dataset: gapminder_fasttrack
+        column: gdp
+        year: 1800
+        items: [{entity: Netherlands}, {entity: "Congo, Dem. Rep.", label: "DR Congo"}]
+        highlight: [Netherlands]
+        value_fmt: "${:,.0f}"
+        vmax: 6500
+    - id: m15
+      role: build
+      say: "Richest to poorest: 13.5 times."
+      visual: {type: counter, value: {claim: gap1800}, from: 1, suffix: "x", kicker: "RICHEST VS POOREST COUNTRY, 1800",
+               label: "Netherlands vs DR Congo", color: orange, anim: 0.8}
+    - id: m16
+      role: build
+      say: "By 1900, the top spot belonged to the USA, at $10,734. The bottom, Mozambique, at $546. The gap: 19.7 times."
+      visual: {type: counter, value: {claim: gap1900}, from: 13.5, suffix: "x", kicker: "RICHEST VS POOREST COUNTRY, 1900",
+               label: "USA vs Mozambique", color: orange, anim: 0.8}
+    - id: m17
+      role: build
+      say: "In 1950, the USA again, at $18,798, and Mozambique again, at $525. 35.8 times."
+      visual: {type: counter, value: {claim: gap1950}, from: 19.7, suffix: "x", kicker: "RICHEST VS POOREST COUNTRY, 1950",
+               label: "USA vs Mozambique", color: red, anim: 0.8}
+    - id: m18
+      role: turn
+      say: "And in 2023? The richest is Singapore, at $129,555. The poorest is Burundi, at $829. The gap is now 156 times."
+      visual: {type: counter, value: {claim: gap2023}, from: 35.8, suffix: "x", kicker: "RICHEST VS POOREST COUNTRY, 2023",
+               label: "Singapore vs Burundi", color: red, anim: 1.2}
+    - id: m18b
+      role: build
+      say: "Here is what 156 times means in daily life. What an average person in Burundi has for a whole year, an average person in Singapore has in about 2.3 days."
+      visual: {type: slam, lines: ["BURUNDI: 1 YEAR", "SINGAPORE: 2.3 DAYS"], colors: [red, yellow], sizes: [140, 140], times: [0.1, 1.4]}
+    - id: m18c
+      role: context
+      say: "To be fair to the data, the gap did not grow in a straight line. In 1980 it was even wider: 168 times, between the oil-rich UAE, at $86,120, and Mozambique. Since then, many poor countries have grown faster than the rich ones. But the poorest of all have not caught up."
+      visual: {type: slam, lines: ["1980: 168X", "2023: 156X"], colors: [orange, red], sizes: [170, 170], times: [0.1, 1.4]}
+    - id: m19
+      role: context
+      say: "Put it another way. Of the 157 countries we compare today, 42 have a lower income per person than the Netherlands had in 1800. More than two centuries later, they are still below where the richest country started."
+      visual: {type: slam, lines: ["42 OF 157", "STILL BELOW", "NETHERLANDS 1800"], colors: [yellow, muted, text], sizes: [170, 110, 120], times: [0.1, 1.2, 1.9]}
+    - id: m20
+      role: take
+      say: "Our read: the last two centuries did not make everyone rich. They made getting rich possible. And that possibility arrived in different places at very different times. The gap you see today is mostly a gap in when the line started to bend."
+      visual: {type: slam, lines: ["NOT WHO GOT RICH.", "WHEN."], colors: [text, yellow], sizes: [130, 220], times: [0.1, 1.6]}
+    # ---------- 4. Seven that missed it
+    - id: m21
+      role: build
+      chapter: "Seven that missed it"
+      say: "Now the hardest number in this video. Of those 157 countries, 7 are not even twice as rich as they were in 1800. In two centuries, less than double."
+      visual: {type: counter, value: {claim: under2}, from: 0, kicker: "COUNTRIES, 1800 → 2023",
+               label: "not even 2x richer", color: red, anim: 1.0}
+    - id: m22
+      role: build
+      say: "Burundi had about $620 a year in 1800, and $829 in 2023. That is 1.34 times. Over the same years, the world average grew 16 times."
+      visual:
+        type: line
+        title: "Income per person (2021 $)"
+        start: 1800
+        end: 2023
+        anim: 5
+        ymin: 0
+        ymax: 20000
+        yticks: [0, 10000, 20000]
+        yfmt: "${:,.0f}"
+        xticks: [1800, 1900, 2000]
+        value_fmt: "${:,.0f}"
+        series:
+          - {dataset: gapminder_fasttrack, entity: World, column: gdp, color: yellow, label: "World"}
+          - {dataset: gapminder_fasttrack, entity: Burundi, column: gdp, color: red, label: "Burundi"}
+    - id: m22b
+      role: build
+      say: "In 1800, Burundi had about 52 percent of the world average. Poor, but not far from everyone else. In 2023, it had 4.3 percent. Burundi barely moved. The world walked away from it."
+      visual: {type: slam, lines: ["1800: 52% OF THE WORLD", "2023: 4.3%"], colors: [text, red], sizes: [120, 190], times: [0.1, 1.5]}
+    - id: m23
+      role: build
+      say: "The other six: North Korea, 1.45 times. Yemen, 1.48. Somalia, 1.51. Liberia, 1.52. South Sudan, 1.54. And the Central African Republic, 1.99, just under double."
+      visual: {type: slam, lines: ["NORTH KOREA 1.45X", "YEMEN 1.48X", "SOMALIA 1.51X", "LIBERIA 1.52X", "SOUTH SUDAN 1.54X", "C. AFRICAN REP. 1.99X"],
+               colors: [text, text, text, text, text, orange], sizes: [80, 80, 80, 80, 80, 80], times: [0.1, 0.8, 1.5, 2.2, 2.9, 3.6]}
+    - id: m24
+      role: context
+      say: "What do they have in common? The data cannot tell us why. But most of them went through long wars in recent decades, and North Korea is closed off from most of the world. The overlap is hard to miss."
+      visual: {type: slam, lines: ["THE DATA SHOWS WHAT.", "NOT WHY."], colors: [text, muted], sizes: [120, 150], times: [0.1, 1.5]}
+    - id: m25
+      role: context
+      say: "For contrast, 92 of the 157 countries are more than 10 times richer than in 1800. So the seven are not the rule. They are the exception that shows how much can go wrong."
+      visual: {type: counter, value: {claim: n_over_10x}, from: 0, kicker: "COUNTRIES, 1800 → 2023",
+               label: "more than 10x richer", color: yellow, anim: 1.0}
+    # ---------- 5. Going backwards
+    - id: m26
+      role: turn
+      chapter: "Going backwards"
+      say: "Here is a stranger finding. Some of the biggest countries on Earth were poorer in 1950 than in 1800."
+      visual: {type: slam, lines: ["POORER IN 1950", "THAN IN 1800"], colors: [red, text], sizes: [150, 150], times: [0.1, 1.2]}
+    - id: m27
+      role: build
+      say: "China: $1,237 a year in 1800. $849 in 1950. A drop of 31 percent, over 150 years of wars, famines and collapse."
+      visual:
+        type: line
+        title: "China: income per person (2021 $)"
+        start: 1800
+        end: 1950
+        anim: 4
+        ymin: 0
+        ymax: 2000
+        yticks: [0, 1000, 2000]
+        yfmt: "${:,.0f}"
+        xticks: [1800, 1900, 1950]
+        value_fmt: "${:,.0f}"
+        series: [{dataset: gapminder_fasttrack, entity: China, column: gdp, color: red}]
+    - id: m28
+      role: build
+      say: "India: $1,381 in 1800. $1,197 in 1950. In the data, 5 countries with more than a million people ended that stretch poorer than they began it."
+      visual:
+        type: line
+        title: "Income per person (2021 $)"
+        start: 1800
+        end: 1950
+        anim: 4
+        ymin: 0
+        ymax: 2000
+        yticks: [0, 1000, 2000]
+        yfmt: "${:,.0f}"
+        xticks: [1800, 1900, 1950]
+        value_fmt: "${:,.0f}"
+        series:
+          - {dataset: gapminder_fasttrack, entity: China, column: gdp, color: red, label: "China"}
+          - {dataset: gapminder_fasttrack, entity: India, column: gdp, color: orange, label: "India"}
+    - id: m29
+      role: turn
+      say: "And then China's line bends harder than almost any other. From $988 in 1978 to $22,687 in 2023. 23 times in 45 years."
+      visual:
+        type: line
+        title: "China: income per person (2021 $)"
+        start: 1950
+        end: 2023
+        anim: 5
+        ymin: 0
+        ymax: 25000
+        yticks: [0, 10000, 20000]
+        yfmt: "${:,.0f}"
+        xticks: [1950, 1978, 2000, 2023]
+        value_fmt: "${:,.0f}"
+        series: [{dataset: gapminder_fasttrack, entity: China, column: gdp, color: yellow}]
+    # ---------- 6. The race that flipped
+    - id: m29b
+      role: build
+      say: "India's turn came later and slower, but it came. From $1,197 in 1950 to $9,302 in 2023. 7.8 times."
+      visual:
+        type: line
+        title: "India: income per person (2021 $)"
+        start: 1950
+        end: 2023
+        anim: 4
+        ymin: 0
+        ymax: 25000
+        yticks: [0, 10000, 20000]
+        yfmt: "${:,.0f}"
+        xticks: [1950, 1990, 2023]
+        value_fmt: "${:,.0f}"
+        series: [{dataset: gapminder_fasttrack, entity: India, column: gdp, color: orange}]
+    - id: m30
+      role: question
+      chapter: "The race that flipped"
+      say: "Quick question. In 1960, which country was richer: South Korea, or Ghana?"
+      visual: {type: slam, lines: ["1960:", "SOUTH KOREA", "OR GHANA?"], colors: [muted, text, yellow], sizes: [120, 150, 150], times: [0.1, 0.8, 1.5]}
+    - id: m31
+      role: turn
+      say: "Ghana. $2,664 a year, against South Korea's $1,763. Out of 135 countries, Korea ranked number 108."
+      visual:
+        type: rank
+        title: "Income per person, 1960 (2021 $)"
+        dataset: gapminder_fasttrack
+        column: gdp
+        year: 1960
+        items: [{entity: Ghana}, {entity: South Korea}]
+        highlight: [South Korea]
+        value_fmt: "${:,.0f}"
+        vmax: 3500
+    - id: m32
+      role: build
+      say: "Now 2023. South Korea: $50,414. Ghana: $6,809. Korea is 7.4 times richer, and ranks number 23 of 157."
+      visual:
+        type: rank
+        title: "Income per person, 2023 (2021 $)"
+        dataset: gapminder_fasttrack
+        column: gdp
+        year: 2023
+        items: [{entity: South Korea}, {entity: Ghana}]
+        highlight: [South Korea]
+        value_fmt: "${:,.0f}"
+        vmax: 60000
+    - id: m33
+      role: build
+      say: "Ghana did not stand still. Since 1960, its income grew 2.6 times. That is real progress. But Korea's grew 28.6 times. It bent its line earlier, and much harder."
+      visual:
+        type: line
+        title: "Income per person (2021 $)"
+        start: 1960
+        end: 2023
+        anim: 5
+        ymin: 0
+        ymax: 60000
+        yticks: [0, 20000, 40000, 60000]
+        yfmt: "${:,.0f}"
+        xticks: [1960, 1980, 2000, 2023]
+        value_fmt: "${:,.0f}"
+        series:
+          - {dataset: gapminder_fasttrack, entity: South Korea, column: gdp, color: yellow, label: "South Korea"}
+          - {dataset: gapminder_fasttrack, entity: Ghana, column: gdp, color: orange, label: "Ghana"}
+    - id: m34
+      role: take
+      say: "Our read: where a country starts does not decide where it ends up. Korea's line shows that the bend can come late and still come fast. And China's shows that a country can fall for 150 years, and then climb anyway."
+      visual: {type: slam, lines: ["THE START", "IS NOT", "THE ENDING."], colors: [text, muted, yellow], sizes: [170, 120, 170], times: [0.1, 0.9, 1.7]}
+    # ---------- 7. The furthest climb
+    - id: m35
+      role: build
+      chapter: "The furthest climb"
+      say: "So, which country climbed the furthest since 1800? Let's count down. The USA went from $3,399 to $74,159. 21.8 times."
+      visual: {type: counter, value: {claim: us_x}, from: 1, suffix: "x", kicker: "USA, 1800 → 2023",
+               label: "$3,399 → $74,159", color: orange, anim: 1.0}
+    - id: m36b
+      role: build
+      say: "Oman went from one of the poorest places in the data to the middle of the pack. 80 times. Much of that came with oil, found in the twentieth century."
+      visual: {type: counter, value: {claim: om_x}, from: 1, suffix: "x", kicker: "OMAN, 1800 → 2023",
+               label: "income per person", color: orange, anim: 1.0}
+    - id: m37
+      role: context
+      say: "Every country in between grew less than 100 times. Except one."
+      visual: {type: slam, lines: ["MORE THAN 100X:", "1 COUNTRY."], colors: [text, yellow], sizes: [140, 180], times: [0.1, 1.2]}
+    - id: m38
+      role: payoff
+      say: "Singapore. In 1800, it was below the world average, at $1,082 a year. In 2023, $129,555. 120 times richer. The only country in the data that grew more than 100 times, and today the richest country with more than a million people."
+      visual: {type: counter, value: {claim: sg_x}, from: 1, suffix: "x", kicker: "SINGAPORE, 1800 → 2023",
+               label: "$1,082 → $129,555", color: yellow, anim: 1.4}
+    # ---------- 8. How sure can we be
+    - id: m39
+      role: caveat
+      chapter: "How sure can we be"
+      say: "Before you quote any of this, three warnings. First, the figures for 1800 are estimates. For many countries, historians rebuilt them from very thin records. They could be off by a lot. So trust the big patterns, a doubling or a 10-fold gap, more than the exact decimals."
+      visual: {type: slam, lines: ["1800 = ESTIMATES.", "TRUST THE PATTERN,", "NOT THE DECIMALS."], colors: [orange, text, text], sizes: [130, 110, 110], times: [0.1, 1.3, 2.2]}
+    - id: m40
+      role: caveat
+      say: "Second, this is an average. Total output, divided by everyone. It says nothing about how income is shared. A country's average can rise while many of its people see little of it."
+      visual: {type: slam, lines: ["AN AVERAGE", "IS NOT", "A TYPICAL PERSON."], colors: [text, muted, yellow], sizes: [150, 110, 130], times: [0.1, 0.9, 1.6]}
+    - id: m41
+      role: caveat
+      say: "Third, the dataset runs further than 2023, but those later years are projections. That is why every number here stops at 2023. And small countries are left out, because one oil field or one bank can swing a tiny country's average."
+      visual: {type: slam, lines: ["STOPS AT 2023.", "BIG COUNTRIES ONLY."], colors: [text, text], sizes: [140, 130], times: [0.1, 1.5]}
+    - id: m41b
+      role: caveat
+      say: "And one more. Adjusting for prices is hard. A haircut costs very different amounts in Singapore and in Burundi, and the statisticians who build these numbers have to guess how to compare them. Different methods would change the exact multiples. They would not close a gap of 156 times."
+      visual: {type: slam, lines: ["DIFFERENT METHOD,", "DIFFERENT DECIMALS.", "SAME GAP."], colors: [text, text, yellow], sizes: [120, 120, 160], times: [0.1, 1.0, 2.0]}
+    - id: m42
+      role: take
+      say: "None of this tells you what any country should do. It tells you something simpler. The gap between rich and poor countries is not a law of nature. It is mostly a matter of when, and for some, whether, the line began to bend."
+      visual: {type: slam, lines: ["NOT A LAW OF NATURE.", "A MATTER OF WHEN."], colors: [text, yellow], sizes: [120, 140], times: [0.1, 1.7]}
+    # ---------- 9. What it adds up to
+    - id: m43
+      role: close
+      chapter: "What it adds up to"
+      say: "So, the whole story in three numbers. The average person on Earth is 16 times richer than in 1800. The gap between the richest and the poorest country went from 13.5 times to 156. And 7 countries are still not even twice as rich."
+      visual: {type: slam, lines: ["16X RICHER.", "GAP 13.5X → 156X.", "7 NOT EVEN 2X."], colors: [yellow, text, red], sizes: [140, 120, 120], times: [0.1, 1.5, 3.0]}
+    - id: m44
+      role: close
+      say: "Where is your country on this chart? Was it rich early, did it bend late, or is it still waiting for the bend? Tell us in the comments."
+      visual: {type: slam, lines: ["WHEN DID", "YOUR LINE BEND?"], colors: [text, yellow], sizes: [170, 170], times: [0.1, 0.9]}
+    - id: m44b
+      role: close
+      say: "If you want to look up your own country, the data is free and linked below. Find 1800, find today, and divide."
+      visual: {type: slam, lines: ["TODAY ÷ 1800", "= YOUR NUMBER"], colors: [text, yellow], sizes: [160, 150], times: [0.1, 1.1]}
+    - id: m45
+      role: close
+      say: "Every number here comes from open data, and the sources are in the description. If this was useful, subscribe for the next one."
+      visual: {type: endcard, text: "Data: Gapminder (World Bank, Maddison Project)", hide_source: true, hold: 6}
+
+shorts:
+  - id: short-1-seven
+    title: "7 countries aren't even twice as rich as in 1800 #shorts"
+    cover_lines: ["7 COUNTRIES", "NOT EVEN 2X"]
+    description: |
+      Since 1800, average income per person on Earth grew about 16 times (2021 dollars, adjusted for prices). But of 157 UN members with more than a million people, 7 are not even twice as rich as in 1800: Burundi (1.34 times), North Korea (1.45), Yemen (1.48), Somalia (1.51), Liberia (1.52), South Sudan (1.54) and the Central African Republic (1.99).
+
+      Data: Gapminder GDP per capita v32 (World Bank, Maddison Project, IMF), CC BY 4.0. Figures for 1800 are historical estimates.
+    segments:
+      - id: s01
+        role: hook
+        say: "7 countries are not even twice as rich as they were in 1800."
+        visual: {type: counter, value: {claim: under2}, from: 0, kicker: "COUNTRIES, 1800 → 2023", label: "not even 2x richer",
+                 color: red, anim: 0.9}
+      - id: s02
+        role: context
+        say: "Meanwhile, the average person on Earth got 16 times richer."
+        visual: {type: slam, lines: ["THE WORLD:", "16X RICHER"], colors: [muted, yellow], sizes: [130, 200], times: [0.05, 0.6]}
+      - id: s03
+        role: build
+        say: "Burundi: about $620 a year in 1800. $829 in 2023. 1.34 times."
+        visual:
+          type: line
+          title: "Income per person: Burundi vs the world (2021 $)"
+          start: 1800
+          end: 2023
+          anim: 2.6
+          ymin: 0
+          ymax: 20
+          yticks: [0, 10, 20]
+          yfmt: "${:g}k"
+          xticks: [1800, 1900, 2023]
+          value_fmt: "${:,.1f}k"
+          series:
+            - {dataset: gapminder_fasttrack, entity: World, column: gdp, scale: 1000, color: yellow, label: "World"}
+            - {dataset: gapminder_fasttrack, entity: Burundi, column: gdp, scale: 1000, color: red, label: "Burundi"}
+      - id: s04
+        role: build
+        say: "North Korea: 1.45 times."
+        visual: {type: globe, iso: PRK, from: [100, 20], zoom: 2.2, anim: 1.0, label: "NORTH KOREA", value: {claim: kp_x}, suffix: "x",
+                 title: "Income per person, 1800 → 2023", color: red}
+      - id: s05
+        role: build
+        say: "Yemen, 1.48. Somalia, 1.51. Liberia, 1.52. South Sudan, 1.54."
+        visual: {type: slam, lines: ["YEMEN 1.48X", "SOMALIA 1.51X", "LIBERIA 1.52X", "SOUTH SUDAN 1.54X"], colors: [text, text, text, text],
+                 sizes: [110, 110, 110, 110], times: [0.05, 0.5, 0.95, 1.4]}
+      - id: s06
+        role: turn
+        say: "And the Central African Republic: 1.99. Just under double."
+        visual: {type: counter, value: {claim: cf_x}, from: 1, suffix: "x", kicker: "CENTRAL AFRICAN REPUBLIC", label: "1800 → 2023",
+                 color: orange, anim: 0.9}
+      - id: s07
+        role: context
+        say: "The data can't say why. But most of them went through long wars in recent decades."
+        visual:
+          type: map
+          title: "Income per person, 2023 (2021 $, adjusted for prices)"
+          dataset: gapminder_fasttrack
+          column: gdp
+          year: 2023
+          bins: [0, 2000, 10000, 40000, 1000000]
+          colors: [red, orange, cyan, yellow]
+          legend: ["under $2k", "$2k–10k", "$10k–40k", "over $40k"]
+          highlight: [BDI, PRK, YEM, SOM, LBR, SSD, CAF]
+      - id: s08
+        role: close
+        say: "And which country climbed the furthest? Full story below."
+        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
+
+  - id: short-2-korea-ghana
+    title: "1960: Ghana was richer than South Korea. Now Korea is 7.4x richer #shorts"
+    cover_lines: ["GHANA WAS RICHER", "NOW KOREA: 7.4X"]
+    description: |
+      In 1960, income per person in Ghana was $2,664 a year, against $1,763 in South Korea (2021 dollars, adjusted for prices). In 2023: South Korea $50,414, Ghana $6,809. Korea went from number 108 of 135 countries to number 23 of 157 (UN members with more than a million people).
+
+      Data: Gapminder GDP per capita v32 (World Bank, Maddison Project, IMF), CC BY 4.0.
+    segments:
+      - id: k01
+        role: hook
+        say: "In 1960, Ghana was richer than South Korea."
+        visual: {type: slam, lines: ["1960:", "GHANA > SOUTH KOREA"], colors: [muted, yellow], sizes: [140, 130], times: [0.05, 0.5]}
+      - id: k02
+        role: build
+        say: "$2,664 a year per person in Ghana. $1,763 in Korea."
+        visual:
+          type: rank
+          title: "Income per person, 1960 (2021 $)"
+          dataset: gapminder_fasttrack
+          column: gdp
+          year: 1960
+          items: [{entity: Ghana}, {entity: South Korea}]
+          highlight: [South Korea]
+          value_fmt: "${:,.0f}"
+          vmax: 3500
+          anim: 0.9
+      - id: k03
+        role: build
+        say: "Out of 135 countries, Korea ranked number 108."
+        visual:
+          type: map
+          title: "Income per person, 1960 (2021 $, adjusted for prices)"
+          dataset: gapminder_fasttrack
+          column: gdp
+          year: 1960
+          bins: [0, 2000, 10000, 40000, 1000000]
+          colors: [red, orange, cyan, yellow]
+          legend: ["under $2k", "$2k–10k", "$10k–40k", "over $40k"]
+          highlight: [KOR, GHA]
+      - id: k04
+        role: turn
+        say: "Then Korea's line takes off, and Ghana's climbs slowly."
+        visual:
+          type: line
+          title: "Income per person (2021 $)"
+          start: 1960
+          end: 2023
+          anim: 2.6
+          ymin: 0
+          ymax: 60
+          yticks: [0, 20, 40, 60]
+          yfmt: "${:g}k"
+          xticks: [1960, 1990, 2023]
+          value_fmt: "${:,.1f}k"
+          series:
+            - {dataset: gapminder_fasttrack, entity: South Korea, column: gdp, scale: 1000, color: yellow, label: "Korea"}
+            - {dataset: gapminder_fasttrack, entity: Ghana, column: gdp, scale: 1000, color: orange, label: "Ghana"}
+      - id: k05
+        role: build
+        say: "2023: Korea, $50,414."
+        visual: {type: globe, iso: KOR, from: [80, 20], zoom: 1.8, anim: 1.0, label: "SOUTH KOREA", value: {claim: kr2023}, prefix: "$",
+                 title: "Income per person, 2023 (2021 $)", color: yellow}
+      - id: k06
+        role: build
+        say: "Ghana, $6,809. Korea is now number 23 of 157."
+        visual:
+          type: rank
+          title: "Income per person, 2023 (2021 $)"
+          dataset: gapminder_fasttrack
+          column: gdp
+          year: 2023
+          items: [{entity: South Korea}, {entity: Ghana}]
+          highlight: [South Korea]
+          value_fmt: "${:,.0f}"
+          vmax: 60000
+      - id: k07
+        role: payoff
+        say: "7.4 times richer than the country that was ahead of it."
+        visual: {type: counter, value: {claim: kr_gh}, from: 1, suffix: "x", kicker: "SOUTH KOREA VS GHANA, 2023", color: yellow, anim: 0.9}
+      - id: k08
+        role: close
+        say: "The whole race, since 1800, is in our long video."
+        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
+
+  - id: short-3-two-days
+    title: "What Burundi earns in a year, Singapore earns in 2.3 days #shorts"
+    cover_lines: ["1 YEAR IN BURUNDI", "= 2.3 DAYS IN SINGAPORE"]
+    description: |
+      In 2023, income per person in Singapore was $129,555 a year and in Burundi $829 (2021 dollars, adjusted for prices): 156 times as much, so the average person in Singapore earns a Burundian year's income in about 2.3 days. In 1800, the gap between the richest country with more than a million people (the Netherlands, $5,588) and the poorest (DR Congo, $414) was 13.5 times. UN members with more than a million people.
+
+      Data: Gapminder GDP per capita v32 (World Bank, Maddison Project, IMF), CC BY 4.0. Figures for 1800 are historical estimates.
+    segments:
+      - id: g01
+        role: hook
+        say: "2.3 days. That's how long it takes the average person in Singapore to earn what someone in Burundi gets in a year."
+        visual: {type: slam, lines: ["2.3 DAYS", "= 1 YEAR"], colors: [yellow, red], sizes: [230, 170], times: [0.05, 0.6]}
+      - id: g02
+        role: build
+        say: "Singapore: $129,555 a year per person."
+        visual: {type: globe, iso: SGP, from: [60, 10], zoom: 2.4, anim: 1.0, label: "SINGAPORE", value: {claim: sg2023}, prefix: "$",
+                 title: "Income per person, 2023 (2021 $)", color: yellow}
+      - id: g03
+        role: build
+        say: "Burundi: $829. The richest country is now 156 times richer than the poorest."
+        visual: {type: globe, iso: BDI, from: [100, 0], zoom: 2.4, anim: 1.0, label: "BURUNDI", value: {claim: bi2023}, prefix: "$",
+                 title: "Income per person, 2023 (2021 $)", color: red}
+      - id: g04
+        role: turn
+        say: "In 1800, the gap was 13.5 times: the Netherlands against DR Congo."
+        visual:
+          type: rank
+          title: "Income per person, 1800 (2021 $)"
+          dataset: gapminder_fasttrack
+          column: gdp
+          year: 1800
+          items: [{entity: Netherlands}, {entity: "Congo, Dem. Rep.", label: "DR Congo"}]
+          highlight: [Netherlands]
+          value_fmt: "${:,.0f}"
+          vmax: 6500
+          anim: 0.9
+      - id: g04b
+        role: build
+        say: "Then the rich pulled away from everyone. Fast."
+        visual:
+          type: line
+          title: "Income per person: Singapore vs the world (2021 $)"
+          start: 1800
+          end: 2023
+          anim: 2.6
+          ymin: 0
+          ymax: 140
+          yticks: [0, 50, 100]
+          yfmt: "${:g}k"
+          xticks: [1800, 1900, 2023]
+          value_fmt: "${:,.1f}k"
+          series:
+            - {dataset: gapminder_fasttrack, entity: Singapore, column: gdp, scale: 1000, color: yellow, label: "Singapore"}
+            - {dataset: gapminder_fasttrack, entity: World, column: gdp, scale: 1000, color: cyan, label: "World"}
+      - id: g05
+        role: build
+        say: "1900: 19.7 times. 1950: 35.8. Today: 156."
+        visual: {type: slam, lines: ["1800: 13.5X", "1900: 19.7X", "1950: 35.8X", "2023: 156X"], colors: [text, text, text, red],
+                 sizes: [110, 110, 110, 150], times: [0.05, 0.5, 0.95, 1.4]}
+      - id: g06
+        role: context
+        say: "The world got richer. Just not all at once, and not everywhere."
+        visual:
+          type: map
+          title: "Income per person, 2023 (2021 $, adjusted for prices)"
+          dataset: gapminder_fasttrack
+          column: gdp
+          year: 2023
+          bins: [0, 2000, 10000, 40000, 1000000]
+          colors: [red, orange, cyan, yellow]
+          legend: ["under $2k", "$2k–10k", "$10k–40k", "over $40k"]
+      - id: g07
+        role: close
+        say: "Which country climbed the furthest since 1800? Full story below."
+        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}

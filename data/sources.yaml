@@ -62,13 +62,13 @@ datasets:
       - {as: rural_pop, expr: "total_pop - urban_pop"}
 
   gapminder_fasttrack:
-    title: "Gapminder Fast Track: fertility, population (UN WPP 2024 incl. projections), life expectancy"
+    title: "Gapminder Fast Track: fertility, population (UN WPP 2024 incl. projections), life expectancy, GDP per capita (PPP)"
     publisher: "Gapminder (fertility and population from UN World Population Prospects 2024)"
     homepage: "https://github.com/open-numbers/ddf--gapminder--fasttrack"
     license: "CC BY 4.0"
     license_url: "https://creativecommons.org/licenses/by/4.0/"
-    credit: "UN World Population Prospects 2024 (estimates and medium-variant projections); compiled by Gapminder"
-    credit_short: "UN WPP 2024 via Gapminder (CC BY 4.0)"
+    credit: "UN World Population Prospects 2024 (estimates and medium-variant projections); GDP per capita: Gapminder v32 (World Bank, Maddison Project, IMF); compiled by Gapminder"
+    credit_short: "UN WPP 2024 & Gapminder (CC BY 4.0)"
     kind: ddf
     parts:
       - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/countries_etc_datapoints/ddf--datapoints--children_per_woman_total_fertility--by--country--time.csv"
@@ -83,6 +83,16 @@ datasets:
         key: country
         value: lex
         as: lex
+      # GDP per capita, PPP (constant 2021 international $), Gapminder v32 (World Bank WDI + Maddison Project for history;
+      # recent years extended with IMF WEO). Cuma 26.12.2026 paketi için eklendi.
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/countries_etc_datapoints/ddf--datapoints--gdp_pcap--by--country--time.csv"
+        key: country
+        value: gdp_pcap
+        as: gdp
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/global_regions_datapoints/ddf--datapoints--gdp_pcap--by--global--time.csv"
+        key: global
+        value: gdp_pcap
+        as: gdp
       - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/global_regions_datapoints/ddf--datapoints--children_per_woman_total_fertility--by--global--time.csv"
         key: global
         value: children_per_woman_total_fertility

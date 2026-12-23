@@ -89,6 +89,18 @@
       "sha256": "b77b8e9549eb4998e64cd640f897339bde9cd7d7b6240f60ef5702ec6f50dccd",
       "bytes": 26755,
       "fetched_at": "2026-12-20T10:30:18Z"
+    },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/countries_etc_datapoints/ddf--datapoints--gdp_pcap--by--country--time.csv": {
+      "dataset": "gapminder_fasttrack",
+      "sha256": "0474f3fe4e77035308f66d59c82dc27e4ed1138109a58e6aed85fae5a39cd764",
+      "bytes": 1177038,
+      "fetched_at": "2026-12-22T23:38:37Z"
+    },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/global_regions_datapoints/ddf--datapoints--gdp_pcap--by--global--time.csv": {
+      "dataset": "gapminder_fasttrack",
+      "sha256": "9cf86bb9080b1783e51d874ebe9f7418664d30d543cf633fe09a3d4385c2618e",
+      "bytes": 6706,
+      "fetched_at": "2026-12-22T23:38:37Z"
     }
   }
 }
