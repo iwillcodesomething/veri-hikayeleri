@@ -157,3 +157,39 @@ puanlar:
     tarih: 2026-12-23
     rakam: "0.01% → 11.8%"
     olcutler: [rakam, ters, buyukluk, kaynak]   # artık Çin ve Hindistan'ın oranının üstünde
+  - baslik: "30.4 hours a week: the shortest working week of 83 countries #shorts"
+    proje: v3-work-hours
+    parca: short-1-dutch
+    tarih: 2026-12-23
+    rakam: "30.4 hours"
+    olcutler: [rakam, ters, buyukluk, kaynak]   # ters: en kısa hafta, saat başı 9 kat üretim (Hindistan'a göre)
+  - baslik: "Americans work 4.4 hours more a week than Germans. Same output per hour #shorts"
+    proje: v3-work-hours
+    parca: short-2-usa
+    tarih: 2026-12-23
+    rakam: "+4.4 hours"
+    olcutler: [rakam, ters, yakinlik, kaynak]   # ters: daha çok saat, aynı üretim (77,7 vs 78,4 $)
+  - baslik: "Turkey went from 23% urban to 89%. No big country changed faster #shorts"
+    proje: v2-cities-0105
+    parca: short-1-turkey
+    tarih: 2026-12-23
+    rakam: "23% → 89%"
+    olcutler: [rakam, ters, buyukluk, kaynak]   # ters: ABD'den (80,1) daha kentli; buyukluk: 10 M+ ülkelerde 1.
+  - baslik: "Egypt's cities grew almost 5 times. Its urban share barely moved #shorts"
+    proje: v2-cities-0105
+    parca: short-2-egypt
+    tarih: 2026-12-23
+    rakam: "×4.9"
+    olcutler: [rakam, ters, buyukluk, kaynak]   # ters: şehirler 4,9 kat, pay yalnız %37,8 → %42,8
+  - baslik: "Chile now gets 25.1% of its electricity from the sun #shorts"
+    proje: v2-solar-0105
+    parca: short-1-chile
+    tarih: 2026-12-23
+    rakam: "25.1%"
+    olcutler: [rakam, ters, buyukluk, kaynak]   # buyukluk: 78 ülkede 2.; ters: 2015'te %1,7, güneş 2023'te kömürü geçti
+  - baslik: "Vietnam's solar power grew more than 1,000 times in 3 years. Then it stopped #shorts"
+    proje: v2-solar-0105
+    parca: short-2-vietnam
+    tarih: 2026-12-23
+    rakam: "×1,000"
+    olcutler: [rakam, ters, buyukluk, kaynak]   # ters: sonra durdu, payı %10,3 → %7,4

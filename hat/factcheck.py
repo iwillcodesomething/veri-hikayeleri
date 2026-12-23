@@ -125,7 +125,8 @@ def evaluate(claim: dict, claims: dict | None = None) -> float:
         if claim.get("where"):
             b = b[[bool(safe_eval(claim["where"], r.to_dict())) for _, r in b.iterrows()]]
         b = b.set_index("entity")[claim["column"]]
-        d = (b - a.reindex(b.index)).dropna().sort_values(ascending=False)
+        # ascending: true ranks the biggest fall first (e.g. working hours cut the most)
+        d = (b - a.reindex(b.index)).dropna().sort_values(ascending=bool(claim.get("ascending", False)))
         if claim["entity"] not in d.index:
             raise data.DataError(f"{claim['entity']} değişim sıralamasında yok")
         return float(list(d.index).index(claim["entity"]) + 1)

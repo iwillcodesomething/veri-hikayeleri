@@ -96,6 +96,40 @@ datasets:
     min_year: 1960
     max_year: 2025
 
+  gapminder_work:
+    title: "Systema Globalis: working hours per week, GDP per working hour (+ population from Gapminder Fast Track)"
+    publisher: "Gapminder (data from ILOSTAT; population from UN WPP 2024)"
+    homepage: "https://github.com/open-numbers/ddf--gapminder--systema_globalis"
+    license: "CC BY 4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    credit: "ILOSTAT (working hours, GDP per hour worked); population UN WPP 2024; compiled by Gapminder"
+    credit_short: "ILOSTAT via Gapminder (CC BY 4.0)"
+    kind: ddf
+    # Salı 5 Oca 2027 paketi için eklendi. hours = çalışan kişi başına yıllık çalışma saatinin 52'ye bölümü
+    # (yarı zamanlılar dahil; ülkelerin anket yılları farklı, her yıl her ülke yok); gdp_hour = çalışılan saat başına
+    # GSYH (sabit 2021 ABD doları, ILO modellenmiş tahmin). gdp_hour ücret DEĞİL: senaryolarda "üretim" diye geçer.
+    parts:
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--systema_globalis/master/countries-etc-datapoints/ddf--datapoints--working_hours_per_week--by--geo--time.csv"
+        key: geo
+        value: working_hours_per_week
+        as: hours
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--systema_globalis/master/countries-etc-datapoints/ddf--datapoints--gdpperworking_hour_us_inflation_adjusted--by--geo--time.csv"
+        key: geo
+        value: gdpperworking_hour_us_inflation_adjusted
+        as: gdp_hour
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/countries_etc_datapoints/ddf--datapoints--pop--by--country--time.csv"
+        key: country
+        value: pop
+        as: pop
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--systema_globalis/master/ddf--entities--geo--country.csv"
+        role: names
+        key: country
+        name: name
+        entity_columns: {un_state: un_state, iso3: iso3166_1_alpha3}
+    global_names: {}
+    min_year: 1960
+    max_year: 2025
+
   gapminder_fasttrack:
     title: "Gapminder Fast Track: fertility, population (UN WPP 2024 incl. projections), life expectancy, GDP per capita (PPP)"
     publisher: "Gapminder (fertility and population from UN World Population Prospects 2024)"

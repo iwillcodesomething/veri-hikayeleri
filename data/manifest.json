@@ -131,6 +131,18 @@
       "sha256": "5c3315f8c433297ccc813e616e8066b9cc25f0b9f1b0426309b55123b98659a1",
       "bytes": 74468,
       "fetched_at": "2026-12-22T15:50:56Z"
+    },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--systema_globalis/master/countries-etc-datapoints/ddf--datapoints--working_hours_per_week--by--geo--time.csv": {
+      "dataset": "gapminder_work",
+      "sha256": "16768eff8b7203fa92cbcd307fdac2b16e6551c5c0c8dcf1424dc213106e0c78",
+      "bytes": 36648,
+      "fetched_at": "2026-12-23T09:24:43Z"
+    },
+    "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--systema_globalis/master/countries-etc-datapoints/ddf--datapoints--gdpperworking_hour_us_inflation_adjusted--by--geo--time.csv": {
+      "dataset": "gapminder_work",
+      "sha256": "951fda7b7186280c3b0d0f8426039a50ed28b7899c5563fbb334b3b500269d44",
+      "bytes": 57735,
+      "fetched_at": "2026-12-23T09:24:43Z"
     }
   }
 }

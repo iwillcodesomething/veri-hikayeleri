@@ -1,6 +1,6 @@
 import pytest
 
-from hat.factcheck import check_claim, check_project, safe_eval
+from hat.factcheck import check_claim, check_project, evaluate, safe_eval
 from hat.script import load_project, numbers_in
 
 
@@ -72,3 +72,11 @@ def test_total_kind_sums_an_expression():
     c = {"kind": "total", "dataset": "gapminder_fasttrack", "year": 2023, "where": "un_state > 0 and pop > 0",
          "needs": ["pop"], "expr": "pop / 1000000000"}
     assert 7.5 < F.evaluate(c) < 8.5  # billions of people in UN member states
+
+
+def test_span_rank_ascending_ranks_biggest_fall_first():
+    up = evaluate({"kind": "span_rank", "dataset": "gapminder_work", "entity": "South Korea", "column": "hours",
+                   "start": 2000, "end": 2024})
+    down = evaluate({"kind": "span_rank", "dataset": "gapminder_work", "entity": "South Korea", "column": "hours",
+                     "start": 2000, "end": 2024, "ascending": True})
+    assert down == 1 and up > 1
