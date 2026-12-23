@@ -1,0 +1,762 @@
+# Format V3 — uzun video + 3 Short: "The Internet: 1% to 95% in One Lifetime" (KONULAR.md #3, cuma 1 Oca 2027 paketi)
+# Yapı: ABD 1990 %0,8 → 2024 %94,7 (kanca) → ilk %50'yi geçenler (Kanada, Norveç 2000) → dünya (nüfus ağırlıklı)
+#       %0,8 → %72,7 → Asya'nın sıçraması (Kore, Çin, Hindistan) → önce telefon geldi (BAE 203, Bangladeş 108) →
+#       hâlâ çevrimdışı 2,15 milyar → 2010'dan beri en çok artan (açık döngü: Irak +79 puan) → çekinceler → kapanış.
+# Veri: gapminder_digital (ITU via World Bank WDI, Gapminder Systema Globalis), 2024 son yıl. Dünya rakamları:
+#       BM üyesi, nüfusu 1 milyonun üstünde ve o yıl verisi olan ülkelerin nüfus ağırlıklı ortalaması / toplamı.
+id: v3-internet
+format: v3
+family: tech
+hook_type: timeline
+thumbnail_pattern: before_after
+look: gunes
+voice: am_puck
+speed: 1.12          # Shorts
+long_speed: 1.0
+datasets: [gapminder_digital]
+music: {bpm: 92, seed: 83}
+music_db: -19
+caption_emphasis: [online, offline, internet, phones, billion, first, almost]
+disclosure:
+  realistic_synthetic_people: false
+  real_person_likeness_or_voice: false
+  altered_real_events: false
+  realistic_synthetic_scenes: false
+
+angle:
+  thesis: "The internet went from almost nobody to almost everybody within one working life, and it spread fastest where it arrived last, carried mostly by mobile phones; but 2.15 billion people in our data are still offline, and that gap is now about geography, not time."
+  counterpoint: "An internet user here is anyone who went online in the last three months, often counted by surveys, so the numbers say who has access, not how well or how often. Some countries have no recent data at all, which is why our world figures cover only countries that report, and say so."
+open_loop: {promise: n05, payoff: n38}
+voice_intro:
+  say: "I'm Ekrem. I build these videos from open data. I remember my first dial-up connection, so this one is personal."
+
+title_options:
+  - "The Internet: 1% to 95% in One Lifetime"
+  - "In 1990, 0.8% of Americans Were Online"
+  - "2.15 Billion People Are Still Offline"
+tags: [internet, internet users, digital divide, mobile phones, history of the internet, South Korea, India, Iraq,
+       ITU, World Bank, Gapminder, data visualization, data story, Curvelore]
+hashtags: ["#internet", "#technology", "#dataviz"]
+
+thumbnail_long:
+  t: 30
+  visual: {type: counter, value: {claim: us2024}, from: 0.8, suffix: "%", kicker: "AMERICANS ONLINE", label: "1990 → 2024",
+           color: yellow, anim: 1.0}
+  overlay:
+    - {text: "1990: 0.8%", x: 0.22, y: 0.82, size: 88, w: 0.38, color: red}
+    - {text: "2024: 94.7%", x: 0.78, y: 0.82, size: 88, w: 0.38, color: yellow}
+thumbnail:
+  beat: k01
+  lines: ["0.02% → 97.9%", "SOUTH KOREA"]
+
+title_basis:
+  "1% to 95%": [us1990_round, us2024_round]
+  "0.8% of Americans": [us1990]
+  "2.15 Billion": [offline2024]
+
+allowed_numbers:
+  "100": "Oran ifadesi: '100 kişiye abonelik' ve '100 kattan' (phones sütununun tanımı)"
+  "90": "Eşik: '%90'ın üstünde' (n_over90 iddiasının koşulu)"
+  "20": "Eşik: '%20'nin altında' (n_under20 iddiasının koşulu)"
+  "50": "Eşik: '%50'yi geçen ilk ülkeler' (ca_half, no_half iddialarının koşulu)"
+  "34": "1990 ile 2024 arası yıl sayısı (us1990, us2024 iddialarının yılları)"
+  "3": "'son 3 ay' (internet kullanıcısı tanımı, ITU) ve 'almost 3 times' (in_vs_us iddiası 2,9 ile)"
+  "1": "Sayma sözcüğü ('number 1', '1 in 10')"
+  "10": "'1 in 10' kesri (bi2024 = 8,6 ile 'fewer than 1 in 10'); ayrıca harita lejandı"
+  "4.0": "Lisans adı: CC BY 4.0"
+  "60": "Harita lejandı aralık sınırı"
+  "4000": "'fewer than 1 in 4,000' (kr_1in4000 iddiası: 0,023% < 1/4000)"
+  "14": "2010 ile 2024 arası yıl sayısı (iq_gain iddiasının yılları)"
+
+claims:
+  # --- kanca: ABD
+  us1990: {dataset: gapminder_digital, entity: USA, year: 1990, column: internet, shown: "0.8"}
+  us1990_round: {dataset: gapminder_digital, entity: USA, year: 1990, column: internet, shown: "1"}
+  us2024: {dataset: gapminder_digital, entity: USA, year: 2024, column: internet, shown: "94.7"}
+  us2024_round: {dataset: gapminder_digital, entity: USA, year: 2024, column: internet, shown: "95"}
+  us2000: {dataset: gapminder_digital, entity: USA, year: 2000, column: internet, shown: "43.1"}
+  se1990: {dataset: gapminder_digital, entity: Sweden, year: 1990, column: internet, shown: "0.6"}
+  # --- ilkler
+  ca_half: {kind: first_year, from: 1990, vars: {i: {dataset: gapminder_digital, entity: Canada, column: internet}}, cond: "i > 50", shown: "2000"}
+  no_half: {kind: first_year, from: 1990, vars: {i: {dataset: gapminder_digital, entity: Norway, column: internet}}, cond: "i > 50", shown: "2000"}
+  no2000: {dataset: gapminder_digital, entity: Norway, year: 2000, column: internet, shown: "52.0"}
+  ca2000: {dataset: gapminder_digital, entity: Canada, year: 2000, column: internet, shown: "51.3"}
+  # --- dünya (nüfus ağırlıklı, veri veren ülkeler)
+  w1995: {kind: wmean, dataset: gapminder_digital, year: 1995, column: internet, where: "un_state > 0 and pop > 1000000", shown: "0.8"}
+  w2000: {kind: wmean, dataset: gapminder_digital, year: 2000, column: internet, where: "un_state > 0 and pop > 1000000", shown: "6.6"}
+  w2010: {kind: wmean, dataset: gapminder_digital, year: 2010, column: internet, where: "un_state > 0 and pop > 1000000", shown: "28.5"}
+  w2020: {kind: wmean, dataset: gapminder_digital, year: 2020, column: internet, where: "un_state > 0 and pop > 1000000", shown: "59.0"}
+  w2024: {kind: wmean, dataset: gapminder_digital, year: 2024, column: internet, where: "un_state > 0 and pop > 1000000", shown: "72.7"}
+  n2024: {kind: count, dataset: gapminder_digital, year: 2024, where: "un_state > 0 and pop > 1000000 and internet >= 0", shown: "147"}
+  n_over90: {kind: count, dataset: gapminder_digital, year: 2024, where: "un_state > 0 and pop > 1000000 and internet > 90", shown: "44"}
+  n_under20: {kind: count, dataset: gapminder_digital, year: 2024, where: "un_state > 0 and pop > 1000000 and internet >= 0 and internet < 20", shown: "11"}
+  offline2024:
+    kind: total
+    dataset: gapminder_digital
+    year: 2024
+    where: "un_state > 0 and pop > 1000000"
+    needs: [internet, pop]
+    expr: "(100 - internet) / 100 * pop / 1000000000"
+    shown: "2.15"
+  online2024:
+    kind: total
+    dataset: gapminder_digital
+    year: 2024
+    where: "un_state > 0 and pop > 1000000"
+    needs: [internet, pop]
+    expr: "internet / 100 * pop / 1000000000"
+    shown: "5.73"
+  # --- Asya'nın sıçraması
+  kr1990: {dataset: gapminder_digital, entity: South Korea, year: 1990, column: internet, shown: "0.02"}
+  kr2000: {dataset: gapminder_digital, entity: South Korea, year: 2000, column: internet, shown: "44.7"}
+  kr2024: {dataset: gapminder_digital, entity: South Korea, year: 2024, column: internet, shown: "97.9"}
+  cn2000: {dataset: gapminder_digital, entity: China, year: 2000, column: internet, shown: "1.8"}
+  cn2024: {dataset: gapminder_digital, entity: China, year: 2024, column: internet, shown: "92.0"}
+  in2000: {dataset: gapminder_digital, entity: India, year: 2000, column: internet, shown: "0.5"}
+  in2024: {dataset: gapminder_digital, entity: India, year: 2024, column: internet, shown: "64.9"}
+  in_online:
+    kind: derived
+    expr: "i / 100 * p / 1000000"
+    vars:
+      i: {dataset: gapminder_digital, entity: India, year: 2024, column: internet}
+      p: {dataset: gapminder_digital, entity: India, year: 2024, column: pop}
+    shown: "942"
+  us_online:
+    kind: derived
+    expr: "i / 100 * p / 1000000"
+    vars:
+      i: {dataset: gapminder_digital, entity: USA, year: 2024, column: internet}
+      p: {dataset: gapminder_digital, entity: USA, year: 2024, column: pop}
+    shown: "327"
+  in_vs_us:
+    kind: derived
+    expr: "(i * p) / (u * q)"
+    vars:
+      i: {dataset: gapminder_digital, entity: India, year: 2024, column: internet}
+      p: {dataset: gapminder_digital, entity: India, year: 2024, column: pop}
+      u: {dataset: gapminder_digital, entity: USA, year: 2024, column: internet}
+      q: {dataset: gapminder_digital, entity: USA, year: 2024, column: pop}
+    shown: "2.9"
+  in_almost3:
+    kind: assert
+    says: "India has between 2.7 and 3 times as many internet users as the USA (2024): 'almost 3 times'"
+    expr: "x > 2.7 and x < 3"
+    vars: {x: {claim: in_vs_us}}
+  # --- önce telefon
+  ae_phones: {dataset: gapminder_digital, entity: UAE, year: 2024, column: phones, shown: "203"}
+  ae_phones_top: {kind: rank, dataset: gapminder_digital, entity: UAE, year: 2024, column: phones, strict: true, where: "un_state > 0 and pop > 1000000", shown: "1"}
+  bd_phones2000: {dataset: gapminder_digital, entity: Bangladesh, year: 2000, column: phones, shown: "0.21"}
+  bd_phones2024: {dataset: gapminder_digital, entity: Bangladesh, year: 2024, column: phones, shown: "108"}
+  bd_net2024: {dataset: gapminder_digital, entity: Bangladesh, year: 2024, column: internet, shown: "53.4"}
+  et_phones2024: {dataset: gapminder_digital, entity: Ethiopia, year: 2024, column: phones, shown: "65.1"}
+  et_net2024: {dataset: gapminder_digital, entity: Ethiopia, year: 2024, column: internet, shown: "21.9"}
+  n_phones100: {kind: count, dataset: gapminder_digital, year: 2024, where: "un_state > 0 and pop > 1000000 and phones > 100", shown: "98"}
+  n_phones_data: {kind: count, dataset: gapminder_digital, year: 2024, where: "un_state > 0 and pop > 1000000 and phones >= 0", shown: "129"}
+  # --- hâlâ çevrimdışı
+  bi2024: {dataset: gapminder_digital, entity: Burundi, year: 2024, column: internet, shown: "8.6"}
+  bi_bottom: {kind: rank, dataset: gapminder_digital, entity: Burundi, year: 2024, column: internet, ascending: true, strict: true, where: "un_state > 0 and pop > 1000000", shown: "1"}
+  ug2024: {dataset: gapminder_digital, entity: Uganda, year: 2024, column: internet, shown: "9"}
+  td2024: {dataset: gapminder_digital, entity: Chad, year: 2024, column: internet, shown: "12.6"}
+  ug_phones: {dataset: gapminder_digital, entity: Uganda, year: 2024, column: phones, shown: "83.2"}
+  # --- en çok artan (açık döngü)
+  iq2010: {dataset: gapminder_digital, entity: Iraq, year: 2010, column: internet, shown: "2.5"}
+  iq2024: {dataset: gapminder_digital, entity: Iraq, year: 2024, column: internet, shown: "81.5"}
+  iq_gain: {kind: derived, expr: "b - a", vars: {a: {dataset: gapminder_digital, entity: Iraq, year: 2010, column: internet}, b: {dataset: gapminder_digital, entity: Iraq, year: 2024, column: internet}}, shown: "79.0"}
+  iq_rank: {kind: span_rank, dataset: gapminder_digital, entity: Iraq, column: internet, start: 2010, end: 2024, where: "un_state > 0 and pop > 1000000", shown: "1"}
+  kg_rank: {kind: span_rank, dataset: gapminder_digital, entity: Kyrgyz Republic, column: internet, start: 2010, end: 2024, where: "un_state > 0 and pop > 1000000", shown: "2"}
+  kg2010: {dataset: gapminder_digital, entity: Kyrgyz Republic, year: 2010, column: internet, shown: "16.3"}
+  kg2024: {dataset: gapminder_digital, entity: Kyrgyz Republic, year: 2024, column: internet, shown: "92.0"}
+  mn_rank: {kind: span_rank, dataset: gapminder_digital, entity: Mongolia, column: internet, start: 2010, end: 2024, where: "un_state > 0 and pop > 1000000", shown: "3"}
+
+  quarter_offline:
+    kind: assert
+    says: "Offline share 2024 (100 minus the weighted online share) is between 25% and 30%: 'more than a quarter'"
+    expr: "100 - w > 25 and 100 - w < 30"
+    vars: {w: {claim: w2024}}
+  three_of_four:
+    kind: assert
+    says: "Online share 2024 is between 70% and 75%: 'almost three out of four'"
+    expr: "w > 70 and w < 75"
+    vars: {w: {claim: w2024}}
+  in_pop: {dataset: gapminder_digital, entity: India, year: 2024, column: pop, scale: 1.0e+9, shown: "1.45"}
+  cn_online:
+    kind: derived
+    expr: "i / 100 * p / 1000000000"
+    vars:
+      i: {dataset: gapminder_digital, entity: China, year: 2024, column: internet}
+      p: {dataset: gapminder_digital, entity: China, year: 2024, column: pop}
+    shown: "1.3"
+  n_half2000: {kind: count, dataset: gapminder_digital, year: 2000, where: "un_state > 0 and pop > 1000000 and internet > 50", shown: "2"}
+  n_half2010: {kind: count, dataset: gapminder_digital, year: 2010, where: "un_state > 0 and pop > 1000000 and internet > 50", shown: "40"}
+  n_half2024: {kind: count, dataset: gapminder_digital, year: 2024, where: "un_state > 0 and pop > 1000000 and internet > 50", shown: "112"}
+  ir2010: {dataset: gapminder_digital, entity: Iran, year: 2010, column: internet, shown: "15.9"}
+  ir2024: {dataset: gapminder_digital, entity: Iran, year: 2024, column: internet, shown: "85.3"}
+  th2010: {dataset: gapminder_digital, entity: Thailand, year: 2010, column: internet, shown: "22.4"}
+  th2024: {dataset: gapminder_digital, entity: Thailand, year: 2024, column: internet, shown: "90.9"}
+  kr_1in4000:
+    kind: assert
+    says: "South Korea 1990: internet share below 1/4000 of the population (0.025%)"
+    expr: "k < 0.025"
+    vars: {k: {dataset: gapminder_digital, entity: South Korea, year: 1990, column: internet}}
+  cn_vs_us_pop:
+    kind: assert
+    says: "China's internet users 2024 are between 3.5 and 4 times the total US population ('almost four times')"
+    expr: "c * p / 100 / q > 3.5 and c * p / 100 / q < 4"
+    vars:
+      c: {dataset: gapminder_digital, entity: China, year: 2024, column: internet}
+      p: {dataset: gapminder_digital, entity: China, year: 2024, column: pop}
+      q: {dataset: gapminder_digital, entity: USA, year: 2024, column: pop}
+  in_offline:
+    kind: derived
+    expr: "(100 - i) / 100 * p / 1000000"
+    vars:
+      i: {dataset: gapminder_digital, entity: India, year: 2024, column: internet}
+      p: {dataset: gapminder_digital, entity: India, year: 2024, column: pop}
+    shown: "509"
+  ng_offline:
+    kind: derived
+    expr: "(100 - i) / 100 * p / 1000000"
+    vars:
+      i: {dataset: gapminder_digital, entity: Nigeria, year: 2024, column: internet}
+      p: {dataset: gapminder_digital, entity: Nigeria, year: 2024, column: pop}
+    shown: "137"
+  pk_offline:
+    kind: derived
+    expr: "(100 - i) / 100 * p / 1000000"
+    vars:
+      i: {dataset: gapminder_digital, entity: Pakistan, year: 2024, column: internet}
+      p: {dataset: gapminder_digital, entity: Pakistan, year: 2024, column: pop}
+    shown: "107"
+  in_quarter_offline:
+    kind: assert
+    says: "India's offline people are between 20% and 25% of all offline people in the 147 countries ('almost a quarter')"
+    expr: "a / b > 0.2 and a / b < 0.25"
+    vars: {a: {claim: in_offline}, b: {claim: offline2024_m}}
+  offline2024_m:
+    kind: total
+    dataset: gapminder_digital
+    year: 2024
+    where: "un_state > 0 and pop > 1000000"
+    needs: [internet, pop]
+    expr: "(100 - internet) / 100 * pop / 1000000"
+    shown: "2154"
+  bi2010: {dataset: gapminder_digital, entity: Burundi, year: 2010, column: internet, shown: "1.0"}
+  kr0: {kind: assert, says: "South Korea 1990 rounds to 0 of every 100 people online", expr: "k < 0.5", vars: {k: {dataset: gapminder_digital, entity: South Korea, year: 1990, column: internet}}}
+  in_65: {dataset: gapminder_digital, entity: India, year: 2024, column: internet, shown: "65"}
+  bi2010: {dataset: gapminder_digital, entity: Burundi, year: 2010, column: internet, shown: "1.0"}
+  kr0: {kind: assert, says: "South Korea 1990 rounds to 0 of every 100 people online", expr: "k < 0.5", vars: {k: {dataset: gapminder_digital, entity: South Korea, year: 1990, column: internet}}}
+  in_65: {dataset: gapminder_digital, entity: India, year: 2024, column: internet, shown: "65"}
+long:
+  title: "The Internet: 1% to 95% in One Lifetime"
+  description: |
+    In 1990, 0.8% of Americans used the internet. In 2024, 94.7% did. Across the countries in our data, the share of people online went from 0.8% in 1995 to 72.7% in 2024, and India now has almost 3 times as many internet users as the United States. But 2.15 billion people in the countries we cover are still offline, and in Burundi fewer than 1 in 10 people use the internet.
+
+    Internet users are people who used the internet in the last 3 months (ITU, via World Bank World Development Indicators); mobile subscriptions per 100 people from the same source; population from UN WPP 2024. All compiled by Gapminder, CC BY 4.0. World figures are population-weighted over UN members with more than a million people that report data for that year.
+  segments:
+    # ---------- 1. 1990
+    - id: n01
+      role: hook
+      chapter: "1990"
+      say: "In 1990, about 1 percent of Americans used the internet. 0.8 percent, to be exact. In 2024, 94.7 percent. From 1% to 95%, in 34 years. Less than one working life."
+      visual: {type: counter, value: {claim: us2024}, from: 0.8, suffix: "%", kicker: "AMERICANS ONLINE, 1990 → 2024",
+               label: "share of people using the internet", color: yellow, anim: 1.4}
+    - id: n02
+      role: context
+      say: "In 1990 there were no web browsers for the public, no search engines, no smartphones. Being online meant a university account or a research lab, and a lot of patience. Sweden was at 0.6 percent. South Korea, a country that would later lead the world, was practically at zero. So was most of the planet."
+      visual:
+        type: rank
+        title: "Share of people using the internet, 1990"
+        dataset: gapminder_digital
+        column: internet
+        year: 1990
+        items: [{entity: USA}, {entity: Sweden}, {entity: South Korea}]
+        highlight: [USA]
+        value_fmt: "{:.2f}%"
+        vmax: 1.2
+    - id: n03
+      role: build
+      say: "By 2000, 43.1 percent of Americans were online. That was the decade the web went from a curiosity to a habit."
+      visual:
+        type: line
+        title: "USA: share of people using the internet"
+        start: 1990
+        end: 2024
+        anim: 6
+        ymin: 0
+        ymax: 100
+        yticks: [0, 50, 100]
+        yfmt: "{:g}%"
+        xticks: [1990, 2000, 2010, 2024]
+        value_fmt: "{:.1f}%"
+        series: [{dataset: gapminder_digital, entity: USA, column: internet, color: yellow}]
+    - id: n03b
+      role: context
+      say: "Think about what that decade felt like. A modem that screamed when it connected. Pages that loaded one line at a time. An email address that felt like a novelty. And still, within ten years, almost half of a very large country had decided this was worth paying for."
+      visual: {type: slam, lines: ["DIAL-UP.", "ONE LINE AT A TIME.", "AND STILL: HALF."], colors: [muted, text, yellow], sizes: [150, 120, 150], times: [0.1, 1.0, 2.0]}
+    - id: n04
+      role: context
+      say: "A quick definition, because it matters. An internet user here is anyone who went online in the last 3 months. On a phone, at a café, at school. Not someone with a fast line at home. Just someone who got online."
+      visual: {type: slam, lines: ["ONLINE IN", "THE LAST 3 MONTHS.", "ANY DEVICE."], colors: [muted, text, yellow], sizes: [120, 130, 150], times: [0.1, 0.9, 1.8]}
+    - id: n05
+      role: question
+      say: "But America is not the interesting part of this story. The interesting part is where the internet arrived late, and arrived fast. By the end of this video, you'll see which country gained more internet users than any other since 2010. It is not the one you'd guess."
+      visual:
+        type: map
+        title: "Share of people using the internet, 2024"
+        dataset: gapminder_digital
+        column: internet
+        year: 2024
+        bins: [0, 20, 60, 90, 101]
+        colors: [red, orange, cyan, yellow]
+        legend: ["under 20%", "20–60%", "60–90%", "over 90%"]
+    # ---------- 2. The first half
+    - id: n06
+      role: build
+      chapter: "Who got there first"
+      say: "So who got to half first? Two countries passed 50 percent in the year 2000: Norway, at 52.0, and Canada, at 51.3. The USA was close behind."
+      visual: {type: milestones, start: 1988, end: 2012, color: yellow, gaps: false,
+               items: [{label: "0.6% SWEDEN", year: 1990, color: muted}, {label: "NORWAY & CANADA > 50%", year: 2000}]}
+    - id: n07
+      role: context
+      say: "Notice who was early. Cold, rich, spread-out countries with long winters and good phone lines. When people live far apart, a connection that brings the world into the house is worth a lot."
+      visual: {type: slam, lines: ["COLD.", "RICH.", "FAR APART."], colors: [cyan, text, yellow], sizes: [160, 160, 160], times: [0.1, 0.8, 1.5]}
+    # ---------- 3. The world
+    - id: n07b
+      role: build
+      say: "Here is how fast the rest followed. In 2000, only 2 of these countries had more than half their people online. In 2010, 40. In 2024, 112."
+      visual: {type: milestones, start: 1995, end: 2030, color: yellow, gaps: false,
+               items: [{label: "2 COUNTRIES", year: 2000, color: muted}, {label: "40", year: 2010, color: orange}, {label: "112", year: 2024}]}
+    - id: n08
+      role: build
+      chapter: "The whole world"
+      say: "Now the whole world. In 1995, across the countries in our data, 0.8 percent of people were online. In 2000, 6.6 percent."
+      visual: {type: counter, value: {claim: w2000}, from: 0.8, suffix: "%", kicker: "THE WORLD, 1995 → 2000", label: "share of people online",
+               color: orange, anim: 1.0}
+    - id: n09
+      role: build
+      say: "2010: 28.5. 2020: 59.0. And in 2024: 72.7 percent. Almost three out of four people."
+      visual: {type: milestones, start: 1990, end: 2030, color: yellow, gaps: false,
+               items: [{label: "0.8%", year: 1995, color: muted}, {label: "6.6%", year: 2000, color: orange}, {label: "28.5%", year: 2010}, {label: "59.0%", year: 2020}, {label: "72.7%", year: 2024}]}
+    - id: n10
+      role: context
+      say: "That is 5.73 billion people online, in the 147 countries with more than a million people that report data. And 44 of those countries are above 90 percent."
+      visual: {type: counter, value: {claim: online2024}, from: 0, suffix: "B", kicker: "PEOPLE ONLINE, 2024", label: "in the 147 countries with data",
+               color: yellow, anim: 1.2}
+    - id: n10b
+      role: context
+      say: "Most of that growth is recent. Between 2010 and 2024, the online share of the world more than doubled, from 28.5 to 72.7 percent. If you joined the internet with a smartphone, you are in the majority."
+      visual: {type: counter, value: {claim: w2024}, from: 28.5, suffix: "%", kicker: "THE WORLD, 2010 → 2024", label: "share of people online",
+               color: yellow, anim: 1.0}
+    - id: n11
+      role: take
+      say: "Our read: this may be the fastest a new tool has ever spread to this many people. In one generation it went from a research lab to most of humanity's pockets. Most of the people alive today cannot remember a world without it, and most of those online today joined in the last fifteen years."
+      visual: {type: slam, lines: ["ELECTRICITY: A CENTURY.", "INTERNET: A GENERATION."], colors: [muted, yellow], sizes: [110, 120], times: [0.1, 1.6]}
+    # ---------- 4. Asia leaps
+    - id: n12
+      role: build
+      chapter: "The leap"
+      say: "The fastest climbs happened in Asia. South Korea: 0.02 percent in 1990. Practically nobody."
+      visual: {type: globe, iso: KOR, from: [90, 20], zoom: 2.2, anim: 1.0, label: "SOUTH KOREA, 1990", value: {claim: kr1990}, suffix: "%",
+               title: "Share of people using the internet", color: red}
+    - id: n13
+      role: build
+      say: "By 2000, 44.7 percent. By 2024, 97.9. In one generation, from almost no one to almost everyone."
+      visual:
+        type: line
+        title: "South Korea: share of people using the internet"
+        start: 1990
+        end: 2024
+        anim: 5
+        ymin: 0
+        ymax: 100
+        yticks: [0, 50, 100]
+        yfmt: "{:g}%"
+        xticks: [1990, 2000, 2010, 2024]
+        value_fmt: "{:.1f}%"
+        series: [{dataset: gapminder_digital, entity: South Korea, column: internet, color: cyan}]
+    - id: n13b
+      role: context
+      say: "Korea did not wait for the market alone. It built fast broadband early, and internet cafés, called PC bangs, became part of everyday life for a whole generation of students. By the time much of the world was still dialling up, Koreans were already living online."
+      visual: {type: slam, lines: ["BROADBAND EARLY.", "PC BANGS.", "A WHOLE GENERATION."], colors: [text, cyan, yellow], sizes: [130, 150, 120], times: [0.1, 1.0, 1.9]}
+    - id: n14
+      role: build
+      say: "China started even later. 1.8 percent in 2000. 92.0 percent in 2024."
+      visual: {type: counter, value: {claim: cn2024}, from: 1.8, suffix: "%", kicker: "CHINA, 2000 → 2024", label: "share of people online",
+               color: yellow, anim: 1.0}
+    - id: n14b
+      role: context
+      say: "That 92.0 percent means about 1.3 billion people online in China alone. Almost four times the entire population of the United States, if you want a sense of scale. The Chinese internet is the largest single online population on Earth."
+      visual: {type: counter, value: {claim: cn_online}, from: 0, suffix: "B", kicker: "CHINA, 2024", label: "people using the internet",
+               color: yellow, anim: 1.0}
+    - id: n15
+      role: build
+      say: "And India: 0.5 percent in 2000. 64.9 percent in 2024. That sounds lower than America. But it means about 942 million Indians online, against 327 million Americans. Almost 3 times as many."
+      visual:
+        type: rank
+        title: "Share of people using the internet, 2024"
+        dataset: gapminder_digital
+        column: internet
+        year: 2024
+        items: [{entity: India}, {entity: USA}]
+        highlight: [India]
+        value_fmt: "{:.1f}%"
+        vmax: 100
+    - id: n16
+      role: context
+      say: "Percentages hide size. The country that looks behind on a map can still have the biggest crowd online. When you hear that a website is going global, this is what global now means: mostly Asia."
+      visual: {type: slam, lines: ["942 MILLION", "VS 327 MILLION"], colors: [yellow, text], sizes: [180, 130], times: [0.1, 1.1]}
+    # ---------- 5. Phones came first
+    - id: n17
+      role: build
+      chapter: "Phones came first"
+      say: "How did they catch up so fast? Mostly without wires. In most of these countries, the first internet connection was not a computer. It was a phone."
+      visual: {type: slam, lines: ["NO WIRES.", "A PHONE."], colors: [text, yellow], sizes: [170, 190], times: [0.1, 1.0]}
+    - id: n18
+      role: build
+      say: "Look at mobile subscriptions. In Bangladesh, there were 0.21 per 100 people in 2000. In 2024, 108. More subscriptions than people, while 53.4 percent of Bangladeshis use the internet."
+      visual:
+        type: line
+        title: "Bangladesh: mobile subscriptions per 100 people"
+        start: 2000
+        end: 2024
+        anim: 5
+        ymin: 0
+        ymax: 120
+        yticks: [0, 50, 100]
+        xticks: [2000, 2010, 2024]
+        value_fmt: "{:.0f}"
+        series: [{dataset: gapminder_digital, entity: Bangladesh, column: phones, color: yellow}]
+    - id: n19
+      role: build
+      say: "The record: the UAE, with 203 subscriptions for every 100 people. Number 1 in our data. Many people there carry two lines, or more."
+      visual: {type: counter, value: {claim: ae_phones}, from: 0, kicker: "UAE, 2024", label: "mobile subscriptions per 100 people",
+               color: yellow, anim: 1.0}
+    - id: n19b
+      role: context
+      say: "Why would anyone need two lines? One for work and one for home. A cheaper network for calls and another for data. A second phone kept just for travel. Each one counts as a subscription, so the number measures lines, not people."
+      visual: {type: slam, lines: ["WORK LINE.", "HOME LINE.", "DATA LINE."], colors: [text, text, yellow], sizes: [150, 150, 150], times: [0.1, 0.8, 1.5]}
+    - id: n20
+      role: context
+      say: "In 98 of the 129 countries with phone data, there are now more subscriptions than people. Phones got everywhere first. The internet followed through them."
+      visual: {type: counter, value: {claim: n_phones100}, from: 0, kicker: "COUNTRIES, 2024", label: "more mobile subscriptions than people",
+               color: cyan, anim: 1.0}
+    - id: n21
+      role: caveat
+      say: "But a phone is not the same as being online. In Ethiopia, there are 65.1 subscriptions per 100 people, but only 21.9 percent use the internet. Calls and texts arrived. Data, much less."
+      visual: {type: slam, lines: ["ETHIOPIA", "PHONES: 65.1 PER 100", "ONLINE: 21.9%"], colors: [muted, text, red], sizes: [120, 120, 150], times: [0.1, 1.0, 2.0]}
+    # ---------- 6. Still offline
+    - id: n22
+      role: turn
+      chapter: "Still offline"
+      say: "Which brings us to the other number. Even now, 2.15 billion people in our data are offline. More than a quarter of everyone in the countries we cover."
+      visual: {type: counter, value: {claim: offline2024}, from: 0, suffix: "B", kicker: "PEOPLE OFFLINE, 2024", label: "in the 147 countries with data",
+               color: red, anim: 1.2}
+    - id: n22b
+      role: build
+      say: "Where are they? The single biggest group is in India: about 509 million people offline, almost a quarter of the total. Then Nigeria, about 137 million. Then Pakistan, about 107 million. The offline world is not a few small countries. It is some of the biggest."
+      visual: {type: slam, lines: ["INDIA 509M", "NIGERIA 137M", "PAKISTAN 107M"], colors: [red, orange, orange], sizes: [140, 120, 120], times: [0.1, 1.0, 1.8]}
+    - id: n23
+      role: build
+      say: "In 11 countries, fewer than 20 percent of people use the internet. The lowest is Burundi, at 8.6 percent. Fewer than 1 in 10. Uganda is at 9 percent. Chad, 12.6."
+      visual:
+        type: rank
+        title: "Share of people using the internet, 2024"
+        dataset: gapminder_digital
+        column: internet
+        year: 2024
+        items: [{entity: Chad}, {entity: Uganda}, {entity: Burundi}]
+        highlight: [Burundi]
+        value_fmt: "{:.1f}%"
+        vmax: 20
+    - id: n24
+      role: context
+      say: "And yet Uganda has 83.2 mobile subscriptions per 100 people. The signal is often there. What's missing is affordable data, a phone that can use it, electricity to charge it, and a reason to pay for it."
+      visual: {type: slam, lines: ["SIGNAL: YES.", "DATA: TOO EXPENSIVE."], colors: [text, red], sizes: [150, 130], times: [0.1, 1.3]}
+    - id: n25
+      role: take
+      say: "Our read: the digital divide used to be about time. Some countries were simply early. Now it's about place. The countries still offline are not late versions of Sweden in 1995. They face a different wall: cost, power and income."
+      visual: {type: slam, lines: ["IT WAS ABOUT TIME.", "NOW IT'S ABOUT PLACE."], colors: [muted, yellow], sizes: [120, 130], times: [0.1, 1.5]}
+    # ---------- 7. The biggest jump
+    - id: n25b
+      role: take
+      say: "That is why the next billion people online will be harder to reach than the last billion. Cheaper phones and cheaper data will matter more than faster speeds for people who are already connected. The finish line is not a new technology. It is a price."
+      visual: {type: slam, lines: ["THE NEXT BILLION", "IS ABOUT PRICE."], colors: [text, yellow], sizes: [140, 160], times: [0.1, 1.2]}
+    - id: n36
+      role: build
+      chapter: "The biggest jump"
+      say: "So, the question from the start. Since 2010, which country added the most internet users, as a share of its people? Number 3 is Mongolia. Number 2, Kyrgyzstan, from 16.3 percent to 92.0."
+      visual:
+        type: rank
+        title: "Share of people using the internet, 2024"
+        dataset: gapminder_digital
+        column: internet
+        year: 2024
+        items: [{entity: Kyrgyz Republic, label: "Kyrgyzstan"}, {entity: Mongolia}]
+        value_fmt: "{:.1f}%"
+        vmax: 100
+    - id: n37
+      role: question
+      say: "And number 1? A country most people only hear about in the news, and almost never for this."
+      visual: {type: slam, lines: ["NUMBER 1", "SINCE 2010?"], colors: [yellow, text], sizes: [190, 150], times: [0.1, 0.9]}
+    - id: n38
+      role: payoff
+      say: "Iraq. 2.5 percent in 2010. 81.5 percent in 2024. Plus 79.0 points in 14 years, more than any other country with more than a million people."
+      visual:
+        type: line
+        title: "Iraq: share of people using the internet"
+        start: 2005
+        end: 2024
+        anim: 5
+        ymin: 0
+        ymax: 100
+        yticks: [0, 50, 100]
+        yfmt: "{:g}%"
+        xticks: [2005, 2010, 2024]
+        value_fmt: "{:.1f}%"
+        series: [{dataset: gapminder_digital, entity: Iraq, column: internet, color: yellow}]
+    - id: n39
+      role: context
+      say: "Through years of war and rebuilding, mobile networks spread across the country, and cheap smartphones followed. The same pattern as Asia, just later and faster."
+      visual: {type: globe, iso: IRQ, from: [20, 30], zoom: 2.2, anim: 1.0, label: "IRAQ, 2024", value: {claim: iq2024}, suffix: "%",
+               title: "Share of people using the internet", color: yellow}
+    # ---------- 8. How sure we are
+    - id: n39b
+      role: build
+      say: "Iraq is not alone in that top group. Iran went from 15.9 percent in 2010 to 85.3. Thailand, from 22.4 to 90.9. The biggest recent jumps are in the Middle East and Asia, not in the countries that started first."
+      visual:
+        type: rank
+        title: "Share of people using the internet, 2024"
+        dataset: gapminder_digital
+        column: internet
+        year: 2024
+        items: [{entity: Thailand}, {entity: Iran}, {entity: Iraq}]
+        highlight: [Iraq]
+        value_fmt: "{:.1f}%"
+        vmax: 100
+    - id: n40
+      role: caveat
+      chapter: "How sure we are"
+      say: "Before you quote any of this, three cautions. First, many of these numbers come from surveys, and some countries count only every few years, with estimates in between. Trust the big moves, not the decimals."
+      visual: {type: slam, lines: ["SURVEYS + ESTIMATES.", "TRUST THE BIG MOVES."], colors: [orange, text], sizes: [120, 130], times: [0.1, 1.4]}
+    - id: n41
+      role: caveat
+      say: "Second, being online is a low bar. Someone who checked one message in three months counts the same as someone working online all day. The numbers say who has access, not how good it is."
+      visual: {type: slam, lines: ["ACCESS", "IS NOT", "QUALITY."], colors: [text, muted, yellow], sizes: [160, 120, 160], times: [0.1, 0.8, 1.5]}
+    - id: n42
+      role: caveat
+      say: "Third, some countries report nothing recent, North Korea among them. Our world figures cover only the 147 countries with 2024 data. And phone subscriptions count lines, not people, which is how a country gets to 203 per 100."
+      visual: {type: slam, lines: ["147 COUNTRIES.", "LINES, NOT PEOPLE."], colors: [text, yellow], sizes: [140, 130], times: [0.1, 1.4]}
+    # ---------- 9. What it adds up to
+    - id: n42b
+      role: caveat
+      say: "And the lines are not always smooth. When a country changes how it surveys, its number can jump or even fall for a year. That is a change in counting, not people leaving the internet. Look at the long trend, not one year."
+      visual: {type: slam, lines: ["A NEW SURVEY", "IS NOT", "A NEW TREND."], colors: [text, muted, yellow], sizes: [150, 110, 150], times: [0.1, 0.9, 1.6]}
+    - id: n43
+      role: close
+      chapter: "What it adds up to"
+      say: "So, the whole story. In America, from 1% to 95% in one working life. In the world, from 0.8 percent to 72.7. India with almost 3 times as many users as the USA. And still 2.15 billion people offline."
+      visual: {type: slam, lines: ["1% → 95%.", "WORLD: 72.7%.", "OFFLINE: 2.15 BILLION."], colors: [yellow, text, red], sizes: [150, 130, 120], times: [0.1, 1.4, 2.8]}
+    - id: n44
+      role: close
+      say: "When did you first go online, and on what? A family computer, a phone, an internet café? And how old were you? Tell us in the comments. We read every one, and we're curious how different the answers are from country to country."
+      visual: {type: slam, lines: ["YOUR FIRST TIME", "ONLINE?"], colors: [text, yellow], sizes: [150, 170], times: [0.1, 0.9]}
+    - id: n45
+      role: close
+      say: "Every number here comes from open data, and the sources are in the description. If this was useful, subscribe for the next one."
+      visual: {type: endcard, text: "Data: ITU & World Bank via Gapminder", hide_source: true, hold: 6}
+
+shorts:
+  - id: short-1-korea
+    title: "South Korea: 0.02% online in 1990. 97.9% now #shorts"
+    cover_lines: ["0.02% → 97.9%", "SOUTH KOREA"]
+    description: |
+      In 1990, 0.02% of South Koreans used the internet. By 2000 it was 44.7%, and in 2024 97.9%. China went from 1.8% in 2000 to 92.0% in 2024.
+
+      Data: ITU via World Bank World Development Indicators, compiled by Gapminder (CC BY 4.0). Internet users: people who went online in the last 3 months.
+    segments:
+      - id: k01
+        role: hook
+        say: "0.02 percent. That's how many South Koreans were online in 1990."
+        visual: {type: counter, value: {claim: kr1990}, from: 0, suffix: "%", kicker: "SOUTH KOREA, 1990", label: "share of people online",
+                 color: red, anim: 0.9}
+      - id: k02
+        role: build
+        say: "Fewer than 1 in 4,000 people. Practically nobody."
+        visual: {type: people, total: 100, cols: 10, from: 0, to: 0, color: red,
+                 title: "Out of every 100 South Koreans, online (1990)"}
+      - id: k03
+        role: turn
+        say: "By 2000: 44.7 percent. Faster than almost anywhere."
+        visual:
+          type: map
+          title: "Share of people using the internet, 2000"
+          dataset: gapminder_digital
+          column: internet
+          year: 2000
+          bins: [0, 20, 60, 90, 101]
+          colors: [red, orange, cyan, yellow]
+          legend: ["under 20%", "20–60%", "60–90%", "over 90%"]
+          highlight: [KOR]
+      - id: k04
+        role: payoff
+        say: "In 2024: 97.9. Almost everyone."
+        visual: {type: globe, iso: KOR, from: [90, 20], zoom: 2.2, anim: 1.0, label: "SOUTH KOREA, 2024", value: {claim: kr2024}, suffix: "%",
+                 title: "Share of people online", color: cyan}
+      - id: k05
+        role: build
+        say: "One generation. From almost no one to almost everyone."
+        visual: {type: slam, lines: ["ONE GENERATION.", "NOBODY → EVERYBODY."], colors: [text, yellow], sizes: [130, 120], times: [0.05, 0.8]}
+      - id: k06
+        role: context
+        say: "China started even later: 1.8 percent in 2000, 92.0 today."
+        visual: {type: milestones, start: 1996, end: 2028, color: yellow, gaps: false,
+                 items: [{label: "CHINA 1.8%", year: 2000, color: red}, {label: "92.0%", year: 2024}]}
+      - id: k07
+        role: context
+        say: "Same story, a few years behind."
+        visual: {type: slam, lines: ["SAME STORY.", "LATER. FASTER."], colors: [text, yellow], sizes: [150, 150], times: [0.05, 0.7]}
+      - id: k08
+        role: close
+        say: "And which country jumped the most since 2010? Full story below."
+        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
+
+  - id: short-2-india
+    title: "India has almost 3 times as many internet users as the USA #shorts"
+    cover_lines: ["942 MILLION", "VS 327 MILLION"]
+    description: |
+      In 2024, 64.9% of people in India used the internet, against 94.7% in the United States. But India has about 1.45 billion people: that is about 942 million internet users, against 327 million in the US, almost 3 times as many. In 2000, only 0.5% of Indians were online.
+
+      Data: ITU via World Bank World Development Indicators; population UN WPP 2024; compiled by Gapminder (CC BY 4.0).
+    segments:
+      - id: d01
+        role: hook
+        say: "India has almost 3 times as many internet users as the USA."
+        visual: {type: slam, lines: ["INDIA ONLINE", "≈ 3 × USA"], colors: [text, yellow], sizes: [150, 200], times: [0.05, 0.6]}
+      - id: d02
+        role: build
+        say: "As a share, India looks behind: 64.9 percent online, against 94.7 percent in America."
+        visual:
+          type: rank
+          title: "Share of people using the internet, 2024"
+          dataset: gapminder_digital
+          column: internet
+          year: 2024
+          items: [{entity: USA}, {entity: India}]
+          highlight: [India]
+          value_fmt: "{:.1f}%"
+          vmax: 100
+          anim: 0.9
+      - id: d03
+        role: turn
+        say: "But India has 1.45 billion people. Count them: about 942 million online."
+        visual: {type: counter, value: {claim: in_online}, from: 0, suffix: "M", kicker: "INDIA, 2024", label: "people using the internet",
+                 color: yellow, anim: 1.0}
+      - id: d04
+        role: build
+        say: "And 327 million Americans."
+        visual: {type: globe, iso: USA, from: [80, 20], zoom: 1.2, anim: 1.0, label: "USA, 2024", value: {claim: us_online}, suffix: "M",
+                 title: "People using the internet", color: orange}
+      - id: d05
+        role: context
+        say: "On a map of percentages, India still looks half empty."
+        visual:
+          type: map
+          title: "Share of people using the internet, 2024"
+          dataset: gapminder_digital
+          column: internet
+          year: 2024
+          bins: [0, 20, 60, 90, 101]
+          colors: [red, orange, cyan, yellow]
+          legend: ["under 20%", "20–60%", "60–90%", "over 90%"]
+          highlight: [IND, USA]
+      - id: d06
+        role: build
+        say: "Out of every 100 Indians, about 65 are online."
+        visual: {type: people, total: 100, cols: 10, from: 0, to: {claim: in2024}, color: yellow,
+                 title: "Out of every 100 Indians, online (2024)"}
+      - id: d07
+        role: context
+        say: "In 2000, only 0.5 percent were."
+        visual:
+          type: line
+          title: "India: share of people using the internet"
+          start: 2000
+          end: 2024
+          anim: 2.6
+          ymin: 0
+          ymax: 100
+          yticks: [0, 50, 100]
+          yfmt: "{:g}%"
+          xticks: [2000, 2012, 2024]
+          value_fmt: "{:.1f}%"
+          series: [{dataset: gapminder_digital, entity: India, column: internet, color: yellow}]
+      - id: d08
+        role: close
+        say: "Global online now means mostly Asia. The full story is below."
+        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
+
+  - id: short-3-offline
+    title: "2.15 billion people are still offline #shorts"
+    cover_lines: ["2.15 BILLION", "STILL OFFLINE"]
+    description: |
+      In 2024, 72.7% of people in the 147 countries with data (UN members with more than a million people) used the internet. That leaves about 2.15 billion people offline. In Burundi, only 8.6% of people use the internet; in Uganda about 9% and in Chad 12.6%, even though Uganda has 83.2 mobile subscriptions per 100 people.
+
+      Data: ITU via World Bank World Development Indicators; population UN WPP 2024; compiled by Gapminder (CC BY 4.0).
+    segments:
+      - id: o01
+        role: hook
+        say: "2.15 billion people are still offline."
+        visual: {type: counter, value: {claim: offline2024}, from: 0, suffix: "B", kicker: "PEOPLE OFFLINE, 2024", label: "in the 147 countries with data",
+                 color: red, anim: 1.0}
+      - id: o02
+        role: build
+        say: "That's more than a quarter of everyone, even after the internet reached 72.7 percent."
+        visual: {type: people, total: 100, cols: 10, from: 100, to: {claim: w2024}, color: yellow,
+                 title: "Out of every 100 people, online (2024)"}
+      - id: o03
+        role: turn
+        say: "In Burundi, just 8.6 percent are online. Fewer than 1 in 10."
+        visual: {type: globe, iso: BDI, from: [100, 0], zoom: 2.4, anim: 1.0, label: "BURUNDI, 2024", value: {claim: bi2024}, suffix: "%",
+                 title: "Share of people online", color: red}
+      - id: o04
+        role: build
+        say: "The world went from 6.6 percent online in 2000 to 72.7 today."
+        visual: {type: milestones, start: 1996, end: 2028, color: yellow, gaps: false,
+                 items: [{label: "6.6%", year: 2000, color: orange}, {label: "28.5%", year: 2010}, {label: "72.7%", year: 2024}]}
+      - id: o05
+        role: build
+        say: "Burundi crawled from 1.0 percent in 2010."
+        visual:
+          type: line
+          title: "Burundi: share of people using the internet"
+          start: 2005
+          end: 2024
+          anim: 2.6
+          ymin: 0
+          ymax: 20
+          yticks: [0, 10, 20]
+          yfmt: "{:g}%"
+          xticks: [2005, 2015, 2024]
+          value_fmt: "{:.1f}%"
+          series: [{dataset: gapminder_digital, entity: Burundi, column: internet, color: red}]
+      - id: o06
+        role: context
+        say: "Uganda, about 9 percent. Chad, 12.6."
+        visual:
+          type: map
+          title: "Share of people using the internet, 2024"
+          dataset: gapminder_digital
+          column: internet
+          year: 2024
+          bins: [0, 20, 60, 90, 101]
+          colors: [red, orange, cyan, yellow]
+          legend: ["under 20%", "20–60%", "60–90%", "over 90%"]
+          highlight: [BDI, UGA, TCD]
+      - id: o07
+        role: context
+        say: "Yet Uganda has 83.2 phone lines per 100 people. The signal is there. Affordable data isn't."
+        visual: {type: slam, lines: ["SIGNAL: YES.", "DATA: TOO EXPENSIVE."], colors: [text, red], sizes: [150, 120], times: [0.05, 0.8]}
+      - id: o08
+        role: close
+        say: "Who got online the fastest? The full story is below."
+        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}

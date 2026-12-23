@@ -58,3 +58,17 @@ def test_share_kind_weights_by_population():
     assert 50 < v < 80
     c["cond"] = "tfr < 0"
     assert F.evaluate(c) == 0.0
+
+
+def test_wmean_kind_is_population_weighted():
+    from hat import factcheck as F
+    c = {"kind": "wmean", "dataset": "gapminder_fasttrack", "year": 2023, "column": "lex", "where": "un_state > 0"}
+    v = F.evaluate(c)
+    assert 70 < v < 76  # population-weighted mean life expectancy, close to the world figure (74.0)
+
+
+def test_total_kind_sums_an_expression():
+    from hat import factcheck as F
+    c = {"kind": "total", "dataset": "gapminder_fasttrack", "year": 2023, "where": "un_state > 0 and pop > 0",
+         "needs": ["pop"], "expr": "pop / 1000000000"}
+    assert 7.5 < F.evaluate(c) < 8.5  # billions of people in UN member states

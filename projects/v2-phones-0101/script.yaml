@@ -1,0 +1,205 @@
+# Format V2 — 2 Short (mobil abonelik, cuma 1 Oca 2027 paketi): BAE 100 kişiye 203 hat (1. sıra); Bangladeş 0,21 → 108.
+# Veri: gapminder_digital (ITU via World Bank WDI, Gapminder), 2024 son yıl. Abonelik = hat, kişi değil.
+id: v2-phones-0101
+format: v2
+look: gunes
+voice: am_puck
+speed: 1.12
+datasets: [gapminder_digital]
+music: {bpm: 102, seed: 91}
+music_db: -17
+caption_emphasis: [lines, phones, people, more, every]
+disclosure:
+  realistic_synthetic_people: false
+  real_person_likeness_or_voice: false
+  altered_real_events: false
+  realistic_synthetic_scenes: false
+
+tags: [mobile phones, phone subscriptions, SIM cards, UAE, Bangladesh, telecom, technology, ITU, World Bank, Gapminder,
+       data visualization, shorts]
+hashtags: ["#shorts", "#phones", "#technology", "#dataviz"]
+
+thumbnail:
+  beat: a01
+  lines: ["203 LINES", "PER 100 PEOPLE"]
+
+title_basis:
+  "203 phone lines for every 100 people": [ae2024, ae_top]
+  "0.2 phone lines per 100 people in 2000. Now 108": [bd2000_round, bd2024]
+
+allowed_numbers:
+  "100": "Oran ifadesi: '100 kişiye' (phones sütununun tanımı)"
+  "4.0": "Lisans adı: CC BY 4.0"
+  "1": "Sayma sözcüğü ('number 1')"
+  "2": "Sayma: '2 lines' / 'two lines' açıklaması (ae2024 ≈ 2 ile)"
+
+claims:
+  ae2024: {dataset: gapminder_digital, entity: UAE, year: 2024, column: phones, shown: "203"}
+  ae_top: {kind: rank, dataset: gapminder_digital, entity: UAE, year: 2024, column: phones, strict: true, where: "un_state > 0 and pop > 1000000", shown: "1"}
+  ae2000: {dataset: gapminder_digital, entity: UAE, year: 2000, column: phones, shown: "40.9"}
+  ae2005: {dataset: gapminder_digital, entity: UAE, year: 2005, column: phones, shown: "97.2"}
+  ae_net: {dataset: gapminder_digital, entity: UAE, year: 2024, column: internet, shown: "100"}
+  us2024: {dataset: gapminder_digital, entity: USA, year: 2024, column: phones, shown: "113"}
+  kr2024: {dataset: gapminder_digital, entity: South Korea, year: 2024, column: phones, shown: "173"}
+  ae_two:
+    kind: assert
+    says: "UAE 2024: more than 2 subscriptions per person"
+    expr: "a > 200"
+    vars: {a: {dataset: gapminder_digital, entity: UAE, year: 2024, column: phones}}
+  n_over100: {kind: count, dataset: gapminder_digital, year: 2024, where: "un_state > 0 and pop > 1000000 and phones > 100", shown: "98"}
+  n_data: {kind: count, dataset: gapminder_digital, year: 2024, where: "un_state > 0 and pop > 1000000 and phones >= 0", shown: "129"}
+  bd2000: {dataset: gapminder_digital, entity: Bangladesh, year: 2000, column: phones, shown: "0.21"}
+  bd2000_round: {dataset: gapminder_digital, entity: Bangladesh, year: 2000, column: phones, shown: "0.2"}
+  bd2010: {dataset: gapminder_digital, entity: Bangladesh, year: 2010, column: phones, shown: "44.6"}
+  bd2024: {dataset: gapminder_digital, entity: Bangladesh, year: 2024, column: phones, shown: "108"}
+  bd_pop: {dataset: gapminder_digital, entity: Bangladesh, year: 2024, column: pop, scale: 1.0e+6, shown: "174"}
+  bd_lines:
+    kind: derived
+    expr: "f / 100 * p / 1000000"
+    vars:
+      f: {dataset: gapminder_digital, entity: Bangladesh, year: 2024, column: phones}
+      p: {dataset: gapminder_digital, entity: Bangladesh, year: 2024, column: pop}
+    shown: "188"
+  bd_over100: {kind: first_year, from: 2000, vars: {f: {dataset: gapminder_digital, entity: Bangladesh, column: phones}}, cond: "f > 100", shown: "2019"}
+  bd_net: {dataset: gapminder_digital, entity: Bangladesh, year: 2024, column: internet, shown: "53.4"}
+
+shorts:
+  - id: short-1-uae
+    title: "The UAE has 203 phone lines for every 100 people #shorts"
+    cover_lines: ["203 LINES", "PER 100 PEOPLE"]
+    description: |
+      In 2024, the United Arab Emirates had 203 mobile subscriptions for every 100 people, the highest of any UN member with more than a million people. In 2000 it was 40.9. South Korea had 173 and the United States 113. Subscriptions count lines, not people: many people carry two.
+
+      Data: ITU via World Bank World Development Indicators, compiled by Gapminder (CC BY 4.0).
+    segments:
+      - id: a01
+        role: hook
+        say: "203 phone lines for every 100 people. That's the UAE."
+        visual: {type: counter, value: {claim: ae2024}, from: 0, kicker: "UAE, 2024", label: "mobile subscriptions per 100 people",
+                 color: yellow, anim: 1.0}
+      - id: a02
+        role: build
+        say: "Number 1 of all big countries. South Korea: 173. The USA: 113."
+        visual:
+          type: rank
+          title: "Mobile subscriptions per 100 people, 2024"
+          dataset: gapminder_digital
+          column: phones
+          year: 2024
+          items: [{entity: UAE}, {entity: South Korea}, {entity: USA}]
+          highlight: [UAE]
+          value_fmt: "{:.0f}"
+          vmax: 220
+          anim: 0.9
+      - id: a03
+        role: turn
+        say: "In 2000, the UAE had 40.9. By 2005, 97.2."
+        visual: {type: milestones, start: 1996, end: 2028, color: yellow, gaps: false,
+                 items: [{label: "40.9", year: 2000, color: orange}, {label: "97.2", year: 2005}, {label: "203", year: 2024}]}
+      - id: a04
+        role: build
+        say: "That's more than 2 lines per person."
+        visual: {type: slam, lines: ["MORE THAN", "2 LINES EACH"], colors: [text, yellow], sizes: [140, 170], times: [0.05, 0.6]}
+      - id: a05
+        role: build
+        say: "Every single person has a line, and then some."
+        visual: {type: people, total: 100, cols: 10, from: 0, to: 100, color: yellow,
+                 title: "UAE: every person has a line, and then some"}
+      - id: a06
+        role: context
+        say: "In 98 of 129 countries, lines now outnumber people."
+        visual:
+          type: map
+          title: "Mobile subscriptions per 100 people, 2024"
+          dataset: gapminder_digital
+          column: phones
+          year: 2024
+          bins: [0, 50, 100, 150, 400]
+          colors: [red, orange, cyan, yellow]
+          legend: ["under 50", "50–100", "100–150", "over 150"]
+          highlight: [ARE]
+      - id: a07
+        role: context
+        say: "Why two lines? Work and home. Calls on one network, data on another."
+        visual:
+          type: line
+          title: "UAE: mobile subscriptions per 100 people"
+          start: 2000
+          end: 2024
+          anim: 2.6
+          ymin: 0
+          ymax: 250
+          yticks: [0, 100, 200]
+          xticks: [2000, 2012, 2024]
+          value_fmt: "{:.0f}"
+          series: [{dataset: gapminder_digital, entity: UAE, column: phones, color: yellow}]
+      - id: a08
+        role: close
+        say: "Phones came first, the internet followed. The full story is below."
+        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
+
+  - id: short-2-bangladesh
+    title: "Bangladesh: 0.2 phone lines per 100 people in 2000. Now 108 #shorts"
+    cover_lines: ["0.2 → 108", "PER 100 PEOPLE"]
+    description: |
+      In 2000, Bangladesh had 0.21 mobile subscriptions per 100 people. In 2010 it had 44.6, and in 2024 108: about 188 million lines for 174 million people. It passed one line per person in 2019. 53.4% of Bangladeshis used the internet in 2024.
+
+      Data: ITU via World Bank World Development Indicators; population UN WPP 2024; compiled by Gapminder (CC BY 4.0).
+    segments:
+      - id: b01
+        role: hook
+        say: "0.2 phone lines per 100 people. Bangladesh, in 2000."
+        visual: {type: globe, iso: BGD, from: [60, 20], zoom: 2.2, anim: 1.0, label: "BANGLADESH, 2000", value: {claim: bd2000},
+                 title: "Mobile subscriptions per 100 people", color: red}
+      - id: b02
+        role: build
+        say: "Almost nobody had a mobile. Then the line took off."
+        visual:
+          type: line
+          title: "Bangladesh: mobile subscriptions per 100 people"
+          start: 2000
+          end: 2024
+          anim: 2.6
+          ymin: 0
+          ymax: 120
+          yticks: [0, 50, 100]
+          xticks: [2000, 2012, 2024]
+          value_fmt: "{:.0f}"
+          series: [{dataset: gapminder_digital, entity: Bangladesh, column: phones, color: yellow}]
+      - id: b03
+        role: build
+        say: "44.6 by 2010. Past 100 by 2019."
+        visual: {type: milestones, start: 1996, end: 2028, color: yellow, gaps: false,
+                 items: [{label: "0.21", year: 2000, color: red}, {label: "44.6", year: 2010, color: orange}, {label: "> 100", year: 2019}]}
+      - id: b04
+        role: turn
+        say: "In 2024: 108."
+        visual: {type: counter, value: {claim: bd2024}, from: 0.21, kicker: "BANGLADESH, 2024", label: "mobile subscriptions per 100 people",
+                 color: yellow, anim: 1.0}
+      - id: b05
+        role: context
+        say: "More lines than people, like most countries now."
+        visual:
+          type: map
+          title: "Mobile subscriptions per 100 people, 2024"
+          dataset: gapminder_digital
+          column: phones
+          year: 2024
+          bins: [0, 50, 100, 150, 400]
+          colors: [red, orange, cyan, yellow]
+          legend: ["under 50", "50–100", "100–150", "over 150"]
+          highlight: [BGD]
+      - id: b06
+        role: build
+        say: "About 188 million lines, for 174 million people."
+        visual: {type: counter, value: {claim: bd_lines}, from: 0, suffix: "M", kicker: "BANGLADESH, 2024", label: "mobile lines for 174 million people",
+                 color: cyan, anim: 1.0}
+      - id: b07
+        role: context
+        say: "And through those phones, 53.4 percent of Bangladeshis are now online."
+        visual: {type: people, total: 100, cols: 10, from: 0, to: {claim: bd_net}, color: cyan,
+                 title: "Out of every 100 Bangladeshis, online (2024)"}
+      - id: b08
+        role: close
+        say: "Phones came first, the internet followed. The full story is below."
+        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}

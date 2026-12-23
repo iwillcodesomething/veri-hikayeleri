@@ -61,6 +61,41 @@ datasets:
       - {as: total_pop, expr: "urban_pop / (urban_pct / 100)"}
       - {as: rural_pop, expr: "total_pop - urban_pop"}
 
+  gapminder_digital:
+    title: "Systema Globalis: internet users, mobile phone subscriptions (+ population from Gapminder Fast Track)"
+    publisher: "Gapminder (data from ITU via World Bank, World Development Indicators; population from UN WPP 2024)"
+    homepage: "https://github.com/open-numbers/ddf--gapminder--systema_globalis"
+    license: "CC BY 4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    credit: "ITU via World Bank WDI (internet users, mobile subscriptions); population UN WPP 2024; compiled by Gapminder"
+    credit_short: "ITU / World Bank via Gapminder (CC BY 4.0)"
+    kind: ddf
+    # Cuma 1 Oca 2027 paketi için eklendi. internet = son 3 ayda interneti kullanan nüfus yüzdesi (ITU);
+    # phones = 100 kişiye mobil abonelik (bir kişinin birden çok hattı olabilir, 100'ü geçebilir);
+    # pop yalnız nüfus ağırlıklı dünya ortalaması ve ülke kümesi için. (Systema Globalis'teki enflasyon GDP deflatörü,
+    # tüketici fiyatı değil: bu yüzden alınmadı.)
+    parts:
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--systema_globalis/master/countries-etc-datapoints/ddf--datapoints--internet_users--by--geo--time.csv"
+        key: geo
+        value: internet_users
+        as: internet
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--systema_globalis/master/countries-etc-datapoints/ddf--datapoints--cell_phones_per_100_people--by--geo--time.csv"
+        key: geo
+        value: cell_phones_per_100_people
+        as: phones
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/master/countries_etc_datapoints/ddf--datapoints--pop--by--country--time.csv"
+        key: country
+        value: pop
+        as: pop
+      - url: "https://raw.githubusercontent.com/open-numbers/ddf--gapminder--systema_globalis/master/ddf--entities--geo--country.csv"
+        role: names
+        key: country
+        name: name
+        entity_columns: {un_state: un_state, iso3: iso3166_1_alpha3}
+    global_names: {}
+    min_year: 1960
+    max_year: 2025
+
   gapminder_fasttrack:
     title: "Gapminder Fast Track: fertility, population (UN WPP 2024 incl. projections), life expectancy, GDP per capita (PPP)"
     publisher: "Gapminder (fertility and population from UN World Population Prospects 2024)"

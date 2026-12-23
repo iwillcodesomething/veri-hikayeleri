@@ -166,6 +166,25 @@ def evaluate(claim: dict, claims: dict | None = None) -> float:
     if kind == "count":
         df = _country_rows(claim["dataset"], claim["year"])
         return float(sum(bool(safe_eval(claim["where"], r.to_dict())) for _, r in df.iterrows()))
+    if kind == "total":
+        # sum of a per-country expression (e.g. people offline = (100 - internet) / 100 * pop) over countries with data
+        df = _country_rows(claim["dataset"], claim["year"])
+        if claim.get("where"):
+            df = df[[bool(safe_eval(claim["where"], r.to_dict())) for _, r in df.iterrows()]]
+        need = claim.get("needs", [])
+        df = df.dropna(subset=need) if need else df
+        return float(sum(safe_eval(claim["expr"], r.to_dict()) for _, r in df.iterrows()))
+    if kind == "wmean":
+        # weighted mean of `column` over countries with data (e.g. share of the world online, weighted by pop)
+        df = _country_rows(claim["dataset"], claim["year"])
+        if claim.get("where"):
+            df = df[[bool(safe_eval(claim["where"], r.to_dict())) for _, r in df.iterrows()]]
+        wcol = claim.get("weight", "pop")
+        df = df.dropna(subset=[wcol, claim["column"]])
+        total = float(df[wcol].sum())
+        if total <= 0:
+            raise data.DataError("ağırlık toplamı sıfır")
+        return float((df[claim["column"]] * df[wcol]).sum()) / total
     if kind == "share":
         # percent of the total `weight` (e.g. pop) living in countries where `cond` holds; `where` limits the set
         df = _country_rows(claim["dataset"], claim["year"])
