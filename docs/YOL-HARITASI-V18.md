@@ -29,7 +29,8 @@ sürüm ayrı dal + taslak PR (bir öncekinin üstüne yığılı), testler yeş
 | V16 | `v18/v16-dil-getirisi` | #25 (taslak) |
 | V17 | `v18/v17-vay-kalibre` | #26 (taslak) |
 | V18 | `v18/v18-karar-raporu` | #27 (taslak) |
-| V19 | `v18/v19-senaryo-rakam` | taslak |
+| V19 | `v18/v19-senaryo-rakam` | #28 (taslak) |
+| V20 | `v18/v20-saat-plani` | taslak |
 
 Birleştirme önerisi: sırayla #21 → … → V18; her PR bir öncekinin üstüne yığılıdır, en alttaki main'e alınınca bir
 sonrakinin tabanı main'e çevrilir. Haftalık rapor iş akışındaki yeni adımlar main'e girdikten sonraki ilk pazartesi

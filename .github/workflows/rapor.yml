@@ -95,6 +95,17 @@ jobs:
           python3 -m hat dil-getirisi --canli --dublaj-git . --cikti "$RUNNER_TEMP/raporlar"
           cat "$RUNNER_TEMP/raporlar/dil-getirisi.md" >> "$GITHUB_STEP_SUMMARY"
 
+      # V20: YPP izlenme saati planı + uzun videolara trafik kaynağı (Analytics okuma)
+      - name: Saat planı
+        continue-on-error: true
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          python3 -m hat saat-plani --trafik --rapor "$RUNNER_TEMP/raporlar"
+          cat "$RUNNER_TEMP/raporlar/saat-plani.md" >> "$GITHUB_STEP_SUMMARY"
+
       # V18: karar raporu (aynı klasördeki çıktılardan; ek API isteği yok). Eğilim için bir önceki rapor raporlar
       # dalından alınır.
       - name: Karar raporu
