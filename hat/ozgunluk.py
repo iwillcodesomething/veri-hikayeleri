@@ -191,6 +191,8 @@ def content_checks(g, project) -> None:
               f"söz {loop.get('promise')} → cevap {loop.get('payoff')}")
         ch = [s for s in segs if s.chapter]
         g.add(grp, "Bölüm sayısı ≥ 6 (her 1,5–2,5 dk'da yeniden kanca)", len(ch) >= 6, f"{len(ch)} bölüm")
+    from .uzun_tutma import script_gate_checks  # V19: başlık rakamı ve 90. sn kancası, render öncesi (uyarı)
+    script_gate_checks(g, project)
     all_say = " ".join(s.say for p in project.pieces() for s in p.segments)
     m = EXPERT_PERSONA.search(all_say)
     g.add(grp, "Anlatıcı uzman/kişi gibi konuşmuyor (YouTube: hassas konuda yapay zekâ personası yok)", not m,

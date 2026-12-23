@@ -28,8 +28,20 @@ sürüm ayrı dal + taslak PR (bir öncekinin üstüne yığılı), testler yeş
 | V15 | `v18/v15-uzun-tutma` | #24 (taslak) |
 | V16 | `v18/v16-dil-getirisi` | #25 (taslak) |
 | V17 | `v18/v17-vay-kalibre` | #26 (taslak) |
-| V18 | `v18/v18-karar-raporu` | taslak |
+| V18 | `v18/v18-karar-raporu` | #27 (taslak) |
+| V19 | `v18/v19-senaryo-rakam` | taslak |
 
 Birleştirme önerisi: sırayla #21 → … → V18; her PR bir öncekinin üstüne yığılıdır, en alttaki main'e alınınca bir
 sonrakinin tabanı main'e çevrilir. Haftalık rapor iş akışındaki yeni adımlar main'e girdikten sonraki ilk pazartesi
 çalışır.
+
+## V19–V22 (22.12.2026 gecesi eklendi)
+
+Ekrem'in "beklemeden geliştirmeye devam" isteğiyle; aynı kurallar, her sürüm V18'in üstüne yığılı taslak PR.
+
+| Sürüm | Ne | Kabul ölçütü | Komut |
+|---|---|---|---|
+| **V19** Senaryoda başlık rakamı | V15 kurallarını render öncesine taşır: senaryodan tahmini zamanlama (~150 kelime/dk × hız) ile başlık rakamı ilk 30 sn'de mi, 75–105 sn arasında kanca var mı; Short başlığındaki rakam ilk ~3 sn'de mi. `hat ozgunluk`'ta uyarı. | Sağlık videosunun gerçek senaryosu, gerçek altyazıyla aynı sonucu veriyor (45 ilk 30 sn'de yok; kanca 83. sn, altyazıda 77.). | `python -m hat ozgunluk <id>` |
+| **V20** YPP saat planı | Uzun video izlenme saatinin haftalık hızı, 12 ayda eşiğe gereken hız ve üç kaldıraçla senaryolar (haftalık uzun video, izlenme/video, ortalama izleme süresi); uzun videolara trafiğin nereden geldiği (Shorts, arama, öneri). | Veri yoksa "veri yetersiz"; hesap testte. | `python -m hat saat-plani` |
+| **V21** Konu radarı: aile performansı | Radar puanına kanalın kendi verisi eklenir: konu ailesi başına günlük izlenme (videolar başlık/projeyle aileye eşlenir). | Veri yoksa ağırlık değişmez; testte. | `python -m hat radar` |
+| **V22** Yayın takvimi denetimi | Önümüzdeki 14 günün zamanlanmış videoları (kanal + kuyruk): aynı saate iki video, boş gün, aynı konudan art arda 3'ten fazla Short. Salt okunur. | Çakışma, boşluk ve seri testte; ağ yoksa yalnız kuyrukla çalışır. | `python -m hat takvim` |
