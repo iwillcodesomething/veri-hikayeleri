@@ -22,4 +22,5 @@ sürüm ayrı dal + taslak PR (bir öncekinin üstüne yığılı), testler yeş
 
 | Sürüm | Dal | PR |
 |---|---|---|
-| V12 | `v18/v12-kuyruk` | taslak |
+| V12 | `v18/v12-kuyruk` | #21 (taslak) |
+| V13 | `v18/v13-onkontrol` | taslak |
