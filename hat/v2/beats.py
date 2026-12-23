@@ -279,15 +279,16 @@ class Globe(Beat):
             ring.blit(canvas)
             label = s.get("label")
             if label:
-                ly = cy + R * 0.62 if not ctx.vertical else min(cy + R * 0.78, y1 - 40 * u)
+                # yakınlaşınca etiket kadrajın altına taşmasın (yatay uzun videoda da)
+                ly = min(cy + R * 0.62, y1 - 40 * u) if not ctx.vertical else min(cy + R * 0.78, y1 - 40 * u)
                 ls = fit_size(label, "black", ctx.W * 0.86, 96 * u)
                 text(canvas, label, ctx.W / 2, ly, "black", ls, "text", stroke=int(8 * u), alpha=glow_a,
                      scale=0.9 + 0.1 * back_out((t - an * 0.7) / 0.25))
             if "value" in s:
                 v = f"{s.get('prefix', '')}{ctx.shown(s['value'])}{s.get('suffix', '')}"
                 vy = cy - R * 0.62
-                if ctx.vertical:  # zoom büyütünce rakam başlığın üstüne binmesin
-                    vy = max(vy, ctx.title_y + 160 * u)
+                # zoom büyütünce rakam başlığın üstüne binmesin ve kadrajın dışına çıkmasın (dikey ve yatay)
+                vy = max(vy, ctx.title_y + (160 if ctx.vertical else 150) * u)
                 text(canvas, v, ctx.W / 2, vy, "black", 200 * u, s.get("value_color", "yellow"), stroke=int(10 * u),
                      glow=int(16 * u), alpha=glow_a, scale=back_out((t - an * 0.75) / 0.28))
 
