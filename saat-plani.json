@@ -1,0 +1,27 @@
+{
+  "donem": [
+    "2026-11-25",
+    "2026-12-22"
+  ],
+  "mevcut_saat": 0.6,
+  "haftalik_saat": 0.15,
+  "gereken_haftalik_saat": 76.9,
+  "uzun_video": 4,
+  "izlenen_uzun_video": 3,
+  "izlenme_per_video": 9.3,
+  "ort_izleme_dk": 1.32,
+  "ort_uzunluk_dk": 8.2,
+  "tutma_yuzde": 16.1,
+  "carpan": 498.9,
+  "tutma_carpani": 1.56,
+  "karar": "HIZLANMALI",
+  "gerekce": "Haftada 0.2 saat, gereken 76.9 (×498.9). Tutma %25'e çıkarsa ×1.56 gelir; kalan ×320.7 için ya video başına ~2993 izlenme (şimdi 9) ya da haftada ~641 uzun video gerekir.",
+  "trafik": {
+    "Önerilen videolar": 85.2,
+    "Kanal sayfası": 7.4,
+    "YouTube araması": 3.7,
+    "Dış bağlantı": 3.7,
+    "Doğrudan / bilinmeyen": 0.0
+  },
+  "shorts_payi": 0.0
+}

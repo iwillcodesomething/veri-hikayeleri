@@ -5,6 +5,7 @@ Deneme çıktısı: aşağıdakilerin hiçbiri kanala yazılmadı.
 ## Oynatma listeleri
 
 - Değişiklik yok: her uzun video ailesinin listesinde.
+- Ailesi bilinmiyor (özgünlük kaydında yok): "45 Countries Outlive America While Spending Less"; elle seç.
 
 ## Short → uzun video bağlantıları
 
@@ -17,6 +18,21 @@ Deneme çıktısı: aşağıdakilerin hiçbiri kanala yazılmadı.
 - "Solar just passed wind for the first time #Shorts": açıklamada uzun video bağlantısı yok. Önerilen satır (aynı proje): `Full story: https://youtu.be/IpHkXKfqcAc` (Studio'da açıklamaya ve "İlgili video" alanına).
 
 ## Bitiş ekranı, kartlar ve sabit yorum (Studio, elle)
+
+## 45 Countries Outlive America While Spending Less
+
+- Bitiş ekranı (son ≥ 8 sn): Studio → Düzenleyici → Bitiş ekranı → "Video: izleyiciye en uygun" + "Abone ol".
+  İkinci video öğesi olarak aynı ailedeki liste: **More data stories**.
+- Kart: açık döngünün cevaplandığı bölümden hemen sonra, aynı ailedeki listeye ya da en çok izlenen uzun videoya.
+- Sabit yorum (Studio → Yorumlar → yorumu yaz → ⋮ → Sabitle):
+
+```
+Our take: the numbers in this video come from open data; see the description.
+
+What should we chart next? The most requested topic goes on our list.
+
+Sources and method are in the description.
+```
 
 ## The Day Earth Stops Growing
 

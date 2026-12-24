@@ -1,0 +1,160 @@
+{
+  "donem": [
+    "2026-11-25",
+    "2026-12-22"
+  ],
+  "toplam_izlenme": 198,
+  "diller": {
+    "es": {
+      "video": 12,
+      "izlenme": 0,
+      "pay_yuzde": 0.0,
+      "karar": "VERİ YETERSİZ",
+      "maliyet": {
+        "is": 21,
+        "basarisiz": 9,
+        "yeniden_deneme": 15,
+        "kisaltma_bolum": 43,
+        "en_yuksek_hiz": 1.3,
+        "cer": null,
+        "motor": "Kokoro"
+      }
+    },
+    "pt": {
+      "video": 12,
+      "izlenme": 0,
+      "pay_yuzde": 0.0,
+      "karar": "VERİ YETERSİZ",
+      "maliyet": {
+        "is": 21,
+        "basarisiz": 10,
+        "yeniden_deneme": 15,
+        "kisaltma_bolum": 48,
+        "en_yuksek_hiz": 1.3,
+        "cer": null,
+        "motor": "Kokoro"
+      }
+    },
+    "hi": {
+      "video": 12,
+      "izlenme": 0,
+      "pay_yuzde": 0.0,
+      "karar": "VERİ YETERSİZ",
+      "maliyet": {
+        "is": 23,
+        "basarisiz": 13,
+        "yeniden_deneme": 16,
+        "kisaltma_bolum": 99,
+        "en_yuksek_hiz": 1.3,
+        "cer": null,
+        "motor": "Kokoro"
+      }
+    },
+    "ar": {
+      "video": 12,
+      "izlenme": 0,
+      "pay_yuzde": 0.0,
+      "karar": "VERİ YETERSİZ",
+      "maliyet": {
+        "is": 26,
+        "basarisiz": 19,
+        "yeniden_deneme": 15,
+        "kisaltma_bolum": 103,
+        "en_yuksek_hiz": 1.3,
+        "cer": null,
+        "motor": "Chatterbox"
+      }
+    },
+    "id": {
+      "video": 12,
+      "izlenme": 0,
+      "pay_yuzde": 0.0,
+      "karar": "VERİ YETERSİZ",
+      "maliyet": {
+        "is": 20,
+        "basarisiz": 9,
+        "yeniden_deneme": 12,
+        "kisaltma_bolum": 51,
+        "en_yuksek_hiz": 1.3,
+        "cer": null,
+        "motor": "Chatterbox"
+      }
+    },
+    "fr": {
+      "video": 12,
+      "izlenme": 0,
+      "pay_yuzde": 0.0,
+      "karar": "VERİ YETERSİZ",
+      "maliyet": {
+        "is": 12,
+        "basarisiz": 0,
+        "yeniden_deneme": 5,
+        "kisaltma_bolum": 9,
+        "en_yuksek_hiz": 1.3,
+        "cer": null,
+        "motor": "Kokoro"
+      }
+    },
+    "de": {
+      "video": 12,
+      "izlenme": 0,
+      "pay_yuzde": 0.0,
+      "karar": "VERİ YETERSİZ",
+      "maliyet": {
+        "is": 17,
+        "basarisiz": 7,
+        "yeniden_deneme": 10,
+        "kisaltma_bolum": 28,
+        "en_yuksek_hiz": 1.3,
+        "cer": null,
+        "motor": "Piper"
+      }
+    },
+    "ja": {
+      "video": 12,
+      "izlenme": 0,
+      "pay_yuzde": 0.0,
+      "karar": "VERİ YETERSİZ",
+      "maliyet": {
+        "is": 16,
+        "basarisiz": 5,
+        "yeniden_deneme": 9,
+        "kisaltma_bolum": 22,
+        "en_yuksek_hiz": 1.3,
+        "cer": null,
+        "motor": "Piper"
+      }
+    },
+    "ru": {
+      "video": 12,
+      "izlenme": 0,
+      "pay_yuzde": 0.0,
+      "karar": "VERİ YETERSİZ",
+      "maliyet": {
+        "is": 25,
+        "basarisiz": 12,
+        "yeniden_deneme": 14,
+        "kisaltma_bolum": 76,
+        "en_yuksek_hiz": 1.3,
+        "cer": null,
+        "motor": "Chatterbox"
+      }
+    },
+    "tr": {
+      "video": 12,
+      "izlenme": 0,
+      "pay_yuzde": 0.0,
+      "karar": "VERİ YETERSİZ",
+      "maliyet": {
+        "is": 20,
+        "basarisiz": 7,
+        "yeniden_deneme": 12,
+        "kisaltma_bolum": 29,
+        "en_yuksek_hiz": 1.3,
+        "cer": null,
+        "motor": "Chatterbox"
+      }
+    }
+  },
+  "not": "Kanalın dönemdeki toplam izlenmesi 198; ülke payları için en az 1000 gerekli."
+}

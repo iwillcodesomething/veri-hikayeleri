@@ -1,0 +1,24 @@
+{
+  "donem": [
+    "2026-11-25",
+    "2026-12-22"
+  ],
+  "puanli": 30,
+  "notlar": [
+    "30 puanlı başlık raporda yok (henüz yayında değil ya da başlık değişti)."
+  ],
+  "gruplar": {
+    "short": {
+      "n": 0,
+      "videolar": [],
+      "karar": "VERİ YETERSİZ",
+      "gerekce": "0 puanlı olgun Short var; kalibrasyon için en az 8 gerekli."
+    },
+    "long": {
+      "n": 0,
+      "videolar": [],
+      "karar": "VERİ YETERSİZ",
+      "gerekce": "0 puanlı olgun uzun video var; kalibrasyon için en az 8 gerekli."
+    }
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "tarih": "2026-12-24",
+  "donem": [
+    "2026-11-25",
+    "2026-12-22"
+  ],
+  "rapor_sayisi": 2,
+  "kanal": {
+    "ad": "Curvelore",
+    "abone": 2,
+    "toplam_izlenme": 945,
+    "video_sayisi": 16
+  },
+  "buyume": {
+    "son7_izlenme": 828.0,
+    "onceki7_izlenme": 0.0,
+    "degisim_yuzde": null,
+    "abone_net_28g": 2.0
+  },
+  "ypp": {
+    "durum": {
+      "uzun_saat": 0.6,
+      "saat_esik": 4000,
+      "abone": 2,
+      "abone_esik": 1000,
+      "saat_yuzde": 0.0,
+      "abone_yuzde": 0.2
+    },
+    "haftalik_saat": 1.8,
+    "kalan_hafta": 2285.4
+  },
+  "kararlar": [
+    [
+      "Kanal",
+      "DEĞİŞTİR",
+      "2026-12-20'dan bu yana +1 abone (eşik 20). Format ya da konu ailesi değişmeli; Short ve konu kararları neyin değişeceğini gösterir."
+    ],
+    [
+      "YPP (para kazanma)",
+      "UZUN VİDEOYA AĞIRLIK VER",
+      "Bu hızla 4.000 saate ~2285 hafta (tahmin, doğrusal); 12 ay sınırının dışında."
+    ],
+    [
+      "Short formatı (V14)",
+      "VERİ YETERSİZ",
+      "Yeni formatta 0 olgun Short var, karar için en az 5 gerekli."
+    ],
+    [
+      "Uzun video (V15)",
+      "VERİ YETERSİZ",
+      "0 olgun uzun video var (7+ gün, 50+ izlenme); karar için en az 2 gerekli."
+    ],
+    [
+      "Konu seçimi / vay be (V17)",
+      "VERİ YETERSİZ",
+      "0 puanlı olgun Short var; kalibrasyon için en az 8 gerekli."
+    ],
+    [
+      "Diller (V16)",
+      "VERİ YETERSİZ",
+      "Kanalın dönemdeki toplam izlenmesi 198; ülke payları için en az 1000 gerekli."
+    ]
+  ],
+  "ayrinti": {
+    "short": {
+      "donem": [
+        "2026-11-25",
+        "2026-12-22"
+      ],
+      "hedef_yuzde": 50,
+      "yeni_baslangic": "2026-12-23",
+      "eski": {
+        "n": 4,
+        "mean": 38.0,
+        "sd": 11.060286313352528,
+        "se": 5.530143156676264,
+        "weighted": 37.296832116788316
+      },
+      "yeni": {
+        "n": 0,
+        "mean": null,
+        "sd": null,
+        "se": null,
+        "weighted": null
+      },
+      "karar": "VERİ YETERSİZ",
+      "gerekce": "Yeni formatta 0 olgun Short var, karar için en az 5 gerekli.",
+      "notlar": [
+        "16 Short henüz 3 günlük değil ya da yayında değil; sayılmadı.",
+        "2 Short 30 izlenmenin altında; yüzdesi gürültülü olduğu için sayılmadı."
+      ],
+      "videolar": {
+        "eski": [
+          {
+            "id": "y1-oC5QJJC0",
+            "baslik": "Today's cities hold more people than the whole world in 1960 #Shorts",
+            "yayin": "2026-12-19",
+            "izlenme": 155,
+            "ort_izlenme_yuzde": 38.5
+          },
+          {
+            "id": "sPCrLSA6uO8",
+            "baslik": "The year most people started living in cities #Shorts",
+            "yayin": "2026-12-19",
+            "izlenme": 123,
+            "ort_izlenme_yuzde": 53.06999999999999
+          },
+          {
+            "id": "R7dnssJPUH0",
+            "baslik": "42% of the world's solar power comes from one country #Shorts",
+            "yayin": "2026-12-19",
+            "izlenme": 328,
+            "ort_izlenme_yuzde": 33.25
+          },
+          {
+            "id": "yrg5y4yE5bc",
+            "baslik": "Pakistan's solar jump: 2.8% to 19% in five years #Shorts",
+            "yayin": "2026-12-19",
+            "izlenme": 79,
+            "ort_izlenme_yuzde": 27.18
+          }
+        ],
+        "yeni": []
+      }
+    },
+    "uzun": {
+      "donem": [
+        "2026-11-25",
+        "2026-12-22"
+      ],
+      "hedef_yuzde": 25.0,
+      "ozet": {
+        "n": 0,
+        "mean": null,
+        "sd": null,
+        "se": null,
+        "weighted": null
+      },
+      "karar": "VERİ YETERSİZ",
+      "gerekce": "0 olgun uzun video var (7+ gün, 50+ izlenme); karar için en az 2 gerekli.",
+      "videolar": [],
+      "notlar": [
+        "4 uzun video 7 günden yeni ya da 50 izlenmenin altında; sayılmadı."
+      ]
+    },
+    "vay": {
+      "donem": [
+        "2026-11-25",
+        "2026-12-22"
+      ],
+      "puanli": 30,
+      "notlar": [
+        "30 puanlı başlık raporda yok (henüz yayında değil ya da başlık değişti)."
+      ],
+      "gruplar": {
+        "short": {
+          "n": 0,
+          "videolar": [],
+          "karar": "VERİ YETERSİZ",
+          "gerekce": "0 puanlı olgun Short var; kalibrasyon için en az 8 gerekli."
+        },
+        "long": {
+          "n": 0,
+          "videolar": [],
+          "karar": "VERİ YETERSİZ",
+          "gerekce": "0 puanlı olgun uzun video var; kalibrasyon için en az 8 gerekli."
+        }
+      }
+    },
+    "dil": {
+      "donem": [
+        "2026-11-25",
+        "2026-12-22"
+      ],
+      "toplam_izlenme": 198,
+      "diller": {
+        "es": {
+          "video": 12,
+          "izlenme": 0,
+          "pay_yuzde": 0.0,
+          "karar": "VERİ YETERSİZ",
+          "maliyet": {
+            "is": 0
+          }
+        },
+        "pt": {
+          "video": 12,
+          "izlenme": 0,
+          "pay_yuzde": 0.0,
+          "karar": "VERİ YETERSİZ",
+          "maliyet": {
+            "is": 0
+          }
+        },
+        "hi": {
+          "video": 12,
+          "izlenme": 0,
+          "pay_yuzde": 0.0,
+          "karar": "VERİ YETERSİZ",
+          "maliyet": {
+            "is": 0
+          }
+        },
+        "ar": {
+          "video": 12,
+          "izlenme": 0,
+          "pay_yuzde": 0.0,
+          "karar": "VERİ YETERSİZ",
+          "maliyet": {
+            "is": 0
+          }
+        },
+        "id": {
+          "video": 12,
+          "izlenme": 0,
+          "pay_yuzde": 0.0,
+          "karar": "VERİ YETERSİZ",
+          "maliyet": {
+            "is": 0
+          }
+        },
+        "fr": {
+          "video": 12,
+          "izlenme": 0,
+          "pay_yuzde": 0.0,
+          "karar": "VERİ YETERSİZ",
+          "maliyet": {
+            "is": 0
+          }
+        },
+        "de": {
+          "video": 12,
+          "izlenme": 0,
+          "pay_yuzde": 0.0,
+          "karar": "VERİ YETERSİZ",
+          "maliyet": {
+            "is": 0
+          }
+        },
+        "ja": {
+          "video": 12,
+          "izlenme": 0,
+          "pay_yuzde": 0.0,
+          "karar": "VERİ YETERSİZ",
+          "maliyet": {
+            "is": 0
+          }
+        },
+        "ru": {
+          "video": 12,
+          "izlenme": 0,
+          "pay_yuzde": 0.0,
+          "karar": "VERİ YETERSİZ",
+          "maliyet": {
+            "is": 0
+          }
+        },
+        "tr": {
+          "video": 12,
+          "izlenme": 0,
+          "pay_yuzde": 0.0,
+          "karar": "VERİ YETERSİZ",
+          "maliyet": {
+            "is": 0
+          }
+        }
+      },
+      "not": "Kanalın dönemdeki toplam izlenmesi 198; ülke payları için en az 1000 gerekli."
+    }
+  }
+}
