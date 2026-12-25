@@ -1,0 +1,31 @@
+lang: es
+name: Español
+shorts:
+  short-1-britain-coal:
+    title: 'En 2012 el carbón daba el 39 % de la luz británica. Hoy, el 0,1 % #shorts'
+    segs:
+      b01: En 2012, el carbón daba el 39,2 por ciento de la electricidad británica.
+      b02: Su cuota más alta del siglo. El país que inició la era del carbón quemaba más, no menos.
+      b03: Luego cayó. Menos del 10 por ciento en 2016. Menos del 1 en 2024.
+      b04: 'En 2025: 0,1 por ciento. Una de cada 1.000 unidades.'
+      b05: ¿Qué lo reemplazó? Sobre todo el viento. Del 5,5 por ciento en 2012 al 29,4 en 2025.
+      b06: 13 años. De más de un tercio de la red a casi nada.
+      b07: ¿Quién dejará el carbón ahora? La historia completa, en el video largo.
+  short-2-denmark-wind:
+    title: 'Dinamarca obtiene el 58 % de su electricidad del viento #shorts'
+    segs:
+      d01: El 58 por ciento de la electricidad danesa ya viene del viento.
+      d02: 57,7, para ser exactos. Más de la mitad.
+      d03: Ningún otro gran productor obtiene más del viento.
+      d04: En 2000, el carbón daba el 46,5 por ciento y el viento, 11,8. El viento lo superó en 2014. Pasó la mitad de la red en 2019.
+      d05: 'El carbón ya es el 2,7 por ciento. Todos los fósiles juntos: 8,8.'
+      d06: En Dinamarca el viento ganó hace años. Cómo avanza el resto del mundo, en el video largo.
+  short-3-greece-coal:
+    title: 'Grecia: el carbón pasó del 65 % de su electricidad al 4,7 % #shorts'
+    segs:
+      e01: En 2000, el carbón daba el 65 por ciento de la electricidad griega.
+      e02: 64,8, para ser exactos. Casi dos tercios de la red.
+      e03: Luego cayó. Menos del 10 por ciento en 2021. Y en 2022, el sol superó al carbón.
+      e04: 'En 2025, el carbón dio el 4,7 por ciento. 13 veces menos. El sol: 0,3 por ciento en 2010, 22,2 en 2025.'
+      e05: Grecia ya es la número 3 en energía solar entre los grandes productores.
+      e06: ¿Qué país dejará el carbón ahora? La historia completa, en el video largo.
