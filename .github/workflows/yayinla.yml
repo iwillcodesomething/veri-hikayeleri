@@ -1,35 +1,11 @@
-# Bir yayın paketini YouTube'a yükler ve zamanlar.
-# Paket, `python -m hat paket-gonder <klasör>` ile `paket/<ad>` dalına konur (büyük videolar parçalı).
-# "gercek" işaretlenmezse yalnız deneme yapılır: paket denetlenir, plan yazılır, hiçbir şey yüklenmez.
-# Sırlar: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (Ayarlar → Secrets and variables → Actions).
+# GEÇİCİ (ertele-2026-12-25 dalı): 5 zamanlı Short'un yalnız yayın saatini değiştirir. Birleştirilmeyecek.
 name: YouTube'a yükle
 
 on:
   workflow_dispatch:
     inputs:
-      paket_dali:
-        description: "Paket dalı (örn. paket/2026-12-20-earth-stops-growing)"
-        required: true
-      zaman:
-        description: "İlk yayın zamanı, İstanbul saati (örn. 2026-12-23T02:00). Boş bırakılırsa zamanlama yok"
-        required: false
-        default: ""
-      takvim:
-        description: "v3: uzun video önce, Short'lar sonraki günlere birer; v2: Short önce, uzun video 48 sa sonra; birlikte: hepsi aynı anda"
-        type: choice
-        options: [v3, v2, birlikte]
-        default: v3
-      gizlilik:
-        description: "Zaman verilmezse: private / unlisted / public"
-        type: choice
-        options: ["", private, unlisted, public]
-        default: ""
-      yalniz:
-        description: "Yalnız bu öğeler, virgülle (boş = hepsi)"
-        required: false
-        default: ""
       gercek:
-        description: "GERÇEKTEN yükle (işaretsizse yalnız deneme)"
+        description: "GERÇEKTEN değiştir (işaretsizse deneme)"
         type: boolean
         default: false
 
@@ -38,65 +14,22 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write  # yalnız yayin-sonucu.json paket dalına yazılır
+  contents: read
 
 jobs:
-  yukle:
+  ertele:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 10
     env:
-      PAKET: ${{ inputs.paket_dali }}
-      ZAMAN: ${{ inputs.zaman }}
-      TAKVIM: ${{ inputs.takvim }}
-      GIZLILIK: ${{ inputs.gizlilik }}
-      YALNIZ: ${{ inputs.yalniz }}
       GERCEK: ${{ inputs.gercek }}
     steps:
       - uses: actions/checkout@v4
-
-      - name: Girdileri denetle
-        run: |
-          [[ "$PAKET" =~ ^paket/[A-Za-z0-9._-]+$ ]] || { echo "Geçersiz paket dalı: $PAKET"; exit 1; }
-          [[ -z "$ZAMAN" || "$ZAMAN" =~ ^[0-9T:+Z\ .-]+$ ]] || { echo "Geçersiz zaman: $ZAMAN"; exit 1; }
-          [[ -z "$YALNIZ" || "$YALNIZ" =~ ^[A-Za-z0-9,_-]+$ ]] || { echo "Geçersiz öğe listesi"; exit 1; }
-
-      - name: Ön kontrol (V13)
-        run: python3 -m hat onkontrol yukleme --dal "$PAKET"
-
-      - name: ffmpeg (süre ve yön denetimi için)
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
-
-      - name: Paketi indir ve doğrula
-        run: |
-          git fetch -q --depth=1 origin "refs/heads/${PAKET}"
-          git worktree add -q "$RUNNER_TEMP/paket" FETCH_HEAD
-          python3 -m hat paket-birlestir "$RUNNER_TEMP/paket"
-
-      - name: Yükle
+      - name: Ertele
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: |
-          set -o pipefail
-          args=("$RUNNER_TEMP/paket" --takvim "$TAKVIM")
-          [[ -n "$ZAMAN" ]] && args+=(--zaman "$ZAMAN")
-          [[ -n "$GIZLILIK" ]] && args+=(--gizlilik "$GIZLILIK")
-          [[ -n "$YALNIZ" ]] && args+=(--yalniz "$YALNIZ")
+          args=()
           [[ "$GERCEK" == "true" ]] && args+=(--gercek)
-          python3 -m hat yayinla "${args[@]}" | tee "$RUNNER_TEMP/cikti.txt"
-
-      - name: Sonucu paket dalına yaz
-        if: always() && inputs.gercek
-        run: |
-          cd "$RUNNER_TEMP/paket"
-          [[ -f yayin-sonucu.json ]] || { echo "Sonuç dosyası yok"; exit 0; }
-          git add yayin-sonucu.json
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -q -m "Yayın sonucu" || exit 0
-          git push -q origin "HEAD:refs/heads/${PAKET}"
-
-      - name: Özet
-        if: always()
-        run: |
-          { echo '```'; cat "$RUNNER_TEMP/cikti.txt" 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          python3 tools/ertele.py "${args[@]}"
