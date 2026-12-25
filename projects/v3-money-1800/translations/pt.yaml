@@ -1,5 +1,66 @@
 lang: pt
 name: Português
+title: Em 1800 você seria 16 vezes mais pobre
+description: 'Em 1800, a renda média por pessoa na Terra era de cerca de 1.181 dólares por ano, uns 3,23 dólares por dia a preços de hoje. Em 2023 foi de 19.107 dólares, cerca de 52 por dia: 16 vezes mais. Mas a média esconde a verdadeira história. Em 1800, o país mais rico com mais de um milhão de habitantes tinha 13,5 vezes a renda do mais pobre. Em 2023, a distância era de 156 vezes. 7 países não têm nem o dobro da riqueza de 1800, e um país cresceu 120 vezes.
+
+
+  Aqui a renda é o PIB por pessoa, ajustado por preços (paridade do poder de compra, dólares internacionais constantes de 2021), do conjunto de dados de PIB per capita da Gapminder, versão 32 (com base no Banco Mundial, no Projeto Maddison e no FMI), CC BY 4.0. Países: membros da ONU com mais de um milhão de habitantes naquele ano. Os números de 1800 são estimativas históricas; 2023 é o último ano que não é projeção.
+
+  '
+long:
+  m01: Em 1800 você seria 16 vezes mais pobre. É o que os dados dizem sobre a pessoa média no planeta. Nem um rei, nem um camponês. A média.
+  m02: Em 1800, a renda média por pessoa no mundo era de 1.181 dólares por ano. Cerca de 3,23 dólares por dia.
+  m03: Em 2023 foi de 19.107 dólares. Cerca de 52 por dia.
+  m04: 'E não são preços antigos. Cada dólar deste vídeo é o mesmo: dinheiro de 2021, ajustado para comprar mais ou menos o mesmo em todo lugar. Então 3,23 dólares em 1800 valem o que 3,23 dólares compram hoje. Um café, talvez. Para o dia inteiro.'
+  m04b: Mais uma definição, porque importa. Aqui, renda é tudo o que um país produz em um ano, dividido por todos que vivem lá. Bebês, aposentados, todos. Não é salário. É o bolo inteiro, cortado em fatias iguais.
+  m05: Mas essa média esconde a verdadeira história. Alguns países cresceram mais de 100 vezes. Sete não têm nem o dobro da riqueza de 1800. No fim deste vídeo, você saberá que país mais subiu e quantas vezes mais rico ficou.
+  m06: Então como o mundo foi de 3,23 dólares por dia a 52? Não como a maioria imagina. Começou devagar. Muito devagar.
+  m07: De 1800 a 1900, a renda média mundial foi de 1.181 para 2.285 dólares. Um século inteiro. Quanto as pessoas enriqueceram? Nem o dobro. 1,9 vez.
+  m08: Isso é crescimento de 0,66 por cento ao ano. Nesse ritmo, a renda dobra a cada 105 anos, mais ou menos. Ninguém notaria em uma vida. Seus netos viveriam quase como você.
+  m09: Em 1950, a média era de 3.716 dólares. Duas guerras mundiais e uma grande depressão depois, a linha ainda rastejava.
+  m10: Então quando a linha se curvou de verdade? Veja o que vem depois. Em 2000, 10.997 dólares. Em 2023, 19.107.
+  m11: De 2000 a 2023, a renda média cresceu 2,4 por cento ao ano. Quase quatro vezes mais rápido que no século dezenove. Nesse ritmo, a renda dobra em cerca de 29 anos. Menos de uma geração.
+  m12: Outro jeito de ver. Só nos 23 anos depois de 2000, a média subiu mais que o triplo do que nos 150 anos de 1800 a 1950.
+  m12b: E mesmo em 1800, os lugares mais ricos não estavam tão à frente. Os Estados Unidos tinham 3.399 dólares por ano por pessoa. Isso é 2,9 vezes a média mundial. Guarde esse número. Logo ele vai parecer minúsculo.
+  m13: Mas ninguém vive na média. Vamos olhar as duas pontas. Pegamos cada membro da ONU com mais de um milhão de habitantes e comparamos o mais rico com o mais pobre.
+  m14: Em 1800, há 76 países assim nos dados. O mais rico era a Holanda, com 5.588 dólares por ano. O mais pobre, a RD Congo, com 414.
+  m15: 'Do mais rico ao mais pobre: 13,5 vezes.'
+  m16: 'Em 1900, o topo era dos Estados Unidos, com 10.734 dólares. Na base, Moçambique, com 546. A distância: 19,7 vezes.'
+  m17: Em 1950, de novo os Estados Unidos, com 18.798 dólares, e de novo Moçambique, com 525. 35,8 vezes.
+  m18: E em 2023? O mais rico é Singapura, com 129.555 dólares. O mais pobre, Burundi, com 829. A distância agora é de 156 vezes.
+  m18b: Veja o que 156 vezes significa no dia a dia. O que uma pessoa média em Burundi tem para um ano inteiro, uma pessoa média em Singapura tem em cerca de 2,3 dias.
+  m18c: 'Para ser justo com os dados, a distância não cresceu em linha reta. Em 1980 era ainda maior: 168 vezes, entre os Emirados do petróleo, com 86.120 dólares, e Moçambique. Desde então, muitos países pobres cresceram mais rápido que os ricos. Mas os mais pobres de todos não alcançaram.'
+  m19: Dito de outro modo. Dos 157 países que comparamos hoje, 42 têm renda por pessoa menor que a da Holanda em 1800. Mais de dois séculos depois, seguem abaixo de onde o mais rico começou.
+  m20: 'Nossa leitura: os dois últimos séculos não enriqueceram todos. Tornaram possível enriquecer. E essa possibilidade chegou a cada lugar em épocas muito diferentes. A distância de hoje é sobretudo uma distância em quando a linha começou a se curvar.'
+  m21: Agora o número mais duro deste vídeo. Desses 157 países, 7 não têm nem o dobro da riqueza de 1800. Em dois séculos, menos que o dobro.
+  m22: Burundi tinha cerca de 620 dólares por ano em 1800 e 829 em 2023. Isso é 1,34 vez. Nos mesmos anos, a média mundial cresceu 16 vezes.
+  m22b: Em 1800, Burundi tinha cerca de 52 por cento da média mundial. Pobre, mas não longe dos outros. Em 2023, tinha 4,3 por cento. Burundi mal se moveu. O mundo se afastou.
+  m23: 'Os outros seis: Coreia do Norte, 1,45 vez. Iêmen, 1,48. Somália, 1,51. Libéria, 1,52. Sudão do Sul, 1,54. E a República Centro-Africana, 1,99, quase o dobro.'
+  m24: O que têm em comum? Os dados não dizem por quê. Mas a maioria viveu longas guerras nas últimas décadas, e a Coreia do Norte é fechada para quase todo o mundo. A coincidência é difícil de ignorar.
+  m25: Em contraste, 92 dos 157 países são mais de 10 vezes mais ricos que em 1800. Os sete não são a regra. São a exceção que mostra quanto pode dar errado.
+  m26: Uma descoberta mais estranha. Alguns dos maiores países da Terra eram mais pobres em 1950 que em 1800.
+  m27: 'China: 1.237 dólares por ano em 1800. 849 em 1950. Uma queda de 31 por cento, em 150 anos de guerras, fomes e colapso.'
+  m28: 'Índia: 1.381 dólares em 1800. 1.197 em 1950. Nos dados, 5 países com mais de um milhão de habitantes terminaram esse período mais pobres do que começaram.'
+  m29: E então a linha da China se curva mais que quase qualquer outra. De 988 dólares em 1978 a 22.687 em 2023. 23 vezes em 45 anos.
+  m29b: A virada da Índia veio mais tarde e mais devagar, mas veio. De 1.197 dólares em 1950 a 9.302 em 2023. 7,8 vezes.
+  m30: 'Pergunta rápida. Em 1960, que país era mais rico: Coreia do Sul ou Gana?'
+  m31: Gana. 2.664 dólares por ano, contra 1.763 da Coreia do Sul. Entre 135 países, a Coreia era a número 108.
+  m32: 'Agora 2023. Coreia do Sul: 50.414 dólares. Gana: 6.809. A Coreia é 7,4 vezes mais rica e é a número 23 de 157.'
+  m33: Gana não ficou parada. Desde 1960, sua renda cresceu 2,6 vezes. É progresso real. Mas a da Coreia cresceu 28,6 vezes. Curvou a linha mais cedo, e com muito mais força.
+  m34: 'Nossa leitura: onde um país começa não decide onde ele termina. A linha da Coreia mostra que a curva pode vir tarde e ainda ser rápida. E a da China, que um país pode cair por 150 anos e depois subir mesmo assim.'
+  m35: Então, que país mais subiu desde 1800? Contagem regressiva. Os Estados Unidos foram de 3.399 a 74.159 dólares. 21,8 vezes.
+  m36b: Omã foi de um dos lugares mais pobres dos dados ao meio da tabela. 80 vezes. Boa parte veio com o petróleo, achado no século vinte.
+  m37: Todos os países no meio cresceram menos de 100 vezes. Exceto um.
+  m38: Singapura. Em 1800, estava abaixo da média mundial, com 1.082 dólares por ano. Em 2023, 129.555. 120 vezes mais rica. O único país dos dados que cresceu mais de 100 vezes, e hoje o mais rico com mais de um milhão de habitantes.
+  m39: Antes de citar isto, três avisos. Primeiro, os números de 1800 são estimativas. Para muitos países, historiadores os reconstruíram com registros muito escassos. Podem errar por muito. Confie nos grandes padrões, uma duplicação ou uma distância de 10 vezes, mais que nas casas decimais.
+  m40: Segundo, isto é uma média. A produção total, dividida por todos. Não diz nada sobre como a renda é repartida. A média de um país pode subir enquanto muita gente vê pouco disso.
+  m41: Terceiro, os dados vão além de 2023, mas esses anos são projeções. Por isso todo número aqui para em 2023. E os países pequenos ficam de fora, porque um campo de petróleo ou um banco pode mexer na média de um país minúsculo.
+  m41b: E mais um. Ajustar por preços é difícil. Um corte de cabelo custa muito diferente em Singapura e em Burundi, e os estatísticos precisam estimar como comparar. Outros métodos mudariam os múltiplos exatos. Não fechariam uma distância de 156 vezes.
+  m42: Nada disso diz o que um país deveria fazer. Diz algo mais simples. A distância entre países ricos e pobres não é lei da natureza. É sobretudo questão de quando, e para alguns, de se a linha começou a se curvar.
+  m43: A história toda em três números. A pessoa média é 16 vezes mais rica que em 1800. A distância entre o país mais rico e o mais pobre foi de 13,5 vezes para 156. E 7 países ainda não têm nem o dobro da riqueza.
+  m44: Onde está o seu país neste gráfico? Enriqueceu cedo, virou tarde ou ainda espera a curva? Conte nos comentários.
+  m44b: Se quiser procurar o seu país, os dados são gratuitos e estão no link abaixo. Ache 1800, ache hoje e divida.
+  m45: Todos os números vêm de dados abertos, e as fontes estão na descrição. Se foi útil, inscreva-se para o próximo.
 shorts:
   short-1-seven:
     title: '7 países não têm nem o dobro da riqueza de 1800 #shorts'

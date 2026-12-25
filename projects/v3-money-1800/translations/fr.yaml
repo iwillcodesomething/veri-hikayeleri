@@ -1,5 +1,66 @@
 lang: fr
 name: Français
+title: En 1800, vous seriez 16 fois plus pauvre
+description: 'En 1800, le revenu moyen par personne sur Terre était d''environ 1 181 dollars par an, soit environ 3,23 dollars par jour aux prix d''aujourd''hui. En 2023, il était de 19 107 dollars, environ 52 par jour : 16 fois plus. Mais la moyenne cache la vraie histoire. En 1800, le pays le plus riche de plus d''un million d''habitants avait 13,5 fois le revenu du plus pauvre. En 2023, l''écart était de 156 fois. 7 pays ne sont même pas deux fois plus riches qu''en 1800, et un pays a été multiplié par 120.
+
+
+  Ici, le revenu est le PIB par personne, ajusté des prix (parité de pouvoir d''achat, dollars internationaux constants de 2021), issu des données de PIB par habitant de Gapminder, version 32 (d''après la Banque mondiale, le projet Maddison et le FMI), CC BY 4.0. Pays : membres de l''ONU de plus d''un million d''habitants cette année-là. Les chiffres de 1800 sont des estimations historiques ; 2023 est la dernière année qui n''est pas une projection.
+
+  '
+long:
+  m01: En 1800, vous seriez 16 fois plus pauvre. C'est ce que disent les données sur l'habitant moyen de la Terre. Ni un roi, ni un paysan. La moyenne.
+  m02: En 1800, le revenu moyen par personne dans le monde était de 1 181 dollars par an. Environ 3,23 dollars par jour.
+  m03: En 2023, c'était 19 107 dollars. Environ 52 par jour.
+  m04: 'Et ce ne sont pas d''anciens prix. Chaque dollar de cette vidéo est le même : de l''argent de 2021, ajusté pour acheter à peu près la même chose partout. Donc 3,23 dollars en 1800 valent ce que 3,23 dollars achètent aujourd''hui. Un café, peut-être. Pour toute une journée.'
+  m04b: Encore une définition, car elle compte. Ici, le revenu est tout ce qu'un pays produit en un an, divisé par tous ses habitants. Bébés, retraités, tous. Ce n'est pas un salaire. C'est le gâteau entier, coupé en parts égales.
+  m05: Mais cette moyenne cache la vraie histoire. Quelques pays ont fait plus que 100 fois mieux. Sept ne sont même pas deux fois plus riches qu'en 1800. À la fin, vous saurez quel pays a grimpé le plus, et de combien.
+  m06: Alors comment le monde est-il passé de 3,23 dollars par jour à 52 ? Pas comme on le croit. Tout a commencé lentement. Très lentement.
+  m07: De 1800 à 1900, le revenu moyen mondial est passé de 1 181 à 2 285 dollars. Tout un siècle. Combien de fois plus riche ? Même pas le double. 1,9 fois.
+  m08: C'est une croissance de 0,66 pour cent par an. À ce rythme, le revenu double environ tous les 105 ans. Personne ne le verrait en une vie. Vos petits-enfants vivraient presque comme vous.
+  m09: En 1950, la moyenne était de 3 716 dollars. Après deux guerres mondiales et une grande dépression, la courbe rampait encore.
+  m10: Quand la courbe s'est-elle vraiment redressée ? Regardez la suite. En 2000, 10 997 dollars. En 2023, 19 107.
+  m11: De 2000 à 2023, le revenu moyen a crû de 2,4 pour cent par an. Presque quatre fois plus vite qu'au dix-neuvième siècle. À ce rythme, il double en 29 ans environ. Moins d'une génération.
+  m12: Une autre façon de le voir. En seulement 23 ans après 2000, la moyenne a gagné plus du triple de ce qu'elle avait gagné en 150 ans, de 1800 à 1950.
+  m12b: Et même en 1800, les plus riches n'étaient pas si loin devant. Les États-Unis avaient 3 399 dollars par an et par personne. C'est 2,9 fois la moyenne mondiale. Retenez ce chiffre. Il va bientôt sembler minuscule.
+  m13: Mais personne ne vit dans la moyenne. Regardons les deux bouts. Nous prenons chaque membre de l'ONU de plus d'un million d'habitants, et comparons le plus riche au plus pauvre.
+  m14: En 1800, il y a 76 pays de ce type dans les données. Le plus riche était les Pays-Bas, à 5 588 dollars par an. Le plus pauvre, la RD Congo, à 414.
+  m15: 'Du plus riche au plus pauvre : 13,5 fois.'
+  m16: 'En 1900, le sommet revenait aux États-Unis, à 10 734 dollars. En bas, le Mozambique, à 546. L''écart : 19,7 fois.'
+  m17: En 1950, encore les États-Unis, à 18 798 dollars, et encore le Mozambique, à 525. 35,8 fois.
+  m18: Et en 2023 ? Le plus riche est Singapour, à 129 555 dollars. Le plus pauvre, le Burundi, à 829. L'écart est maintenant de 156 fois.
+  m18b: Voici ce que 156 fois veut dire au quotidien. Ce qu'un habitant moyen du Burundi a pour toute une année, un habitant moyen de Singapour l'a en 2,3 jours environ.
+  m18c: 'Pour être juste, l''écart n''a pas grandi en ligne droite. En 1980, il était encore plus large : 168 fois, entre les Émirats pétroliers, à 86 120 dollars, et le Mozambique. Depuis, beaucoup de pays pauvres ont crû plus vite que les riches. Mais les plus pauvres n''ont pas rattrapé.'
+  m19: Autrement dit. Sur les 157 pays comparés aujourd'hui, 42 ont un revenu par personne inférieur à celui des Pays-Bas en 1800. Plus de deux siècles après, ils sont toujours sous le point de départ du plus riche.
+  m20: 'Notre lecture : les deux derniers siècles n''ont pas enrichi tout le monde. Ils ont rendu l''enrichissement possible. Et cette possibilité est arrivée à des moments très différents selon les lieux. L''écart d''aujourd''hui tient surtout au moment où la courbe s''est redressée.'
+  m21: Voici le chiffre le plus dur de cette vidéo. Sur ces 157 pays, 7 ne sont même pas deux fois plus riches qu'en 1800. En deux siècles, moins du double.
+  m22: Le Burundi avait environ 620 dollars par an en 1800, et 829 en 2023. Soit 1,34 fois. Sur les mêmes années, la moyenne mondiale a été multipliée par 16.
+  m22b: En 1800, le Burundi était à environ 52 pour cent de la moyenne mondiale. Pauvre, mais pas loin des autres. En 2023, il était à 4,3 pour cent. Le Burundi a à peine bougé. Le monde s'est éloigné.
+  m23: 'Les six autres : la Corée du Nord, 1,45 fois. Le Yémen, 1,48. La Somalie, 1,51. Le Liberia, 1,52. Le Soudan du Sud, 1,54. Et la Centrafrique, 1,99, presque le double.'
+  m24: Qu'ont-ils en commun ? Les données ne disent pas pourquoi. Mais la plupart ont connu de longues guerres récemment, et la Corée du Nord est coupée de presque tout le monde. La coïncidence saute aux yeux.
+  m25: À l'inverse, 92 des 157 pays sont plus de 10 fois plus riches qu'en 1800. Les sept ne sont pas la règle. Ils sont l'exception qui montre combien tout peut mal tourner.
+  m26: Un constat plus étrange. Certains des plus grands pays du monde étaient plus pauvres en 1950 qu'en 1800.
+  m27: 'La Chine : 1 237 dollars par an en 1800. 849 en 1950. Une chute de 31 pour cent, en 150 ans de guerres, de famines et d''effondrement.'
+  m28: 'L''Inde : 1 381 dollars en 1800. 1 197 en 1950. Dans les données, 5 pays de plus d''un million d''habitants ont fini cette période plus pauvres qu''au début.'
+  m29: Puis la courbe chinoise se redresse plus que presque toute autre. De 988 dollars en 1978 à 22 687 en 2023. 23 fois en 45 ans.
+  m29b: Le tournant indien est venu plus tard, plus lentement, mais il est venu. De 1 197 dollars en 1950 à 9 302 en 2023. 7,8 fois.
+  m30: 'Petite question. En 1960, quel pays était le plus riche : la Corée du Sud ou le Ghana ?'
+  m31: Le Ghana. 2 664 dollars par an, contre 1 763 pour la Corée du Sud. Sur 135 pays, la Corée était numéro 108.
+  m32: 'Et en 2023. La Corée du Sud : 50 414 dollars. Le Ghana : 6 809. La Corée est 7,4 fois plus riche, et numéro 23 sur 157.'
+  m33: Le Ghana n'est pas resté immobile. Depuis 1960, son revenu a été multiplié par 2,6. C'est un vrai progrès. Mais celui de la Corée l'a été par 28,6. Elle a redressé sa courbe plus tôt, et bien plus fort.
+  m34: 'Notre lecture : le point de départ d''un pays ne décide pas de son arrivée. La courbe coréenne montre que le tournant peut venir tard et aller vite. Et celle de la Chine, qu''un pays peut chuter pendant 150 ans, puis grimper quand même.'
+  m35: Alors, quel pays a grimpé le plus depuis 1800 ? Compte à rebours. Les États-Unis sont passés de 3 399 à 74 159 dollars. 21,8 fois.
+  m36b: Oman, l'un des lieux les plus pauvres des données, est monté au milieu du classement. 80 fois. En grande partie grâce au pétrole, découvert au vingtième siècle.
+  m37: Tous les pays entre les deux ont fait moins de 100 fois. Sauf un.
+  m38: Singapour. En 1800, il était sous la moyenne mondiale, à 1 082 dollars par an. En 2023, 129 555. 120 fois plus riche. Le seul pays des données à dépasser 100 fois, et aujourd'hui le plus riche de plus d'un million d'habitants.
+  m39: Avant de citer cela, trois mises en garde. D'abord, les chiffres de 1800 sont des estimations. Pour beaucoup de pays, les historiens les ont reconstruits à partir de rares archives. L'erreur peut être grande. Fiez-vous aux grandes tendances, un doublement ou un écart de 10 fois, plus qu'aux décimales.
+  m40: Ensuite, c'est une moyenne. La production totale, divisée par tous. Elle ne dit rien du partage du revenu. La moyenne d'un pays peut monter alors que beaucoup de gens en voient peu.
+  m41: Enfin, les données vont au-delà de 2023, mais ces années sont des projections. Voilà pourquoi tous les chiffres s'arrêtent à 2023. Et les petits pays sont exclus, car un champ de pétrole ou une banque peut faire basculer la moyenne d'un pays minuscule.
+  m41b: Et une dernière. Ajuster les prix est difficile. Une coupe de cheveux n'a pas du tout le même prix à Singapour et au Burundi, et les statisticiens doivent estimer comment comparer. D'autres méthodes changeraient les multiples exacts. Elles n'effaceraient pas un écart de 156 fois.
+  m42: Rien de tout cela ne dit ce qu'un pays devrait faire. Cela dit une chose plus simple. L'écart entre pays riches et pauvres n'est pas une loi de la nature. C'est surtout une question de quand, et pour certains, de si la courbe s'est redressée.
+  m43: Toute l'histoire en trois chiffres. L'habitant moyen est 16 fois plus riche qu'en 1800. L'écart entre le pays le plus riche et le plus pauvre est passé de 13,5 fois à 156. Et 7 pays ne sont toujours pas deux fois plus riches.
+  m44: Où est votre pays sur ce graphique ? Riche tôt, redressé tard, ou encore en attente ? Dites-le en commentaire.
+  m44b: Pour chercher votre pays, les données sont gratuites, lien ci-dessous. Trouvez 1800, trouvez aujourd'hui, et divisez.
+  m45: Tous les chiffres viennent de données ouvertes, et les sources sont en description. Si c'était utile, abonnez-vous pour la prochaine.
 shorts:
   short-1-seven:
     title: '7 pays ne sont même pas deux fois plus riches qu''en 1800 #shorts'

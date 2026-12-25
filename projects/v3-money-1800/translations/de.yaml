@@ -1,5 +1,66 @@
 lang: de
 name: Deutsch
+title: 1800 wärst du 16-mal ärmer
+description: '1800 lag das Durchschnittseinkommen pro Person auf der Erde bei rund 1.181 Dollar im Jahr, etwa 3,23 Dollar am Tag in heutigen Preisen. 2023 waren es 19.107 Dollar, rund 52 am Tag: 16-mal so viel. Doch der Durchschnitt verdeckt die eigentliche Geschichte. 1800 hatte das reichste Land mit über einer Million Menschen das 13,5-Fache des ärmsten. 2023 war es das 156-Fache. 7 Länder sind nicht einmal doppelt so reich wie 1800, und ein Land wuchs auf das 120-Fache.
+
+
+  Einkommen ist hier das BIP pro Kopf, preisbereinigt (Kaufkraftparität, konstante internationale Dollar von 2021), aus dem Gapminder-Datensatz zum BIP pro Kopf, Version 32 (nach Weltbank, Maddison-Projekt und IWF), CC BY 4.0. Länder: UN-Mitglieder mit über einer Million Menschen im jeweiligen Jahr. Die Zahlen für 1800 sind historische Schätzungen; 2023 ist das letzte Jahr, das keine Projektion ist.
+
+  '
+long:
+  m01: 1800 wärst du 16-mal ärmer. Das sagen die Daten über den Durchschnittsmenschen der Erde. Kein König, kein Bauer. Der Durchschnitt.
+  m02: 1800 lag das Durchschnittseinkommen pro Person weltweit bei 1.181 Dollar im Jahr. Etwa 3,23 Dollar am Tag.
+  m03: 2023 waren es 19.107 Dollar. Rund 52 am Tag.
+  m04: 'Und das sind keine alten Preise. Jeder Dollar hier ist derselbe: Geld von 2021, so angepasst, dass es überall etwa gleich viel kauft. 3,23 Dollar im Jahr 1800 bedeuten also, was 3,23 Dollar heute kaufen. Einen Kaffee vielleicht. Für einen ganzen Tag.'
+  m04b: 'Noch eine Definition, weil sie zählt. Einkommen heißt hier: alles, was ein Land im Jahr herstellt, geteilt durch alle Einwohner. Babys, Rentner, alle. Also kein Gehalt. Es ist der ganze Kuchen, in gleiche Stücke geschnitten.'
+  m05: Doch dieser Durchschnitt verdeckt die eigentliche Geschichte. Einige Länder wuchsen auf mehr als das 100-Fache. Sieben sind nicht einmal doppelt so reich wie 1800. Am Ende weißt du, welches Land am weitesten stieg und wie viel reicher es wurde.
+  m06: Wie kam die Welt also von 3,23 Dollar am Tag auf 52? Nicht so, wie die meisten denken. Es begann langsam. Sehr langsam.
+  m07: Von 1800 bis 1900 stieg das Welteinkommen im Schnitt von 1.181 auf 2.285 Dollar. Ein ganzes Jahrhundert. Wie viel reicher? Nicht einmal doppelt. 1,9-mal.
+  m08: Das sind 0,66 Prozent Wachstum im Jahr. So verdoppelt sich das Einkommen etwa alle 105 Jahre. In einem Leben würde das niemand merken. Deine Enkel lebten fast so wie du.
+  m09: 1950 lag der Durchschnitt bei 3.716 Dollar. Nach zwei Weltkriegen und einer großen Depression kroch die Linie noch immer.
+  m10: 'Wann bog die Linie also wirklich ab? Sieh, was dann passiert. 2000: 10.997 Dollar. 2023: 19.107.'
+  m11: Von 2000 bis 2023 wuchs das Einkommen um 2,4 Prozent im Jahr. Fast viermal so schnell wie im neunzehnten Jahrhundert. So verdoppelt es sich in etwa 29 Jahren. In weniger als einer Generation.
+  m12: Anders gesagt. In nur 23 Jahren nach 2000 stieg der Durchschnitt um mehr als das Dreifache dessen, was er in den 150 Jahren von 1800 bis 1950 gewann.
+  m12b: Und selbst 1800 lagen die reichsten Orte nicht so weit vorn. Die USA hatten 3.399 Dollar pro Kopf und Jahr. Das ist das 2,9-Fache des Weltdurchschnitts. Merk dir die Zahl. Gleich wirkt sie winzig.
+  m13: Aber niemand lebt im Durchschnitt. Also zu den beiden Enden. Wir nehmen jedes UN-Mitglied mit über einer Million Menschen und vergleichen das reichste mit dem ärmsten.
+  m14: 1800 gibt es 76 solche Länder in den Daten. Am reichsten waren die Niederlande mit 5.588 Dollar im Jahr. Am ärmsten die DR Kongo mit 414.
+  m15: 'Vom reichsten zum ärmsten: das 13,5-Fache.'
+  m16: '1900 lagen die USA vorn, mit 10.734 Dollar. Ganz unten Mosambik mit 546. Der Abstand: 19,7-fach.'
+  m17: 1950 wieder die USA, mit 18.798 Dollar, und wieder Mosambik, mit 525. 35,8-fach.
+  m18: Und 2023? Am reichsten ist Singapur mit 129.555 Dollar. Am ärmsten Burundi mit 829. Der Abstand ist jetzt 156-fach.
+  m18b: 'Das heißt 156-fach im Alltag: Was ein Durchschnittsmensch in Burundi für ein ganzes Jahr hat, hat einer in Singapur in etwa 2,3 Tagen.'
+  m18c: 'Fairerweise: Der Abstand wuchs nicht geradlinig. 1980 war er noch größer: 168-fach, zwischen den ölreichen Emiraten mit 86.120 Dollar und Mosambik. Seitdem wuchsen viele arme Länder schneller als die reichen. Aber die ärmsten haben nicht aufgeholt.'
+  m19: Anders gesagt. Von den 157 Ländern, die wir heute vergleichen, haben 42 ein geringeres Einkommen pro Kopf als die Niederlande 1800. Nach über zwei Jahrhunderten liegen sie noch unter dem Startpunkt des reichsten.
+  m20: 'Unsere Lesart: Die letzten zwei Jahrhunderte machten nicht alle reich. Sie machten Reichwerden möglich. Und diese Möglichkeit kam an verschiedenen Orten zu sehr verschiedenen Zeiten an. Der heutige Abstand ist vor allem ein Abstand darin, wann die Linie abbog.'
+  m21: Nun die härteste Zahl in diesem Video. Von diesen 157 Ländern sind 7 nicht einmal doppelt so reich wie 1800. In zwei Jahrhunderten weniger als verdoppelt.
+  m22: Burundi hatte rund 620 Dollar im Jahr 1800 und 829 im Jahr 2023. Das ist das 1,34-Fache. In derselben Zeit wuchs der Weltdurchschnitt auf das 16-Fache.
+  m22b: 1800 hatte Burundi etwa 52 Prozent des Weltdurchschnitts. Arm, aber nicht weit weg. 2023 waren es 4,3 Prozent. Burundi bewegte sich kaum. Die Welt zog davon.
+  m23: 'Die anderen sechs: Nordkorea, 1,45-fach. Jemen, 1,48. Somalia, 1,51. Liberia, 1,52. Südsudan, 1,54. Und die Zentralafrikanische Republik, 1,99, knapp unter dem Doppelten.'
+  m24: Was haben sie gemeinsam? Warum, können die Daten nicht sagen. Aber die meisten erlebten zuletzt lange Kriege, und Nordkorea ist vom Großteil der Welt abgeschottet. Die Überschneidung ist kaum zu übersehen.
+  m25: 'Zum Vergleich: 92 der 157 Länder sind mehr als 10-mal so reich wie 1800. Die sieben sind nicht die Regel. Sie sind die Ausnahme, die zeigt, wie viel schiefgehen kann.'
+  m26: Ein seltsamerer Befund. Einige der größten Länder der Erde waren 1950 ärmer als 1800.
+  m27: 'China: 1.237 Dollar im Jahr 1800. 849 im Jahr 1950. Ein Minus von 31 Prozent in 150 Jahren voller Kriege, Hungersnöte und Zerfall.'
+  m28: 'Indien: 1.381 Dollar 1800. 1.197 Dollar 1950. In den Daten beendeten 5 Länder mit über einer Million Menschen diese Zeit ärmer, als sie begannen.'
+  m29: Und dann biegt Chinas Linie stärker ab als fast jede andere. Von 988 Dollar 1978 auf 22.687 im Jahr 2023. 23-fach in 45 Jahren.
+  m29b: Indiens Wende kam später und langsamer, aber sie kam. Von 1.197 Dollar 1950 auf 9.302 im Jahr 2023. 7,8-fach.
+  m30: 'Kurze Frage. Welches Land war 1960 reicher: Südkorea oder Ghana?'
+  m31: Ghana. 2.664 Dollar im Jahr, gegenüber 1.763 in Südkorea. Von 135 Ländern lag Korea auf Platz 108.
+  m32: 'Und 2023. Südkorea: 50.414 Dollar. Ghana: 6.809. Korea ist 7,4-mal so reich und liegt auf Platz 23 von 157.'
+  m33: Ghana stand nicht still. Seit 1960 wuchs sein Einkommen auf das 2,6-Fache. Das ist echter Fortschritt. Aber Koreas wuchs auf das 28,6-Fache. Es bog seine Linie früher und viel stärker.
+  m34: 'Unsere Lesart: Wo ein Land beginnt, entscheidet nicht, wo es landet. Koreas Linie zeigt, dass die Wende spät und trotzdem schnell kommen kann. Und Chinas zeigt, dass ein Land 150 Jahre fallen und dann doch steigen kann.'
+  m35: Welches Land stieg also seit 1800 am weitesten? Zählen wir herunter. Die USA kamen von 3.399 auf 74.159 Dollar. 21,8-fach.
+  m36b: Oman stieg von einem der ärmsten Orte der Daten ins Mittelfeld. 80-fach. Vieles davon kam mit dem Öl, gefunden im zwanzigsten Jahrhundert.
+  m37: Jedes Land dazwischen wuchs auf weniger als das 100-Fache. Bis auf eines.
+  m38: 'Singapur. 1800 lag es unter dem Weltdurchschnitt, bei 1.082 Dollar im Jahr. 2023: 129.555. 120-mal so reich. Das einzige Land der Daten mit mehr als dem 100-Fachen und heute das reichste mit über einer Million Menschen.'
+  m39: 'Bevor du das zitierst, drei Warnungen. Erstens: Die Zahlen für 1800 sind Schätzungen. Für viele Länder rekonstruierten Historiker sie aus sehr dünnen Quellen. Sie könnten weit danebenliegen. Vertrau den großen Mustern, einer Verdopplung oder einem 10-fachen Abstand, mehr als den Nachkommastellen.'
+  m40: 'Zweitens: Das ist ein Durchschnitt. Die Gesamtleistung, geteilt durch alle. Er sagt nichts darüber, wie das Einkommen verteilt ist. Der Schnitt kann steigen, während viele Menschen wenig davon sehen.'
+  m41: 'Drittens: Die Daten reichen über 2023 hinaus, aber diese Jahre sind Projektionen. Darum endet jede Zahl hier 2023. Und kleine Länder fehlen, weil ein Ölfeld oder eine Bank den Schnitt eines winzigen Landes kippen kann.'
+  m41b: Und noch eine. Preisbereinigung ist schwer. Ein Haarschnitt kostet in Singapur und Burundi sehr verschieden viel, und die Statistiker müssen schätzen, wie man vergleicht. Andere Methoden änderten die genauen Vielfachen. Einen 156-fachen Abstand schlössen sie nicht.
+  m42: Nichts davon sagt, was ein Land tun sollte. Es sagt etwas Einfacheres. Der Abstand zwischen reichen und armen Ländern ist kein Naturgesetz. Es geht vor allem darum, wann, und bei manchen, ob die Linie abbog.
+  m43: Die ganze Geschichte in drei Zahlen. Der Durchschnittsmensch ist 16-mal so reich wie 1800. Der Abstand zwischen dem reichsten und dem ärmsten Land stieg vom 13,5-Fachen auf das 156-Fache. Und 7 Länder sind noch immer nicht doppelt so reich.
+  m44: Wo steht dein Land in dieser Grafik? War es früh reich, bog es spät ab, oder wartet es noch? Schreib es in die Kommentare.
+  m44b: 'Wenn du dein Land nachschlagen willst: Die Daten sind kostenlos und unten verlinkt. Such 1800, such heute, und teile.'
+  m45: Jede Zahl stammt aus offenen Daten, die Quellen stehen in der Beschreibung. Wenn es nützlich war, abonniere für das nächste Video.
 shorts:
   short-1-seven:
     title: '7 Länder sind nicht einmal doppelt so reich wie 1800 #shorts'

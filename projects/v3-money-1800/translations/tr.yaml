@@ -1,5 +1,66 @@
 lang: tr
 name: Türkçe
+title: 1800'de Yaşasaydınız 16 Kat Daha Yoksul Olurdunuz
+description: '1800''de dünyada kişi başına ortalama gelir yılda yaklaşık 1.181 dolardı; bugünün fiyatlarıyla günde yaklaşık 3,23 dolar. 2023''te 19.107 dolar oldu, günde yaklaşık 52 dolar: 16 kat. Ama ortalama asıl hikâyeyi gizliyor. 1800''de nüfusu bir milyonu aşan en zengin ülkenin geliri en yoksulunkinin 13,5 katıydı. 2023''te fark 156 kattı. 7 ülke 1800''e göre iki kat bile zengin değil, bir ülke ise 120 kat büyüdü.
+
+
+  Burada gelir, fiyat farklarına göre düzeltilmiş kişi başına GSYH''dir (satın alma gücü paritesi, 2021 sabit uluslararası dolar). Kaynak: Gapminder kişi başına GSYH veri seti, sürüm 32 (Dünya Bankası, Maddison Projesi ve IMF''ye dayanır), CC BY 4.0. Ülkeler: o yıl nüfusu bir milyonu aşan BM üyeleri. 1800 rakamları tarihsel tahmindir; 2023, projeksiyon olmayan son yıldır.
+
+  '
+long:
+  m01: 1800'de 16 kat daha yoksul olurdunuz. Veri, dünyadaki ortalama insan için bunu söylüyor. Bir kral değil, bir çiftçi değil. Ortalama.
+  m02: 1800'de dünyada kişi başına ortalama gelir yılda 1.181 dolardı. Günde yaklaşık 3,23 dolar.
+  m03: 2023'te 19.107 dolardı. Günde yaklaşık 52 dolar.
+  m04: 'Üstelik bunlar eski fiyatlar değil. Bu videodaki her dolar aynı dolar: 2021 parası, her yerde aşağı yukarı aynı şeyi alacak biçimde düzeltilmiş. Yani 1800''deki 3,23 dolar, bugün 3,23 doların aldığı şey demek. Belki bir kahve. Koca bir gün için.'
+  m04b: Bir tanım daha, çünkü önemli. Burada gelir, bir ülkenin bir yılda ürettiği her şeyin orada yaşayan herkese bölünmesi demek. Bebekler, emekliler, herkes. Yani maaş değil. Pastanın tamamı, eşit dilimlere kesilmiş.
+  m05: Ama bu ortalama asıl hikâyeyi gizliyor. Birkaç ülke 100 kattan fazla büyüdü. Yedisi 1800'e göre iki kat bile zengin değil. Videonun sonunda en çok hangi ülkenin yükseldiğini ve kaç kat zenginleştiğini bileceksiniz.
+  m06: Peki dünya günde 3,23 dolardan 52 dolara nasıl geldi? Çoğu insanın sandığı gibi değil. Yavaş başladı. Çok yavaş.
+  m07: 1800'den 1900'e dünyanın ortalama geliri 1.181 dolardan 2.285 dolara çıktı. Koca bir yüzyıl. İnsanlar ne kadar zenginleşti? İki kat bile değil. 1,9 kat.
+  m08: Bu, yılda yüzde 0,66 büyüme. Bu hızla gelir kabaca 105 yılda bir ikiye katlanır. Bunu bir ömürde kimse fark etmez. Torunlarınız neredeyse sizin gibi yaşardı.
+  m09: 1950'de ortalama 3.716 dolardı. İki dünya savaşı ve bir büyük buhrandan sonra çizgi hâlâ ağır ağır ilerliyordu.
+  m10: Peki çizgi gerçekten ne zaman büküldü? Bundan sonrasına bakın. 2000'de 10.997 dolar. 2023'te 19.107.
+  m11: 2000'den 2023'e ortalama gelir yılda yüzde 2,4 büyüdü. On dokuzuncu yüzyılın neredeyse dört katı hız. Bu hızla gelir yaklaşık 29 yılda ikiye katlanır. Bir kuşaktan kısa sürede.
+  m12: Başka bir açıdan bakalım. Ortalama, 2000'den sonraki yalnız 23 yılda, 1800'den 1950'ye 150 yıldaki artışın üç katından fazla yükseldi.
+  m12b: 1800'de en zengin yerler bile diğerlerinden o kadar uzakta değildi. ABD'de kişi başı yılda 3.399 dolardı. Dünya ortalamasının 2,9 katı. Bu sayıyı aklınızda tutun. Birazdan minicik görünecek.
+  m13: Ama kimse ortalamada yaşamıyor. O hâlde iki uca bakalım. Nüfusu bir milyonu aşan her BM üyesini alıp en zenginiyle en yoksulunu karşılaştırıyoruz.
+  m14: 1800'de veride böyle 76 ülke var. En zengini yılda 5.588 dolarla Hollanda'ydı. En yoksulu 414 dolarla Demokratik Kongo.
+  m15: 'En zenginden en yoksula: 13,5 kat.'
+  m16: '1900''de zirve 10.734 dolarla ABD''nindi. En altta 546 dolarla Mozambik vardı. Fark: 19,7 kat.'
+  m17: 1950'de yine 18.798 dolarla ABD ve yine 525 dolarla Mozambik. 35,8 kat.
+  m18: Ya 2023'te? En zengini 129.555 dolarla Singapur. En yoksulu 829 dolarla Burundi. Fark artık 156 kat.
+  m18b: 156 kat günlük hayatta şu demek. Burundi'de ortalama bir insanın bütün yıl için sahip olduğuna, Singapur'da ortalama bir insan yaklaşık 2,3 günde sahip oluyor.
+  m18c: 'Veriye haksızlık etmeyelim, fark düz bir çizgide büyümedi. 1980''de daha da genişti: petrol zengini BAE''nin 86.120 dolarıyla Mozambik arasında 168 kat. O günden beri birçok yoksul ülke zenginlerden hızlı büyüdü. Ama en yoksullar yetişemedi.'
+  m19: Başka türlü söyleyelim. Bugün karşılaştırdığımız 157 ülkenin 42'sinde kişi başı gelir, Hollanda'nın 1800'deki gelirinden düşük. İki yüzyıldan uzun süre sonra hâlâ en zengin ülkenin başladığı yerin altındalar.
+  m20: 'Bizim yorumumuz: son iki yüzyıl herkesi zengin etmedi. Zenginleşmeyi mümkün kıldı. Bu imkân da farklı yerlere çok farklı zamanlarda ulaştı. Bugün gördüğünüz fark, en çok, çizginin ne zaman bükülmeye başladığının farkı.'
+  m21: Şimdi bu videonun en ağır rakamı. Bu 157 ülkenin 7'si 1800'e göre iki kat bile zengin değil. İki yüzyılda, iki katından az.
+  m22: Burundi'nin geliri 1800'de yılda yaklaşık 620 dolardı, 2023'te 829. Yani 1,34 katı. Aynı yıllarda dünya ortalaması 16 kat büyüdü.
+  m22b: 1800'de Burundi, dünya ortalamasının yaklaşık yüzde 52'sindeydi. Yoksul, ama diğerlerinden çok uzak değil. 2023'te yüzde 4,3'ündeydi. Burundi yerinden zor kıpırdadı. Dünya ondan uzaklaştı.
+  m23: 'Diğer altısı: Kuzey Kore 1,45 katı. Yemen 1,48. Somali 1,51. Liberya 1,52. Güney Sudan 1,54. Ve Orta Afrika Cumhuriyeti 1,99, iki katın hemen altında.'
+  m24: Ortak yanları ne? Veri bize nedenini söyleyemez. Ama çoğu son on yıllarda uzun savaşlar yaşadı, Kuzey Kore ise dünyanın büyük bölümüne kapalı. Bu örtüşmeyi gözden kaçırmak zor.
+  m25: 'Karşılaştırmak için: 157 ülkenin 92''si 1800''e göre 10 kattan fazla zengin. Yani bu yedi ülke kural değil. Ne kadar çok şeyin ters gidebileceğini gösteren istisna.'
+  m26: Daha tuhaf bir bulgu var. Dünyanın en büyük ülkelerinden bazıları 1950'de 1800'e göre daha yoksuldu.
+  m27: 'Çin: 1800''de yılda 1.237 dolar. 1950''de 849. Savaşlar, kıtlıklar ve çöküşle geçen 150 yılda yüzde 31''lik düşüş.'
+  m28: 'Hindistan: 1800''de 1.381 dolar. 1950''de 1.197. Veride nüfusu bir milyonu aşan 5 ülke bu dönemi başladığından daha yoksul bitirdi.'
+  m29: Sonra Çin'in çizgisi neredeyse herkesten sert bükülüyor. 1978'de 988 dolardan 2023'te 22.687'ye. 45 yılda 23 kat.
+  m29b: Hindistan'ın dönüşü daha geç ve yavaş oldu, ama oldu. 1950'de 1.197 dolardan 2023'te 9.302'ye. 7,8 kat.
+  m30: 'Kısa bir soru. 1960''ta hangi ülke daha zengindi: Güney Kore mi, Gana mı?'
+  m31: Gana. Yılda 2.664 dolar; Güney Kore'de 1.763. Kore 135 ülke arasında 108. sıradaydı.
+  m32: Şimdi 2023. Güney Kore 50.414 dolar. Gana 6.809. Kore 7,4 kat zengin ve 157 ülke arasında 23. sırada.
+  m33: Gana yerinde saymadı. 1960'tan beri geliri 2,6 kat büyüdü. Bu gerçek bir ilerleme. Ama Kore'ninki 28,6 kat büyüdü. Çizgisini daha erken ve çok daha sert büktü.
+  m34: 'Bizim yorumumuz: bir ülkenin başladığı yer, varacağı yeri belirlemiyor. Kore''nin çizgisi, dönüşün geç gelip yine de hızlı olabileceğini gösteriyor. Çin''inki ise bir ülkenin 150 yıl düşüp sonra yine de tırmanabileceğini.'
+  m35: Peki 1800'den beri en çok hangi ülke yükseldi? Geriye sayalım. ABD 3.399 dolardan 74.159 dolara çıktı. 21,8 kat.
+  m36b: Umman, verideki en yoksul yerlerden biriyken orta sıralara çıktı. 80 kat. Bunun çoğu, yirminci yüzyılda bulunan petrolle geldi.
+  m37: Aradaki her ülke 100 kattan az büyüdü. Biri hariç.
+  m38: Singapur. 1800'de yılda 1.082 dolarla dünya ortalamasının altındaydı. 2023'te 129.555 dolar. 120 kat zengin. Veride 100 kattan fazla büyüyen tek ülke ve bugün nüfusu bir milyonu aşan en zengin ülke.
+  m39: 'Bunları aktarmadan önce üç uyarı. Birincisi, 1800 rakamları tahmin. Birçok ülke için tarihçiler bunları çok zayıf kayıtlardan yeniden kurdu. Epey yanılıyor olabilirler. Kesin ondalıklardan çok büyük örüntülere güvenin: iki katına çıkmaya ya da 10 katlık bir farka.'
+  m40: İkincisi, bu bir ortalama. Toplam üretim, herkese bölünmüş. Gelirin nasıl paylaşıldığını söylemez. Bir ülkenin ortalaması yükselirken halkının çoğu bundan pek az pay alabilir.
+  m41: Üçüncüsü, veri seti 2023'ten sonrasına da uzanıyor, ama o yıllar projeksiyon. Bu yüzden buradaki her rakam 2023'te duruyor. Küçük ülkeler de dışarıda, çünkü tek bir petrol sahası ya da banka minik bir ülkenin ortalamasını oynatabilir.
+  m41b: Bir uyarı daha. Fiyatlara göre düzeltmek zor. Saç kesimi Singapur'da ve Burundi'de çok farklı fiyatta ve istatistikçiler bunları nasıl karşılaştıracağını tahmin etmek zorunda. Farklı yöntemler kesin katları değiştirir. 156 katlık bir farkı kapatmaz.
+  m42: Bunların hiçbiri bir ülkenin ne yapması gerektiğini söylemiyor. Daha basit bir şey söylüyor. Zengin ve yoksul ülkeler arasındaki fark bir doğa kanunu değil. Çoğunlukla çizginin ne zaman, bazıları için de bükülüp bükülmediği meselesi.
+  m43: Bütün hikâye üç rakamda. Dünyadaki ortalama insan 1800'e göre 16 kat zengin. En zengin ve en yoksul ülke arasındaki fark 13,5 kattan 156'ya çıktı. Ve 7 ülke hâlâ iki kat bile zengin değil.
+  m44: Ülkeniz bu grafikte nerede? Erken mi zenginleşti, geç mi büküldü, yoksa hâlâ dönüşü mü bekliyor? Yorumlarda bize anlatın.
+  m44b: Kendi ülkenize bakmak isterseniz veri ücretsiz ve bağlantısı aşağıda. 1800'ü bulun, bugünü bulun ve bölün.
+  m45: Buradaki her rakam açık veriden geliyor, kaynaklar açıklamada. İşinize yaradıysa bir sonraki video için abone olun.
 shorts:
   short-1-seven:
     title: '7 ülke 1800''e göre iki kat bile zengin değil #shorts'

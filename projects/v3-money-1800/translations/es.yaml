@@ -1,5 +1,66 @@
 lang: es
 name: Español
+title: En 1800 serías 16 veces más pobre
+description: 'En 1800, el ingreso medio por persona en la Tierra era de unos 1.181 dólares al año, unos 3,23 dólares al día a precios de hoy. En 2023 fue de 19.107 dólares, unos 52 al día: 16 veces más. Pero el promedio esconde la verdadera historia. En 1800, el país más rico con más de un millón de habitantes tenía 13,5 veces el ingreso del más pobre. En 2023, la brecha era de 156 veces. 7 países no son ni el doble de ricos que en 1800, y un país creció 120 veces.
+
+
+  Aquí el ingreso es el PIB por persona, ajustado por precios (paridad de poder adquisitivo, dólares internacionales constantes de 2021), del conjunto de datos de PIB per cápita de Gapminder, versión 32 (basado en el Banco Mundial, el Proyecto Maddison y el FMI), CC BY 4.0. Países: miembros de la ONU con más de un millón de habitantes ese año. Las cifras de 1800 son estimaciones históricas; 2023 es el último año que no es una proyección.
+
+  '
+long:
+  m01: En 1800 serías 16 veces más pobre. Eso dicen los datos sobre la persona promedio del planeta. Ni un rey ni un campesino. El promedio.
+  m02: En 1800, el ingreso medio por persona en el mundo era de 1.181 dólares al año. Unos 3,23 dólares al día.
+  m03: En 2023 fue de 19.107 dólares. Unos 52 al día.
+  m04: 'Y no son precios antiguos. Cada dólar de este video es el mismo: dinero de 2021, ajustado para comprar más o menos lo mismo en todas partes. Así, 3,23 dólares en 1800 valen lo que hoy compran 3,23 dólares. Un café, quizá. Para todo el día.'
+  m04b: Una definición más, porque importa. Aquí ingreso es todo lo que un país produce en un año, dividido entre todos sus habitantes. Bebés, jubilados, todos. No es un salario. Es el pastel entero, cortado en porciones iguales.
+  m05: Pero ese promedio esconde la verdadera historia. Unos pocos países crecieron más de 100 veces. Siete no son ni el doble de ricos que en 1800. Al final sabrás qué país subió más y cuántas veces más rico se hizo.
+  m06: ¿Cómo pasó el mundo de 3,23 dólares al día a 52? No como cree la mayoría. Empezó despacio. Muy despacio.
+  m07: De 1800 a 1900, el ingreso medio mundial pasó de 1.181 a 2.285 dólares. Un siglo entero. ¿Cuánto más rica se hizo la gente? Ni el doble. 1,9 veces.
+  m08: Eso es un crecimiento del 0,66 por ciento al año. A ese ritmo, el ingreso se duplica cada 105 años más o menos. Nadie lo notaría en una vida. Tus nietos vivirían casi como tú.
+  m09: En 1950, el promedio era de 3.716 dólares. Dos guerras mundiales y una gran depresión después, la línea apenas subía.
+  m10: ¿Cuándo se dobló de verdad la línea? Mira lo que sigue. En 2000, 10.997 dólares. En 2023, 19.107.
+  m11: De 2000 a 2023, el ingreso medio creció un 2,4 por ciento al año. Casi cuatro veces más rápido que en el siglo diecinueve. A ese ritmo se duplica en unos 29 años. Menos de una generación.
+  m12: Otra forma de verlo. En solo los 23 años después de 2000, el promedio subió más del triple que en los 150 años de 1800 a 1950.
+  m12b: Y en 1800, los lugares más ricos no estaban tan lejos del resto. Estados Unidos tenía 3.399 dólares al año por persona. Eso es 2,9 veces el promedio mundial. Recuerda esa cifra. Pronto parecerá diminuta.
+  m13: Pero nadie vive en el promedio. Miremos los dos extremos. Tomamos cada miembro de la ONU con más de un millón de habitantes y comparamos el más rico con el más pobre.
+  m14: En 1800 hay 76 países así en los datos. El más rico era Países Bajos, con 5.588 dólares al año. El más pobre, RD Congo, con 414.
+  m15: 'Del más rico al más pobre: 13,5 veces.'
+  m16: 'En 1900, la cima era de Estados Unidos, con 10.734 dólares. El fondo, Mozambique, con 546. La brecha: 19,7 veces.'
+  m17: En 1950, otra vez Estados Unidos, con 18.798 dólares, y otra vez Mozambique, con 525. 35,8 veces.
+  m18: ¿Y en 2023? El más rico es Singapur, con 129.555 dólares. El más pobre, Burundi, con 829. La brecha ya es de 156 veces.
+  m18b: Esto significan 156 veces en la vida diaria. Lo que una persona promedio de Burundi tiene para todo un año, en Singapur se tiene en unos 2,3 días.
+  m18c: 'Para ser justos, la brecha no creció en línea recta. En 1980 era aún mayor: 168 veces, entre los petroleros Emiratos, con 86.120 dólares, y Mozambique. Desde entonces, muchos países pobres crecieron más rápido que los ricos. Pero los más pobres no los han alcanzado.'
+  m19: Dicho de otro modo. De los 157 países que comparamos hoy, 42 tienen un ingreso por persona menor que el de Países Bajos en 1800. Más de dos siglos después, siguen por debajo de donde empezó el más rico.
+  m20: 'Nuestra lectura: los dos últimos siglos no hicieron ricos a todos. Hicieron posible enriquecerse. Y esa posibilidad llegó a cada lugar en momentos muy distintos. La brecha de hoy es sobre todo una brecha en cuándo empezó a doblarse la línea.'
+  m21: Ahora, la cifra más dura del video. De esos 157 países, 7 no son ni el doble de ricos que en 1800. En dos siglos, menos del doble.
+  m22: Burundi tenía unos 620 dólares al año en 1800 y 829 en 2023. Eso es 1,34 veces. En los mismos años, el promedio mundial creció 16 veces.
+  m22b: En 1800, Burundi tenía cerca del 52 por ciento del promedio mundial. Pobre, pero no lejos del resto. En 2023 tenía el 4,3 por ciento. Burundi apenas se movió. El mundo se alejó.
+  m23: 'Los otros seis: Corea del Norte, 1,45 veces. Yemen, 1,48. Somalia, 1,51. Liberia, 1,52. Sudán del Sur, 1,54. Y la República Centroafricana, 1,99, casi el doble.'
+  m24: ¿Qué tienen en común? Los datos no pueden decir por qué. Pero la mayoría vivió largas guerras en décadas recientes, y Corea del Norte está aislada de casi todo el mundo. La coincidencia salta a la vista.
+  m25: En contraste, 92 de los 157 países son más de 10 veces más ricos que en 1800. Los siete no son la regla. Son la excepción que muestra cuánto puede salir mal.
+  m26: Un hallazgo más extraño. Algunos de los países más grandes del mundo eran más pobres en 1950 que en 1800.
+  m27: 'China: 1.237 dólares al año en 1800. 849 en 1950. Una caída del 31 por ciento, en 150 años de guerras, hambrunas y colapso.'
+  m28: 'India: 1.381 dólares en 1800. 1.197 en 1950. En los datos, 5 países con más de un millón de habitantes terminaron ese tramo más pobres de lo que empezaron.'
+  m29: Y entonces la línea de China se dobla más que casi cualquier otra. De 988 dólares en 1978 a 22.687 en 2023. 23 veces en 45 años.
+  m29b: El giro de la India fue más tardío y lento, pero llegó. De 1.197 dólares en 1950 a 9.302 en 2023. 7,8 veces.
+  m30: 'Pregunta rápida. En 1960, ¿qué país era más rico: Corea del Sur o Ghana?'
+  m31: Ghana. 2.664 dólares al año, frente a 1.763 de Corea del Sur. Entre 135 países, Corea era el número 108.
+  m32: 'Ahora 2023. Corea del Sur: 50.414 dólares. Ghana: 6.809. Corea es 7,4 veces más rica, y es el número 23 de 157.'
+  m33: Ghana no se quedó quieta. Desde 1960, su ingreso creció 2,6 veces. Es un progreso real. Pero el de Corea creció 28,6 veces. Dobló su línea antes, y con mucha más fuerza.
+  m34: 'Nuestra lectura: dónde empieza un país no decide dónde termina. La línea de Corea muestra que el giro puede llegar tarde y aun así ser rápido. Y la de China, que un país puede caer durante 150 años y luego subir igual.'
+  m35: Entonces, ¿qué país subió más desde 1800? Cuenta atrás. Estados Unidos pasó de 3.399 a 74.159 dólares. 21,8 veces.
+  m36b: Omán pasó de ser uno de los lugares más pobres de los datos a la mitad de la tabla. 80 veces. Gran parte llegó con el petróleo, hallado en el siglo veinte.
+  m37: Todos los países intermedios crecieron menos de 100 veces. Salvo uno.
+  m38: Singapur. En 1800 estaba por debajo del promedio mundial, con 1.082 dólares al año. En 2023, 129.555. 120 veces más rico. El único país de los datos que creció más de 100 veces, y hoy el más rico con más de un millón de habitantes.
+  m39: 'Antes de citar esto, tres advertencias. Primera: las cifras de 1800 son estimaciones. En muchos países, los historiadores las reconstruyeron con registros muy escasos. Podrían fallar por mucho. Confía en los grandes patrones, una duplicación o una brecha de 10 veces, más que en los decimales.'
+  m40: 'Segunda: es un promedio. La producción total, dividida entre todos. No dice nada de cómo se reparte el ingreso. El promedio de un país puede subir mientras mucha gente ve poco de ello.'
+  m41: 'Tercera: los datos van más allá de 2023, pero esos años son proyecciones. Por eso todas las cifras se detienen en 2023. Y dejamos fuera a los países pequeños, porque un campo petrolero o un banco puede mover el promedio de un país diminuto.'
+  m41b: Y una más. Ajustar por precios es difícil. Un corte de pelo cuesta muy distinto en Singapur y en Burundi, y los estadísticos tienen que estimar cómo compararlos. Otros métodos cambiarían los múltiplos exactos. No cerrarían una brecha de 156 veces.
+  m42: Nada de esto dice qué debería hacer un país. Dice algo más simple. La brecha entre países ricos y pobres no es una ley de la naturaleza. Es sobre todo cuestión de cuándo, y para algunos, de si la línea empezó a doblarse.
+  m43: Toda la historia en tres cifras. La persona promedio es 16 veces más rica que en 1800. La brecha entre el país más rico y el más pobre pasó de 13,5 veces a 156. Y 7 países aún no son ni el doble de ricos.
+  m44: ¿Dónde está tu país en este gráfico? ¿Fue rico pronto, giró tarde o aún espera el giro? Cuéntanos en los comentarios.
+  m44b: Si quieres buscar tu país, los datos son gratuitos y están enlazados abajo. Busca 1800, busca hoy y divide.
+  m45: Todas las cifras vienen de datos abiertos, y las fuentes están en la descripción. Si te sirvió, suscríbete para ver el próximo.
 shorts:
   short-1-seven:
     title: '7 países no son ni el doble de ricos que en 1800 #shorts'
