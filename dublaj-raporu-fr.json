@@ -1,0 +1,61 @@
+[
+ {
+  "key": "short-1-seven",
+  "lang": "fr",
+  "ok": true,
+  "audio": "is/short-1-seven-dublaj.fr.m4a",
+  "srt": "is/short-1-seven-altyazi.fr.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 36.634,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "s05b",
+    "metin": "Liberia 1,52, Soudan du Sud 1,54.",
+    "karakter": 33,
+    "hedef_karakter": 31
+   }
+  ]
+ },
+ {
+  "key": "short-2-korea-ghana",
+  "lang": "fr",
+  "ok": true,
+  "audio": "is/short-2-korea-ghana-dublaj.fr.m4a",
+  "srt": "is/short-2-korea-ghana-altyazi.fr.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 34.886,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "k04",
+    "metin": "Puis la courbe coréenne décolle, et celle du Ghana monte lentement.",
+    "karakter": 67,
+    "hedef_karakter": 62
+   }
+  ]
+ },
+ {
+  "key": "short-3-two-days",
+  "lang": "fr",
+  "ok": true,
+  "audio": "is/short-3-two-days-dublaj.fr.m4a",
+  "srt": "is/short-3-two-days-altyazi.fr.srt",
+  "preview": null,
+  "max_speed": 1.278,
+  "overflow": [],
+  "duration": 36.112,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": []
+ }
+]
