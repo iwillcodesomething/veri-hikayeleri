@@ -1,0 +1,725 @@
+{
+  "surum": 1,
+  "dosyalar": [
+    {
+      "ad": "short-1-britain-coal-altyazi.ar.srt",
+      "boyut": 1065,
+      "sha256": "658cd4a4a315917e47948ce26a22b9fc35c6726ed648716129811fa5a68044f7",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-britain-coal-altyazi.de.srt",
+      "boyut": 1005,
+      "sha256": "180defb10f583ddcc4584d432c6af9007997bb28b772f2ac2952dc4b916b297b",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-britain-coal-altyazi.en.srt",
+      "boyut": 1214,
+      "sha256": "dfa61eb9daf2ebe730ff1f1413e0a32cbc300f4d4f991d36f10252a6d19b2bcb",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-britain-coal-altyazi.es.srt",
+      "boyut": 1012,
+      "sha256": "7d74561c014ea811e31c926db1311d27776b89d1af9787c5efe1aa8294c7488e",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-britain-coal-altyazi.fr.srt",
+      "boyut": 1011,
+      "sha256": "a46a605b143093398547985a60b7c40543f243305e2609093c9c87b5d7eb57bc",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-britain-coal-altyazi.hi.srt",
+      "boyut": 1091,
+      "sha256": "a584b72e78b9a9fb64d3ade83e404fe42a37ea5216d4c9580ecdd5950dd18492",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-britain-coal-altyazi.id.srt",
+      "boyut": 939,
+      "sha256": "b77c58deeaf898723fa7765d5f69e519e35be8b70855b991e7deefa730051f5e",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-britain-coal-altyazi.ja.srt",
+      "boyut": 1083,
+      "sha256": "fa16e9b4504048c6bca11e2cbeff1fbbefee83aff7761d27e8420c589fdc57f0",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-britain-coal-altyazi.pt.srt",
+      "boyut": 934,
+      "sha256": "6e5f3cece827d6976fe4beaf480f7965a4849b8707b976a6c03abe7709d90c06",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-britain-coal-altyazi.ru.srt",
+      "boyut": 1250,
+      "sha256": "b874b2bfb617d03b4bb3b41e9f2bbc56b564d666f14dd8b7d72e1696abf1e5cc",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-britain-coal-altyazi.tr.srt",
+      "boyut": 970,
+      "sha256": "fe52136ffcfbfd36653f458364e94d699e92679a8556c04bd18b8c8fa021e7e5",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-britain-coal-kapak.png",
+      "boyut": 2068825,
+      "sha256": "10b8ec51c40d81282cae752dc1b1b48b677fbd1cac238216c95b18ff11acbd80",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-britain-coal-yerel.json",
+      "boyut": 1295,
+      "sha256": "236cd2636fcaf6e65b2529a7bb7f65920259c897796661f791400e159042305a",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-britain-coal-yukleme-metni.txt",
+      "boyut": 1340,
+      "sha256": "a10f4b00980d90ffdfdd9cdb7b85741ae80736ad1fe765fbddf5464808ed2e8c",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-britain-coal.mp4",
+      "boyut": 16195064,
+      "sha256": "1a1bba9c388f1a065b5b016d4e1e69ee6e4ad9e2c2e6654bf4d410292449d4de",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-china-cities-altyazi.ar.srt",
+      "boyut": 886,
+      "sha256": "734113d554c639029fc094b773917b77eb197f73394862a8827c0f2ef334d920",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-china-cities-altyazi.de.srt",
+      "boyut": 768,
+      "sha256": "65fb851790ccb83518497c2ead3741cb341c6cae220ed928be98d3b9ed1e7499",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-china-cities-altyazi.en.srt",
+      "boyut": 1079,
+      "sha256": "e794476d7b406bf6abf3fc59dc4f7714f7d0cd9431dc537c328d5e673021ee2d",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-china-cities-altyazi.es.srt",
+      "boyut": 796,
+      "sha256": "5ef14fd967ec375730f38f86fc84b3cc6884bb0ea004e4037f9ed3bd83772ee9",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-china-cities-altyazi.fr.srt",
+      "boyut": 813,
+      "sha256": "d62b002323ecaa976898da0b5252acc6716550a4b3eaac73d0fd308e078f6cb2",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-china-cities-altyazi.hi.srt",
+      "boyut": 1192,
+      "sha256": "8955c58919fd00b44cc637041e5562620fb68205bc87f98a44310e5881508158",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-china-cities-altyazi.id.srt",
+      "boyut": 783,
+      "sha256": "e6dd0bdf17f0dcbd646ffdcc020284fc1b6a1300296b1c3f007276880aa4d02f",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-china-cities-altyazi.ja.srt",
+      "boyut": 878,
+      "sha256": "d4ee60a70c3e327af512d14d7397a0050478647fedb4ff7a9e834c97d850624c",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-china-cities-altyazi.pt.srt",
+      "boyut": 774,
+      "sha256": "6f47fc4a6467b27481b97f91748de96cdef74f9f378acbe7ebd6c74c7139d9b9",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-china-cities-altyazi.ru.srt",
+      "boyut": 1033,
+      "sha256": "4657676f2db0217b3900b6eab956a7b70ba78545d82b31bf7002c9de1e490db9",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-china-cities-altyazi.tr.srt",
+      "boyut": 805,
+      "sha256": "f44852385e522022684db97706c1bfc85f0c352d77ec91a08fcbb402ed769f54",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-china-cities-kapak.png",
+      "boyut": 1974592,
+      "sha256": "94c571b7d59d793e864eef9159ea336244867d986eae9ac6c5bd3065157bc436",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-china-cities-yerel.json",
+      "boyut": 1240,
+      "sha256": "f29f573a1ce8859662df6de31a9dd029f450334da911685de3316e83dc29b762",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-china-cities-yukleme-metni.txt",
+      "boyut": 1324,
+      "sha256": "62b9252332f96051777933c627f88d6212aadfd37f07fba952cd619dc3aba147",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-china-cities.mp4",
+      "boyut": 16950262,
+      "sha256": "09746b94bdee1e20971849086ce9ef5ea19cf974594ec487ecb6c23cdfe014a7",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-seven-altyazi.ar.srt",
+      "boyut": 944,
+      "sha256": "5a0698a92ebcf08a33da221541166542da5a6b807945f2a4b13a3c427845c5dc",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-seven-altyazi.de.srt",
+      "boyut": 869,
+      "sha256": "b2f00197ae52ff6f60cafd2d85ddee2130fc88154bc8d0f601e19e502d39fdd5",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-seven-altyazi.en.srt",
+      "boyut": 1136,
+      "sha256": "4534a500be0ac95a2e117d21c0a018b63f1063ddc86b92821c4c6c7414b3f894",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-seven-altyazi.es.srt",
+      "boyut": 858,
+      "sha256": "5962f173813c5c0c8a3504359709766d6d232fa5b77e0ff992207b3808249b5a",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-seven-altyazi.fr.srt",
+      "boyut": 934,
+      "sha256": "017b4cd3da8e72625757cc85d3e52b754f3d17d0ed6b9fb715611948a212560f",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-seven-altyazi.hi.srt",
+      "boyut": 1117,
+      "sha256": "bd02f0731e14e0032f5f306160edcca448d46db2070a9a4af53460f4ea9a5026",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-seven-altyazi.id.srt",
+      "boyut": 790,
+      "sha256": "7949a60022c3816ed0121aa5f538bc557077264a8711a95a1e4b89ef9a82e76e",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-seven-altyazi.ja.srt",
+      "boyut": 880,
+      "sha256": "c6537e63fe9877b2e39dce65b47806431bd1da3f14dabbeca2b84b51d91aa6c3",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-seven-altyazi.pt.srt",
+      "boyut": 803,
+      "sha256": "6f11cc0819bcb83859d5fd92b72390e8152743387629fa57d989715e7a28cfa5",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-seven-altyazi.ru.srt",
+      "boyut": 969,
+      "sha256": "1234116f76c053e71c8f306e21ade4d42c5e8791304e5912f85a114916528661",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-seven-altyazi.tr.srt",
+      "boyut": 891,
+      "sha256": "83e7a223a1a13127ab4be38fb2764dd62365e801cd4014cf22132370a1a96de5",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-seven-kapak.png",
+      "boyut": 2033403,
+      "sha256": "3ddf165bdb73b31bb22c15b8597da2ecbbe0565fd88107c9817552acfcd4651d",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-seven-yerel.json",
+      "boyut": 1156,
+      "sha256": "3c6654df61bee33324d7306e5cccc88bff40024742f43821aeecdf080d662332",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-seven-yukleme-metni.txt",
+      "boyut": 1962,
+      "sha256": "c30e9b7fdb7adfda6bff54193b7388dc22220e043fa23db6774ee733ca3c0873",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-seven.mp4",
+      "boyut": 17217563,
+      "sha256": "8f97792e79f2b90a069c0519b7cdc8cc30cfb1e52e31dac33fafc9d2de82530c",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-denmark-wind-altyazi.ar.srt",
+      "boyut": 889,
+      "sha256": "4240d8a98f183bb0e399dc940b13318c81ffebde9ab971dd5dfdeb320da436ee",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-denmark-wind-altyazi.de.srt",
+      "boyut": 747,
+      "sha256": "7186cb989ad5b4f9a32b305eae5dc1b03171569d5267099c7f16f18dac7ca4f5",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-denmark-wind-altyazi.en.srt",
+      "boyut": 930,
+      "sha256": "bcc67de60de62ebaa9d87573c1f176bf0e3ec547dff7609780ff1683e4c7c33c",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-denmark-wind-altyazi.es.srt",
+      "boyut": 759,
+      "sha256": "16a372d25b633328114e635d751fa83d4d208709212b59079876c7e0f3321cb5",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-denmark-wind-altyazi.fr.srt",
+      "boyut": 776,
+      "sha256": "e49817dccc587fc862dbfa041aaab325c2fd6d750d207723777467aa33d4de72",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-denmark-wind-altyazi.hi.srt",
+      "boyut": 1029,
+      "sha256": "3af58aa0214e49ee39579360fc7e405efd82fba284ecbec9b7b1d0a9e14b258b",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-denmark-wind-altyazi.id.srt",
+      "boyut": 724,
+      "sha256": "1603a2d6119b79f525508f850c6134e5bf46f90301d166a991aaeea57135f115",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-denmark-wind-altyazi.ja.srt",
+      "boyut": 791,
+      "sha256": "5449b0eb0e44049753bc8461aea841b4c3beff652232b0cf1673825b39a17c65",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-denmark-wind-altyazi.pt.srt",
+      "boyut": 721,
+      "sha256": "02e4f34ebef5374230e9646f03fb6606dd481d5bfb077330f82239e5f9803013",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-denmark-wind-altyazi.ru.srt",
+      "boyut": 1009,
+      "sha256": "5227eb586867bce4c76c655787df2235f3335ddd93b4b7ce675adfd94cee6c2d",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-denmark-wind-altyazi.tr.srt",
+      "boyut": 767,
+      "sha256": "ce42946f11e79bf137dc5b841c372cc9fb306af193a30b345338cdc7bfb5e94b",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-denmark-wind-kapak.png",
+      "boyut": 1973196,
+      "sha256": "26b32e37b6186de4e68e00b5944de88d522d5c6bacf9bd81cbb72d09b504c536",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-denmark-wind-yerel.json",
+      "boyut": 1144,
+      "sha256": "baceba4e2a92c4bae4064862fa9fa0f2bc1649859867a8272cff694c6ac4f64e",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-denmark-wind-yukleme-metni.txt",
+      "boyut": 1406,
+      "sha256": "68e0ba25ec9f014c901a492473c00cf47e6894df0a806fff95c10ea69debf63d",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-denmark-wind.mp4",
+      "boyut": 14030030,
+      "sha256": "bdfeefe95955485acffbce6c6f4663e0d03e7707b5cd0a85e919dec36b440623",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-india-countryside-altyazi.ar.srt",
+      "boyut": 797,
+      "sha256": "4df4865c3bd02a6cf37c2602344d80024ceb8b19c9dbbb43324ab2df2178633b",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-india-countryside-altyazi.de.srt",
+      "boyut": 693,
+      "sha256": "4c0c061663d776ffa5a1a871a414a8fe5704f991ee113a69e9f7601f74a7dec4",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-india-countryside-altyazi.en.srt",
+      "boyut": 917,
+      "sha256": "04d0cf825da4fbea8ec83932624277c784e73bf6ef864c795524e1bc73085381",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-india-countryside-altyazi.es.srt",
+      "boyut": 705,
+      "sha256": "1763446ec574e68be9548fe5f071ae35bf5c9e8bca895fb9f11567f5c5da79ce",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-india-countryside-altyazi.fr.srt",
+      "boyut": 767,
+      "sha256": "087d9a6d4bbfc90e90dafac2226bbc233f09f598e8d6bcb611365d89dcf33739",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-india-countryside-altyazi.hi.srt",
+      "boyut": 1098,
+      "sha256": "95ea40e3d4ec22d8abc4158ac24f7e0624d3c04f4c9798045bcb6fee0086192c",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-india-countryside-altyazi.id.srt",
+      "boyut": 652,
+      "sha256": "7736714f90a8801a464f12d35ae16b1d2fa9f013edc9c5323947a42f8b401420",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-india-countryside-altyazi.ja.srt",
+      "boyut": 869,
+      "sha256": "ddbc5058dfbb9285f1e03c0af814202a7b2c9d7f0faac8d562958df1e95dce5a",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-india-countryside-altyazi.pt.srt",
+      "boyut": 666,
+      "sha256": "ff03e4d4ab6796c8bf850ce52e97ac5fed7553e90e6f3177515d5dfd84920ca3",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-india-countryside-altyazi.ru.srt",
+      "boyut": 871,
+      "sha256": "622cb7379dba37b0a89992d0250741a52cb3fdfe72bf2ced8e274f14ac647e96",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-india-countryside-altyazi.tr.srt",
+      "boyut": 661,
+      "sha256": "438c1d3ec13ab4bb1edee9590657e3a9883026f081f062468aa1756dd20b7bd6",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-india-countryside-kapak.png",
+      "boyut": 1323469,
+      "sha256": "88f11fe6c8534446b872c877618f3dfb9c03e612f023d0524aed9b7d421c0c5c",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-india-countryside-yerel.json",
+      "boyut": 1170,
+      "sha256": "31f046eeadc2b1d0b8ea7d1af07e0cebf5e54b3f3418c12c7db80e70b6bb9018",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-india-countryside-yukleme-metni.txt",
+      "boyut": 1441,
+      "sha256": "f896c8723c0168ff6247c36a057cd335dd68fb7d8ac4b5bcbc0e40b1e89e1113",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-india-countryside.mp4",
+      "boyut": 13164631,
+      "sha256": "5b8ed584d4cab933075572f9f403f037111cf68256b0dcd0c2e2b7e384ff0029",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-korea-ghana-altyazi.ar.srt",
+      "boyut": 811,
+      "sha256": "034b1e5e08cc72893a37d7dbea3582641429b0b09d6082d69ddc72bcf00f23d8",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-korea-ghana-altyazi.de.srt",
+      "boyut": 696,
+      "sha256": "abe103c58672587f71c675ec5273812230b3dde4e781c07a4a9d041fde6e6c71",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-korea-ghana-altyazi.en.srt",
+      "boyut": 875,
+      "sha256": "ec6c9f8184588f4f8ae235fe36aebd9bae36377eae6e859fe26a94fbb5f1935d",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-korea-ghana-altyazi.es.srt",
+      "boyut": 722,
+      "sha256": "6bac8904b70c81a430079d6ca2789837c62093ba45208379e5da53a037a677df",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-korea-ghana-altyazi.fr.srt",
+      "boyut": 765,
+      "sha256": "f8a7da131aa51c2aea433bfd9ae5c5d160324eac7552db7c236f0303502f3334",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-korea-ghana-altyazi.hi.srt",
+      "boyut": 1002,
+      "sha256": "b4ada3ee2491e50cf0d45403e6e5c7774399a8c221ecbf72344b0038ee464487",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-korea-ghana-altyazi.id.srt",
+      "boyut": 697,
+      "sha256": "ffb8039ed6b55907e2c38ac5e32ca4a9f41c51763fa97293822543a5adca64ea",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-korea-ghana-altyazi.ja.srt",
+      "boyut": 726,
+      "sha256": "214c48157913a5251412de1eab805b5afbc2708d1c007c4a8dedb70a8a39ed6f",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-korea-ghana-altyazi.pt.srt",
+      "boyut": 726,
+      "sha256": "8e046755e1593be813a0aaaafc18c4beca0b2bebf641b105aeb808b790fd8557",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-korea-ghana-altyazi.ru.srt",
+      "boyut": 871,
+      "sha256": "fc4a8012022cf3c3b43b5aa6ebcf198134df8ab6be2c334f76fe7c5b7d296439",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-korea-ghana-altyazi.tr.srt",
+      "boyut": 721,
+      "sha256": "57bbd0dddb6021c482f0a88d234cd497f99abcaccabe16db2f93b6c4d15568e7",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-korea-ghana-kapak.png",
+      "boyut": 2017165,
+      "sha256": "d31c8542a51c0012e1dd89e352f8f2a2d78f08b14ae059f45235a13b031aee1e",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-korea-ghana-yerel.json",
+      "boyut": 1451,
+      "sha256": "447df77bc82b0ccdcdb5a0bc6ea6ebe8d96f22ba7e13d958495fba4906f5e888",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-korea-ghana-yukleme-metni.txt",
+      "boyut": 1864,
+      "sha256": "a072aa4529f14c0d06df45eaff703d448e156589c83512a107bbb25af68c9cbd",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-korea-ghana.mp4",
+      "boyut": 16583376,
+      "sha256": "e7f38567d49a7fa1d90f56064976bcbc2ccb4900bc35a1a001566368bf44bf2b",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-greece-coal-altyazi.ar.srt",
+      "boyut": 789,
+      "sha256": "cca77730565acf312ed2e72fd394a1384ecf3fc52cdd92d4b4db3c9d6d96b17a",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-greece-coal-altyazi.de.srt",
+      "boyut": 736,
+      "sha256": "054d4c9630f70903bfddf24847dc616ea23b3ac5c1a7fc1b6b7e1df73abd5c29",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-greece-coal-altyazi.en.srt",
+      "boyut": 944,
+      "sha256": "83823465cdc8de43f4bfc063fd0f8ffd801909587b07e44a82dd5a16dd43f173",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-greece-coal-altyazi.es.srt",
+      "boyut": 774,
+      "sha256": "c1f44466bc7b789f9e52d9b268a94f4fb259e2d4846a22365a7040d11b52a662",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-greece-coal-altyazi.fr.srt",
+      "boyut": 875,
+      "sha256": "f262046c0ad90dd7154bbbf9cd1a0edaa1f4bfffd990ab3e170fbaa38a508900",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-greece-coal-altyazi.hi.srt",
+      "boyut": 933,
+      "sha256": "2d27fddacced727811111957f937cc740e0daf8860b18a824f216c463c703fc4",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-greece-coal-altyazi.id.srt",
+      "boyut": 773,
+      "sha256": "eaa5a6f88934fea2852f6cd0340fda1af93e89b949cdb126f1e85897c0be3c79",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-greece-coal-altyazi.ja.srt",
+      "boyut": 931,
+      "sha256": "f8bec636381a7daf4c5d907bb748c1eacfc6a6b2988f5e5ceb280b4068fc8f69",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-greece-coal-altyazi.pt.srt",
+      "boyut": 724,
+      "sha256": "0f5594b2060a825ddcc9426c9b380addbcff2e59e1199d79f944b2fd4d5f789f",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-greece-coal-altyazi.ru.srt",
+      "boyut": 986,
+      "sha256": "3f0a67d25a47a54f2e469189dc8cb6dded151c23215eb6b0b94090429f6b4523",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-greece-coal-altyazi.tr.srt",
+      "boyut": 780,
+      "sha256": "1b560ab8820564af55a3fe99aef9c76a741e3b92f8da3e959a6448905d89bbae",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-greece-coal-kapak.png",
+      "boyut": 1323369,
+      "sha256": "344cb8492e095a0130eb83f8b76b8950d12e42eb0f62b80730fedfdceeaeb3c7",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-greece-coal-yerel.json",
+      "boyut": 1154,
+      "sha256": "788e3e18b83df722c13f3845b29065bca0321c4bc0ba152a65785df3df34c5f7",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-greece-coal-yukleme-metni.txt",
+      "boyut": 1406,
+      "sha256": "18fa9c55917d54e460aeb4c0d668781a613d3610983e0d10aac2119984e78c1c",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-greece-coal.mp4",
+      "boyut": 13996660,
+      "sha256": "f2e80e588dfcf37bb3fb88e33f40a20ea5a483824babbb840a9c60de4cbbe986",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-two-days-altyazi.ar.srt",
+      "boyut": 837,
+      "sha256": "9f68d456f61f3f9539ca08fcbf3ec51b83328dd2d2c3eeb710c48a21f6e00f2d",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-two-days-altyazi.de.srt",
+      "boyut": 762,
+      "sha256": "77fb30227e73b29ef9cfcf5da72f69e70631d7bb638ace8c32593849d32898d4",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-two-days-altyazi.en.srt",
+      "boyut": 1002,
+      "sha256": "1b729121b11d541732ca9df9b7995a145a105b90d5895160dfd898d48182206e",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-two-days-altyazi.es.srt",
+      "boyut": 784,
+      "sha256": "93846e4bcb9e5280cbb36525c0549a129dfa249ab436445728b8bf96324c68fd",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-two-days-altyazi.fr.srt",
+      "boyut": 914,
+      "sha256": "9d0ea135cceae7335a0a6d785fb58c37bbb4460d759ba29046b5fd43df6ffbed",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-two-days-altyazi.hi.srt",
+      "boyut": 1090,
+      "sha256": "f369b818956f067629b80601ff8d1d30901e776c6385f7ab36271d92a9d8918d",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-two-days-altyazi.id.srt",
+      "boyut": 764,
+      "sha256": "91ce09f584cec0e93cc17d7b4809fc71a82767c846bff59e86866ad54daf0f05",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-two-days-altyazi.ja.srt",
+      "boyut": 915,
+      "sha256": "b2b6b823a98e41889d1d33b58d669437dba53c43fd4ebc7791a938378d9ab55f",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-two-days-altyazi.pt.srt",
+      "boyut": 810,
+      "sha256": "f966072eca0cff7a257ece1f2914936c2ed4f3c127c60ca7255f82d28b714529",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-two-days-altyazi.ru.srt",
+      "boyut": 954,
+      "sha256": "d1574461ed631e5bc74baab4a99f97f7ee4f15b45925df34be94ef375a568521",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-two-days-altyazi.tr.srt",
+      "boyut": 789,
+      "sha256": "9751f1ad39605d9cb1a0afc5d9031fbedb0ef58f2052f12efbf81efd14f5c36a",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-two-days-kapak.png",
+      "boyut": 1972182,
+      "sha256": "acb0b6731d37509e22a94e8e8e231ff2b12dc26f23a7205a019844c641c4ffc2",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-two-days-yerel.json",
+      "boyut": 1311,
+      "sha256": "66a6042535dabd7c5fd8dc6b1f6e2bd468ae4bab15eee6cf0423fa1f2a57768e",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-two-days-yukleme-metni.txt",
+      "boyut": 2041,
+      "sha256": "7cf86ca2715029489ce9f4ddd7e9d2c852a1e328f67210f085dcb106aad4b42c",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-two-days.mp4",
+      "boyut": 17322800,
+      "sha256": "1478cfaa0ef04e25d52e2aae8e88da5e21dba3fd78f00e1482112d322fd86811",
+      "parcalar": []
+    }
+  ]
+}
