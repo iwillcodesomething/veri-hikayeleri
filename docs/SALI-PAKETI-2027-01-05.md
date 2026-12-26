@@ -22,7 +22,7 @@ doğrulandı. Cuma 1 Oca paketinin (`docs/CUMA-PAKETI-2027-01-01.md`, PR #35) ü
 | `v3-work-hours` | uzun | The Countries That Work the Least Produce the Most | 3 |
 | `v3-work-hours` | short-1-dutch | 30.4 hours a week: the shortest working week of 83 countries | 4 |
 | `v3-work-hours` | short-2-usa | Americans work 4.4 hours more a week than Germans. Same output per hour | 4 |
-| `v2-cities-0105` | short-1-turkey | Turkey went from 23% urban to 89%. No big country changed faster | 4 |
+| `v2-cities-0105` | short-1-turkey | Turkey went from 23% urban to 89%. Part of it happened on paper | 4 |
 | `v2-cities-0105` | short-2-egypt | Egypt's cities grew almost 5 times. Its urban share barely moved | 4 |
 | `v2-solar-0105` | short-1-chile | Chile now gets 25.1% of its electricity from the sun | 4 |
 | `v2-solar-0105` | short-2-vietnam | Vietnam's solar power grew more than 1,000 times in 3 years. Then it stopped | 4 |
@@ -42,6 +42,26 @@ Vay puanları `data/vay-puanlari.yaml`'da; altı Short'un hepsi ≥4.
   sahnesinin rakamı kadrajdan taşıyor) ayrı taslak PR #37'de düzeltildi; aynı düzeltme bu dalda da var.
 - Uzun video 1.451 kelime (~10 dk), 10 bölüm, açık döngü (2000'den beri haftasını en çok kısan ülke: Kore, −12,8
   saat, saat başı üretimi neredeyse iki katına çıktı) son üçte birde.
+
+## 26.12 ön denetimi (render almadan, 29.12 ve 1.1 paketleriyle aynı kurallar)
+
+Kanal kaydına 26.12 (gerçek), 29.12 ve 1.1 (hazır) paketleri eklenmiş varsayıldı.
+
+- **5,5 sn sınırı:** 11 Short sahnesi sınırda ya da üstündeydi (en uzunu u03, 7,2 sn). Bölündü ya da kısaltıldı.
+- **Bölüm açılışları:** w07, w11, w14, w18, w23, w28, w39, w42 artık rakam ya da soruyla açılıyor.
+- **Üst üste metin sahnesi:** sondaki 6'lık seri en çok 4'e indi (w41 sayaç).
+- **Çekim dizisi benzerliği:** 6 Short da 0,60'ın altında; paket içi projeler arası da ölçüldü.
+- **Veriyle düzeltilen ifadeler:**
+  - Türkiye Short'u: kentli payı 2012'de %73,8 iken 2016'da %88,1; bu sıçramanın bir kısmı idari. 2012 tarihli 6360
+    sayılı Kanun köyleri mahalleye çevirdi (kaynak: dergipark.org.tr, ataunidcd 31371). "Hiçbir büyük ülke daha hızlı
+    değişmedi" başlığı bu yüzden "Part of it happened on paper" oldu; kanun hem seslendirmede hem açıklamada.
+  - En az çalışanlar: Ruanda'dan sonra Norveç değil Tonga (31,8) geliyor; grafik artık veriden otomatik sıralanıyor.
+  - Kore: "verideki her ülkeden çok" → "iki yılın da verisi olan ülkeler içinde" (2000 ve 2024: 40 ülke).
+  - "İşin en çok kazandırdığı yer" → "bir saatin en çok ürettiği yer" (saat başı üretim ücret değildir).
+  - Hollanda'da tam gün çalışanların haftası hakkında veride olmayan cümle çıktı.
+  - Vietnam: "çatılar ve tarlalar bir gecede doldu" cümlesinin depoda kaynağı yoktu; çıktı.
+- **Haritalar:** `murekkep` temasında turuncu ile kırmızı ayırt edilmiyordu; çalışma saati haritalarının renkleri değişti.
+- Her Short sahnesinin gerçek süresindeki son karesi çizildi ve bakıldı.
 
 ## Kod değişikliği
 
