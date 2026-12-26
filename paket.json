@@ -1,0 +1,99 @@
+{
+  "surum": 1,
+  "dosyalar": [
+    {
+      "ad": "uzun-video-altyazi.ar.srt",
+      "boyut": 17149,
+      "sha256": "95824175ab3f2d4ac01c03fc9e00394954176e8bf6e54c77efb1b50e143c259a",
+      "parcalar": []
+    },
+    {
+      "ad": "uzun-video-altyazi.de.srt",
+      "boyut": 14804,
+      "sha256": "e57f000ed8d87e4921fb09e9a45464bddfa1c9d0d1f40bfa938d4f33c15b8ef7",
+      "parcalar": []
+    },
+    {
+      "ad": "uzun-video-altyazi.en.srt",
+      "boyut": 15034,
+      "sha256": "89844df162687a3ecb089d7e0b38e791375bbd82054d37e5d874fcde34d51f59",
+      "parcalar": []
+    },
+    {
+      "ad": "uzun-video-altyazi.es.srt",
+      "boyut": 14840,
+      "sha256": "16898c5dbee927c1aa297e9e82cffdaf7ecd85d82922913f73ca49141f38ab6a",
+      "parcalar": []
+    },
+    {
+      "ad": "uzun-video-altyazi.fr.srt",
+      "boyut": 15467,
+      "sha256": "56040305a0a4593f12c9803fbbcb6c1b708101ed75d8ebe64e7aca6cdfdfa321",
+      "parcalar": []
+    },
+    {
+      "ad": "uzun-video-altyazi.hi.srt",
+      "boyut": 22049,
+      "sha256": "ae232e551125a34e082bde613374ca60699fc9948a0f009837221f56f1bbb09c",
+      "parcalar": []
+    },
+    {
+      "ad": "uzun-video-altyazi.id.srt",
+      "boyut": 14671,
+      "sha256": "d3e0337dbf42a49f97b68363367f06fbdd1d66b35fd20bcf2a2e6362268355a9",
+      "parcalar": []
+    },
+    {
+      "ad": "uzun-video-altyazi.ja.srt",
+      "boyut": 16347,
+      "sha256": "5de3e03fc6981d4c7ae6cd0fbd906d4685ec16a6334bbcd9202649bf48355223",
+      "parcalar": []
+    },
+    {
+      "ad": "uzun-video-altyazi.pt.srt",
+      "boyut": 14637,
+      "sha256": "1075f9424e53a69a30ca92ed5579555b18323e5b8bc6d5dc2274c5571fe53f4b",
+      "parcalar": []
+    },
+    {
+      "ad": "uzun-video-altyazi.ru.srt",
+      "boyut": 20012,
+      "sha256": "1dc2e78c24d1d2f2cbe45739d26f1b8a94b835a5422b53e2085136ee24a0ae8a",
+      "parcalar": []
+    },
+    {
+      "ad": "uzun-video-altyazi.tr.srt",
+      "boyut": 14953,
+      "sha256": "304e9a236588b52746ff3da012738aa4039fade51112e0def19ca6c62be48506",
+      "parcalar": []
+    },
+    {
+      "ad": "uzun-video-kucuk-resim.png",
+      "boyut": 943828,
+      "sha256": "f9129c062219d730ef46c4f9e31b5c268af0dc7ca52bbdbe98c1c9e7cb5bf72a",
+      "parcalar": []
+    },
+    {
+      "ad": "uzun-video-yerel.json",
+      "boyut": 11730,
+      "sha256": "192f170911d9c9bb64b9487b788d74e0f0235c881c683497286adbba865f1b0b",
+      "parcalar": []
+    },
+    {
+      "ad": "uzun-video-yukleme-metni.txt",
+      "boyut": 2593,
+      "sha256": "c62f718270bc2c92c44e16f27b9a3ee2220c9f281baaa6c6774932e6fb3f7726",
+      "parcalar": []
+    },
+    {
+      "ad": "uzun-video.mp4",
+      "boyut": 284545439,
+      "sha256": "8ea1065544da7a93f11e9793035f02a2df694708cd00bdb44a7f9d6dd8be6dd6",
+      "parcalar": [
+        "uzun-video.mp4.parca000",
+        "uzun-video.mp4.parca001",
+        "uzun-video.mp4.parca002"
+      ]
+    }
+  ]
+}
