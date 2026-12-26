@@ -1,0 +1,90 @@
+[
+ {
+  "key": "short-1-britain-coal",
+  "lang": "ar",
+  "ok": false,
+  "audio": "is/short-1-britain-coal-dublaj.ar.m4a",
+  "srt": "is/short-1-britain-coal-altyazi.ar.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "b05b (+0.7 sn)"
+  ],
+  "duration": 35.885,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: b05b (+0.7 sn) — kısaltın (hedef karakter: b03 ≤45, b04 ≤41, b05b ≤11)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "b03",
+    "metin": "ثم هبط. أقل من 10 بالمئة في 2016. وأقل من 1 في 2024.",
+    "karakter": 52,
+    "hedef_karakter": 45
+   },
+   {
+    "bolum": "b04",
+    "metin": "في 2025: 0.1 بالمئة. نحو 1 من كل 1,000 وحدة.",
+    "karakter": 44,
+    "hedef_karakter": 41
+   },
+   {
+    "bolum": "b05b",
+    "metin": "29.4 في 2025.",
+    "karakter": 13,
+    "hedef_karakter": 11
+   }
+  ]
+ },
+ {
+  "key": "short-2-denmark-wind",
+  "lang": "ar",
+  "ok": true,
+  "audio": "is/short-2-denmark-wind-dublaj.ar.m4a",
+  "srt": "is/short-2-denmark-wind-altyazi.ar.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 29.439,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "d05",
+    "metin": "الفحم 2.7 بالمئة. كل الأحفوري: 8.8.",
+    "karakter": 35,
+    "hedef_karakter": 30
+   }
+  ]
+ },
+ {
+  "key": "short-3-greece-coal",
+  "lang": "ar",
+  "ok": true,
+  "audio": "is/short-3-greece-coal-dublaj.ar.m4a",
+  "srt": "is/short-3-greece-coal-altyazi.ar.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 30.437,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "e03",
+    "metin": "ثم هبط. دون 10 بالمئة في 2021. وفي 2022 سبقته الشمس.",
+    "karakter": 52,
+    "hedef_karakter": 45
+   },
+   {
+    "bolum": "e04",
+    "metin": "في 2025: 4.7 بالمئة. أقل 13 مرة.",
+    "karakter": 32,
+    "hedef_karakter": 29
+   }
+  ]
+ }
+]
