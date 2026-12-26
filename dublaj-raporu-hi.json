@@ -1,0 +1,34 @@
+[
+ {
+  "key": "uzun-video",
+  "lang": "hi",
+  "ok": false,
+  "audio": "is/uzun-video-dublaj.hi.m4a",
+  "srt": "is/uzun-video-altyazi.hi.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "m26 (+1.0 sn)"
+  ],
+  "duration": 644.011,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: m26 (+1.0 sn) — kısaltın (hedef karakter: m26 ≤63, m30 ≤55)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "m26",
+    "metin": "एक और अजीब बात। धरती के कुछ सबसे बड़े देश 1950 में 1800 से ज़्यादा गरीब थे।",
+    "karakter": 75,
+    "hedef_karakter": 63
+   },
+   {
+    "bolum": "m30",
+    "metin": "1960 में कौन सा देश ज़्यादा अमीर था: दक्षिण कोरिया या घाना?",
+    "karakter": 59,
+    "hedef_karakter": 55
+   }
+  ]
+ }
+]
