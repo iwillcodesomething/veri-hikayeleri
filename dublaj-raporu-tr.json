@@ -1,0 +1,65 @@
+[
+ {
+  "key": "short-1-britain-coal",
+  "lang": "tr",
+  "ok": false,
+  "audio": "is/short-1-britain-coal-dublaj.tr.m4a",
+  "srt": "is/short-1-britain-coal-altyazi.tr.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "b06 (+1.3 sn)"
+  ],
+  "duration": 35.885,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: b06 (+1.3 sn) — kısaltın (hedef karakter: b06 ≤41)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "b06",
+    "metin": "13 yıl. Şebekenin üçte birinden fazlasından neredeyse sıfıra.",
+    "karakter": 61,
+    "hedef_karakter": 41
+   }
+  ]
+ },
+ {
+  "key": "short-2-denmark-wind",
+  "lang": "tr",
+  "ok": true,
+  "audio": "is/short-2-denmark-wind-dublaj.tr.m4a",
+  "srt": "is/short-2-denmark-wind-altyazi.tr.srt",
+  "preview": null,
+  "max_speed": 1.251,
+  "overflow": [],
+  "duration": 29.439,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": []
+ },
+ {
+  "key": "short-3-greece-coal",
+  "lang": "tr",
+  "ok": true,
+  "audio": "is/short-3-greece-coal-dublaj.tr.m4a",
+  "srt": "is/short-3-greece-coal-altyazi.tr.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 30.437,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "e02",
+    "metin": "Tam olarak 64,8. Şebekenin neredeyse üçte ikisi.",
+    "karakter": 48,
+    "hedef_karakter": 44
+   }
+  ]
+ }
+]
