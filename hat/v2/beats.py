@@ -88,7 +88,8 @@ class Beat:
             self.credits.append(c)
 
     def anim(self, dur: float, default: float) -> float:
-        return float(self.spec.get("anim", min(default, max(dur * 0.6, 0.4))))
+        # a written `anim` longer than the shot would cut before the line or number lands: finish by 80% of the shot
+        return min(float(self.spec.get("anim", min(default, max(dur * 0.6, 0.4)))), max(dur * 0.8, 0.4))
 
     def title(self, canvas, t):
         tt = self.spec.get("title")

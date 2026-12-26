@@ -44,3 +44,10 @@ def test_hizli_ortalama_ayni_sonuc():
     x = np.abs(np.random.default_rng(1).normal(0, 1, 5000))
     for win in (2, 7, 480, 1001):
         assert np.allclose(_box(x, win), np.convolve(x, np.ones(win) / win, mode="same"), atol=1e-9)
+
+
+def test_animasyon_sahneden_once_biter():
+    from types import SimpleNamespace
+    from hat.v2.beats import Beat
+    assert Beat.anim(SimpleNamespace(spec={"anim": 2.6}), 1.5, 1.7) == 1.5 * 0.8   # kısa sahnede çizgi yarım kalmaz
+    assert Beat.anim(SimpleNamespace(spec={"anim": 2.6}), 5.0, 1.7) == 2.6         # sığan süre aynen kalır
