@@ -82,6 +82,19 @@ def main() -> int:
     for v in pub:
         out["video_gunluk"][v["id"]] = q(c, s, today, "views,averageViewPercentage", "day", f"video=={v['id']}", "day")
         out["video_trafik"][v["id"]] = q(c, s, today, "views", "insightTrafficSourceType", f"video=={v['id']}", "-views")
+    # 2026-12-27: tutma eğrisi, günlük engaged, ülke, abone durumu, cihaz (yalnız okuma)
+    out["video_egri"], out["video_gunluk_engaged"], out["video_ulke"] = {}, {}, {}
+    for v in pub:
+        f = f"video=={v['id']}"
+        out["video_egri"][v["id"]] = q(c, s, today, "audienceWatchRatio,relativeRetentionPerformance",
+                                       "elapsedVideoTimeRatio", f)
+        out["video_gunluk_engaged"][v["id"]] = q(c, s, today, "views,engagedViews,averageViewDuration", "day", f, "day")
+        out["video_ulke"][v["id"]] = q(c, s, today, "views", "country", f, "-views", 15)
+    out["ulke"] = q(c, s, today, "views,engagedViews,averageViewPercentage", "country", sort="-views", maxr=30)
+    out["abone_durumu"] = q(c, s, today, "views", "subscribedStatus")
+    out["cihaz"] = q(c, s, today, "views", "deviceType")
+    out["arama_terimleri"] = q(c, s, today, "views", "insightTrafficSourceDetail",
+                               "insightTrafficSourceType==YT_SEARCH", "-views", 25)
     days = [r for r in out["gunluk_kanal"] if isinstance(out["gunluk_kanal"], list) and r.get("views")]
     out["analytics_son_veri_gunu"] = days[-1]["day"] if days else None
     o = Path(a.cikti)
