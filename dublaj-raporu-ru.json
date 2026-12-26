@@ -1,0 +1,73 @@
+[
+ {
+  "key": "short-1-britain-coal",
+  "lang": "ru",
+  "ok": true,
+  "audio": "is/short-1-britain-coal-dublaj.ru.m4a",
+  "srt": "is/short-1-britain-coal-altyazi.ru.srt",
+  "preview": null,
+  "max_speed": 1.296,
+  "overflow": [],
+  "duration": 35.885,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": []
+ },
+ {
+  "key": "short-2-denmark-wind",
+  "lang": "ru",
+  "ok": true,
+  "audio": "is/short-2-denmark-wind-dublaj.ru.m4a",
+  "srt": "is/short-2-denmark-wind-altyazi.ru.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 29.439,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "d04",
+    "metin": "2000: уголь 46,5 процента, ветер 11,8.",
+    "karakter": 38,
+    "hedef_karakter": 35
+   },
+   {
+    "bolum": "d05",
+    "metin": "Уголь: 2,7 процента. Всё ископаемое: 8,8.",
+    "karakter": 41,
+    "hedef_karakter": 37
+   }
+  ]
+ },
+ {
+  "key": "short-3-greece-coal",
+  "lang": "ru",
+  "ok": true,
+  "audio": "is/short-3-greece-coal-dublaj.ru.m4a",
+  "srt": "is/short-3-greece-coal-altyazi.ru.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 30.437,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "e02",
+    "metin": "Точнее, 64,8. Почти две трети сети.",
+    "karakter": 35,
+    "hedef_karakter": 30
+   },
+   {
+    "bolum": "e04b",
+    "metin": "Солнце: 22,2 процента против 0,3 в 2010.",
+    "karakter": 40,
+    "hedef_karakter": 35
+   }
+  ]
+ }
+]
