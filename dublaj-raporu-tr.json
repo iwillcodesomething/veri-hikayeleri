@@ -1,0 +1,30 @@
+[
+ {
+  "key": "uzun-video",
+  "lang": "tr",
+  "ok": true,
+  "audio": "is/uzun-video-dublaj.tr.m4a",
+  "srt": "is/uzun-video-altyazi.tr.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 644.011,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "m30",
+    "metin": "Kısa bir soru. 1960'ta hangi ülke daha zengindi: Güney Kore mi, Gana mı?",
+    "karakter": 72,
+    "hedef_karakter": 63
+   },
+   {
+    "bolum": "m40",
+    "metin": "İkincisi, bu bir ortalama. Toplam üretim, herkese bölünmüş. Gelirin nasıl paylaşıldığını söylemez. Bir ülkenin ortalaması yükselirken halkının çoğu bundan pek az pay alabilir.",
+    "karakter": 175,
+    "hedef_karakter": 157
+   }
+  ]
+ }
+]
