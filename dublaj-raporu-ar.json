@@ -1,0 +1,28 @@
+[
+ {
+  "key": "uzun-video",
+  "lang": "ar",
+  "ok": false,
+  "audio": "is/uzun-video-dublaj.ar.m4a",
+  "srt": "is/uzun-video-altyazi.ar.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "m23 (+1.0 sn)"
+  ],
+  "duration": 644.011,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: m23 (+1.0 sn) — kısaltın (hedef karakter: m23 ≤101)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "m23",
+    "metin": "الست الأخرى: كوريا الشمالية 1.45. اليمن 1.48. الصومال 1.51. ليبيريا 1.52. جنوب السودان 1.54. أفريقيا الوسطى 1.99.",
+    "karakter": 113,
+    "hedef_karakter": 101
+   }
+  ]
+ }
+]
