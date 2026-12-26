@@ -33,7 +33,8 @@ Becerilerden gelen bir öneri bu kurallardan birini çiğneyecekse uygulanmaz.
 
 ## viral-ortak nasıl kullanılır
 
-- Platform `youtube`, kategori `Education`. Short'lar için beceri ölçümünü yalnız yol gösterici say.
+- Platform `youtube`, kategori `Education`; bu puan yalnız **uzun videoya** uygulanır. Short başlıklarında ayırt edici
+  değildir. Short için becerinin ilk saniye ve art arda tekrar denetimi kullanılır (`hat viral --rapor` çalıştırır).
 - **Önce içerik**, sonra üst veri. Kanca ve "Our read" bölümleri becerinin içerik mekanizmalarından en az birini
   taşısın. Curvelore karşılıkları:
   - izleyicinin kendini gördüğü an → `hook_type: you`;
@@ -57,7 +58,7 @@ kullanılmaz, videoya başkasının içeriği girmez. Alınanlar:
   kaymasından doğar ve o cümle de veriyle doğrulanır.
 - **Gülmeyen anlatıcı, açıklanmayan sonuç.** "now this is crazy" gibi kendini belli eden dil yok; `hat viral` bu satış
   dilini işaretler.
-- **Tazelik.** Kalıp tekrarlandıkça söner; V3 özgünlük kapısıyla aynı yönde, kanca türünü, başlık kalıbını ve açılış
+- **Tazelik.** Kalıp tekrarlandıkça söner; bir önceki Short'un açılışı kaydırıldıysa aynı açılış türüyle devam edilmez; V3 özgünlük kapısıyla aynı yönde, kanca türünü, başlık kalıbını ve açılış
   cümlesini her videoda değiştir.
 - **Duygu modu** ölüm, hastalık, yoksulluk gibi konularda: kısa, sade, klişesiz; trajedi espriye malzeme olmaz.
   "Our read" yorumlar, teselli ya da nasihat vermez.
@@ -68,7 +69,7 @@ kullanılmaz, videoya başkasının içeriği girmez. Alınanlar:
 |---|---|---|
 | Uzun video başlığı ve `title_options` | Title Case, kanca rakamı ya da soru; tek mekanizma | `hat viral`, `hat ozgunluk` |
 | Kanca (ilk 3 sn) | Sonuç önce; tanıma ya da ölçek kayması | `hat dogrula` |
-| Short başlıkları ve metinleri | 3 Short 3 ayrı mekanizma; satış dili yok | `hat viral`, `hat ozgunluk` |
+| Short metinleri | Mekanizma `mechanism` alanına yazılır (recognition, expectation, scale, contest); 3 Short'ta en az 2 farklı; en güçlü cevap sona yakın; satış dili ve "link below" yok | `hat ozgunluk` (FORMAT-V3 §10), `hat viral` |
 | Küçük resim yazısı | ≤ 4 kelime, tek dönüşüm; başlığı tekrarlamaz | V2 §7 |
 | "Our read" / `angle.thesis` | Veri neden sezgiye ters; tavsiye yok | `hat ozgunluk` |
 | Açıklama ve `tags` | Konuyu anlatan açıklama, ilgili etiketler | `hat viral` |

@@ -31,8 +31,9 @@ def curve(kind):
 
 
 class FakeAnalytics(google.Transport):
-    def __init__(self, empty=False):
+    def __init__(self, empty=False, engaged=None):
         self.empty = empty
+        self.engaged = engaged
         self.calls = []
 
     def _json(self, obj):
@@ -55,6 +56,11 @@ class FakeAnalytics(google.Transport):
                 {"id": "L1", "snippet": {"title": "Mini Long Title"}, "contentDetails": {"duration": "PT10M"}},
                 {"id": "S1", "snippet": {"title": "Mini short #shorts"}, "contentDetails": {"duration": "PT30S"}}]})
         if url.startswith(google.ANALYTICS):
+            if q["metrics"] == "views,engagedViews":
+                if self.engaged is None:   # ölçü okunamıyor: eski davranış (eğri) sürer
+                    return google.Response(400, {}, b'{"error": {"errors": [{"reason": "badRequest"}]}}')
+                return self._json({"columnHeaders": [{"name": n} for n in ("video", "views", "engagedViews")],
+                                   "rows": [["S1", 900, self.engaged]]})
             if q.get("dimensions") == "video":
                 return self._json({"columnHeaders": [{"name": "video"}, {"name": "views"}],
                                    "rows": [] if self.empty else [["L1", 400], ["S1", 900]]})
@@ -100,6 +106,15 @@ def test_collect_maps_drops_to_script_and_writes_rules(tmp_path):
     md = paths[0].read_text()
     assert "Bir sonraki senaryo için kurallar" in md and "Düşüş 4:00" in md
     assert all(m == "GET" for m, u in fake.calls if u != google.TOKEN_URL)
+
+
+def test_short_opening_is_judged_by_stay_rate_not_curve(tmp_path):
+    """Eğri kaydıranları içermez; kalma okunabiliyorsa Short açılışı kuralı ondan çıkar."""
+    zayif = "\n".join(tutma.collect(client(FakeAnalytics(engaged=150)), projects_dir=projects(tmp_path))["kurallar"])
+    assert "Short açılışı kaydırılıyor: 1/1" in zayif and "%17 kaldı" in zayif and "Short kancası" not in zayif
+    iyi = tutma.collect(client(FakeAnalytics(engaged=700)), projects_dir=tmp_path / "projects")
+    assert any("Short açılışları tutuyor" in r for r in iyi["kurallar"])
+    assert "Kalma (kaydırmayanlar): %78" in tutma.render_markdown(iyi)
 
 
 def test_no_data_does_not_crash(tmp_path):

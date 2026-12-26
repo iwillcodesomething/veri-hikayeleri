@@ -174,6 +174,8 @@ def run_gate_v2(project, built: dict) -> Gate:
         g.add(grp, "Küçük resim 1280×720, < 2 MB", th.exists() and Image.open(th).size == (1280, 720)
               and th.stat().st_size < 2_000_000, th.name)
         g.add(grp, "Başlık ≤ 100 karakter", len(piece.title) <= 100, f"{len(piece.title)} karakter")
+    from ..short_kurallari import denetle as short_kurallari
+    short_kurallari(g, project)
     if project.v3:
         from .. import ozgunluk
         ozgunluk.content_checks(g, project)

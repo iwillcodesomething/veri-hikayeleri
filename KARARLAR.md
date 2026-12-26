@@ -148,3 +148,16 @@ Kanal "Plot Twist Data" adıyla açılmıştı; aynı adlı başka kanallar oldu
   ölçümde (21.12) şehir ve güneş Short'ları diğerlerinin 3–8 katıydı; bu çarpan onları en çok ×1,5 öne alır.
 - **Takvime 9 yeni kayıt:** yüksek gelirli ailelerden (work, tech, health, money) yayın ve BM günleri; aylar
   geçmiş yıllara göre yaklaşıktır.
+
+## Short kuralları ve kalma ölçüsü (27.12.2026)
+
+- **Tek kesin kural bağlantı:** yalnız YouTube'un kendi belgesine dayanan kural kapıyı durdurur. Süre, cevap sırası ve
+  kapanış kuralları 2–8 Short'a dayanıyor; uyarır ve 19 Ocak'ta gözden geçirilir.
+- **Kalma ölçüsü eklendi:** haftalık kurallar "Short girişleri tutuyor, kalıp korunsun" diyordu, oysa izleyicinin
+  %35–84'ü ilk saniyelerde kaydırıyordu. Neden: tutma eğrisi ve ortalama izleme yalnız kalanları sayıyor (veriden
+  çıkarım; Google belgesinde Short için ayrıca yazmıyor).
+- **İzleme yüzdesi %100'de kesilir:** tek bir açık ekranın döngüsü deneyi "SÜRDÜR"e çevirebilirdi.
+- **Kapanış kartı çekim dizisi benzerliğinden çıktı, sınır aynı (0,60):** kart her Short'ta aynı ve YouTube aynı kapanışa
+  izin veriyor; 6–7 çekimlik Short'ta tek başına 0,17'ye kadar benzerlik ekliyordu. İçerik çekimlerinin denetimi sürüyor.
+- **Hazır üç paket (29 Aralık, 1 ve 5 Ocak; 20 Short) yeni kurallara göre kısaltıldı.** Rakam eklenmedi. 26 Aralık
+  paketi onaylandığı gibi kaldı ve karşılaştırma grubu oldu.

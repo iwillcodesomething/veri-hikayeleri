@@ -99,6 +99,7 @@ claims:
 shorts:
   - id: short-1-eu
     title: "In 2024, the sun passed coal in EU electricity #shorts"
+    mechanism: contest
     cover_lines: ["EU: SUN > COAL", "SINCE 2024"]
     description: |
       In 2024, solar made 11.1% of the European Union's electricity and coal 9.8%: the first year solar was ahead. In 2025 the gap widened to 13.1% against 9.2%. Ten years earlier, in 2015, coal made 24.6% and solar 3.5%. Germany alone got 17.9% of its electricity from solar in 2025.
@@ -149,11 +150,12 @@ shorts:
                  color: yellow, anim: 1.0}
       - id: u08
         role: close
-        say: "Who is next? The full story of solar is in our long video."
-        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
+        say: "Who is next?"
+        visual: {type: endcard, text: "Full video on our channel", button: "WATCH", hide_source: true}
 
   - id: short-2-world
     title: "Solar power grew almost 11 times in 10 years #shorts"
+    mechanism: scale
     cover_lines: ["256 → 2,779 TWh", "IN 10 YEARS"]
     description: |
       In 2015, solar panels around the world made 256 terawatt-hours of electricity. In 2025 they made 2,779: 10.9 times as much. Solar's share of the world's electricity went from 1.1% to 8.7%. Spain (21.8%), Australia (19.6%) and Germany (17.9%) are far above the average; China makes the most solar power of any country.
@@ -186,31 +188,13 @@ shorts:
           xticks: [2015, 2020, 2025]
           value_fmt: "{:,.0f}"
           series: [{dataset: owid_energy, entity: World, column: solar_electricity, color: yellow}]
-      - id: s03
-        role: build
-        say: "Some countries are far ahead. Spain: 21.8 percent of its power."
-        visual: {type: slam, lines: ["SPAIN", "21.8%", "FROM THE SUN"], colors: [text, yellow, text], sizes: [140, 230, 120], times: [0.05, 1.6, 2.6]}
-      - id: s03b
-        role: build
-        say: "Australia: 19.6. Germany: 17.9."
-        visual:
-          type: rank
-          title: "Solar share of electricity, 2025"
-          dataset: owid_energy
-          column: solar_share_elec
-          year: 2025
-          items: [{entity: Spain}, {entity: Australia}, {entity: Germany}, {entity: World}]
-          highlight: [World]
-          value_fmt: "{:.1f}%"
-          vmax: 25
-          anim: 0.9
       - id: s05
         role: build
         say: "Its share of the world's electricity: from 1.1 percent to 8.7."
         visual: {type: people, total: 100, cols: 10, from: {claim: w_share2015}, to: {claim: w_share2025}, color: yellow,
                  title: "World electricity from solar, out of 100 units"}
       - id: s06
-        role: context
+        role: payoff
         say: "Still small. But no other big source grew this fast."
         visual: {type: slam, lines: ["STILL SMALL.", "GROWING FAST."], colors: [text, yellow], sizes: [150, 160], times: [0.05, 0.7]}
       - id: s07
@@ -220,11 +204,12 @@ shorts:
                  title: "Solar electricity", color: yellow}
       - id: s08
         role: close
-        say: "Where is it growing fastest? The full story is in our long video."
-        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
+        say: "Where is it growing fastest?"
+        visual: {type: endcard, text: "Full video on our channel", button: "WATCH", hide_source: true}
 
   - id: short-3-brazil
     title: "Brazil: solar went from 0.01% of its power to 11.8% in 10 years #shorts"
+    mechanism: expectation
     cover_lines: ["0.01% → 11.8%", "BRAZIL SOLAR"]
     description: |
       In 2015, solar made 0.01% of Brazil's electricity. In 2020 it made 1.7%, and in 2025 11.8%. Solar passed coal in Brazil in 2022; in 2025 coal made 2.3% and wind 15.7%.
@@ -247,8 +232,13 @@ shorts:
         say: "By 2020: 1.7."
         visual: {type: milestones, start: 2012, end: 2023, color: yellow, gaps: false,
                  items: [{label: "0.01%", year: 2015, color: red}, {label: "1.7%", year: 2020, color: orange}]}
+      - id: z05
+        role: build
+        say: "Solar passed coal there in 2022. Coal is now just 2.3 percent."
+        visual: {type: milestones, start: 2018, end: 2028, color: yellow, gaps: false,
+                 items: [{label: "SUN > COAL", year: 2022}, {label: "COAL 2.3%", year: 2025, color: red}]}
       - id: z04
-        role: turn
+        role: payoff
         say: "And by 2025: 11.8 percent."
         visual:
           type: line
@@ -264,11 +254,6 @@ shorts:
           value_fmt: "{:.1f}%"
           ticker: true
           series: [{dataset: owid_energy, entity: Brazil, column: solar_share_elec, color: yellow}]
-      - id: z05
-        role: build
-        say: "Solar passed coal there in 2022. Coal is now just 2.3 percent."
-        visual: {type: milestones, start: 2018, end: 2028, color: yellow, gaps: false,
-                 items: [{label: "SUN > COAL", year: 2022}, {label: "COAL 2.3%", year: 2025, color: red}]}
       - id: z07
         role: context
         say: "Brazil now beats China and India on solar's share."
@@ -285,5 +270,5 @@ shorts:
           anim: 0.9
       - id: z08
         role: close
-        say: "Who is next to make the jump? The full solar story is in our long video."
-        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
+        say: "Who is next to make the jump?"
+        visual: {type: endcard, text: "Full video on our channel", button: "WATCH", hide_source: true}

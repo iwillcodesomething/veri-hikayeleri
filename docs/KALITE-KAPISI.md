@@ -15,7 +15,7 @@
 5. **Format V3 — senaryo ve izlenme süresi** — konu ailesi; `angle.thesis` + `counterpoint`; ≥ 2 "take" (biri ikinci
    yarıda); çekince zorunlu; açık döngü (söz ilk %20'de, cevap son üçte birde); ≥ 6 bölüm, hiçbiri 2,5 dk'dan uzun değil;
    uzun video 9–16 dk; son kart ≥ 8 sn; anlatıcı uzman/kişi gibi konuşmuyor; başlıkta en fazla 1 abartı kelimesi, büyük
-   harfle bağırma yok; Short'lar uzun videoya yönlendiriyor; para/sağlık konusunda "tavsiye değildir" satırı ve Ekrem'in
+   harfle bağırma yok; Short'lar uzun videoya yönlendiriyor (tıklanamayan bağlantı sözü olmadan); para/sağlık konusunda "tavsiye değildir" satırı ve Ekrem'in
    ses girişi (uyarı düzeyinde).
 6. **Özgünlük — önceki videolarla** (kayıt: `HAT_OZGUNLUK`, varsayılan `data/ozgunluk-kaydi.json`) — metin 6-gram
    örtüşmesi < 0,03; çekim dizisi < 0,60; açılış cümlesi yeni; başlık benzerliği < 0,70; küçük resim/kapak dHash ≥ 12/64;
@@ -23,3 +23,8 @@
    Short kapakları birbirinden ≥ 8/64 farklı. Kapı geçerse video kayda eklenir.
 
 Render öncesi yalnız senaryo ve benzerlik: `python -m hat ozgunluk <proje>`.
+
+## Short kuralları (`hat/short_kurallari.py`, V2 ve V3 Short'ları)
+
+7. **Tıklanamayan bağlantıya söz yok** (kesin, durdurur); en çok 65 kelime, son cevaptan sonra en çok %35, kapanış en
+   çok 8 kelime, `mechanism` yazılı (deneme, uyarır). Ayrıntı ve gözden geçirme tarihi: FORMAT-V3 §10.

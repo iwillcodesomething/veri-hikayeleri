@@ -78,3 +78,9 @@ Cuma Short'ları 29.12–02.01 yuvalarını dolduruyor; ilk boş yuva 03.01. Yay
 
 `python -m hat uret v3-born-elsewhere`, `uret v2-fertility-1229`; kalite kapısı, 10 dil çeviri + dublaj,
 `ozgunluk-kaydet`. Sağlık ailesi: "tavsiye değildir" satırı otomatik; Ekrem'in sesli girişi isteğe bağlı.
+
+## 27.12 Short kuralları (FORMAT-V3 §10)
+
+6 Short kısaltıldı (39–65 kelime): en güçlü cevap sona yakın, kapanış tek kısa soru, "link below" yok, `mechanism`
+yazılı. Rakam doğrulaması ve çekim dizisi sınırı (< 0,60; önceki paketler sırayla eklenmiş sayılarak) yeniden geçti.
+Yukarıdaki sahne adlarından bir kısmı artık yok.

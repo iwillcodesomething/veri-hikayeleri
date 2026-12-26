@@ -25,7 +25,7 @@ ESIK_SAAT = 4000.0
 HAFTA = 52.0
 HAFTALIK_UZUN = 2.0          # salı + cuma üretimi
 HEDEF_TUTMA = 25.0           # V15
-TRAFIK_AD = {"SHORTS": "Shorts akışı", "YT_SEARCH": "YouTube araması", "RELATED_VIDEO": "Önerilen videolar",
+TRAFIK_AD = {"SHORTS": "Shorts akışı", "SHORTS_CONTENT_LINKS": "Short'taki İlgili video", "YT_SEARCH": "YouTube araması", "RELATED_VIDEO": "Önerilen videolar",
              "SUBSCRIBER": "Abone akışı", "BROWSE": "Ana sayfa / göz atma", "EXT_URL": "Dış bağlantı",
              "PLAYLIST": "Oynatma listesi", "YT_CHANNEL": "Kanal sayfası", "NO_LINK_OTHER": "Doğrudan / bilinmeyen",
              "END_SCREEN": "Bitiş ekranı", "NOTIFICATION": "Bildirim", "YT_OTHER_PAGE": "Diğer YouTube sayfaları",

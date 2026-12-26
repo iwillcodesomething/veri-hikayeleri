@@ -4,7 +4,9 @@ Salt okunur: yalnız YouTube Analytics `reports.query` (dimensions=elapsedVideoT
 channels/playlistItems/videos.list çağrılır. Hiçbir şey değiştirilmez.
 
 Eğri: YouTube her videoyu 100 noktaya böler (elapsedVideoTimeRatio 0.01 … 1.00).
-- audienceWatchRatio: o anda videoyu izleyenlerin, izlenme başına oranı (1'in üstü = tekrar izlenen yer).
+- audienceWatchRatio: o anda videoyu izleyenlerin oranı (1'in üstü = tekrar izlenen yer). Short'larda payda hemen
+  kaydıranları içermiyor: kalması %16 olan Short'un eğrisi 3. saniyede hâlâ %100 (27.12.2026 incelemesi). Bu yüzden
+  Short açılışı eğriyle değil kalma oranıyla (engagedViews / views) değerlendirilir.
 - relativeRetentionPerformance: aynı uzunluktaki YouTube videolarına göre konum (0 = en kötü, 0,5 = orta, 1 = en iyi).
 
 Bir düşüşün denk geldiği yer, videonun senaryosundaki (projects/<id>/script.yaml) bölüme kelime sayısıyla eşlenir;
@@ -18,7 +20,7 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .rapor import channel_videos, iso_duration, query, SHORT_MAX_SEC
+from .rapor import KALMA_EN_AZ, KALMA_ZAYIF, SHORT_MAX_SEC, channel_videos, engaged_views, iso_duration, query
 
 CURVE_METRICS = ("audienceWatchRatio", "relativeRetentionPerformance")
 DROP_MIN = 0.03          # iki komşu nokta arasında en az bu kadar kayıp "düşüş" sayılır (izlenme başına oran)
@@ -139,6 +141,7 @@ class Analysis:
     drops: list[dict] = field(default_factory=list)
     rewatches: list[dict] = field(default_factory=list)
     project: str | None = None
+    stay: float | None = None   # kalma: engagedViews / views (Short açılışının gerçek ölçüsü)
 
     def as_dict(self) -> dict:
         d = self.__dict__.copy()
@@ -242,9 +245,20 @@ def rules(analyses: list[Analysis]) -> list[str]:
     kural hangi videolara dayandığını söyler."""
     out = []
     have = [a for a in analyses if a.points]
+    stays = [a for a in analyses if a.kind == "short" and a.stay is not None and a.views >= KALMA_EN_AZ]
+    if stays:
+        weak = sorted((a for a in stays if a.stay < KALMA_ZAYIF), key=lambda a: a.stay)
+        best = max(stays, key=lambda a: a.stay)
+        if weak:
+            out.append(f"Short açılışı kaydırılıyor: {len(weak)}/{len(stays)} Short'ta izleyicinin "
+                       f"%{100 - 100 * KALMA_ZAYIF:.0f}'ından fazlası ilk saniyelerde gidiyor (en zayıf \"{weak[0].title}\" "
+                       f"{_pct(weak[0].stay)} kaldı, en iyi \"{best.title}\" {_pct(best.stay)}). Yeni Short en iyi kalanın "
+                       "açılış türüyle ya da denenmemiş bir açılışla kurulsun; en zayıfın açılışı tekrarlanmasın.")
+        else:
+            out.append(f"Short açılışları tutuyor (kalma ≥ {_pct(KALMA_ZAYIF)}, {len(stays)} Short): kalıp korunsun.")
     for kind, label in (("short", "Short"), ("long", "uzun video")):
         group = [a for a in have if a.kind == kind and a.hold is not None]
-        if not group:
+        if not group or (kind == "short" and stays):   # eğri kaydıranları içermez; kalma varsa o esas alınır
             continue
         weak = [a for a in group if a.hold < HOLD_GOOD[kind]]
         mark = int(HOLD_MARK[kind])
@@ -304,6 +318,7 @@ def collect(client, days: int = 28, end: dt.date | None = None, top_videos: int 
     _, vids = channel_videos(client)
     per = {r["video"]: r for r in query(client, start, end, ("views",), dimensions="video", sort="-views",
                                         max_results=200)}
+    engaged = engaged_views(client, start, end)
     idx = project_index(projects_dir) if projects_dir else {}
     srts = package_srts(packages or [])
     analyses = []
@@ -313,7 +328,7 @@ def collect(client, days: int = 28, end: dt.date | None = None, top_videos: int 
             continue
         dur = iso_duration(v["contentDetails"].get("duration", ""))
         analyses.append(Analysis(v["id"], v["snippet"]["title"], "short" if 0 < dur <= SHORT_MAX_SEC else "long",
-                                 dur, views))
+                                 dur, views, stay=engaged[v["id"]] / views if v["id"] in engaged else None))
     analyses.sort(key=lambda a: -a.views)
     analyses = analyses[:top_videos]
     for a in analyses:
@@ -351,6 +366,7 @@ def render_markdown(data: dict) -> str:
             continue
         lines += ["", f"- İzlenme: {v['views']} · süre {_mmss(v['duration'])}"
                   + (f" · senaryo `{v['project']}`" if v.get("project") else ""),
+                  f"- Kalma (kaydırmayanlar): {_pct(v.get('stay'))}",
                   f"- İlk {int(v['hold_mark'])} sn'de kalan: **{_pct(v['hold'])}** · sona (%95) kalan: "
                   f"{_pct(v['end_ratio'])} · göreli tutma ort.: "
                   + ("-" if v["relative_mean"] is None else f"{v['relative_mean']:.2f}")]

@@ -31,6 +31,7 @@ def main(argv: list[str] | None = None) -> int:
                    help="ör. v2-korea=/yol/kapak.png; verilmezse build/<id>/ altındaki dosyalar aranır")
     p = sub.add_parser("viral", help="viral-ortak + mizah-duygu becerileriyle başlık/açıklama/etiket ve anlatım kontrolü (danışma)")
     p.add_argument("proje")
+    p.add_argument("--rapor", help="haftalık raporlar klasörü: önceki Short'ların açılışı ve kalma oranı için")
     p = sub.add_parser("varyant", help="V2: uzun video için 3 başlık + 3 küçük resim (Studio Test & Compare)")
     p.add_argument("proje")
     p = sub.add_parser("radar", help="V3: konu radarı (yayın takvimi, veri deposu değişikliği, aile ağırlığı)")
@@ -290,7 +291,7 @@ def main(argv: list[str] | None = None) -> int:
         return getir()
     if args.cmd == "viral":
         from .viral import calistir
-        return calistir(args.proje)
+        return calistir(args.proje, args.rapor)
     if args.cmd == "ozgunluk":
         from .ozgunluk import content_checks, registry_checks
         from .quality import Gate
@@ -299,6 +300,8 @@ def main(argv: list[str] | None = None) -> int:
         g = Gate()
         if project.v3:
             content_checks(g, project)
+        from .short_kurallari import denetle as short_kurallari
+        short_kurallari(g, project)
         registry_checks(g, project)
         print(g.markdown())
         return 0 if g.ok else 2

@@ -83,6 +83,7 @@ claims:
 shorts:
   - id: short-1-two-thirds
     title: "67% of people now live where families have fewer than 2.1 kids #shorts"
+    mechanism: scale
     cover_lines: ["67% OF HUMANITY", "BELOW 2.1"]
     description: |
       In 2023, 67.1% of people in UN member states lived in countries where the average woman has fewer than 2.1 children, the level needed for each generation to replace the last. In 1960 it was 3.7%; in 1990, 23.3%; in 2000, 45.8%. The world average fell from 4.74 children per woman in 1960 to 2.18 in 2023.
@@ -139,11 +140,12 @@ shorts:
           series: [{dataset: gapminder_fasttrack, entity: World, column: tfr, color: yellow}]
       - id: p06
         role: close
-        say: "So when does the world stop growing? That story is linked below."
-        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
+        say: "So when does the world stop growing?"
+        visual: {type: endcard, text: "Full video on our channel", button: "WATCH", hide_source: true}
 
   - id: short-2-iran
     title: "Iran went from 6.6 children per woman to 2.0 in 20 years #shorts"
+    mechanism: expectation
     cover_lines: ["6.6 → 2.0", "IN 20 YEARS"]
     description: |
       In 1980, the average woman in Iran had 6.63 children. By 2000 it was 2.0, and it fell below the replacement level of 2.1 in 1999. In 2023 it was 1.7, close to the United States (1.62).
@@ -182,7 +184,7 @@ shorts:
         visual: {type: milestones, start: 1976, end: 2004, color: yellow, gaps: false,
                  items: [{label: "6.63", year: 1980, color: red}, {label: "4.93", year: 1990, color: orange}, {label: "BELOW 2.1", year: 1999}]}
       - id: r04
-        role: build
+        role: payoff
         say: "A fall of more than three times in just twenty years."
         visual: {type: counter, value: {claim: ir2000}, from: 6.63, kicker: "IRAN, 1980 → 2000", label: "children per woman", color: yellow, anim: 1.4}
       - id: r05
@@ -200,11 +202,12 @@ shorts:
           highlight: [IRN, USA]
       - id: r06
         role: close
-        say: "Where is your country on this list? The full population story is linked below."
-        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
+        say: "Where is your country on this list?"
+        visual: {type: endcard, text: "Full video on our channel", button: "WATCH", hide_source: true}
 
   - id: short-3-india
     title: "India now has fewer than 2.1 children per woman #shorts"
+    mechanism: scale
     cover_lines: ["INDIA: 1.98", "BELOW 2.1"]
     description: |
       India, the world's most populous country (1.44 billion people in 2023), fell below the replacement level of 2.1 children per woman in 2020. In 2023 the average was 1.98. In 1960 it was 5.91, and in 2000, 3.35.
@@ -248,7 +251,7 @@ shorts:
                  title: "India: children per woman, 1960 → 2023"}
       - id: n05
         role: context
-        say: "When India crossed that line, more than 1 in 6 people on Earth crossed with it."
+        say: "More than 1 in 6 people on Earth crossed with it."
         visual:
           type: map
           title: "Children per woman, 2023"
@@ -261,5 +264,5 @@ shorts:
           highlight: [IND]
       - id: n06
         role: close
-        say: "So when does the world's population peak? The full story is linked below."
-        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
+        say: "So when does the world's population peak?"
+        visual: {type: endcard, text: "Full video on our channel", button: "WATCH", hide_source: true}
