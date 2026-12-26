@@ -876,13 +876,13 @@ class Quiz(Beat):
         else:
             self._draw_wide(canvas, t, dur)
 
-    def _countdown(self, canvas, t, dur, y, size):
+    def _countdown(self, canvas, t, dur, y, size, pop=0.6):
         if self.count > 0:
             left = dur - t
             if 0 < left <= self.count:
                 n = int(math.ceil(left))
                 frac = n - left
-                sc = 1 + 0.6 * (1 - ease_out(frac / 0.25))
+                sc = 1 + pop * (1 - ease_out(frac / 0.25))
                 text(canvas, str(n), self.ctx.W / 2, y, "black", size, "yellow",
                      glow=int(16 * self.u), scale=sc, alpha=clamp(1.2 - frac))
 
@@ -921,7 +921,8 @@ class Quiz(Beat):
                 ns = fit_size(opt, "black", room, 104 * u) * p
                 text(canvas, opt, nx, cy, "black", max(ns, 1), ink, alpha=a)
         text(canvas, "OR", cx, (centers[0] + centers[1]) / 2, "black", 64 * u, "muted", alpha=clamp((t - 0.2) / 0.15))
-        self._countdown(canvas, t, dur, 0.635 * H, 250 * u)
+        # B kartının altı (0,58 H) ile altyazının üstü (~0,68 H) arasındaki boşluğa sığar, büyüme anında da
+        self._countdown(canvas, t, dur, 0.6285 * H, 160 * u, pop=0.25)
 
     def _draw_wide(self, canvas, t, dur):
         ctx, u, s = self.ctx, self.u, self.spec
