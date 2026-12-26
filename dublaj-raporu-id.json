@@ -1,0 +1,49 @@
+[
+ {
+  "key": "uzun-video",
+  "lang": "id",
+  "ok": false,
+  "audio": "is/uzun-video-dublaj.id.m4a",
+  "srt": "is/uzun-video-altyazi.id.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "m15 (+2.4 sn)",
+   "m16 (+0.7 sn)",
+   "m23 (+0.9 sn)",
+   "m40 (+0.9 sn)"
+  ],
+  "duration": 644.011,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: m15 (+2.4 sn), m16 (+0.7 sn), m23 (+0.9 sn), m40 (+0.9 sn) — kısaltın (hedef karakter: m15 ≤17, m23 ≤137, m30 ≤73, m40 ≤168)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "m15",
+    "metin": "Dari terkaya ke termiskin: 13,5 kali.",
+    "karakter": 37,
+    "hedef_karakter": 17
+   },
+   {
+    "bolum": "m23",
+    "metin": "Enam lainnya: Korea Utara, 1,45 kali. Yaman, 1,48. Somalia, 1,51. Liberia, 1,52. Sudan Selatan, 1,54. Dan Republik Afrika Tengah, 1,99, hampir dua kali.",
+    "karakter": 152,
+    "hedef_karakter": 137
+   },
+   {
+    "bolum": "m30",
+    "metin": "Pertanyaan cepat. Pada 1960, negara mana yang lebih kaya: Korea Selatan, atau Ghana?",
+    "karakter": 84,
+    "hedef_karakter": 73
+   },
+   {
+    "bolum": "m40",
+    "metin": "Kedua, ini rata-rata. Total produksi, dibagi semua orang. Tak ada kabar tentang bagaimana pendapatan dibagi. Rata-rata suatu negara bisa naik sementara banyak rakyatnya hanya merasakan sedikit.",
+    "karakter": 193,
+    "hedef_karakter": 168
+   }
+  ]
+ }
+]
