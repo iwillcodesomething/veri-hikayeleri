@@ -1,0 +1,52 @@
+[
+ {
+  "key": "short-1-china-cities",
+  "lang": "ru",
+  "ok": true,
+  "audio": "is/short-1-china-cities-dublaj.ru.m4a",
+  "srt": "is/short-1-china-cities-altyazi.ru.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 36.047,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "z01",
+    "metin": "С 1980 года города Китая выросли на 738 миллионов человек.",
+    "karakter": 58,
+    "hedef_karakter": 53
+   },
+   {
+    "bolum": "z02",
+    "metin": "В 1980 в городах жили около 190 миллионов китайцев.",
+    "karakter": 51,
+    "hedef_karakter": 46
+   }
+  ]
+ },
+ {
+  "key": "short-2-india-countryside",
+  "lang": "ru",
+  "ok": true,
+  "audio": "is/short-2-india-countryside-dublaj.ru.m4a",
+  "srt": "is/short-2-india-countryside-altyazi.ru.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 28.971,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "r04b",
+    "metin": "938 миллионов сейчас: в 2,6 раза больше, рекорд.",
+    "karakter": 48,
+    "hedef_karakter": 41
+   }
+  ]
+ }
+]
