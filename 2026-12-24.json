@@ -7,7 +7,7 @@
     "saat_yuzde": 0.0,
     "abone_yuzde": 0.2
   },
-  "olusturma_utc": "2026-12-26T19:46:12Z",
+  "olusturma_utc": "2026-12-26T19:59:01Z",
   "donem": [
     "2026-11-27",
     "2026-12-24"
@@ -15,7 +15,7 @@
   "kanal": {
     "ad": "Curvelore",
     "abone": 2,
-    "toplam_izlenme": 1030,
+    "toplam_izlenme": 1021,
     "video_sayisi": 20
   },
   "gunluk": [
@@ -201,7 +201,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": null
     },
     {
       "id": "IjL1CLgKfI8",
@@ -221,7 +222,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": null
     },
     {
       "id": "z20gJlpp2rM",
@@ -241,7 +243,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": null
     },
     {
       "id": "NAXCqi3tlI8",
@@ -261,7 +264,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": null
     },
     {
       "id": "cb_HHomfWcc",
@@ -281,7 +285,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": null
     },
     {
       "id": "HAPioYItogY",
@@ -301,7 +306,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": null
     },
     {
       "id": "vZfLz0ZtTf0",
@@ -321,7 +327,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": null
     },
     {
       "id": "Kanu7-hyiiI",
@@ -341,7 +348,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": null
     },
     {
       "id": "j7phGgWIX38",
@@ -361,7 +369,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": 1
     },
     {
       "id": "NAzfvmraacQ",
@@ -382,6 +391,7 @@
       "likes": 0,
       "shares": 0,
       "comments": 1,
+      "engagedViews": 31,
       "tutma_ilk_sn": 3,
       "tutma": 1.4838999999999998
     },
@@ -403,7 +413,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": null
     },
     {
       "id": "rDlVIgDBvTY",
@@ -423,7 +434,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": null
     },
     {
       "id": "X5P4Rh_I588",
@@ -443,7 +455,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": 0
     },
     {
       "id": "l_ivB1Siu-4",
@@ -463,7 +476,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": null
     },
     {
       "id": "y51oNJM8ZTw",
@@ -484,6 +498,7 @@
       "likes": 1,
       "shares": 0,
       "comments": 0,
+      "engagedViews": 29,
       "tutma_ilk_sn": 3,
       "tutma": 9.3448
     },
@@ -505,7 +520,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": null
     },
     {
       "id": "HDa1gHRlS2U",
@@ -525,7 +541,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": null
     },
     {
       "id": "O9uuIKFkh_8",
@@ -545,7 +562,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": null
     },
     {
       "id": "FFLgXHLtjtQ",
@@ -565,7 +583,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": 21
     },
     {
       "id": "cX5itbSLqT8",
@@ -585,7 +604,8 @@
       "subscribersGained": 0,
       "likes": 1,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": 32
     },
     {
       "id": "O2FtNdfhGnc",
@@ -605,7 +625,8 @@
       "subscribersGained": 0,
       "likes": 1,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": 3
     },
     {
       "id": "y1-oC5QJJC0",
@@ -626,6 +647,7 @@
       "likes": 4,
       "shares": 0,
       "comments": 0,
+      "engagedViews": 59,
       "tutma_ilk_sn": 3,
       "tutma": 1.0
     },
@@ -648,6 +670,7 @@
       "likes": 3,
       "shares": 0,
       "comments": 0,
+      "engagedViews": 27,
       "tutma_ilk_sn": 3,
       "tutma": 1.037
     },
@@ -670,6 +693,7 @@
       "likes": 3,
       "shares": 0,
       "comments": 0,
+      "engagedViews": 56,
       "tutma_ilk_sn": 3,
       "tutma": 1.0356999999999998
     },
@@ -692,6 +716,7 @@
       "likes": 2,
       "shares": 0,
       "comments": 0,
+      "engagedViews": 13,
       "tutma_ilk_sn": 3,
       "tutma": 1.0
     },
@@ -713,7 +738,8 @@
       "subscribersGained": 0,
       "likes": 1,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": 0
     },
     {
       "id": "WsGSRIEBJVY",
@@ -733,7 +759,8 @@
       "subscribersGained": 0,
       "likes": 2,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": 7
     },
     {
       "id": "IpHkXKfqcAc",
@@ -753,7 +780,8 @@
       "subscribersGained": 0,
       "likes": 1,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": 1
     }
   ]
 }

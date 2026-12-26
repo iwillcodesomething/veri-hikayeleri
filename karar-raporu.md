@@ -16,7 +16,7 @@ Dönem: 2026-11-27 – 2026-12-24. Kaynak: 1 haftalık rapor. Bütün sayılar Y
 ## Kanal
 
 - Abone: 2 (başlangıç 1, 2026-12-20); son 28 günde net +2
-- Toplam izlenme: 1030; video sayısı: 20
+- Toplam izlenme: 1021; video sayısı: 20
 - Son 7 gün izlenme: 959 (önceki 7 gün 0, değişim veri yok)
 
 ## YPP (para kazanma eşiği)

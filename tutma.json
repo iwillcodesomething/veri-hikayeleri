@@ -3,7 +3,7 @@
   "2026-11-27",
   "2026-12-24"
  ],
- "olusturma_utc": "2026-12-26T19:46:32Z",
+ "olusturma_utc": "2026-12-26T19:59:06Z",
  "videolar": [
   {
    "id": "R7dnssJPUH0",
@@ -550,7 +550,8 @@
     }
    ],
    "rewatches": [],
-   "project": "p01-solar/short-3-china"
+   "project": "p01-solar/short-3-china",
+   "stay": 0.17073170731707318
   },
   {
    "id": "y1-oC5QJJC0",
@@ -1097,7 +1098,8 @@
     }
    ],
    "rewatches": [],
-   "project": "p02-cities/short-2-bigger-than-1960"
+   "project": "p02-cities/short-2-bigger-than-1960",
+   "stay": 0.38064516129032255
   },
   {
    "id": "sPCrLSA6uO8",
@@ -1644,7 +1646,8 @@
     }
    ],
    "rewatches": [],
-   "project": "p02-cities/short-1-turning-point"
+   "project": "p02-cities/short-1-turning-point",
+   "stay": 0.21951219512195122
   },
   {
    "id": "NAzfvmraacQ",
@@ -2202,7 +2205,8 @@
      "cumle": "The full story of solar is in our long video."
     }
    ],
-   "project": "v2-sun-1222/short-1-netherlands"
+   "project": "v2-sun-1222/short-1-netherlands",
+   "stay": 0.37349397590361444
   },
   {
    "id": "yrg5y4yE5bc",
@@ -2692,7 +2696,8 @@
     }
    ],
    "rewatches": [],
-   "project": null
+   "project": null,
+   "stay": 0.16455696202531644
   },
   {
    "id": "y51oNJM8ZTw",
@@ -3239,7 +3244,8 @@
     }
    ],
    "rewatches": [],
-   "project": "v2-earth-peak/short-1-peak"
+   "project": "v2-earth-peak/short-1-peak",
+   "stay": 0.453125
   },
   {
    "id": "FFLgXHLtjtQ",
@@ -3807,7 +3813,8 @@
      "cumle": "In many places, it already has."
     }
    ],
-   "project": "v2-earth-peak/long"
+   "project": "v2-earth-peak/long",
+   "stay": 0.3442622950819672
   },
   {
    "id": "cX5itbSLqT8",
@@ -4354,7 +4361,8 @@
     }
    ],
    "rewatches": [],
-   "project": "v2-korea/short-v2-korea"
+   "project": "v2-korea/short-v2-korea",
+   "stay": 0.6530612244897959
   },
   {
    "id": "O2FtNdfhGnc",
@@ -4369,7 +4377,8 @@
    "relative_mean": null,
    "drops": [],
    "rewatches": [],
-   "project": "p02-cities/short-3-countryside"
+   "project": "p02-cities/short-3-countryside",
+   "stay": 0.3333333333333333
   },
   {
    "id": "WsGSRIEBJVY",
@@ -4384,7 +4393,8 @@
    "relative_mean": null,
    "drops": [],
    "rewatches": [],
-   "project": "p02-cities/long"
+   "project": "p02-cities/long",
+   "stay": 1.0
   },
   {
    "id": "IpHkXKfqcAc",
@@ -4399,7 +4409,8 @@
    "relative_mean": null,
    "drops": [],
    "rewatches": [],
-   "project": "p01-solar/long"
+   "project": "p01-solar/long",
+   "stay": 0.5
   },
   {
    "id": "j7phGgWIX38",
@@ -4414,11 +4425,12 @@
    "relative_mean": null,
    "drops": [],
    "rewatches": [],
-   "project": "v2-earth-peak/short-3-africa"
+   "project": "v2-earth-peak/short-3-africa",
+   "stay": 1.0
   }
  ],
  "kurallar": [
-  "Short girişleri tutuyor (ilk 3 sn ≥ %80, 7 video): giriş kalıbı korunsun, yalnız konu değişsin.",
+  "Short açılışı kaydırılıyor: 6/7 Short'ta izleyicinin %40'ından fazlası ilk saniyelerde gidiyor (en zayıf \"Pakistan's solar jump: 2.8% to 19% in five years #Shorts\" %16 kaldı, en iyi \"South Korea is disappearing: 100 people, 13 grandchildren #shorts\" %65). Yeni Short en iyi kalanın açılış türüyle ya da denenmemiş bir açılışla kurulsun; en zayıfın açılışı tekrarlanmasın.",
   "Uzun video girişi: 1/1 uzun videoda ilk 30 sn'de tutma %65'in altında (\"The Day Earth Stops Growing\" %62). Girişte vaat (open_loop) ilk 15 sn'ye çekilsin; bağlam ve tanımlar ilk bölümden sonraya alınsın.",
   "'hook' bölümlerinde tekrar eden düşüş (8 düşüş, 3 video): bu rol kısaltılsın (≤ 3 cümle) ve yeni bir rakamla ya da soruyla açılsın.",
   "'build' bölümlerinde tekrar eden düşüş (6 düşüş, 4 video): bu rol kısaltılsın (≤ 3 cümle) ve yeni bir rakamla ya da soruyla açılsın.",

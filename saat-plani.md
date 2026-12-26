@@ -13,11 +13,11 @@ Dönem: 2026-11-27 – 2026-12-24.
 
 | Kaynak | Pay |
 |---|---|
-| Abone akışı | %57.4 |
-| Önerilen videolar | %33.8 |
-| Kanal sayfası | %4.4 |
-| YouTube araması | %2.9 |
-| Dış bağlantı | %1.5 |
+| Abone akışı | %56.5 |
+| Önerilen videolar | %33.3 |
+| Kanal sayfası | %4.3 |
+| YouTube araması | %4.3 |
+| Dış bağlantı | %1.4 |
 | Doğrudan / bilinmeyen | %0.0 |
 
 Shorts payı %0.0: Short açıklamalarındaki "Full story" bağlantısı ve "İlgili video" alanı (Studio) uzun videoya yeterince izleyici taşımıyor.
