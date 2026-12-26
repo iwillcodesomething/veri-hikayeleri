@@ -1,0 +1,64 @@
+[
+ {
+  "key": "short-1-seven",
+  "lang": "ja",
+  "ok": true,
+  "audio": "is/short-1-seven-dublaj.ja.m4a",
+  "srt": "is/short-1-seven-altyazi.ja.srt",
+  "preview": null,
+  "max_speed": 1.046,
+  "overflow": [],
+  "duration": 36.634,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": []
+ },
+ {
+  "key": "short-2-korea-ghana",
+  "lang": "ja",
+  "ok": false,
+  "audio": "is/short-2-korea-ghana-dublaj.ja.m4a",
+  "srt": "is/short-2-korea-ghana-altyazi.ja.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "k04 (+0.7 sn)"
+  ],
+  "duration": 34.886,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: k04 (+0.7 sn) — kısaltın (hedef karakter: k01 ≤18, k04 ≤19)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "k01",
+    "metin": "1960年、ガーナは韓国より豊かでした。",
+    "karakter": 20,
+    "hedef_karakter": 18
+   },
+   {
+    "bolum": "k04",
+    "metin": "その後、韓国の線は急上昇。ガーナはゆっくりです。",
+    "karakter": 24,
+    "hedef_karakter": 19
+   }
+  ]
+ },
+ {
+  "key": "short-3-two-days",
+  "lang": "ja",
+  "ok": true,
+  "audio": "is/short-3-two-days-dublaj.ja.m4a",
+  "srt": "is/short-3-two-days-altyazi.ja.srt",
+  "preview": null,
+  "max_speed": 1.293,
+  "overflow": [],
+  "duration": 36.112,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": []
+ }
+]
