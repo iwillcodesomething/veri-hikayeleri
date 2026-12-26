@@ -36,6 +36,22 @@ doğrulandı. Cuma paketinin (`docs/CUMA-PAKETI-2026-12-26.md`) üstüne kurulu.
 - Her sahne `render.still` ile tek kare çizildi (hata yok).
 - Uzun video 1.528 kelime (~10 dk), 9 bölüm, açık döngü (tek ada: Haiti / Dominik Cumh.) son üçte birde.
 
+## 26.12 denetimi (26 Aralık paketinin kapıda takıldığı noktalar, render almadan)
+
+Aynı ses ve hızla sahne süreleri ölçüldü; kanal kaydında artık cuma paketinin 9 parçası da var.
+
+- **5,5 sn sınırı:** 6 Short sahnesi aşıyordu (i02 7,0; i05 10,2; p01 ve p02 6,0; p04 7,5; r01 5,8; r03 6,4; n03 7,0).
+  Bölündü ya da kısaltıldı; şimdi en uzunu 5,3 sn. Uzun videoda uzun cümle içinde çekim kendiliğinden değişiyor.
+- **Bölüm açılışları:** 5 bölüm (b06, b10, b27, b43, b46) artık rakam ya da soruyla açılıyor.
+- **Üst üste metin sahnesi:** sondaki 8'lik seri 4'e indi (b45b Haiti grafiği, b46b sayaç).
+- **Çekim dizisi benzerliği:** russia-finland 0,71 ve two-thirds 0,62 idi; şimdi altı Short da 0,60'ın altında.
+- **Metin düzeltmesi (veri aynı, ifade yanlıştı):** "fark 1950'de zirve yaptı, o günden beri kapanıyor" yıllık seride
+  tutmuyor (1960, 1972, 1975–79, 2001 ve 2010'da 1950'den büyük). Yerine "1950'dekinden küçük, düz bir çizgi değil".
+  "Gelir farkı iki yüzyıl boyunca büyüdü" → "2023'te 1950'dekinden çok daha büyük". "Hiçbir sayı bu kadar iyileşmedi"
+  cümlesi çıktı (gelir 16 kat arttı).
+- **Görsel düzeltme:** yaşam beklentisi 100 kişilik ızgarayla gösteriliyordu ("100 kişiden 55'i" gibi okunuyordu);
+  yerine grafik, sayaç ve küre geldi.
+
 ## Kod değişikliği
 
 - `hat/factcheck.py`: yeni iddia türü `share` — bir koşulu sağlayan ülkelerde yaşayan nüfusun (ya da başka bir ağırlık
@@ -52,6 +68,8 @@ doğrulandı. Cuma paketinin (`docs/CUMA-PAKETI-2026-12-26.md`) üstüne kurulu.
 | short-1-two-thirds (nüfus) | Pzt 04.01 14:00 |
 | short-3-russia-finland (sağlık) | Sal 05.01 02:00 |
 | short-3-india (nüfus) | Sal 05.01 14:00 |
+
+Bu sırada iki nüfus Short'u arasında hep bir sağlık Short'u ve 24 saat var; sıra korunmalı.
 
 Cuma Short'ları 29.12–02.01 yuvalarını dolduruyor; ilk boş yuva 03.01. Yayın günü üretim
 `python -m hat takvim --oner 6` ile yeniden kontrol eder.

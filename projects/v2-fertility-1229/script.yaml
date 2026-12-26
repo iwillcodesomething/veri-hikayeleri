@@ -93,12 +93,12 @@ shorts:
     segments:
       - id: p01
         role: hook
-        say: "67 percent of humanity now lives in countries with fewer than 2.1 children per woman."
+        say: "67 percent of humanity lives in countries below 2.1 children per woman."
         visual: {type: people, total: 100, cols: 10, from: 0, to: {claim: share2023}, color: cyan,
                  title: "Out of every 100 people, living below 2.1 children per woman (2023)"}
       - id: p02
         role: context
-        say: "2.1 is the replacement level: about 2 children to replace 2 parents, plus a little extra."
+        say: "2.1 is the replacement level: 2 children for 2 parents, plus a little extra."
         visual: {type: slam, lines: ["2.1", "= REPLACEMENT"], colors: [yellow, text], sizes: [260, 130], times: [0.05, 0.6]}
       - id: p03
         role: turn
@@ -114,9 +114,13 @@ shorts:
           legend: ["< 2.1", "2.1-3", "3-5", "> 5"]
       - id: p04
         role: build
-        say: "1990: 23.3. 2000: 45.8. 2023: 67.1. Two thirds of us."
-        visual: {type: milestones, start: 1955, end: 2030, color: cyan, gaps: false,
-                 items: [{label: "3.7%", year: 1960, color: orange}, {label: "23.3%", year: 1990}, {label: "45.8%", year: 2000}, {label: "67.1%", year: 2023}]}
+        say: "1990: 23.3. 2000: 45.8."
+        visual: {type: milestones, start: 1955, end: 2005, color: cyan, gaps: false,
+                 items: [{label: "3.7%", year: 1960, color: orange}, {label: "23.3%", year: 1990}, {label: "45.8%", year: 2000}]}
+      - id: p04b
+        role: payoff
+        say: "2023: 67.1. Two thirds of us."
+        visual: {type: counter, value: {claim: share2023}, from: 45.8, suffix: "%", kicker: "HUMANITY, 2023", label: "in countries below 2.1", color: cyan, anim: 1.0}
       - id: p05
         role: build
         say: "The world average fell from 4.74 children per woman to 2.18."
@@ -150,17 +154,16 @@ shorts:
     segments:
       - id: r01
         role: hook
-        say: "6.6 children per woman in 1980. 2.0 by 2000. That's Iran."
-        visual: {type: counter, value: {claim: ir2000}, from: 6.63, kicker: "IRAN, 1980 → 2000", label: "children per woman",
-                 color: yellow, anim: 1.4}
+        say: "Iran, 1980: 6.6 children per woman. By 2000: 2.0."
+        visual: {type: slam, lines: ["IRAN", "6.6 → 2.0", "CHILDREN PER WOMAN"], colors: [text, yellow, muted], sizes: [170, 190, 95], times: [0.05, 0.4, 1.4]}
       - id: r02
         role: build
         say: "In 1980, the average woman in Iran had 6.63 children."
-        visual: {type: globe, iso: IRN, from: [20, 40], zoom: 1.8, anim: 1.0, label: "IRAN, 1980", value: {claim: ir1980},
-                 title: "Children per woman", color: orange}
+        visual: {type: people, total: 7, cols: 7, from: 0, to: {claim: ir1980}, color: orange, end_color: orange,
+                 title: "Iran: children per woman, 1980"}
       - id: r03
         role: turn
-        say: "Ten years later, 4.93. Ten more, 2.0. It crossed the replacement line in 1999."
+        say: "Ten years later, 4.93. Ten more, 2.0."
         visual:
           type: line
           title: "Iran: children per woman"
@@ -173,11 +176,15 @@ shorts:
           xticks: [1970, 1990, 2023]
           value_fmt: "{:.2f}"
           series: [{dataset: gapminder_fasttrack, entity: Iran, column: tfr, color: yellow}]
+      - id: r03b
+        role: build
+        say: "It crossed the replacement line in 1999."
+        visual: {type: milestones, start: 1976, end: 2004, color: yellow, gaps: false,
+                 items: [{label: "6.63", year: 1980, color: red}, {label: "4.93", year: 1990, color: orange}, {label: "BELOW 2.1", year: 1999}]}
       - id: r04
         role: build
         say: "A fall of more than three times in just twenty years."
-        visual: {type: people, total: 7, cols: 7, from: {claim: ir1980}, to: {claim: ir2000}, color: yellow,
-                 title: "Iran: children per woman, 1980 → 2000"}
+        visual: {type: counter, value: {claim: ir2000}, from: 6.63, kicker: "IRAN, 1980 → 2000", label: "children per woman", color: yellow, anim: 1.4}
       - id: r05
         role: context
         say: "Today it's 1.7. The USA is at 1.62."
@@ -217,7 +224,11 @@ shorts:
                  title: "Population", color: orange}
       - id: n03
         role: turn
-        say: "In 1960, the average woman in India had 5.91 children. In 2000, 3.35."
+        say: "In 1960, the average woman in India had 5.91 children."
+        visual: {type: slam, lines: ["INDIA, 1960:", "5.91 CHILDREN", "PER WOMAN"], colors: [muted, orange, text], sizes: [120, 150, 130], times: [0.05, 1.6, 3.0]}
+      - id: n03b
+        role: build
+        say: "In 2000, 3.35."
         visual:
           type: line
           title: "India: children per woman"
