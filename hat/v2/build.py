@@ -109,8 +109,15 @@ def run_gate_v2(project, built: dict) -> Gate:
         first = piece.segments[0]
         payoff_at = float(first.visual.get("delay", 0.1)) + float(first.visual.get("anim", 1.0))
         number_first = bool(re.search(r"\d", first.say)) or "claim" in str(first.visual)
-        g.add(grp, f"Kanca: ilk vuruşta rakam var ve {HOOK_PAYOFF:.1f} sn içinde ekranda",
-              number_first and payoff_at <= HOOK_PAYOFF, f"rakam ekranda {payoff_at:.2f} sn'de")
+        quiz = first.visual.get("type") == "quiz"
+        if quiz:  # Deney biçimi (DENEY.md): rakam yerine soru ve iki seçenekle açılır, cevap geri sayımdan sonra gelir
+            cnt = int(first.visual.get("countdown", 0))
+            g.add(grp, "Kanca (tahmin biçimi): soru ve iki seçenek açılışta, geri sayım 1–3 sn",
+                  bool(first.visual.get("ask")) and len(first.visual.get("options", [])) == 2 and 1 <= cnt <= 3,
+                  f"geri sayım {cnt} sn")
+        else:
+            g.add(grp, f"Kanca: ilk vuruşta rakam var ve {HOOK_PAYOFF:.1f} sn içinde ekranda",
+                  number_first and payoff_at <= HOOK_PAYOFF, f"rakam ekranda {payoff_at:.2f} sn'de")
         g.add(grp, "Giriş konuşması yok (merhaba / bugün / bu videoda…)", not INTRO_WORDS.search(first.say.strip()),
               first.say[:60])
         durs = sh["beats"]
@@ -124,7 +131,10 @@ def run_gate_v2(project, built: dict) -> Gate:
         need = 5 if sh["duration"] > 30 else 4
         g.add(grp, f"Görsel çeşitliliği: en az {need} farklı görsel türü (30 sn altı Short: 4)", len(set(types)) >= need,
               f"{len(set(types))} tür: {', '.join(sorted(set(types)))}; aynı türden en uzun seri {worst}")
-        g.add(grp, "Kapanış döngüsü / takip çağrısı var", piece.segments[-1].visual["type"] == "endcard", "")
+        last = piece.segments[-1].visual
+        loop = quiz and last.get("type") == "quiz" and last.get("reveal") is not None
+        g.add(grp, "Kapanış döngüsü / takip çağrısı var", last["type"] == "endcard" or loop,
+              "açılış karesine dönen cevap karesi" if loop else "")
         grp = f"3. Teknik — {pid}"
         g.add(grp, "1080×1920, sesli", (sh["width"], sh["height"]) == (1080, 1920) and sh["audio"],
               f"{sh['width']}×{sh['height']}")
