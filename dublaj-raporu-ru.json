@@ -1,0 +1,154 @@
+[
+ {
+  "key": "uzun-video",
+  "lang": "ru",
+  "ok": false,
+  "audio": "is/uzun-video-dublaj.ru.m4a",
+  "srt": "is/uzun-video-altyazi.ru.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "m15 (+1.5 sn)",
+   "m23 (+3.9 sn)",
+   "m24 (+2.3 sn)",
+   "m33 (+1.1 sn)"
+  ],
+  "duration": 645.23,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: m15 (+1.5 sn), m23 (+3.9 sn), m24 (+2.3 sn), m33 (+1.1 sn) — kısaltın (hedef karakter: m15 ≤26, m23 ≤127, m33 ≤148)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "m15",
+    "metin": "От самой богатой до самой бедной: в 13,5 раза.",
+    "karakter": 46,
+    "hedef_karakter": 26
+   },
+   {
+    "bolum": "m23",
+    "metin": "Остальные шесть: Северная Корея, в 1,45 раза. Йемен, 1,48. Сомали, 1,51. Либерия, 1,52. Южный Судан, 1,54. И Центральноафриканская Республика, 1,99, чуть меньше удвоения.",
+    "karakter": 170,
+    "hedef_karakter": 127
+   },
+   {
+    "bolum": "m33",
+    "metin": "Гана не стояла на месте. С 1960 года её доход вырос в 2,6 раза. Это настоящий прогресс. Но у Кореи он вырос в 28,6 раза. Она изогнула свою линию раньше и гораздо сильнее.",
+    "karakter": 170,
+    "hedef_karakter": 148
+   }
+  ]
+ },
+ {
+  "key": "short-1-seven",
+  "lang": "ru",
+  "ok": false,
+  "audio": "is/short-1-seven-dublaj.ru.m4a",
+  "srt": "is/short-1-seven-altyazi.ru.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "s04 (+0.6 sn)",
+   "s05 (+1.9 sn)",
+   "s05b (+2.3 sn)",
+   "s06 (+3.0 sn)",
+   "s07 (+1.8 sn)",
+   "s08 (+0.6 sn)",
+   "son bölüm videonun sonunu geçiyor (+0.1 sn)"
+  ],
+  "duration": 36.634,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: s04 (+0.6 sn), s05 (+1.9 sn), s05b (+2.3 sn), s06 (+3.0 sn), s07 (+1.8 sn), s08 (+0.6 sn), son bölüm videonun sonunu geçiyor (+0.1 sn) — kısaltın (hedef karakter: s03b ≤22, s04 ≤21, s05 ≤15, s05b ≤26, s06 ≤51)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "s03b",
+    "metin": "829 в 2023. В 1,34 раза.",
+    "karakter": 24,
+    "hedef_karakter": 22
+   },
+   {
+    "bolum": "s04",
+    "metin": "Северная Корея: в 1,45 раза.",
+    "karakter": 28,
+    "hedef_karakter": 21
+   },
+   {
+    "bolum": "s05",
+    "metin": "Йемен 1,48. Сомали 1,51.",
+    "karakter": 24,
+    "hedef_karakter": 15
+   },
+   {
+    "bolum": "s05b",
+    "metin": "Либерия 1,52. Южный Судан 1,54.",
+    "karakter": 31,
+    "hedef_karakter": 26
+   },
+   {
+    "bolum": "s06",
+    "metin": "И Центральноафриканская Республика: 1,99. Чуть меньше, чем вдвое.",
+    "karakter": 65,
+    "hedef_karakter": 51
+   }
+  ]
+ },
+ {
+  "key": "short-2-korea-ghana",
+  "lang": "ru",
+  "ok": true,
+  "audio": "is/short-2-korea-ghana-dublaj.ru.m4a",
+  "srt": "is/short-2-korea-ghana-altyazi.ru.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 34.886,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "k01",
+    "metin": "В 1960 году Гана была богаче Южной Кореи.",
+    "karakter": 41,
+    "hedef_karakter": 35
+   },
+   {
+    "bolum": "k07",
+    "metin": "В 7,4 раза богаче страны, которая была впереди.",
+    "karakter": 47,
+    "hedef_karakter": 43
+   }
+  ]
+ },
+ {
+  "key": "short-3-two-days",
+  "lang": "ru",
+  "ok": false,
+  "audio": "is/short-3-two-days-dublaj.ru.m4a",
+  "srt": "is/short-3-two-days-altyazi.ru.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "g05 (+1.6 sn)",
+   "g05b (+0.9 sn)"
+  ],
+  "duration": 36.112,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: g05 (+1.6 sn), g05b (+0.9 sn) — kısaltın (hedef karakter: g05 ≤22)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "g05",
+    "metin": "1900: в 19,7 раза. 1950: в 35,8.",
+    "karakter": 32,
+    "hedef_karakter": 22
+   }
+  ]
+ }
+]
