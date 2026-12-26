@@ -1,0 +1,102 @@
+# DENEY: "Tahmin et" Short biçimi (26 Aralık 2026). Ayrıntı ve karar kuralları:
+# /mnt/project-files/youtube/etkilesim-incelemesi-2026-12-26/DENEY.md
+# Farklar: soru ve iki seçenekle açılış (iddia değil), 3 sn geri sayım (izleyici tahmin eder), ~22 kelime,
+# ~15 sn, son kare açılış karesine döner (tekrar izleme döngüsü), bitiş kartı yok.
+id: v2-tahmin-gunes
+format: v2
+look: gunes
+voice: am_puck
+speed: 1.12
+datasets: [owid_energy]
+music: {bpm: 112, seed: 47}
+music_db: -17
+caption_emphasis: [Germany, Africa, twice, less]
+disclosure:
+  realistic_synthetic_people: false
+  real_person_likeness_or_voice: false
+  altered_real_events: false
+  realistic_synthetic_scenes: false
+
+tags: [solar power, solar energy, Germany, Africa, renewable energy, electricity, energy transition, quiz,
+       Ember, Our World in Data, data visualization, shorts]
+hashtags: ["#shorts", "#solar", "#energy", "#quiz"]
+
+thumbnail:
+  beat: t01
+  lines: ["GERMANY", "OR AFRICA?"]
+
+title_basis:
+  "more solar power": [de_more_than_twice]
+
+allowed_numbers:
+  "2": "'2X' / 'twice': de_more_than_twice ile doğrulanır (Almanya > 2 × Afrika)"
+  "3": "Geri sayım rakamları (3-2-1), veri değil"
+  "4.0": "Lisans adı: CC BY 4.0"
+
+claims:
+  de_2025: {dataset: owid_energy, entity: Germany, year: 2025, column: solar_electricity, shown: "89.6"}
+  af_2025: {dataset: owid_energy, entity: "Africa (Ember)", year: 2025, column: solar_electricity, shown: "39.8"}
+  de_more_than_twice:
+    kind: assert
+    says: "Germany generated more than twice as much solar electricity as Africa (Ember total) in 2025"
+    expr: "d > 2 * a"
+    vars:
+      d: {dataset: owid_energy, entity: Germany, year: 2025, column: solar_electricity}
+      a: {dataset: owid_energy, entity: "Africa (Ember)", year: 2025, column: solar_electricity}
+
+shorts:
+  - id: short-1-germany-africa
+    title: "Germany or all of Africa: who made more solar power? #shorts"
+    cover_lines: ["GERMANY", "OR AFRICA?"]
+    description: |
+      In 2025, solar panels in Germany generated 89.6 terawatt-hours of electricity. All of Africa together generated 39.8 terawatt-hours, less than half as much.
+
+      Data: Ember (Africa regional total) and Energy Institute, via Our World in Data (CC BY 4.0). Solar electricity generation, 2025.
+    segments:
+      - id: t01
+        role: hook
+        say: "Germany, or all of Africa?"
+        visual:
+          type: quiz
+          title: "Solar electricity, 2025"
+          ask: "WHO MADE MORE SOLAR POWER?"
+          options: ["GERMANY", "ALL OF AFRICA"]
+          countdown: 3
+          hold: 3.1
+      - id: t02
+        role: turn
+        say: "Germany. 89.6 terawatt-hours."
+        visual: {type: globe, iso: DEU, from: [10, 51], zoom: 1.6, anim: 1.0, label: "GERMANY", value: {claim: de_2025},
+                 suffix: " TWh", title: "Solar electricity, 2025", color: yellow}
+      - id: t03
+        role: build
+        say: "All of Africa: 39.8."
+        visual: {type: counter, value: {claim: af_2025}, suffix: " TWh", title: "All of Africa, solar electricity 2025",
+                 color: orange}
+      - id: t04
+        role: build
+        say: "More than twice as much."
+        visual:
+          type: rank
+          title: "Solar electricity, 2025 (TWh)"
+          dataset: owid_energy
+          column: solar_electricity
+          year: 2025
+          items: [{entity: Germany}, {entity: "Africa (Ember)", label: "All of Africa"}]
+          highlight: [Germany]
+          value_fmt: "{:.1f}"
+          anim: 0.8
+      - id: t05
+        role: payoff
+        say: "With far less sun."
+        visual: {type: slam, lines: ["2X MORE", "LESS SUN"], colors: [yellow, text], sizes: [230, 150], times: [0.05, 0.45]}
+      - id: t06
+        role: close
+        say: "Did you get it right?"
+        visual:
+          type: quiz
+          title: "Solar electricity, 2025"
+          ask: "WHO MADE MORE SOLAR POWER?"
+          options: ["GERMANY", "ALL OF AFRICA"]
+          reveal: 0
+          hold: 0.3

@@ -823,8 +823,61 @@ class Scatter(Beat):
                  stroke=int(6 * u), alpha=q, anchor=ax)
 
 
+class Quiz(Beat):
+    """Deney (tahmin Short'u): iki seçenek kartı ve geri sayım; `reveal` verilirse kazanan parlar.
+
+    spec: options: [str, str], countdown: saniye (0 = yok), reveal: 0 | 1 (isteğe bağlı), ask: kartların üstündeki soru.
+    Geri sayım sahnenin sonuna hizalanır, böylece anlatım bittikten sonraki `hold` süresi tahmin süresi olur.
+    """
+
+    sfx_default = ["whoosh"]
+
+    def prepare(self):
+        s = self.spec
+        self.options = [str(o) for o in s["options"]]
+        if len(self.options) != 2:
+            raise ValueError("quiz: tam iki seçenek gerekir")
+        self.count = int(s.get("countdown", 0))
+        self.reveal = s.get("reveal")
+
+    def draw(self, canvas, t, dur):
+        ctx, u, s = self.ctx, self.u, self.spec
+        self.title(canvas, t)
+        x0, y0, x1, y1 = ctx.zone
+        ask = s.get("ask")
+        if ask:
+            size = fit_size(ask, "black", ctx.W * 0.88, 92 * u)
+            text(canvas, ask, ctx.W / 2, y0 + 0.10 * (y1 - y0), "black", size, "text", alpha=clamp(t / 0.12))
+        cw, ch = ctx.W * 0.39, (y1 - y0) * 0.44
+        cy = y0 + 0.47 * (y1 - y0)
+        for i, opt in enumerate(self.options):
+            cx = ctx.W * (0.255 if i == 0 else 0.745)
+            p = back_out((t - 0.05 - 0.12 * i) / 0.3)
+            if p <= 0:
+                continue
+            win = self.reveal is not None and int(self.reveal) == i
+            lose = self.reveal is not None and not win
+            fill = col("yellow") if win else col("dim") if lose else col("blue" if i == 0 else "orange")
+            w, h = cw * p, ch * p
+            rounded(canvas, (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2), 34 * u, fill, alpha=0.45 if lose else 1.0)
+            letter = "AB"[i]
+            text(canvas, letter, cx, cy - h * 0.24, "black", 120 * u * p, "black" if win else "text", alpha=0.5 if lose else 1)
+            size = fit_size(opt, "black", cw * 0.86, 76 * u) * p
+            text(canvas, opt, cx, cy + h * 0.18, "black", max(size, 1), "black" if win else "text", alpha=0.5 if lose else 1)
+        text(canvas, "OR", ctx.W / 2, cy, "black", 46 * u, "muted", alpha=clamp((t - 0.2) / 0.15))
+        if self.count > 0:
+            left = dur - t
+            if 0 < left <= self.count:
+                n = int(math.ceil(left))
+                frac = n - left
+                sc = 1 + 0.6 * (1 - ease_out(frac / 0.25))
+                text(canvas, str(n), ctx.W / 2, y0 + 0.86 * (y1 - y0), "black", 230 * u, "yellow",
+                     glow=int(16 * u), scale=sc, alpha=clamp(1.2 - frac))
+
+
+
 BEATS = {"map": Map, "shares": Shares, "milestones": Milestones, "people": People, "counter": Counter, "globe": Globe, "rank": Rank, "line": Line, "slam": Slam,
-         "endcard": Endcard, "scatter": Scatter}
+         "endcard": Endcard, "scatter": Scatter, "quiz": Quiz}
 
 
 def make_beat(spec: dict, ctx: Ctx) -> Beat:

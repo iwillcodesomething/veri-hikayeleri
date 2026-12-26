@@ -167,6 +167,8 @@ def sfx_events(piece, timings, project) -> list[tuple[float, str]]:
                 ev += [(tm.start + x, "impact") for x in times]
             elif kind != "none":
                 ev.append((tm.start, kind))
+        cnt = int(seg.visual.get("countdown", 0)) if seg.visual.get("type") == "quiz" else 0
+        ev += [(tm.end - k, "tick") for k in range(cnt, 0, -1)]  # deney: tahmin Short'u geri sayımı
     return sorted(e for e in ev if e[0] >= 0 or e[1] == "riser")
 
 
