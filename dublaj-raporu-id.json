@@ -1,0 +1,115 @@
+[
+ {
+  "key": "short-1-seven",
+  "lang": "id",
+  "ok": false,
+  "audio": "is/short-1-seven-dublaj.id.m4a",
+  "srt": "is/short-1-seven-altyazi.id.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "s05 (+1.9 sn)",
+   "s05b (+1.9 sn)",
+   "s06 (+1.4 sn)"
+  ],
+  "duration": 36.634,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: s05 (+1.9 sn), s05b (+1.9 sn), s06 (+1.4 sn) — kısaltın (hedef karakter: s03 ≤43, s04 ≤15, s05 ≤14, s05b ≤30)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "s03",
+    "metin": "Burundi: sekitar 620 dolar per tahun pada 1800.",
+    "karakter": 47,
+    "hedef_karakter": 43
+   },
+   {
+    "bolum": "s04",
+    "metin": "Korea Utara: 1,45.",
+    "karakter": 18,
+    "hedef_karakter": 15
+   },
+   {
+    "bolum": "s05",
+    "metin": "Yaman 1,48, Somalia 1,51.",
+    "karakter": 25,
+    "hedef_karakter": 14
+   },
+   {
+    "bolum": "s05b",
+    "metin": "Liberia 1,52, Sudan Selatan 1,54.",
+    "karakter": 33,
+    "hedef_karakter": 30
+   }
+  ]
+ },
+ {
+  "key": "short-2-korea-ghana",
+  "lang": "id",
+  "ok": true,
+  "audio": "is/short-2-korea-ghana-dublaj.id.m4a",
+  "srt": "is/short-2-korea-ghana-altyazi.id.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 34.886,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "k01",
+    "metin": "Tahun 1960, Ghana lebih kaya dari Korea Selatan.",
+    "karakter": 48,
+    "hedef_karakter": 39
+   },
+   {
+    "bolum": "k04",
+    "metin": "Lalu garis Korea melesat, dan Ghana naik pelan.",
+    "karakter": 47,
+    "hedef_karakter": 43
+   }
+  ]
+ },
+ {
+  "key": "short-3-two-days",
+  "lang": "id",
+  "ok": false,
+  "audio": "is/short-3-two-days-dublaj.id.m4a",
+  "srt": "is/short-3-two-days-altyazi.id.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "g05 (+1.0 sn)",
+   "g05b (+1.4 sn)"
+  ],
+  "duration": 36.112,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: g05 (+1.0 sn), g05b (+1.4 sn) — kısaltın (hedef karakter: g03 ≤10, g05 ≤17, g05b ≤7)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "g03",
+    "metin": "Burundi: 829.",
+    "karakter": 13,
+    "hedef_karakter": 10
+   },
+   {
+    "bolum": "g05",
+    "metin": "1900: 19,7. 1950: 35,8.",
+    "karakter": 23,
+    "hedef_karakter": 17
+   },
+   {
+    "bolum": "g05b",
+    "metin": "Kini: 156.",
+    "karakter": 10,
+    "hedef_karakter": 7
+   }
+  ]
+ }
+]
