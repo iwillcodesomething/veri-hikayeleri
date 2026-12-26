@@ -1,0 +1,115 @@
+[
+ {
+  "key": "short-1-britain-coal",
+  "lang": "hi",
+  "ok": false,
+  "audio": "is/short-1-britain-coal-dublaj.hi.m4a",
+  "srt": "is/short-1-britain-coal-altyazi.hi.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "b02 (+0.7 sn)",
+   "b03 (+0.8 sn)",
+   "b04 (+0.7 sn)",
+   "b05 (+1.3 sn)",
+   "b05b (+1.1 sn)",
+   "b06 (+1.3 sn)"
+  ],
+  "duration": 35.885,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: b02 (+0.7 sn), b03 (+0.8 sn), b04 (+0.7 sn), b05 (+1.3 sn), b05b (+1.1 sn), b06 (+1.3 sn) — kısaltın (hedef karakter: b01 ≤48, b02 ≤77, b04 ≤47, b05 ≤43, b06 ≤39)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "b01",
+    "metin": "2012 में ब्रिटेन की 39.2 प्रतिशत बिजली कोयले से थी।",
+    "karakter": 51,
+    "hedef_karakter": 48
+   },
+   {
+    "bolum": "b02",
+    "metin": "यह इस सदी का सबसे ऊंचा हिस्सा था। कोयला युग शुरू करने वाला देश और ज़्यादा जला रहा था।",
+    "karakter": 85,
+    "hedef_karakter": 77
+   },
+   {
+    "bolum": "b04",
+    "metin": "2025 में: 0.1 प्रतिशत। हर 1,000 इकाइयों में करीब 1।",
+    "karakter": 51,
+    "hedef_karakter": 47
+   },
+   {
+    "bolum": "b05",
+    "metin": "जगह किसने ली? ज़्यादातर हवा ने। 2012 में 5.5 प्रतिशत।",
+    "karakter": 53,
+    "hedef_karakter": 43
+   },
+   {
+    "bolum": "b06",
+    "metin": "13 साल। एक तिहाई से ज़्यादा से लगभग शून्य तक।",
+    "karakter": 45,
+    "hedef_karakter": 39
+   }
+  ]
+ },
+ {
+  "key": "short-2-denmark-wind",
+  "lang": "hi",
+  "ok": false,
+  "audio": "is/short-2-denmark-wind-dublaj.hi.m4a",
+  "srt": "is/short-2-denmark-wind-altyazi.hi.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "d05 (+1.0 sn)"
+  ],
+  "duration": 29.439,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: d05 (+1.0 sn) — kısaltın (hedef karakter: d05 ≤40)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "d05",
+    "metin": "कोयला अब 2.7 प्रतिशत। सारे जीवाश्म ईंधन मिलाकर: 8.8।",
+    "karakter": 52,
+    "hedef_karakter": 40
+   }
+  ]
+ },
+ {
+  "key": "short-3-greece-coal",
+  "lang": "hi",
+  "ok": false,
+  "audio": "is/short-3-greece-coal-dublaj.hi.m4a",
+  "srt": "is/short-3-greece-coal-altyazi.hi.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "e03 (+0.6 sn)"
+  ],
+  "duration": 30.437,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: e03 (+0.6 sn) — kısaltın (hedef karakter: e02 ≤25, e03 ≤59)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "e02",
+    "metin": "ठीक-ठीक 64.8। लगभग दो तिहाई।",
+    "karakter": 28,
+    "hedef_karakter": 25
+   },
+   {
+    "bolum": "e03",
+    "metin": "फिर गिरावट। 2021 में 10 प्रतिशत से कम। 2022 में सूरज कोयले से आगे।",
+    "karakter": 66,
+    "hedef_karakter": 59
+   }
+  ]
+ }
+]
