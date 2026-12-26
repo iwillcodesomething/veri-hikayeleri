@@ -14,7 +14,6 @@ from hat.yayin.google import API, Client, Credentials  # noqa: E402
 from hat.yayin.paket import ISTANBUL, parse_time  # noqa: E402
 
 PLAN = [  # (video id, beklenen başlık başı, eski TR saati, yeni TR saati)
-    ("NAXCqi3tlI8", "In 1963, the average woman", "2026-12-26T02:00", "2027-01-13T02:00"),
     ("O9uuIKFkh_8", "In 1800, life expectancy", "2026-12-27T02:00", "2027-01-15T02:00"),
     ("HDa1gHRlS2U", "Here is every country", "2026-12-28T02:00", "2027-01-17T02:00"),
     ("W72l9MRVHeQ", "In 2022, India passed China", "2026-12-29T02:00", "2027-01-19T02:00"),
