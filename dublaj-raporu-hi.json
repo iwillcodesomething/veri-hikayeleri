@@ -1,0 +1,52 @@
+[
+ {
+  "key": "short-1-china-cities",
+  "lang": "hi",
+  "ok": true,
+  "audio": "is/short-1-china-cities-dublaj.hi.m4a",
+  "srt": "is/short-1-china-cities-altyazi.hi.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 36.047,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "z04b",
+    "metin": "वह करीब 340 मिलियन लोग हैं।",
+    "karakter": 27,
+    "hedef_karakter": 23
+   }
+  ]
+ },
+ {
+  "key": "short-2-india-countryside",
+  "lang": "hi",
+  "ok": true,
+  "audio": "is/short-2-india-countryside-dublaj.hi.m4a",
+  "srt": "is/short-2-india-countryside-altyazi.hi.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 28.971,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "r02",
+    "metin": "अमेरिका, इंडोनेशिया और पाकिस्तान को मिलाकर भी ज़्यादा।",
+    "karakter": 54,
+    "hedef_karakter": 51
+   },
+   {
+    "bolum": "r04",
+    "metin": "और यह बढ़ रही है। 1960 में 358 मिलियन।",
+    "karakter": 38,
+    "hedef_karakter": 35
+   }
+  ]
+ }
+]
