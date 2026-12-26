@@ -1,0 +1,24 @@
+[
+ {
+  "key": "uzun-video",
+  "lang": "pt",
+  "ok": true,
+  "audio": "is/uzun-video-dublaj.pt.m4a",
+  "srt": "is/uzun-video-altyazi.pt.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 644.011,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "m15",
+    "metin": "Do mais rico ao mais pobre: 13,5 vezes.",
+    "karakter": 39,
+    "hedef_karakter": 34
+   }
+  ]
+ }
+]
