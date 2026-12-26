@@ -1,0 +1,234 @@
+[
+ {
+  "key": "uzun-video",
+  "lang": "hi",
+  "ok": false,
+  "audio": "is/uzun-video-dublaj.hi.m4a",
+  "srt": "is/uzun-video-altyazi.hi.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "m06 (+0.7 sn)",
+   "m08 (+1.4 sn)",
+   "m13 (+2.8 sn)",
+   "m15 (+0.6 sn)",
+   "m18b (+0.9 sn)",
+   "m23 (+1.1 sn)",
+   "m24 (+1.4 sn)",
+   "m25 (+0.7 sn)",
+   "m33 (+1.1 sn)",
+   "m34 (+1.3 sn)",
+   "m39 (+1.5 sn)",
+   "m40 (+2.0 sn)",
+   "m42 (+2.0 sn)"
+  ],
+  "duration": 645.23,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: m06 (+0.7 sn), m08 (+1.4 sn), m13 (+2.8 sn), m15 (+0.6 sn), m18b (+0.9 sn), m23 (+1.1 sn), m24 (+1.4 sn), m25 (+0.7 sn), m33 (+1.1 sn), m34 (+1.3 sn), m39 (+1.5 sn), m40 (+2.0 sn), m42 (+2.0 sn) — kısaltın (hedef karakter: m06 ≤104, m08 ≤141, m13 ≤133, m15 ≤25, m18b ≤142, m23 ≤133, m30 ≤66, m33 ≤136, m39 ≤232, m40 ≤133, m42 ≤178, m44 ≤103)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "m06",
+    "metin": "तो दुनिया 3.23 डॉलर रोज़ से 52 तक कैसे पहुंची? वैसे नहीं जैसे ज़्यादातर लोग सोचते हैं। शुरुआत धीमी थी। बहुत धीमी।",
+    "karakter": 113,
+    "hedef_karakter": 104
+   },
+   {
+    "bolum": "m08",
+    "metin": "यह 0.66 प्रतिशत सालाना बढ़त है। इस रफ़्तार से आय करीब हर 105 साल में दोगुनी होती है। एक ज़िंदगी में किसी को पता भी न चलता। आपके पोते-पोती लगभग आप जैसे ही जीते।",
+    "karakter": 159,
+    "hedef_karakter": 141
+   },
+   {
+    "bolum": "m13",
+    "metin": "पर औसत में कोई नहीं जीता। तो दोनों सिरों को देखें। हम संयुक्त राष्ट्र के हर उस सदस्य को लेते हैं जिसकी आबादी दस लाख से ज़्यादा है, और सबसे अमीर की तुलना सबसे गरीब से करते हैं।",
+    "karakter": 175,
+    "hedef_karakter": 133
+   },
+   {
+    "bolum": "m15",
+    "metin": "सबसे अमीर से सबसे गरीब: 13.5 गुना।",
+    "karakter": 34,
+    "hedef_karakter": 25
+   },
+   {
+    "bolum": "m18b",
+    "metin": "रोज़ की ज़िंदगी में 156 गुना का मतलब यह है। बुरुंडी के औसत इंसान के पास पूरे साल के लिए जितना है, सिंगापुर के औसत इंसान के पास उतना करीब 2.3 दिन में होता है।",
+    "karakter": 157,
+    "hedef_karakter": 142
+   },
+   {
+    "bolum": "m23",
+    "metin": "बाकी छह: उत्तर कोरिया, 1.45 गुना। यमन, 1.48। सोमालिया, 1.51। लाइबेरिया, 1.52। दक्षिण सूडान, 1.54। और मध्य अफ़्रीकी गणराज्य, 1.99, दोगुने से ज़रा कम।",
+    "karakter": 148,
+    "hedef_karakter": 133
+   },
+   {
+    "bolum": "m30",
+    "metin": "एक छोटा सवाल। 1960 में कौन सा देश ज़्यादा अमीर था: दक्षिण कोरिया या घाना?",
+    "karakter": 73,
+    "hedef_karakter": 66
+   },
+   {
+    "bolum": "m33",
+    "metin": "घाना रुका नहीं रहा। 1960 से उसकी आय 2.6 गुना बढ़ी। यह असली तरक्की है। पर कोरिया की 28.6 गुना बढ़ी। उसने अपनी रेखा पहले मोड़ी, और कहीं ज़्यादा तेज़ी से।",
+    "karakter": 151,
+    "hedef_karakter": 136
+   },
+   {
+    "bolum": "m39",
+    "metin": "इसे दोहराने से पहले तीन चेतावनियां। पहली, 1800 के आंकड़े अनुमान हैं। कई देशों के लिए इतिहासकारों ने इन्हें बहुत कम दस्तावेज़ों से बनाया। ये काफ़ी ग़लत हो सकते हैं। इसलिए दशमलव से ज़्यादा बड़े रुझानों पर भरोसा करें, जैसे दोगुना होना या 10 गुना फ़ासला।",
+    "karakter": 250,
+    "hedef_karakter": 232
+   },
+   {
+    "bolum": "m40",
+    "metin": "दूसरी, यह औसत है। कुल उत्पादन, सबमें बंटा। यह नहीं बताता कि आय कैसे बंटी है। देश का औसत बढ़ सकता है जबकि बहुत से लोगों को उसका थोड़ा ही मिले।",
+    "karakter": 141,
+    "hedef_karakter": 133
+   },
+   {
+    "bolum": "m42",
+    "metin": "इसमें से कुछ भी यह नहीं बताता कि किसी देश को क्या करना चाहिए। यह कुछ सरल बताता है। अमीर और गरीब देशों का फ़ासला प्रकृति का नियम नहीं है। यह ज़्यादातर इसका मामला है कि रेखा कब, और कुछ के लिए, मुड़ी भी या नहीं।",
+    "karakter": 208,
+    "hedef_karakter": 178
+   },
+   {
+    "bolum": "m44",
+    "metin": "इस ग्राफ़ पर आपका देश कहां है? जल्दी अमीर हुआ, देर से मुड़ा, या अब भी मोड़ के इंतज़ार में है? कमेंट में बताइए।",
+    "karakter": 110,
+    "hedef_karakter": 103
+   }
+  ]
+ },
+ {
+  "key": "short-1-seven",
+  "lang": "hi",
+  "ok": false,
+  "audio": "is/short-1-seven-dublaj.hi.m4a",
+  "srt": "is/short-1-seven-altyazi.hi.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "s05 (+1.2 sn)",
+   "s05b (+2.0 sn)",
+   "s06 (+2.4 sn)",
+   "s07 (+2.5 sn)",
+   "s08 (+2.0 sn)",
+   "son bölüm videonun sonunu geçiyor (+1.4 sn)"
+  ],
+  "duration": 36.634,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: s05 (+1.2 sn), s05b (+2.0 sn), s06 (+2.4 sn), s07 (+2.5 sn), s08 (+2.0 sn), son bölüm videonun sonunu geçiyor (+1.4 sn) — kısaltın (hedef karakter: s04 ≤19, s05 ≤17, s05b ≤26, s06 ≤43)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "s04",
+    "metin": "उत्तर कोरिया: 1.45 गुना।",
+    "karakter": 24,
+    "hedef_karakter": 19
+   },
+   {
+    "bolum": "s05",
+    "metin": "यमन 1.48। सोमालिया 1.51।",
+    "karakter": 24,
+    "hedef_karakter": 17
+   },
+   {
+    "bolum": "s05b",
+    "metin": "लाइबेरिया 1.52। दक्षिण सूडान 1.54।",
+    "karakter": 34,
+    "hedef_karakter": 26
+   },
+   {
+    "bolum": "s06",
+    "metin": "और मध्य अफ़्रीकी गणराज्य: 1.99। दोगुने से ज़रा कम।",
+    "karakter": 50,
+    "hedef_karakter": 43
+   }
+  ]
+ },
+ {
+  "key": "short-2-korea-ghana",
+  "lang": "hi",
+  "ok": false,
+  "audio": "is/short-2-korea-ghana-dublaj.hi.m4a",
+  "srt": "is/short-2-korea-ghana-altyazi.hi.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "k04 (+1.2 sn)"
+  ],
+  "duration": 34.886,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: k04 (+1.2 sn) — kısaltın (hedef karakter: k01 ≤33, k04 ≤38)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "k01",
+    "metin": "1960 में घाना दक्षिण कोरिया से अमीर था।",
+    "karakter": 39,
+    "hedef_karakter": 33
+   },
+   {
+    "bolum": "k04",
+    "metin": "फिर कोरिया की रेखा उड़ान भरती है, घाना की धीरे चढ़ती है।",
+    "karakter": 56,
+    "hedef_karakter": 38
+   }
+  ]
+ },
+ {
+  "key": "short-3-two-days",
+  "lang": "hi",
+  "ok": false,
+  "audio": "is/short-3-two-days-dublaj.hi.m4a",
+  "srt": "is/short-3-two-days-altyazi.hi.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "g05 (+1.5 sn)",
+   "g05b (+0.9 sn)",
+   "g06 (+1.4 sn)",
+   "son bölüm videonun sonunu geçiyor (+0.0 sn)"
+  ],
+  "duration": 36.112,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: g05 (+1.5 sn), g05b (+0.9 sn), g06 (+1.4 sn), son bölüm videonun sonunu geçiyor (+0.0 sn) — kısaltın (hedef karakter: g01 ≤52, g04b ≤29, g05 ≤22, g06 ≤41)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "g01",
+    "metin": "सिंगापुर में 2.3 दिन की आय, बुरुंडी में पूरे साल के बराबर है।",
+    "karakter": 61,
+    "hedef_karakter": 52
+   },
+   {
+    "bolum": "g04b",
+    "metin": "फिर अमीर सबसे आगे निकल गए। तेज़ी से।",
+    "karakter": 36,
+    "hedef_karakter": 29
+   },
+   {
+    "bolum": "g05",
+    "metin": "1900: 19.7 गुना। 1950: 35.8।",
+    "karakter": 28,
+    "hedef_karakter": 22
+   },
+   {
+    "bolum": "g06",
+    "metin": "दुनिया अमीर हुई। पर एक साथ नहीं, हर जगह नहीं।",
+    "karakter": 45,
+    "hedef_karakter": 41
+   }
+  ]
+ }
+]
