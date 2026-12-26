@@ -1,0 +1,24 @@
+[
+ {
+  "key": "uzun-video",
+  "lang": "id",
+  "ok": true,
+  "audio": "is/uzun-video-dublaj.id.m4a",
+  "srt": "is/uzun-video-altyazi.id.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 644.011,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "m23",
+    "metin": "Enam lainnya: Korea Utara, 1,45. Yaman, 1,48. Somalia, 1,51. Liberia, 1,52. Sudan Selatan, 1,54. Republik Afrika Tengah, 1,99.",
+    "karakter": 126,
+    "hedef_karakter": 117
+   }
+  ]
+ }
+]
