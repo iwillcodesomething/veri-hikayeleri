@@ -1,7 +1,7 @@
 # DENEY: "Tahmin et" Short biçimi (26 Aralık 2026). Ayrıntı ve karar kuralları:
 # /mnt/project-files/youtube/etkilesim-incelemesi-2026-12-26/DENEY.md
-# Farklar: soru ve iki seçenekle açılış (iddia değil), 3 sn geri sayım (izleyici tahmin eder), ~22 kelime,
-# ~15 sn, son kare açılış karesine döner (tekrar izleme döngüsü), bitiş kartı yok.
+# Farklar: soru ve iki seçenekle açılış (iddia değil), 3 sn geri sayım (izleyici tahmin eder), ~26 kelime,
+# ~17 sn, son kare açılış karesine döner (tekrar izleme döngüsü), bitiş kartı yok.
 id: v2-tahmin-gunes
 format: v2
 look: gunes
@@ -10,7 +10,7 @@ speed: 1.12
 datasets: [owid_energy]
 music: {bpm: 112, seed: 47}
 music_db: -17
-caption_emphasis: [Germany, Africa, twice, less]
+caption_emphasis: [Germany, Africa, twice, people]
 disclosure:
   realistic_synthetic_people: false
   real_person_likeness_or_voice: false
@@ -43,15 +43,23 @@ claims:
     vars:
       d: {dataset: owid_energy, entity: Germany, year: 2025, column: solar_electricity}
       a: {dataset: owid_energy, entity: "Africa (Ember)", year: 2025, column: solar_electricity}
+  # "With far less sun" yerine (kaynakla doğrulanamadı, bkz. DENEY.md): nüfus oranı, veri setindeki son ortak yıl 2024.
+  af_people_ratio:
+    kind: derived
+    expr: "a / d"
+    vars:
+      a: {dataset: owid_energy, entity: Africa, year: 2024, column: population}
+      d: {dataset: owid_energy, entity: Germany, year: 2024, column: population}
+    shown: "18"
 
 shorts:
   - id: short-1-germany-africa
     title: "Germany or all of Africa: who made more solar power? #shorts"
-    cover_lines: ["GERMANY", "OR AFRICA?"]
+    cover_lines: []  # kapak, açılış karesinin kendisi: soru ve iki kart zaten görünüyor
     description: |
-      In 2025, solar panels in Germany generated 89.6 terawatt-hours of electricity. All of Africa together generated 39.8 terawatt-hours, less than half as much.
+      In 2025, solar panels in Germany generated 89.6 terawatt-hours of electricity. All of Africa together generated 39.8 terawatt-hours, less than half as much, with about 18 times as many people (2024).
 
-      Data: Ember (Africa regional total) and Energy Institute, via Our World in Data (CC BY 4.0). Solar electricity generation, 2025.
+      Data: Ember (Africa regional total) and Energy Institute, via Our World in Data (CC BY 4.0). Solar electricity generation, 2025; population, 2024.
     segments:
       - id: t01
         role: hook
@@ -71,8 +79,13 @@ shorts:
       - id: t03
         role: build
         say: "All of Africa: 39.8."
-        visual: {type: counter, value: {claim: af_2025}, suffix: " TWh", title: "All of Africa, solar electricity 2025",
-                 color: orange}
+        visual:
+          type: quiz
+          title: "Solar electricity, 2025"
+          options: ["GERMANY", "ALL OF AFRICA"]
+          values: [{claim: de_2025}, {claim: af_2025}]
+          unit: " TWh"
+          count: 1
       - id: t04
         role: build
         say: "More than twice as much."
@@ -85,11 +98,16 @@ shorts:
           items: [{entity: Germany}, {entity: "Africa (Ember)", label: "All of Africa"}]
           highlight: [Germany]
           value_fmt: "{:.1f}"
+          color: orange
+          bar_h: 170
+          bar_max: 0.56
+          font: 1.6
           anim: 0.8
       - id: t05
         role: payoff
-        say: "With far less sun."
-        visual: {type: slam, lines: ["2X MORE", "LESS SUN"], colors: [yellow, text], sizes: [230, 150], times: [0.05, 0.45]}
+        say: "And Africa has 18 times as many people."
+        visual: {type: slam, title: "Solar power vs people", lines: ["MORE THAN 2X", "THE SOLAR POWER", "18X", "THE PEOPLE IN AFRICA"],
+                 colors: [yellow, text, orange, text], sizes: [250, 120, 250, 120], times: [0.0, 0.15, 0.9, 1.05]}
       - id: t06
         role: close
         say: "Did you get it right?"

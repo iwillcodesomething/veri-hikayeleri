@@ -36,3 +36,23 @@ def test_countdown_ticks_align_with_scene_end():
     ev = sfx_events(SimpleNamespace(segments=[seg]), [tm], None)
     ticks = [round(t, 2) for t, k in ev if k == "tick"]
     assert ticks == [1.7, 2.7, 3.7]
+
+
+def test_quiz_values_shown_and_counted_in_both_layouts():
+    p = load_project("v2-tahmin-gunes")
+    seg = next(s for s in p.shorts[0].segments if s.id == "t03")
+    for w, h in ((540, 960), (960, 540)):
+        b = make_beat(seg.visual, Ctx(p, w, h))
+        assert b.shown == ["89.6", "39.8"]
+        assert b._value_text(0, 0.0) == "89.6 TWh"      # Almanya sabit
+        assert b._value_text(1, 5.0) == "39.8 TWh"      # Afrika sayarak gelir ve 39.8'de durur
+        assert b._value_text(1, 0.3) != "39.8 TWh"
+        c = background(w, h).convert("RGBA")
+        b.draw(c, 0.6, 1.8)
+    assert b.credits  # kaynak satırı görünür
+
+
+def test_gate_accepts_quiz_hook_and_loop_only_for_quiz():
+    src = open("hat/v2/build.py", encoding="utf-8").read()
+    assert 'quiz = first.visual.get("type") == "quiz"' in src
+    assert "loop = quiz and" in src

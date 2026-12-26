@@ -327,7 +327,7 @@ class Rank(Beat):
         x0, y0, x1, y1 = ctx.zone
         n = len(self.items)
         row = (y1 - y0) / n
-        bx0, bmax = ctx.W * 0.08, ctx.W * 0.66
+        bx0, bmax = ctx.W * 0.08, ctx.W * float(s.get("bar_max", 0.66))
         ss = SS((0, y0, ctx.W, y1), 2)
         labels = []
         for k, it in enumerate(self.items):
@@ -335,18 +335,19 @@ class Rank(Beat):
             hl = it["entity"] in self.hl
             color = col("red") if hl else (C["muted"] if it.get("extra") else col(s.get("color", "cyan")))
             ry = y0 + row * (k + 0.5)
-            bh = min(row * 0.36, 70 * u)
+            bh = min(row * 0.36, float(s.get("bar_h", 70)) * u)
             w = bmax * it["v"] / self.vmax * p
             ss.rect((bx0, ry, bx0 + max(w, 2), ry + bh), color, radius=bh * 0.3, alpha=1.0 if hl else 0.85)
             labels.append((it, ry, bh, w, color, hl, p))
         ss.blit(canvas, glow=0)
         fmtv = s.get("value_fmt", "{:.2f}")
+        fs = float(s.get("font", 1))  # isteğe bağlı büyütme (dikey karede az öğeli sıralama için)
         for it, ry, bh, w, color, hl, p in labels:
             a = clamp((t - 0.05) / 0.2)
-            text(canvas, it["label"], bx0, ry - 6 * u, "xbold" if hl else "bold", (58 if hl else 46) * u,
+            text(canvas, it["label"], bx0, ry - 6 * u, "xbold" if hl else "bold", (58 if hl else 46) * fs * u,
                  "text" if hl else "muted", alpha=a, anchor="lb")
             text(canvas, fmtv.format(it["v"] * p if p < 1 else it["v"]), bx0 + w + 18 * u, ry + bh / 2, "black",
-                 (72 if hl else 54) * u, color, alpha=a, anchor="lm")
+                 (72 if hl else 54) * fs * u, color, alpha=a, anchor="lm")
 
 
 class Line(Beat):
@@ -826,8 +827,11 @@ class Scatter(Beat):
 class Quiz(Beat):
     """Deney (tahmin Short'u): iki seçenek kartı ve geri sayım; `reveal` verilirse kazanan parlar.
 
-    spec: options: [str, str], countdown: saniye (0 = yok), reveal: 0 | 1 (isteğe bağlı), ask: kartların üstündeki soru.
-    Geri sayım sahnenin sonuna hizalanır, böylece anlatım bittikten sonraki `hold` süresi tahmin süresi olur.
+    spec: options: [str, str], countdown: saniye (0 = yok), reveal: 0 | 1 (isteğe bağlı), ask: kartların üstündeki soru,
+    values: [değer|iddia, değer|iddia] (isteğe bağlı), show: kartta değeri görünen seçenekler, count: değeri sayarak
+    gelen seçenek, unit: değerin arkasındaki birim.
+    Dikey karede kartlar alt alta durur ve sahne alanını doldurur; sağdaki Shorts düğmelerine ve alttaki başlık
+    alanına taşmaz. Geri sayım sahnenin sonuna hizalanır, böylece anlatım bittikten sonraki `hold` tahmin süresi olur.
     """
 
     sfx_default = ["whoosh"]
@@ -839,8 +843,87 @@ class Quiz(Beat):
             raise ValueError("quiz: tam iki seçenek gerekir")
         self.count = int(s.get("countdown", 0))
         self.reveal = s.get("reveal")
+        vals = s.get("values")
+        if vals is not None and len(vals) != 2:
+            raise ValueError("quiz: values iki öğe olmalı")
+        self.vals = [self.ctx.value(v) for v in vals] if vals else None
+        self.shown = [self.ctx.shown(v) for v in vals] if vals else None
+        self.show = {int(i) for i in s.get("show", [0, 1] if vals else [])}
+        self.counting = s.get("count")
+        if vals:
+            for v in vals:
+                self.add_credit(self.ctx.credit_for(v))
+
+    def _value_text(self, i, t):
+        if not self.vals or i not in self.show:
+            return None
+        if self.counting is not None and int(self.counting) == i:
+            p = ease_out((t - 0.15) / self.anim(99, 0.9))
+            txt = self.shown[i] if p >= 1 else _fmt_like(self.vals[i] * p, self.shown[i])
+        else:
+            txt = self.shown[i]
+        return f"{txt}{self.spec.get('unit', '')}"
+
+    def _style(self, i):
+        win = self.reveal is not None and int(self.reveal) == i
+        lose = self.reveal is not None and not win
+        fill = col("yellow") if win else col("dim") if lose else col("blue" if i == 0 else "orange")
+        return win, lose, fill
 
     def draw(self, canvas, t, dur):
+        if self.ctx.vertical:
+            self._draw_vertical(canvas, t, dur)
+        else:
+            self._draw_wide(canvas, t, dur)
+
+    def _countdown(self, canvas, t, dur, y, size):
+        if self.count > 0:
+            left = dur - t
+            if 0 < left <= self.count:
+                n = int(math.ceil(left))
+                frac = n - left
+                sc = 1 + 0.6 * (1 - ease_out(frac / 0.25))
+                text(canvas, str(n), self.ctx.W / 2, y, "black", size, "yellow",
+                     glow=int(16 * self.u), scale=sc, alpha=clamp(1.2 - frac))
+
+    def _draw_vertical(self, canvas, t, dur):
+        ctx, u, s = self.ctx, self.u, self.spec
+        W, H = ctx.W, ctx.H
+        self.title(canvas, t)
+        ask = s.get("ask")
+        if ask:
+            size = fit_size(ask, "black", W * 0.84, 96 * u)
+            text(canvas, ask, W / 2, 0.205 * H, "black", size, "text", alpha=clamp(t / 0.12))
+        # Kartlar: x 0.10–0.86 W (sağ kenardaki düğmelerden uzak), y 0.25–0.56 H.
+        cx, cw, ch = 0.48 * W, 0.76 * W, 0.135 * H
+        centers = (0.318 * H, 0.512 * H)
+        for i, opt in enumerate(self.options):
+            cy = centers[i]
+            p = back_out((t - 0.05 - 0.12 * i) / 0.3)
+            if p <= 0:
+                continue
+            win, lose, fill = self._style(i)
+            w, h = cw * p, ch * p
+            rounded(canvas, (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2), 40 * u, fill, alpha=0.45 if lose else 1.0)
+            ink = "black" if win else "text"
+            a = 0.5 if lose else 1.0
+            lx = cx - w / 2 + 0.11 * w
+            text(canvas, "AB"[i], lx, cy, "black", 150 * u * p, ink, alpha=a)
+            val = self._value_text(i, t)
+            nx = (lx + 0.09 * w + cx + w / 2) / 2  # metin alanının ortası
+            room = (cx + w / 2) - (lx + 0.09 * w) - 0.06 * w
+            if val:
+                ns = fit_size(opt, "black", room, 74 * u) * p
+                text(canvas, opt, nx, cy - h * 0.20, "black", max(ns, 1), ink, alpha=a)
+                vs = fit_size(f"{self.shown[i]}{s.get('unit', '')}", "black", room, 128 * u) * p
+                text(canvas, val, nx, cy + h * 0.15, "black", max(vs, 1), ink, alpha=a)
+            else:
+                ns = fit_size(opt, "black", room, 104 * u) * p
+                text(canvas, opt, nx, cy, "black", max(ns, 1), ink, alpha=a)
+        text(canvas, "OR", cx, (centers[0] + centers[1]) / 2, "black", 64 * u, "muted", alpha=clamp((t - 0.2) / 0.15))
+        self._countdown(canvas, t, dur, 0.635 * H, 250 * u)
+
+    def _draw_wide(self, canvas, t, dur):
         ctx, u, s = self.ctx, self.u, self.spec
         self.title(canvas, t)
         x0, y0, x1, y1 = ctx.zone
@@ -855,25 +938,20 @@ class Quiz(Beat):
             p = back_out((t - 0.05 - 0.12 * i) / 0.3)
             if p <= 0:
                 continue
-            win = self.reveal is not None and int(self.reveal) == i
-            lose = self.reveal is not None and not win
-            fill = col("yellow") if win else col("dim") if lose else col("blue" if i == 0 else "orange")
+            win, lose, fill = self._style(i)
             w, h = cw * p, ch * p
             rounded(canvas, (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2), 34 * u, fill, alpha=0.45 if lose else 1.0)
-            letter = "AB"[i]
-            text(canvas, letter, cx, cy - h * 0.24, "black", 120 * u * p, "black" if win else "text", alpha=0.5 if lose else 1)
+            ink = "black" if win else "text"
+            a = 0.5 if lose else 1.0
+            text(canvas, "AB"[i], cx, cy - h * 0.24, "black", 120 * u * p, ink, alpha=a)
             size = fit_size(opt, "black", cw * 0.86, 76 * u) * p
-            text(canvas, opt, cx, cy + h * 0.18, "black", max(size, 1), "black" if win else "text", alpha=0.5 if lose else 1)
+            text(canvas, opt, cx, cy + h * 0.10, "black", max(size, 1), ink, alpha=a)
+            val = self._value_text(i, t)
+            if val:
+                vs = fit_size(f"{self.shown[i]}{s.get('unit', '')}", "black", cw * 0.86, 70 * u) * p
+                text(canvas, val, cx, cy + h * 0.32, "black", max(vs, 1), ink, alpha=a)
         text(canvas, "OR", ctx.W / 2, cy, "black", 46 * u, "muted", alpha=clamp((t - 0.2) / 0.15))
-        if self.count > 0:
-            left = dur - t
-            if 0 < left <= self.count:
-                n = int(math.ceil(left))
-                frac = n - left
-                sc = 1 + 0.6 * (1 - ease_out(frac / 0.25))
-                text(canvas, str(n), ctx.W / 2, y0 + 0.86 * (y1 - y0), "black", 230 * u, "yellow",
-                     glow=int(16 * u), scale=sc, alpha=clamp(1.2 - frac))
-
+        self._countdown(canvas, t, dur, y0 + 0.86 * (y1 - y0), 230 * u)
 
 
 BEATS = {"map": Map, "shares": Shares, "milestones": Milestones, "people": People, "counter": Counter, "globe": Globe, "rank": Rank, "line": Line, "slam": Slam,
