@@ -11,6 +11,10 @@ from .. import config
 GEO_FILE = config.DATA_DIR / "geo" / "ne_50m_countries.json"
 
 
+# Natural Earth writes its own codes for a few places; the data sets use ISO 3166-1 alpha-3.
+NE_TO_ISO = {"SDS": "SSD", "PSX": "PSE", "SAH": "ESH"}
+
+
 @lru_cache(maxsize=1)
 def countries() -> dict[str, dict]:
     raw = json.loads(GEO_FILE.read_text(encoding="utf-8"))["countries"]
@@ -27,7 +31,7 @@ def countries() -> dict[str, dict]:
         c3 = v.mean(0)
         c3 /= np.linalg.norm(c3) + 1e-12
         cap = float(np.arccos(np.clip(v @ c3, -1, 1)).max())
-        out[iso] = {"name": c["name"], "rings": rings, "fast": fast, "centre": c3, "cap": cap}
+        out[NE_TO_ISO.get(iso, iso)] = {"name": c["name"], "rings": rings, "fast": fast, "centre": c3, "cap": cap}
     return out
 
 

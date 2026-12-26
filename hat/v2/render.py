@@ -3,7 +3,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -29,7 +31,26 @@ TAIL = 1.1
 
 # Long videos: every new sentence inside a segment is a new shot of the same scene,
 # framed differently (zoom, offset as fractions of the frame). Hard cut, no flash.
+# A sentence longer than LONG_LINE seconds is itself cut into shots (at a comma when one is near the even split).
+LONG_LINE = 5.2
 FRAMINGS = [(1.07, -0.02, 0.012), (1.10, 0.022, 0.016), (1.04, 0.0, -0.01), (1.08, -0.012, 0.018)]
+
+
+def line_cuts(text: str, start: float, end: float, limit: float = LONG_LINE) -> list[float]:
+    """Extra cut times inside one spoken sentence so that no shot runs longer than `limit` seconds."""
+    dur = end - start
+    if dur <= limit:
+        return []
+    n = math.ceil(dur / limit)
+    marks = [m.end() / len(text) * dur for m in re.finditer(r"[,:;](?=\s)", text)]
+    out, prev = [], 0.0
+    for k in range(1, n):
+        even = prev + (dur - prev) / (n - k + 1)
+        # a comma is usable only if this shot and all the remaining ones still fit the limit
+        ok = [m for m in marks if 1.5 <= m - prev <= limit and dur - m <= limit * (n - k)]
+        prev = min(ok, key=lambda m: abs(m - even)) if ok else even
+        out.append(start + prev)
+    return out
 
 
 @dataclass
@@ -217,6 +238,7 @@ def render_piece(project, piece, f: VideoFormat, out_dir: Path, draft: bool = Fa
         cuts = []
         if subcuts:
             cuts = [round(ln.start - PRE_CUT - t0, 3) for ln in tm.lines[1:] if ln.start - PRE_CUT - t0 > 0.8]
+            cuts = sorted(cuts + [round(c - t0, 3) for ln in tm.lines for c in line_cuts(ln.text, ln.start, ln.end)])
         edges = [0.0, *cuts, durs[-1]]
         shots += [b - a for a, b in zip(edges, edges[1:])]
         jobs.append({"size": (W, H), "draft": draft, "visual": seg.visual, "project": project, "frames": f1 - f0,

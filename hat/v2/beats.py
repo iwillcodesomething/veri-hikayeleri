@@ -349,6 +349,13 @@ class Rank(Beat):
                  (72 if hl else 54) * u, color, alpha=a, anchor="lm")
 
 
+def label_x(x: float, anchor: str, width: float, frame_w: float, margin: float) -> float:
+    """Move a label's anchor point just enough to keep the whole label inside the frame."""
+    if anchor[0] == "r":
+        return max(x, margin + width)
+    return min(x, frame_w - margin - width)
+
+
 class Line(Beat):
     """A line that draws itself fast, with the value riding on its head."""
 
@@ -369,7 +376,9 @@ class Line(Beat):
         x0, y0, x1, y1 = self.ctx.zone
         top = y0 + (0.30 if self.spec.get("ticker") else 0.10) * (y1 - y0)
         bottom = 0.08 if self.ctx.vertical else 0.14
-        return self.ctx.W * 0.11, top, self.ctx.W * 0.86, y1 - bottom * (y1 - y0)
+        # wide frames are re-framed (zoomed, shifted) on every sentence: keep "$20,000" axis labels clear of the edge
+        left = float(self.spec.get("box_left", 0.11 if self.ctx.vertical else 0.155))
+        return self.ctx.W * left, top, self.ctx.W * 0.86, y1 - bottom * (y1 - y0)
 
     def draw(self, canvas, t, dur):
         ctx, u, s = self.ctx, self.u, self.spec
@@ -452,7 +461,9 @@ class Line(Beat):
                 text(canvas, tk, ctx.W / 2, y0 + 0.13 * (y1 - y0), "black", 190 * u, c, glow=int(16 * u))
             else:
                 ax = "rb" if hx > (bx0 + bx1) / 2 else "lb"
-                text(canvas, label, hx + (-22 if ax == "rb" else 22) * u, hy - 22 * u, "black", 96 * u, c,
+                lx = label_x(hx + (-22 if ax == "rb" else 22) * u, ax, text_img(label, "black", int(96 * u), (0, 0, 0)).width,
+                             ctx.W, 24 * u)
+                text(canvas, label, lx, hy - 22 * u, "black", 96 * u, c,
                      stroke=int(7 * u), anchor=ax)
 
 

@@ -385,6 +385,7 @@ long:
       say: "So how did the world get from $3.23 a day to $52? Not the way most people think. It started slowly. Very slowly."
       visual:
         type: line
+        box_left: 0.155
         title: "The world: income per person (2021 $)"
         start: 1800
         end: 1900
@@ -412,6 +413,7 @@ long:
       say: "By 1950, the average was $3,716. Two world wars and a great depression later, the line was still only creeping."
       visual:
         type: line
+        box_left: 0.155
         title: "The world: income per person (2021 $)"
         start: 1800
         end: 1950
@@ -428,6 +430,7 @@ long:
       say: "So when did the line actually bend? Look at what happens next. By 2000, $10,997. By 2023, $19,107."
       visual:
         type: line
+        box_left: 0.155
         title: "The world: income per person (2021 $)"
         start: 1800
         end: 2023
@@ -456,7 +459,7 @@ long:
     - id: m13
       role: context
       chapter: "The gap that grew"
-      say: "But nobody lives in the average. So let's look at the two ends. We take every UN member with more than a million people, and compare the richest with the poorest."
+      say: "But who actually lives in the average? Nobody. So let's look at the two ends. We take every UN member with more than a million people, and compare the richest with the poorest."
       visual:
         type: map
         title: "Income per person, 1800 (2021 $, adjusted for prices)"
@@ -519,7 +522,7 @@ long:
     - id: m21
       role: build
       chapter: "Seven that missed it"
-      say: "Now the hardest number in this video. Of those 157 countries, 7 are not even twice as rich as they were in 1800. In two centuries, less than double."
+      say: "Of those 157 countries, 7 are not even twice as rich as they were in 1800. That is the hardest number in this video. In two centuries, less than double."
       visual: {type: counter, value: {claim: under2}, from: 0, kicker: "COUNTRIES, 1800 → 2023",
                label: "not even 2x richer", color: red, anim: 1.0}
     - id: m22
@@ -527,6 +530,7 @@ long:
       say: "Burundi had about $620 a year in 1800, and $829 in 2023. That is 1.34 times. Over the same years, the world average grew 16 times."
       visual:
         type: line
+        box_left: 0.155
         title: "Income per person (2021 $)"
         start: 1800
         end: 2023
@@ -562,13 +566,14 @@ long:
     - id: m26
       role: turn
       chapter: "Going backwards"
-      say: "Here is a stranger finding. Some of the biggest countries on Earth were poorer in 1950 than in 1800."
+      say: "Could a country be poorer in 1950 than in 1800? Some of the biggest on Earth were."
       visual: {type: slam, lines: ["POORER IN 1950", "THAN IN 1800"], colors: [red, text], sizes: [150, 150], times: [0.1, 1.2]}
     - id: m27
       role: build
       say: "China: $1,237 a year in 1800. $849 in 1950. A drop of 31 percent, over 150 years of wars, famines and collapse."
       visual:
         type: line
+        box_left: 0.155
         title: "China: income per person (2021 $)"
         start: 1800
         end: 1950
@@ -585,6 +590,7 @@ long:
       say: "India: $1,381 in 1800. $1,197 in 1950. In the data, 5 countries with more than a million people ended that stretch poorer than they began it."
       visual:
         type: line
+        box_left: 0.155
         title: "Income per person (2021 $)"
         start: 1800
         end: 1950
@@ -603,6 +609,7 @@ long:
       say: "And then China's line bends harder than almost any other. From $988 in 1978 to $22,687 in 2023. 23 times in 45 years."
       visual:
         type: line
+        box_left: 0.155
         title: "China: income per person (2021 $)"
         start: 1950
         end: 2023
@@ -620,6 +627,7 @@ long:
       say: "India's turn came later and slower, but it came. From $1,197 in 1950 to $9,302 in 2023. 7.8 times."
       visual:
         type: line
+        box_left: 0.155
         title: "India: income per person (2021 $)"
         start: 1950
         end: 2023
@@ -634,7 +642,7 @@ long:
     - id: m30
       role: question
       chapter: "The race that flipped"
-      say: "Quick question. In 1960, which country was richer: South Korea, or Ghana?"
+      say: "In 1960, which country was richer: South Korea, or Ghana?"
       visual: {type: slam, lines: ["1960:", "SOUTH KOREA", "OR GHANA?"], colors: [muted, text, yellow], sizes: [120, 150, 150], times: [0.1, 0.8, 1.5]}
     - id: m31
       role: turn
@@ -667,6 +675,7 @@ long:
       say: "Ghana did not stand still. Since 1960, its income grew 2.6 times. That is real progress. But Korea's grew 28.6 times. It bent its line earlier, and much harder."
       visual:
         type: line
+        box_left: 0.155
         title: "Income per person (2021 $)"
         start: 1960
         end: 2023
@@ -709,7 +718,7 @@ long:
     - id: m39
       role: caveat
       chapter: "How sure can we be"
-      say: "Before you quote any of this, three warnings. First, the figures for 1800 are estimates. For many countries, historians rebuilt them from very thin records. They could be off by a lot. So trust the big patterns, a doubling or a 10-fold gap, more than the exact decimals."
+      say: "How solid are the figures for 1800? Three warnings. First, they are estimates. For many countries, historians rebuilt them from very thin records. They could be off by a lot. So trust the big patterns, a doubling or a 10-fold gap, more than the exact decimals."
       visual: {type: slam, lines: ["1800 = ESTIMATES.", "TRUST THE PATTERN,", "NOT THE DECIMALS."], colors: [orange, text, text], sizes: [130, 110, 110], times: [0.1, 1.3, 2.2]}
     - id: m40
       role: caveat
@@ -718,7 +727,20 @@ long:
     - id: m41
       role: caveat
       say: "Third, the dataset runs further than 2023, but those later years are projections. That is why every number here stops at 2023. And small countries are left out, because one oil field or one bank can swing a tiny country's average."
-      visual: {type: slam, lines: ["STOPS AT 2023.", "BIG COUNTRIES ONLY."], colors: [text, text], sizes: [140, 130], times: [0.1, 1.5]}
+      visual:
+        type: line
+        box_left: 0.155
+        title: "The world: income per person, 1800–2023 (2021 $)"
+        start: 1800
+        end: 2023
+        anim: 4
+        ymin: 0
+        ymax: 20000
+        yticks: [0, 10000, 20000]
+        yfmt: "${:,.0f}"
+        xticks: [1800, 1900, 2023]
+        value_fmt: "${:,.0f}"
+        series: [{dataset: gapminder_fasttrack, entity: World, column: gdp, color: yellow}]
     - id: m41b
       role: caveat
       say: "And one more. Adjusting for prices is hard. A haircut costs very different amounts in Singapore and in Burundi, and the statisticians who build these numbers have to guess how to compare them. Different methods would change the exact multiples. They would not close a gap of 156 times."
@@ -726,17 +748,41 @@ long:
     - id: m42
       role: take
       say: "None of this tells you what any country should do. It tells you something simpler. The gap between rich and poor countries is not a law of nature. It is mostly a matter of when, and for some, whether, the line began to bend."
-      visual: {type: slam, lines: ["NOT A LAW OF NATURE.", "A MATTER OF WHEN."], colors: [text, yellow], sizes: [120, 140], times: [0.1, 1.7]}
+      visual:
+        type: map
+        title: "Income per person, 2023 (2021 $, adjusted for prices)"
+        dataset: gapminder_fasttrack
+        column: gdp
+        year: 2023
+        bins: [0, 2000, 10000, 40000, 1000000]
+        colors: [red, orange, cyan, yellow]
+        legend: ["under $2k", "$2k–10k", "$10k–40k", "over $40k"]
     # ---------- 9. What it adds up to
     - id: m43
       role: close
       chapter: "What it adds up to"
-      say: "So, the whole story in three numbers. The average person on Earth is 16 times richer than in 1800. The gap between the richest and the poorest country went from 13.5 times to 156. And 7 countries are still not even twice as rich."
+      say: "So what is the whole story in three numbers? The average person on Earth is 16 times richer than in 1800. The gap between the richest and the poorest country went from 13.5 times to 156. And 7 countries are still not even twice as rich."
       visual: {type: slam, lines: ["16X RICHER.", "GAP 13.5X → 156X.", "7 NOT EVEN 2X."], colors: [yellow, text, red], sizes: [140, 120, 120], times: [0.1, 1.5, 3.0]}
     - id: m44
       role: close
       say: "Where is your country on this chart? Was it rich early, did it bend late, or is it still waiting for the bend? Tell us in the comments."
-      visual: {type: slam, lines: ["WHEN DID", "YOUR LINE BEND?"], colors: [text, yellow], sizes: [170, 170], times: [0.1, 0.9]}
+      visual:
+        type: line
+        box_left: 0.18
+        title: "Income per person (2021 $)"
+        start: 1800
+        end: 2023
+        anim: 4
+        ymin: 0
+        ymax: 140000
+        yticks: [0, 50000, 100000]
+        yfmt: "${:,.0f}"
+        xticks: [1800, 1900, 2023]
+        value_fmt: "${:,.0f}"
+        series:
+          - {dataset: gapminder_fasttrack, entity: Singapore, column: gdp, color: yellow, label: "Singapore"}
+          - {dataset: gapminder_fasttrack, entity: USA, column: gdp, color: cyan, label: "USA"}
+          - {dataset: gapminder_fasttrack, entity: China, column: gdp, color: orange, label: "China"}
     - id: m44b
       role: close
       say: "If you want to look up your own country, the data is free and linked below. Find 1800, find today, and divide."
@@ -766,7 +812,11 @@ shorts:
         visual: {type: slam, lines: ["THE WORLD:", "16X RICHER"], colors: [muted, yellow], sizes: [130, 200], times: [0.05, 0.6]}
       - id: s03
         role: build
-        say: "Burundi: about $620 a year in 1800. $829 in 2023. 1.34 times."
+        say: "Burundi, 1800: about $620 a year."
+        visual: {type: slam, lines: ["BURUNDI, 1800", "ABOUT $620", "A YEAR"], colors: [muted, text, text], sizes: [120, 170, 130], times: [0.05, 1.2, 2.6]}
+      - id: s03b
+        role: build
+        say: "2023: $829. 1.34 times."
         visual:
           type: line
           title: "Income per person: Burundi vs the world (2021 $)"
@@ -789,9 +839,12 @@ shorts:
                  title: "Income per person, 1800 → 2023", color: red}
       - id: s05
         role: build
-        say: "Yemen, 1.48. Somalia, 1.51. Liberia, 1.52. South Sudan, 1.54."
-        visual: {type: slam, lines: ["YEMEN 1.48X", "SOMALIA 1.51X", "LIBERIA 1.52X", "SOUTH SUDAN 1.54X"], colors: [text, text, text, text],
-                 sizes: [110, 110, 110, 110], times: [0.05, 0.5, 0.95, 1.4]}
+        say: "Yemen, 1.48. Somalia, 1.51."
+        visual: {type: slam, lines: ["YEMEN 1.48X", "SOMALIA 1.51X"], colors: [text, text], sizes: [130, 130], times: [0.05, 1.3]}
+      - id: s05b
+        role: build
+        say: "Liberia, 1.52. South Sudan, 1.54."
+        visual: {type: slam, lines: ["LIBERIA 1.52X", "SOUTH SUDAN 1.54X"], colors: [text, text], sizes: [130, 115], times: [0.05, 1.5]}
       - id: s06
         role: turn
         say: "And the Central African Republic: 1.99. Just under double."
@@ -829,7 +882,12 @@ shorts:
         visual: {type: slam, lines: ["1960:", "GHANA > SOUTH KOREA"], colors: [muted, yellow], sizes: [140, 130], times: [0.05, 0.5]}
       - id: k02
         role: build
-        say: "$2,664 a year per person in Ghana. $1,763 in Korea."
+        say: "Ghana: $2,664 a year per person."
+        visual: {type: globe, iso: GHA, from: [-40, 20], zoom: 2.0, anim: 1.0, label: "GHANA, 1960", value: {claim: gh1960}, prefix: "$",
+                 title: "Income per person, 1960 (2021 $)", color: orange}
+      - id: k02b
+        role: build
+        say: "South Korea: $1,763."
         visual:
           type: rank
           title: "Income per person, 1960 (2021 $)"
@@ -909,7 +967,7 @@ shorts:
     segments:
       - id: g01
         role: hook
-        say: "2.3 days. That's how long it takes the average person in Singapore to earn what someone in Burundi gets in a year."
+        say: "2.3 days of income in Singapore equal a full year in Burundi."
         visual: {type: slam, lines: ["2.3 DAYS", "= 1 YEAR"], colors: [yellow, red], sizes: [230, 170], times: [0.05, 0.6]}
       - id: g02
         role: build
@@ -918,12 +976,26 @@ shorts:
                  title: "Income per person, 2023 (2021 $)", color: yellow}
       - id: g03
         role: build
-        say: "Burundi: $829. The richest country is now 156 times richer than the poorest."
+        say: "Burundi: $829."
         visual: {type: globe, iso: BDI, from: [100, 0], zoom: 2.4, anim: 1.0, label: "BURUNDI", value: {claim: bi2023}, prefix: "$",
                  title: "Income per person, 2023 (2021 $)", color: red}
+      - id: g03b
+        role: build
+        say: "The richest country is now 156 times richer than the poorest."
+        visual: 
+          type: rank
+          title: "Income per person, 2023 (2021 $)"
+          dataset: gapminder_fasttrack
+          column: gdp
+          year: 2023
+          items: [{entity: Singapore}, {entity: Burundi}]
+          highlight: [Burundi]
+          value_fmt: "${:,.0f}"
+          vmax: 150000
+          anim: 0.9
       - id: g04
         role: turn
-        say: "In 1800, the gap was 13.5 times: the Netherlands against DR Congo."
+        say: "In 1800, the gap was just 13.5 times."
         visual:
           type: rank
           title: "Income per person, 1800 (2021 $)"
@@ -943,11 +1015,11 @@ shorts:
           title: "Income per person: Singapore vs the world (2021 $)"
           start: 1800
           end: 2023
-          anim: 2.6
+          anim: 1.5
           ymin: 0
           ymax: 140
           yticks: [0, 50, 100]
-          yfmt: "${:g}k"
+          yfmt: "{:g}k"
           xticks: [1800, 1900, 2023]
           value_fmt: "${:,.1f}k"
           series:
@@ -955,9 +1027,12 @@ shorts:
             - {dataset: gapminder_fasttrack, entity: World, column: gdp, scale: 1000, color: cyan, label: "World"}
       - id: g05
         role: build
-        say: "1900: 19.7 times. 1950: 35.8. Today: 156."
-        visual: {type: slam, lines: ["1800: 13.5X", "1900: 19.7X", "1950: 35.8X", "2023: 156X"], colors: [text, text, text, red],
-                 sizes: [110, 110, 110, 150], times: [0.05, 0.5, 0.95, 1.4]}
+        say: "1900: 19.7 times. 1950: 35.8."
+        visual: {type: slam, lines: ["1800: 13.5X", "1900: 19.7X", "1950: 35.8X"], colors: [muted, text, text], sizes: [120, 120, 120], times: [0.05, 0.5, 2.4]}
+      - id: g05b
+        role: payoff
+        say: "Today: 156."
+        visual: {type: counter, value: {claim: gap2023}, from: 35.8, suffix: "x", kicker: "RICHEST VS POOREST, 2023", color: red, anim: 0.8}
       - id: g06
         role: context
         say: "The world got richer. Just not all at once, and not everywhere."
