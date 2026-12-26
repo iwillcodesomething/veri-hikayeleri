@@ -1,6 +1,6 @@
 # Curvelore: izlenme raporu (2026-11-27 – 2026-12-24)
 
-Abone: **2** (dönemde net +2) · Dönem izlenmesi: **962** · Toplam izlenme: 1021 · Video: 20
+Abone: **2** (dönemde net +2) · Dönem izlenmesi: **959** · Toplam izlenme: 1030 · Video: 20
 
 ## Para kazanma eşiği (Partner Programı)
 
@@ -54,4 +54,4 @@ Abone: **2** (dönemde net +2) · Dönem izlenmesi: **962** · Toplam izlenme: 1
 - Gösterim ve tıklanma oranı (CTR), Shorts'ta "kaydırmak yerine izleyenler": yalnız YouTube Studio'da.
 - Veriler 2-3 gün gecikmeli; son iki gün rapora girmez.
 
-_Oluşturma: 2026-12-26T14:32:30Z_
+_Oluşturma: 2026-12-26T19:26:12Z_

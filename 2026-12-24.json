@@ -7,7 +7,7 @@
     "saat_yuzde": 0.0,
     "abone_yuzde": 0.2
   },
-  "olusturma_utc": "2026-12-26T14:32:30Z",
+  "olusturma_utc": "2026-12-26T19:26:12Z",
   "donem": [
     "2026-11-27",
     "2026-12-24"
@@ -15,7 +15,7 @@
   "kanal": {
     "ad": "Curvelore",
     "abone": 2,
-    "toplam_izlenme": 1021,
+    "toplam_izlenme": 1030,
     "video_sayisi": 20
   },
   "gunluk": [
@@ -171,7 +171,7 @@
     },
     {
       "day": "2026-12-22",
-      "views": 16,
+      "views": 13,
       "subscribersGained": 0,
       "subscribersLost": 0
     },
@@ -191,7 +191,7 @@
       "yayin_zamani": null,
       "tur": "short",
       "sure_sn": 38,
-      "toplam_izlenme": 45,
+      "toplam_izlenme": 46,
       "toplam_begeni": 0,
       "toplam_yorum": 0,
       "views": 0,
@@ -231,7 +231,7 @@
       "yayin_zamani": null,
       "tur": "short",
       "sure_sn": 23,
-      "toplam_izlenme": 15,
+      "toplam_izlenme": 19,
       "toplam_begeni": 1,
       "toplam_yorum": 0,
       "views": 0,
@@ -410,7 +410,7 @@
       "baslik": "China peaked in 2021, at 1.43 billion people #shorts",
       "yayin": "2026-12-22",
       "gizlilik": "private",
-      "yayin_zamani": "2026-12-29T23:00:00Z",
+      "yayin_zamani": "2027-01-20T23:00:00Z",
       "tur": "short",
       "sure_sn": 27,
       "toplam_izlenme": 0,
@@ -452,7 +452,7 @@
       "baslik": "In 2022, India passed China #shorts",
       "yayin": "2026-12-21",
       "gizlilik": "private",
-      "yayin_zamani": "2026-12-28T23:00:00Z",
+      "yayin_zamani": "2027-01-18T23:00:00Z",
       "tur": "short",
       "sure_sn": 35,
       "toplam_izlenme": 0,
@@ -472,7 +472,7 @@
       "baslik": "Here is every country's projected change by 2100 #shorts",
       "yayin": "2026-12-21",
       "gizlilik": "private",
-      "yayin_zamani": "2026-12-27T23:00:00Z",
+      "yayin_zamani": "2027-01-16T23:00:00Z",
       "tur": "short",
       "sure_sn": 31,
       "toplam_izlenme": 0,
@@ -492,7 +492,7 @@
       "baslik": "In 1800, life expectancy at birth was about 31 years #shorts",
       "yayin": "2026-12-21",
       "gizlilik": "private",
-      "yayin_zamani": "2026-12-26T23:00:00Z",
+      "yayin_zamani": "2027-01-14T23:00:00Z",
       "tur": "short",
       "sure_sn": 26,
       "toplam_izlenme": 0,
@@ -535,7 +535,7 @@
       "yayin_zamani": null,
       "tur": "short",
       "sure_sn": 46,
-      "toplam_izlenme": 49,
+      "toplam_izlenme": 50,
       "toplam_begeni": 1,
       "toplam_yorum": 0,
       "views": 49,
@@ -703,7 +703,7 @@
       "yayin_zamani": null,
       "tur": "long",
       "sure_sn": 504,
-      "toplam_izlenme": 2,
+      "toplam_izlenme": 4,
       "toplam_begeni": 1,
       "toplam_yorum": 0,
       "views": 2,

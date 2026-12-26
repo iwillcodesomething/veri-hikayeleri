@@ -4,15 +4,15 @@
     "2026-11-27",
     "2026-12-24"
   ],
-  "rapor_sayisi": 2,
+  "rapor_sayisi": 1,
   "kanal": {
     "ad": "Curvelore",
     "abone": 2,
-    "toplam_izlenme": 1021,
+    "toplam_izlenme": 1030,
     "video_sayisi": 20
   },
   "buyume": {
-    "son7_izlenme": 962.0,
+    "son7_izlenme": 959.0,
     "onceki7_izlenme": 0.0,
     "degisim_yuzde": null,
     "abone_net_28g": 2.0
@@ -26,8 +26,8 @@
       "saat_yuzde": 0.0,
       "abone_yuzde": 0.2
     },
-    "haftalik_saat": 0.7,
-    "kalan_hafta": 5713.1
+    "haftalik_saat": null,
+    "kalan_hafta": null
   },
   "kararlar": [
     [
@@ -37,8 +37,8 @@
     ],
     [
       "YPP (para kazanma)",
-      "UZUN VİDEOYA AĞIRLIK VER",
-      "Bu hızla 4.000 saate ~5713 hafta (tahmin, doğrusal); 12 ay sınırının dışında."
+      "VERİ YETERSİZ",
+      "Haftalık hız için en az iki rapor gerekli."
     ],
     [
       "Short formatı (V14)",
