@@ -973,7 +973,7 @@ shorts:
           ymin: 0
           ymax: 140
           yticks: [0, 50, 100]
-          yfmt: "${:g}k"
+          yfmt: "{:g}k"
           xticks: [1800, 1900, 2023]
           value_fmt: "${:,.1f}k"
           series:
