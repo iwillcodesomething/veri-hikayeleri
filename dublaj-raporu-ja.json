@@ -1,0 +1,67 @@
+[
+ {
+  "key": "short-1-britain-coal",
+  "lang": "ja",
+  "ok": true,
+  "audio": "is/short-1-britain-coal-dublaj.ja.m4a",
+  "srt": "is/short-1-britain-coal-altyazi.ja.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 35.885,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": []
+ },
+ {
+  "key": "short-2-denmark-wind",
+  "lang": "ja",
+  "ok": true,
+  "audio": "is/short-2-denmark-wind-dublaj.ja.m4a",
+  "srt": "is/short-2-denmark-wind-altyazi.ja.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 29.439,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "d03",
+    "metin": "大きな発電国で、これより風の割合が高い国はありません。",
+    "karakter": 27,
+    "hedef_karakter": 23
+   }
+  ]
+ },
+ {
+  "key": "short-3-greece-coal",
+  "lang": "ja",
+  "ok": true,
+  "audio": "is/short-3-greece-coal-dublaj.ja.m4a",
+  "srt": "is/short-3-greece-coal-altyazi.ja.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 30.437,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "e02",
+    "metin": "正確には64.8。電力網のほぼ三分の二です。",
+    "karakter": 22,
+    "hedef_karakter": 20
+   },
+   {
+    "bolum": "e03",
+    "metin": "そして急落。2021年に10パーセント未満。2022年、太陽光が石炭を抜きました。",
+    "karakter": 41,
+    "hedef_karakter": 38
+   }
+  ]
+ }
+]
