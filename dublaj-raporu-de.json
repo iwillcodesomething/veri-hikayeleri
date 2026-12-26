@@ -1,0 +1,99 @@
+[
+ {
+  "key": "uzun-video",
+  "lang": "de",
+  "ok": true,
+  "audio": "is/uzun-video-dublaj.de.m4a",
+  "srt": "is/uzun-video-altyazi.de.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 645.23,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": []
+ },
+ {
+  "key": "short-1-seven",
+  "lang": "de",
+  "ok": false,
+  "audio": "is/short-1-seven-dublaj.de.m4a",
+  "srt": "is/short-1-seven-altyazi.de.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "s05b (+0.8 sn)",
+   "s06 (+1.0 sn)"
+  ],
+  "duration": 36.634,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: s05b (+0.8 sn), s06 (+1.0 sn) — kısaltın (hedef karakter: s05 ≤24)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "s05",
+    "metin": "Jemen, 1,48. Somalia, 1,51.",
+    "karakter": 27,
+    "hedef_karakter": 24
+   }
+  ]
+ },
+ {
+  "key": "short-2-korea-ghana",
+  "lang": "de",
+  "ok": true,
+  "audio": "is/short-2-korea-ghana-dublaj.de.m4a",
+  "srt": "is/short-2-korea-ghana-altyazi.de.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 34.886,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": []
+ },
+ {
+  "key": "short-3-two-days",
+  "lang": "de",
+  "ok": false,
+  "audio": "is/short-3-two-days-dublaj.de.m4a",
+  "srt": "is/short-3-two-days-altyazi.de.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "g05 (+1.1 sn)",
+   "g05b (+1.5 sn)",
+   "g06 (+1.3 sn)"
+  ],
+  "duration": 36.112,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: g05 (+1.1 sn), g05b (+1.5 sn), g06 (+1.3 sn) — kısaltın (hedef karakter: g03 ≤11, g05 ≤23, g05b ≤8)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "g03",
+    "metin": "Burundi: 829.",
+    "karakter": 13,
+    "hedef_karakter": 11
+   },
+   {
+    "bolum": "g05",
+    "metin": "1900: 19,7-fach. 1950: 35,8.",
+    "karakter": 28,
+    "hedef_karakter": 23
+   },
+   {
+    "bolum": "g05b",
+    "metin": "Heute: 156.",
+    "karakter": 11,
+    "hedef_karakter": 8
+   }
+  ]
+ }
+]
