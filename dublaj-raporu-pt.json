@@ -1,0 +1,140 @@
+[
+ {
+  "key": "uzun-video",
+  "lang": "pt",
+  "ok": true,
+  "audio": "is/uzun-video-dublaj.pt.m4a",
+  "srt": "is/uzun-video-altyazi.pt.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 645.23,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "m15",
+    "metin": "Do mais rico ao mais pobre: 13,5 vezes.",
+    "karakter": 39,
+    "hedef_karakter": 34
+   }
+  ]
+ },
+ {
+  "key": "short-1-seven",
+  "lang": "pt",
+  "ok": false,
+  "audio": "is/short-1-seven-dublaj.pt.m4a",
+  "srt": "is/short-1-seven-altyazi.pt.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "s05 (+0.9 sn)",
+   "s05b (+1.5 sn)",
+   "s06 (+1.5 sn)",
+   "s07 (+1.7 sn)",
+   "s08 (+1.2 sn)",
+   "son bölüm videonun sonunu geçiyor (+0.6 sn)"
+  ],
+  "duration": 36.634,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: s05 (+0.9 sn), s05b (+1.5 sn), s06 (+1.5 sn), s07 (+1.7 sn), s08 (+1.2 sn), son bölüm videonun sonunu geçiyor (+0.6 sn) — kısaltın (hedef karakter: s02 ≤60, s04 ≤22, s05 ≤23, s05b ≤28, s07 ≤78)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "s02",
+    "metin": "Enquanto isso, a pessoa média no planeta ficou 16 vezes mais rica.",
+    "karakter": 66,
+    "hedef_karakter": 60
+   },
+   {
+    "bolum": "s04",
+    "metin": "Coreia do Norte: 1,45 vez.",
+    "karakter": 26,
+    "hedef_karakter": 22
+   },
+   {
+    "bolum": "s05",
+    "metin": "Iêmen, 1,48. Somália, 1,51.",
+    "karakter": 27,
+    "hedef_karakter": 23
+   },
+   {
+    "bolum": "s05b",
+    "metin": "Libéria, 1,52. Sudão do Sul, 1,54.",
+    "karakter": 34,
+    "hedef_karakter": 28
+   },
+   {
+    "bolum": "s07",
+    "metin": "Os dados não dizem por quê. Mas a maioria viveu longas guerras nas últimas décadas.",
+    "karakter": 83,
+    "hedef_karakter": 78
+   }
+  ]
+ },
+ {
+  "key": "short-2-korea-ghana",
+  "lang": "pt",
+  "ok": true,
+  "audio": "is/short-2-korea-ghana-dublaj.pt.m4a",
+  "srt": "is/short-2-korea-ghana-altyazi.pt.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 34.886,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": []
+ },
+ {
+  "key": "short-3-two-days",
+  "lang": "pt",
+  "ok": false,
+  "audio": "is/short-3-two-days-dublaj.pt.m4a",
+  "srt": "is/short-3-two-days-altyazi.pt.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "g05 (+1.0 sn)",
+   "g05b (+1.2 sn)",
+   "g06 (+1.6 sn)"
+  ],
+  "duration": 36.112,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: g05 (+1.0 sn), g05b (+1.2 sn), g06 (+1.6 sn) — kısaltın (hedef karakter: g04b ≤38, g05 ≤25, g05b ≤8, g06 ≤56)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "g04b",
+    "metin": "Depois os ricos se afastaram de todos. Rápido.",
+    "karakter": 46,
+    "hedef_karakter": 38
+   },
+   {
+    "bolum": "g05",
+    "metin": "1900: 19,7 vezes. 1950: 35,8.",
+    "karakter": 29,
+    "hedef_karakter": 25
+   },
+   {
+    "bolum": "g05b",
+    "metin": "Hoje: 156.",
+    "karakter": 10,
+    "hedef_karakter": 8
+   },
+   {
+    "bolum": "g06",
+    "metin": "O mundo ficou mais rico. Mas não ao mesmo tempo, nem em todo lugar.",
+    "karakter": 67,
+    "hedef_karakter": 56
+   }
+  ]
+ }
+]
