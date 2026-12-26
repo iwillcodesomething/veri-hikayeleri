@@ -1,16 +1,16 @@
 {
   "donem": [
-    "2026-11-25",
-    "2026-12-22"
+    "2026-11-27",
+    "2026-12-24"
   ],
   "hedef_yuzde": 50,
   "yeni_baslangic": "2026-12-23",
   "eski": {
-    "n": 4,
-    "mean": 38.0,
-    "sd": 11.060286313352528,
-    "se": 5.530143156676264,
-    "weighted": 37.296832116788316
+    "n": 6,
+    "mean": 181.53666666666666,
+    "sd": 345.5763791503503,
+    "se": 141.08096601282227,
+    "weighted": 106.23040100250627
   },
   "yeni": {
     "n": 0,
@@ -22,11 +22,25 @@
   "karar": "VERİ YETERSİZ",
   "gerekce": "Yeni formatta 0 olgun Short var, karar için en az 5 gerekli.",
   "notlar": [
-    "16 Short henüz 3 günlük değil ya da yayında değil; sayılmadı.",
+    "14 Short henüz 3 günlük değil ya da yayında değil; sayılmadı.",
     "2 Short 30 izlenmenin altında; yüzdesi gürültülü olduğu için sayılmadı."
   ],
   "videolar": {
     "eski": [
+      {
+        "id": "y51oNJM8ZTw",
+        "baslik": "The day Earth stops growing: 10.29 billion in 2084 #shorts",
+        "yayin": "2026-12-21",
+        "izlenme": 64,
+        "ort_izlenme_yuzde": 886.65
+      },
+      {
+        "id": "cX5itbSLqT8",
+        "baslik": "South Korea is disappearing: 100 people, 13 grandchildren #shorts",
+        "yayin": "2026-12-20",
+        "izlenme": 49,
+        "ort_izlenme_yuzde": 50.57000000000001
+      },
       {
         "id": "y1-oC5QJJC0",
         "baslik": "Today's cities hold more people than the whole world in 1960 #Shorts",

@@ -1,6 +1,6 @@
 # Dil getirisi ve dublaj verimliliği (V16)
 
-Dönem: 2026-11-25 – 2026-12-22. Toplam izlenme (ülke kırılımı): 198.
+Dönem: 2026-11-27 – 2026-12-24. Toplam izlenme (ülke kırılımı): 198.
 
 **VERİ YETERSİZ:** Kanalın dönemdeki toplam izlenmesi 198; ülke payları için en az 1000 gerekli.
 
