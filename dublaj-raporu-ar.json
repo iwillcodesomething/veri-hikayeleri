@@ -1,0 +1,43 @@
+[
+ {
+  "key": "short-1-china-cities",
+  "lang": "ar",
+  "ok": false,
+  "audio": "is/short-1-china-cities-dublaj.ar.m4a",
+  "srt": "is/short-1-china-cities-altyazi.ar.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "z02b (+1.2 sn)"
+  ],
+  "duration": 36.047,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: z02b (+1.2 sn) — kısaltın (hedef karakter: z02b ≤12)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "z02b",
+    "metin": "2024: 928 مليونًا.",
+    "karakter": 18,
+    "hedef_karakter": 12
+   }
+  ]
+ },
+ {
+  "key": "short-2-india-countryside",
+  "lang": "ar",
+  "ok": true,
+  "audio": "is/short-2-india-countryside-dublaj.ar.m4a",
+  "srt": "is/short-2-india-countryside-altyazi.ar.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 28.971,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": []
+ }
+]
