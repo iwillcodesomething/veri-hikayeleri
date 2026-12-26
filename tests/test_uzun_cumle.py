@@ -23,3 +23,16 @@ def test_virgulde_keser():
     text = "Then the other five countries in the data, and a few more."   # virgül ~%71'de
     c = line_cuts(text, 0.0, 7.0)
     assert len(c) == 1 and abs(c[0] - text.index(",") / len(text) * 7.0) < 0.2
+
+
+def test_etiket_kadrajda_kalir():
+    from hat.v2.beats import label_x
+    assert label_x(400, "rb", 560, 1080, 24) == 584        # solda taşan etiket sağa kayar
+    assert label_x(900, "lb", 300, 1080, 24) == 756        # sağda taşan sola
+    assert label_x(900, "rb", 300, 1080, 24) == 900        # sığan yerinde
+
+
+def test_harita_kodlari_iso():
+    from hat.v2.geo import countries
+    c = countries()
+    assert {"SSD", "PSE", "ESH", "SDN"} <= set(c) and "SDS" not in c
