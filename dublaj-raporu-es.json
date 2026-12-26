@@ -1,0 +1,128 @@
+[
+ {
+  "key": "uzun-video",
+  "lang": "es",
+  "ok": true,
+  "audio": "is/uzun-video-dublaj.es.m4a",
+  "srt": "is/uzun-video-altyazi.es.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 645.23,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": []
+ },
+ {
+  "key": "short-1-seven",
+  "lang": "es",
+  "ok": false,
+  "audio": "is/short-1-seven-dublaj.es.m4a",
+  "srt": "is/short-1-seven-altyazi.es.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "s02 (+0.7 sn)",
+   "s05 (+0.8 sn)",
+   "s05b (+1.3 sn)",
+   "s06 (+1.3 sn)",
+   "s07 (+1.5 sn)",
+   "s08 (+1.1 sn)",
+   "son bölüm videonun sonunu geçiyor (+0.5 sn)"
+  ],
+  "duration": 36.634,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: s02 (+0.7 sn), s05 (+0.8 sn), s05b (+1.3 sn), s06 (+1.3 sn), s07 (+1.5 sn), s08 (+1.1 sn), son bölüm videonun sonunu geçiyor (+0.5 sn) — kısaltın (hedef karakter: s02 ≤57, s04 ≤24, s05 ≤22, s05b ≤30, s07 ≤79)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "s02",
+    "metin": "Mientras tanto, la persona promedio del planeta se hizo 16 veces más rica.",
+    "karakter": 74,
+    "hedef_karakter": 57
+   },
+   {
+    "bolum": "s04",
+    "metin": "Corea del Norte: 1,45 veces.",
+    "karakter": 28,
+    "hedef_karakter": 24
+   },
+   {
+    "bolum": "s05",
+    "metin": "Yemen, 1,48. Somalia, 1,51.",
+    "karakter": 27,
+    "hedef_karakter": 22
+   },
+   {
+    "bolum": "s05b",
+    "metin": "Liberia, 1,52. Sudán del Sur, 1,54.",
+    "karakter": 35,
+    "hedef_karakter": 30
+   },
+   {
+    "bolum": "s07",
+    "metin": "Los datos no dicen por qué. Pero la mayoría vivió largas guerras en décadas recientes.",
+    "karakter": 86,
+    "hedef_karakter": 79
+   }
+  ]
+ },
+ {
+  "key": "short-2-korea-ghana",
+  "lang": "es",
+  "ok": true,
+  "audio": "is/short-2-korea-ghana-dublaj.es.m4a",
+  "srt": "is/short-2-korea-ghana-altyazi.es.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 34.886,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "k04",
+    "metin": "Entonces la línea de Corea despega, y la de Ghana sube despacio.",
+    "karakter": 64,
+    "hedef_karakter": 57
+   }
+  ]
+ },
+ {
+  "key": "short-3-two-days",
+  "lang": "es",
+  "ok": false,
+  "audio": "is/short-3-two-days-dublaj.es.m4a",
+  "srt": "is/short-3-two-days-altyazi.es.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "g05 (+0.7 sn)",
+   "g05b (+0.6 sn)"
+  ],
+  "duration": 36.112,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: g05 (+0.7 sn), g05b (+0.6 sn) — kısaltın (hedef karakter: g04b ≤40, g05 ≤27)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "g04b",
+    "metin": "Luego los ricos se alejaron de todos. Rápido.",
+    "karakter": 45,
+    "hedef_karakter": 40
+   },
+   {
+    "bolum": "g05",
+    "metin": "1900: 19,7 veces. 1950: 35,8.",
+    "karakter": 29,
+    "hedef_karakter": 27
+   }
+  ]
+ }
+]
