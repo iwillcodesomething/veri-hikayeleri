@@ -1,0 +1,125 @@
+[
+ {
+  "key": "short-1-seven",
+  "lang": "ru",
+  "ok": false,
+  "audio": "is/short-1-seven-dublaj.ru.m4a",
+  "srt": "is/short-1-seven-altyazi.ru.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "s05 (+1.6 sn)",
+   "s05b (+2.3 sn)",
+   "s06 (+3.1 sn)",
+   "s07 (+1.9 sn)",
+   "s08 (+0.7 sn)",
+   "son bölüm videonun sonunu geçiyor (+0.2 sn)"
+  ],
+  "duration": 36.634,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: s05 (+1.6 sn), s05b (+2.3 sn), s06 (+3.1 sn), s07 (+1.9 sn), s08 (+0.7 sn), son bölüm videonun sonunu geçiyor (+0.2 sn) — kısaltın (hedef karakter: s03b ≤22, s04 ≤16, s05 ≤16, s05b ≤23, s06 ≤40)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "s03b",
+    "metin": "829 в 2023. В 1,34 раза.",
+    "karakter": 24,
+    "hedef_karakter": 22
+   },
+   {
+    "bolum": "s04",
+    "metin": "Северная Корея: 1,45.",
+    "karakter": 21,
+    "hedef_karakter": 16
+   },
+   {
+    "bolum": "s05",
+    "metin": "Йемен 1,48, Сомали 1,51.",
+    "karakter": 24,
+    "hedef_karakter": 16
+   },
+   {
+    "bolum": "s05b",
+    "metin": "Либерия 1,52, Южный Судан 1,54.",
+    "karakter": 31,
+    "hedef_karakter": 23
+   },
+   {
+    "bolum": "s06",
+    "metin": "Центральноафриканская Республика: 1,99. Почти вдвое.",
+    "karakter": 52,
+    "hedef_karakter": 40
+   }
+  ]
+ },
+ {
+  "key": "short-2-korea-ghana",
+  "lang": "ru",
+  "ok": true,
+  "audio": "is/short-2-korea-ghana-dublaj.ru.m4a",
+  "srt": "is/short-2-korea-ghana-altyazi.ru.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 34.886,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "k01",
+    "metin": "В 1960 году Гана была богаче Южной Кореи.",
+    "karakter": 41,
+    "hedef_karakter": 35
+   },
+   {
+    "bolum": "k07",
+    "metin": "В 7,4 раза богаче страны, которая была впереди.",
+    "karakter": 47,
+    "hedef_karakter": 43
+   }
+  ]
+ },
+ {
+  "key": "short-3-two-days",
+  "lang": "ru",
+  "ok": false,
+  "audio": "is/short-3-two-days-dublaj.ru.m4a",
+  "srt": "is/short-3-two-days-altyazi.ru.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "g05 (+1.2 sn)",
+   "g05b (+1.1 sn)",
+   "g06 (+1.6 sn)"
+  ],
+  "duration": 36.112,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: g05 (+1.2 sn), g05b (+1.1 sn), g06 (+1.6 sn) — kısaltın (hedef karakter: g05 ≤17, g05b ≤11, g06 ≤32)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "g05",
+    "metin": "1900: 19,7. 1950: 35,8.",
+    "karakter": 23,
+    "hedef_karakter": 17
+   },
+   {
+    "bolum": "g05b",
+    "metin": "Сегодня: 156.",
+    "karakter": 13,
+    "hedef_karakter": 11
+   },
+   {
+    "bolum": "g06",
+    "metin": "Мир стал богаче. Но не сразу и не весь.",
+    "karakter": 39,
+    "hedef_karakter": 32
+   }
+  ]
+ }
+]
