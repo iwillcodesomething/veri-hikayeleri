@@ -1,0 +1,47 @@
+[
+ {
+  "key": "short-1-britain-coal",
+  "lang": "de",
+  "ok": true,
+  "audio": "is/short-1-britain-coal-dublaj.de.m4a",
+  "srt": "is/short-1-britain-coal-altyazi.de.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 35.885,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": []
+ },
+ {
+  "key": "short-2-denmark-wind",
+  "lang": "de",
+  "ok": true,
+  "audio": "is/short-2-denmark-wind-dublaj.de.m4a",
+  "srt": "is/short-2-denmark-wind-altyazi.de.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 29.439,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": []
+ },
+ {
+  "key": "short-3-greece-coal",
+  "lang": "de",
+  "ok": true,
+  "audio": "is/short-3-greece-coal-dublaj.de.m4a",
+  "srt": "is/short-3-greece-coal-altyazi.de.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 30.437,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": []
+ }
+]
