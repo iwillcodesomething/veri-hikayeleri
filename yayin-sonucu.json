@@ -1,0 +1,28 @@
+{
+  "videolar": {
+    "uzun-video": {
+      "id": "IjL1CLgKfI8",
+      "tur": "long",
+      "baslik": "You'd Be 16 Times Poorer in 1800",
+      "gizlilik": "private",
+      "yayin_utc": "2026-12-28T00:00:00Z",
+      "studio": "https://studio.youtube.com/video/IjL1CLgKfI8/edit",
+      "yuklendi_utc": "2026-12-26T19:29:23Z",
+      "uyarilar": [],
+      "altyazi": true,
+      "ceviri_altyazi": [
+        "ar",
+        "de",
+        "es",
+        "fr",
+        "hi",
+        "id",
+        "ja",
+        "pt",
+        "ru",
+        "tr"
+      ],
+      "kucuk_resim": true
+    }
+  }
+}
