@@ -1,0 +1,71 @@
+[
+ {
+  "key": "short-1-seven",
+  "lang": "de",
+  "ok": true,
+  "audio": "is/short-1-seven-dublaj.de.m4a",
+  "srt": "is/short-1-seven-altyazi.de.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 36.634,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": []
+ },
+ {
+  "key": "short-2-korea-ghana",
+  "lang": "de",
+  "ok": true,
+  "audio": "is/short-2-korea-ghana-dublaj.de.m4a",
+  "srt": "is/short-2-korea-ghana-altyazi.de.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 34.886,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": []
+ },
+ {
+  "key": "short-3-two-days",
+  "lang": "de",
+  "ok": false,
+  "audio": "is/short-3-two-days-dublaj.de.m4a",
+  "srt": "is/short-3-two-days-altyazi.de.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "g05 (+1.1 sn)",
+   "g05b (+1.4 sn)"
+  ],
+  "duration": 36.112,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: g05 (+1.1 sn), g05b (+1.4 sn) — kısaltın (hedef karakter: g03 ≤11, g05 ≤18, g05b ≤8)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "g03",
+    "metin": "Burundi: 829.",
+    "karakter": 13,
+    "hedef_karakter": 11
+   },
+   {
+    "bolum": "g05",
+    "metin": "1900: 19,7. 1950: 35,8.",
+    "karakter": 23,
+    "hedef_karakter": 18
+   },
+   {
+    "bolum": "g05b",
+    "metin": "Heute 156.",
+    "karakter": 10,
+    "hedef_karakter": 8
+   }
+  ]
+ }
+]
