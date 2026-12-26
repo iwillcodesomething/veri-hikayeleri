@@ -1,0 +1,83 @@
+[
+ {
+  "key": "short-1-china-cities",
+  "lang": "id",
+  "ok": false,
+  "audio": "is/short-1-china-cities-dublaj.id.m4a",
+  "srt": "is/short-1-china-cities-altyazi.id.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "z02 (+0.7 sn)",
+   "z02b (+0.9 sn)",
+   "z03 (+1.1 sn)",
+   "z03b (+1.1 sn)"
+  ],
+  "duration": 36.047,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: z02 (+0.7 sn), z02b (+0.9 sn), z03 (+1.1 sn), z03b (+1.1 sn) — kısaltın (hedef karakter: z01 ≤49, z02 ≤52, z02b ≤18, z03 ≤54, z03b ≤20, z04b ≤24)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "z01",
+    "metin": "Sejak 1980, kota-kota Tiongkok bertambah 738 juta orang.",
+    "karakter": 56,
+    "hedef_karakter": 49
+   },
+   {
+    "bolum": "z02",
+    "metin": "Tahun 1980, sekitar 190 juta orang Tiongkok tinggal di kota.",
+    "karakter": 60,
+    "hedef_karakter": 52
+   },
+   {
+    "bolum": "z02b",
+    "metin": "Tahun 2024, 928 juta.",
+    "karakter": 21,
+    "hedef_karakter": 18
+   },
+   {
+    "bolum": "z03",
+    "metin": "Tahun 1980, 19 dari tiap 100 orang Tiongkok tinggal di kota.",
+    "karakter": 60,
+    "hedef_karakter": 54
+   },
+   {
+    "bolum": "z03b",
+    "metin": "Kini 66 dari tiap 100.",
+    "karakter": 22,
+    "hedef_karakter": 20
+   },
+   {
+    "bolum": "z04b",
+    "metin": "Itu sekitar 340 juta orang.",
+    "karakter": 27,
+    "hedef_karakter": 24
+   }
+  ]
+ },
+ {
+  "key": "short-2-india-countryside",
+  "lang": "id",
+  "ok": true,
+  "audio": "is/short-2-india-countryside-dublaj.id.m4a",
+  "srt": "is/short-2-india-countryside-altyazi.id.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 28.971,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "r04",
+    "metin": "Dan masih bertambah. 358 juta pada 1960.",
+    "karakter": 40,
+    "hedef_karakter": 35
+   }
+  ]
+ }
+]
