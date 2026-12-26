@@ -227,6 +227,13 @@ claims:
       i: {dataset: gapminder_digital, entity: Pakistan, year: 2024, column: internet}
       p: {dataset: gapminder_digital, entity: Pakistan, year: 2024, column: pop}
     shown: "107"
+  cn_offline:
+    kind: derived
+    expr: "(100 - i) / 100 * p / 1000000"
+    vars:
+      i: {dataset: gapminder_digital, entity: China, year: 2024, column: internet}
+      p: {dataset: gapminder_digital, entity: China, year: 2024, column: pop}
+    shown: "114"
   in_quarter_offline:
     kind: assert
     says: "India's offline people are between 20% and 25% of all offline people in the 147 countries ('almost a quarter')"
@@ -299,7 +306,7 @@ long:
       visual: {type: slam, lines: ["ONLINE IN", "THE LAST 3 MONTHS.", "ANY DEVICE."], colors: [muted, text, yellow], sizes: [120, 130, 150], times: [0.1, 0.9, 1.8]}
     - id: n05
       role: question
-      say: "But America is not the interesting part of this story. The interesting part is where the internet arrived late, and arrived fast. By the end of this video, you'll see which country gained more internet users than any other since 2010. It is not the one you'd guess."
+      say: "But America is not the interesting part of this story. The interesting part is where the internet arrived late, and arrived fast. By the end of this video, you'll see where the share of people online grew more than anywhere else since 2010. It is not the one you'd guess."
       visual:
         type: map
         title: "Share of people using the internet, 2024"
@@ -313,7 +320,7 @@ long:
     - id: n06
       role: build
       chapter: "Who got there first"
-      say: "So who got to half first? Two countries passed 50 percent in the year 2000: Norway, at 52.0, and Canada, at 51.3. The USA was close behind."
+      say: "So who got to half first? Two countries passed 50 percent in the year 2000: Norway, at 52.0, and Canada, at 51.3. The USA was not far behind."
       visual: {type: milestones, start: 1988, end: 2012, color: yellow, gaps: false,
                items: [{label: "0.6% SWEDEN", year: 1990, color: muted}, {label: "NORWAY & CANADA > 50%", year: 2000}]}
     - id: n07
@@ -329,7 +336,7 @@ long:
     - id: n08
       role: build
       chapter: "The whole world"
-      say: "Now the whole world. In 1995, across the countries in our data, 0.8 percent of people were online. In 2000, 6.6 percent."
+      say: "How did the rest of the world do? In 1995, across the countries in our data, 0.8 percent of people were online. In 2000, 6.6 percent."
       visual: {type: counter, value: {claim: w2000}, from: 0.8, suffix: "%", kicker: "THE WORLD, 1995 → 2000", label: "share of people online",
                color: orange, anim: 1.0}
     - id: n09
@@ -350,12 +357,12 @@ long:
     - id: n11
       role: take
       say: "Our read: this may be the fastest a new tool has ever spread to this many people. In one generation it went from a research lab to most of humanity's pockets. Most of the people alive today cannot remember a world without it, and most of those online today joined in the last fifteen years."
-      visual: {type: slam, lines: ["ELECTRICITY: A CENTURY.", "INTERNET: A GENERATION."], colors: [muted, yellow], sizes: [110, 120], times: [0.1, 1.6]}
+      visual: {type: slam, lines: ["FROM A RESEARCH LAB", "TO MOST OF HUMANITY."], colors: [muted, yellow], sizes: [110, 120], times: [0.1, 1.6]}
     # ---------- 4. Asia leaps
     - id: n12
       role: build
       chapter: "The leap"
-      say: "The fastest climbs happened in Asia. South Korea: 0.02 percent in 1990. Practically nobody."
+      say: "Where were the most dramatic climbs? Many of them in Asia. South Korea: 0.02 percent in 1990. Practically nobody."
       visual: {type: globe, iso: KOR, from: [90, 20], zoom: 2.2, anim: 1.0, label: "SOUTH KOREA, 1990", value: {claim: kr1990}, suffix: "%",
                title: "Share of people using the internet", color: red}
     - id: n13
@@ -409,7 +416,7 @@ long:
     - id: n17
       role: build
       chapter: "Phones came first"
-      say: "How did they catch up so fast? Mostly without wires. In most of these countries, the first internet connection was not a computer. It was a phone."
+      say: "How did they catch up so fast? Mostly without wires. For many people in these countries, the first internet connection was not a computer. It was a phone."
       visual: {type: slam, lines: ["NO WIRES.", "A PHONE."], colors: [text, yellow], sizes: [170, 190], times: [0.1, 1.0]}
     - id: n18
       role: build
@@ -448,13 +455,13 @@ long:
     - id: n22
       role: turn
       chapter: "Still offline"
-      say: "Which brings us to the other number. Even now, 2.15 billion people in our data are offline. More than a quarter of everyone in the countries we cover."
+      say: "2.15 billion people in our data are still offline. That is the other side of this story: more than a quarter of everyone in the countries we cover."
       visual: {type: counter, value: {claim: offline2024}, from: 0, suffix: "B", kicker: "PEOPLE OFFLINE, 2024", label: "in the 147 countries with data",
                color: red, anim: 1.2}
     - id: n22b
       role: build
-      say: "Where are they? The single biggest group is in India: about 509 million people offline, almost a quarter of the total. Then Nigeria, about 137 million. Then Pakistan, about 107 million. The offline world is not a few small countries. It is some of the biggest."
-      visual: {type: slam, lines: ["INDIA 509M", "NIGERIA 137M", "PAKISTAN 107M"], colors: [red, orange, orange], sizes: [140, 120, 120], times: [0.1, 1.0, 1.8]}
+      say: "Where are they? The single biggest group is in India: about 509 million people offline, almost a quarter of the total. Then Nigeria, about 137 million. Then China, about 114 million, even with 92.0 percent online. Then Pakistan, about 107 million. The offline world is not a few small countries. It is some of the biggest."
+      visual: {type: slam, lines: ["INDIA 509M", "NIGERIA 137M", "CHINA 114M", "PAKISTAN 107M"], colors: [red, orange, orange, orange], sizes: [140, 110, 110, 110], times: [0.1, 1.0, 1.8, 2.6]}
     - id: n23
       role: build
       say: "In 11 countries, fewer than 20 percent of people use the internet. The lowest is Burundi, at 8.6 percent. Fewer than 1 in 10. Uganda is at 9 percent. Chad, 12.6."
@@ -484,7 +491,7 @@ long:
     - id: n36
       role: build
       chapter: "The biggest jump"
-      say: "So, the question from the start. Since 2010, which country added the most internet users, as a share of its people? Number 3 is Mongolia. Number 2, Kyrgyzstan, from 16.3 percent to 92.0."
+      say: "Since 2010, where did the share of people online grow the most? That was the question from the start. Number 3 is Mongolia. Number 2, Kyrgyzstan, from 16.3 percent to 92.0."
       visual:
         type: rank
         title: "Share of people using the internet, 2024"
@@ -522,7 +529,7 @@ long:
     # ---------- 8. How sure we are
     - id: n39b
       role: build
-      say: "Iraq is not alone in that top group. Iran went from 15.9 percent in 2010 to 85.3. Thailand, from 22.4 to 90.9. The biggest recent jumps are in the Middle East and Asia, not in the countries that started first."
+      say: "Iraq is not alone in that top group. Iran went from 15.9 percent in 2010 to 85.3. Thailand, from 22.4 to 90.9. The biggest recent jumps are mostly in the Middle East and Asia, not in the countries that started first."
       visual:
         type: rank
         title: "Share of people using the internet, 2024"
@@ -536,7 +543,7 @@ long:
     - id: n40
       role: caveat
       chapter: "How sure we are"
-      say: "Before you quote any of this, three cautions. First, many of these numbers come from surveys, and some countries count only every few years, with estimates in between. Trust the big moves, not the decimals."
+      say: "Can you quote these numbers? Yes, with three cautions. First, many of these numbers come from surveys, and some countries count only every few years, with estimates in between. Trust the big moves, not the decimals."
       visual: {type: slam, lines: ["SURVEYS + ESTIMATES.", "TRUST THE BIG MOVES."], colors: [orange, text], sizes: [120, 130], times: [0.1, 1.4]}
     - id: n41
       role: caveat
@@ -545,16 +552,28 @@ long:
     - id: n42
       role: caveat
       say: "Third, some countries report nothing recent, North Korea among them. Our world figures cover only the 147 countries with 2024 data. And phone subscriptions count lines, not people, which is how a country gets to 203 per 100."
-      visual: {type: slam, lines: ["147 COUNTRIES.", "LINES, NOT PEOPLE."], colors: [text, yellow], sizes: [140, 130], times: [0.1, 1.4]}
+      visual: {type: counter, value: {claim: n2024}, from: 0, kicker: "COUNTRIES WITH 2024 DATA", label: "over a million people each", color: orange, anim: 1.0}
     # ---------- 9. What it adds up to
     - id: n42b
       role: caveat
       say: "And the lines are not always smooth. When a country changes how it surveys, its number can jump or even fall for a year. That is a change in counting, not people leaving the internet. Look at the long trend, not one year."
-      visual: {type: slam, lines: ["A NEW SURVEY", "IS NOT", "A NEW TREND."], colors: [text, muted, yellow], sizes: [150, 110, 150], times: [0.1, 0.9, 1.6]}
+      visual:
+        type: line
+        title: "Uganda: share of people using the internet"
+        start: 2005
+        end: 2024
+        anim: 5
+        ymin: 0
+        ymax: 20
+        yticks: [0, 10, 20]
+        yfmt: "{:g}%"
+        xticks: [2005, 2015, 2024]
+        value_fmt: "{:.1f}%"
+        series: [{dataset: gapminder_digital, entity: Uganda, column: internet, color: orange}]
     - id: n43
       role: close
       chapter: "What it adds up to"
-      say: "So, the whole story. In America, from 1% to 95% in one working life. In the world, from 0.8 percent to 72.7. India with almost 3 times as many users as the USA. And still 2.15 billion people offline."
+      say: "From 1% to 95% in one working life: that was America. In the world, from 0.8 percent to 72.7. India with almost 3 times as many users as the USA. And still 2.15 billion people offline."
       visual: {type: slam, lines: ["1% → 95%.", "WORLD: 72.7%.", "OFFLINE: 2.15 BILLION."], colors: [yellow, text, red], sizes: [150, 130, 120], times: [0.1, 1.4, 2.8]}
     - id: n44
       role: close
@@ -577,8 +596,8 @@ shorts:
       - id: k01
         role: hook
         say: "0.02 percent. That's how many South Koreans were online in 1990."
-        visual: {type: counter, value: {claim: kr1990}, from: 0, suffix: "%", kicker: "SOUTH KOREA, 1990", label: "share of people online",
-                 color: red, anim: 0.9}
+        visual: {type: globe, iso: KOR, from: [90, 20], zoom: 2.2, anim: 0.8, label: "SOUTH KOREA, 1990", value: {claim: kr1990}, suffix: "%",
+                 title: "Share of people online", color: red}
       - id: k02
         role: build
         say: "Fewer than 1 in 4,000 people. Practically nobody."
@@ -600,16 +619,15 @@ shorts:
       - id: k04
         role: payoff
         say: "In 2024: 97.9. Almost everyone."
-        visual: {type: globe, iso: KOR, from: [90, 20], zoom: 2.2, anim: 1.0, label: "SOUTH KOREA, 2024", value: {claim: kr2024}, suffix: "%",
-                 title: "Share of people online", color: cyan}
+        visual: {type: counter, value: {claim: kr2024}, from: 44.7, suffix: "%", kicker: "SOUTH KOREA, 2024", label: "share of people online", color: cyan, anim: 1.0}
       - id: k05
         role: build
         say: "One generation. From almost no one to almost everyone."
         visual: {type: slam, lines: ["ONE GENERATION.", "NOBODY → EVERYBODY."], colors: [text, yellow], sizes: [130, 120], times: [0.05, 0.8]}
       - id: k06
         role: context
-        say: "China started even later: 1.8 percent in 2000, 92.0 today."
-        visual: {type: milestones, start: 1996, end: 2028, color: yellow, gaps: false,
+        say: "China came later: 1.8 percent in 2000, 92.0 today."
+        visual: {type: milestones, start: 1990, end: 2030, color: yellow, gaps: false,
                  items: [{label: "CHINA 1.8%", year: 2000, color: red}, {label: "92.0%", year: 2024}]}
       - id: k07
         role: context
@@ -631,10 +649,10 @@ shorts:
       - id: d01
         role: hook
         say: "India has almost 3 times as many internet users as the USA."
-        visual: {type: slam, lines: ["INDIA ONLINE", "≈ 3 × USA"], colors: [text, yellow], sizes: [150, 200], times: [0.05, 0.6]}
+        visual: {type: counter, value: {claim: in_vs_us}, from: 1, suffix: "x", kicker: "INDIA VS USA, 2024", label: "internet users", color: yellow, anim: 0.9}
       - id: d02
         role: build
-        say: "As a share, India looks behind: 64.9 percent online, against 94.7 percent in America."
+        say: "As a share, India looks behind: 64.9 percent online."
         visual:
           type: rank
           title: "Share of people using the internet, 2024"
@@ -646,11 +664,19 @@ shorts:
           value_fmt: "{:.1f}%"
           vmax: 100
           anim: 0.9
+      - id: d02b
+        role: build
+        say: "America: 94.7."
+        visual: {type: counter, value: {claim: us2024}, from: 64.9, suffix: "%", kicker: "USA, 2024", label: "share of people online", color: cyan, anim: 0.7}
       - id: d03
         role: turn
-        say: "But India has 1.45 billion people. Count them: about 942 million online."
-        visual: {type: counter, value: {claim: in_online}, from: 0, suffix: "M", kicker: "INDIA, 2024", label: "people using the internet",
-                 color: yellow, anim: 1.0}
+        say: "But India has 1.45 billion people."
+        visual: {type: globe, iso: IND, from: [30, 20], zoom: 1.6, anim: 1.0, label: "INDIA, 2024", value: {claim: in_pop}, suffix: "B",
+                 title: "Population", color: orange}
+      - id: d03b
+        role: payoff
+        say: "About 942 million of them are online."
+        visual: {type: slam, lines: ["942 MILLION", "INDIANS ONLINE"], colors: [yellow, text], sizes: [160, 120], times: [0.05, 1.4]}
       - id: d04
         role: build
         say: "And 327 million Americans."
@@ -710,7 +736,7 @@ shorts:
                  color: red, anim: 1.0}
       - id: o02
         role: build
-        say: "That's more than a quarter of everyone, even after the internet reached 72.7 percent."
+        say: "That's more than a quarter of everyone. Only 72.7 percent are online."
         visual: {type: people, total: 100, cols: 10, from: 100, to: {claim: w2024}, color: yellow,
                  title: "Out of every 100 people, online (2024)"}
       - id: o03
@@ -720,7 +746,7 @@ shorts:
                  title: "Share of people online", color: red}
       - id: o04
         role: build
-        say: "The world went from 6.6 percent online in 2000 to 72.7 today."
+        say: "In 2000, just 6.6 percent of the world was online."
         visual: {type: milestones, start: 1996, end: 2028, color: yellow, gaps: false,
                  items: [{label: "6.6%", year: 2000, color: orange}, {label: "28.5%", year: 2010}, {label: "72.7%", year: 2024}]}
       - id: o05
@@ -754,7 +780,12 @@ shorts:
           highlight: [BDI, UGA, TCD]
       - id: o07
         role: context
-        say: "Yet Uganda has 83.2 phone lines per 100 people. The signal is there. Affordable data isn't."
+        say: "Yet Uganda has 83.2 phone lines per 100 people."
+        visual: {type: globe, iso: UGA, from: [80, 10], zoom: 2.2, anim: 1.0, label: "UGANDA, 2024", value: {claim: ug_phones},
+                 title: "Mobile subscriptions per 100 people", color: cyan}
+      - id: o07b
+        role: context
+        say: "The signal is there. Affordable data isn't."
         visual: {type: slam, lines: ["SIGNAL: YES.", "DATA: TOO EXPENSIVE."], colors: [text, red], sizes: [150, 120], times: [0.05, 0.8]}
       - id: o08
         role: close

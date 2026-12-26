@@ -45,6 +45,29 @@ Vay puanları `data/vay-puanlari.yaml`'da; sekiz Short'un hepsi ≥4.
 - Dikkat: veri "kullanıcı" sayısı, yani son 3 ayda en az bir kez internete giren kişi; mobil abonelik hat sayar,
   kişi değil (bu yüzden 100'ün üstüne çıkar). İkisi de metinde ve açıklamalarda söyleniyor.
 
+## 26.12 ön denetimi (render almadan, 29.12 paketiyle aynı kurallar)
+
+Kanal kaydına 26.12 (gerçek) ve 29.12 (hazır) paketleri eklenmiş varsayıldı.
+
+- **5,5 sn sınırı:** 9 Short sahnesi sınırda ya da üstündeydi (en uzunu s02, 9,5 sn). Bölündü ya da kısaltıldı; şimdi
+  en uzunu 5,4 sn.
+- **Bölüm açılışları:** n08, n12, n22, n36, n40, n43 artık rakam ya da soruyla açılıyor.
+- **Üst üste metin sahnesi:** sondaki 6'lık seri en çok 3'e indi (n42 sayaç, n42b Uganda grafiği).
+- **Çekim dizisi benzerliği:** 8 Short da 0,60'ın altında; paket içi projeler arası da ölçüldü.
+- **Veriyle düzeltilen ifadeler:**
+  - Çevrimdışı nüfusta üçüncü ülke Pakistan değil Çin (114 milyon; yeni iddia `cn_offline`). Sıra: Hindistan, Nijerya,
+    Çin, Pakistan.
+  - "2010'dan beri en çok kullanıcı kazanan ülke" → "çevrimiçi payı en çok artan yer" (kullanıcı sayısında Hindistan önde).
+  - AB Short'u: "on yıl önce" 2024'ten 2015'e dokuz yıldı → "2015'te".
+  - BAE Short'u: "herkesin bir hattı var" veriden çıkmaz (abonelik hat sayar) → "herkese iki kez yetecek kadar hat".
+  - Bangladeş: "o telefonlar sayesinde" neden-sonuç iddiası çıktı.
+  - Güneş: "şebekede neredeyse hiçbir şey bu kadar hızlı büyümüyor" → "başka hiçbir büyük kaynak" (yeni iddia
+    `w_fastest`: rüzgâr, kömür, gaz, nükleer ve suyla karşılaştırıldı). "Eğri hep yukarı kıvrılıyor" → "hâlâ".
+  - "Elektrik: bir yüzyıl" yazısının depoda kaynağı yoktu; çıktı.
+- **Yarım kalan çizgiler:** `anim` süresi sahneden uzunsa grafik sonuna varmadan kesiliyordu (AB'de iki çizgi hiç
+  kesişmiyordu). `hat/v2/beats.py`: animasyon sahnenin %80'inde biter. 29.12 paketindeki Hindistan sahnesi de düzelir.
+- Her Short sahnesinin gerçek süresindeki son karesi çizildi ve bakıldı.
+
 ## Kod değişikliği
 
 - `hat/factcheck.py`: yeni iddia türleri `wmean` (nüfus ağırlıklı ortalama: "dünyanın %72,7'si çevrimiçi") ve

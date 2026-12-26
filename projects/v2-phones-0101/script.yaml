@@ -75,11 +75,10 @@ shorts:
       - id: a01
         role: hook
         say: "203 phone lines for every 100 people. That's the UAE."
-        visual: {type: counter, value: {claim: ae2024}, from: 0, kicker: "UAE, 2024", label: "mobile subscriptions per 100 people",
-                 color: yellow, anim: 1.0}
+        visual: {type: slam, lines: ["203 LINES", "PER 100 PEOPLE", "THE UAE"], colors: [yellow, text, muted], sizes: [190, 120, 130], times: [0.05, 0.9, 2.6]}
       - id: a02
         role: build
-        say: "Number 1 of all big countries. South Korea: 173. The USA: 113."
+        say: "Number 1 in our data. South Korea: 173. The USA: 113."
         visual:
           type: rank
           title: "Mobile subscriptions per 100 people, 2024"
@@ -102,9 +101,9 @@ shorts:
         visual: {type: slam, lines: ["MORE THAN", "2 LINES EACH"], colors: [text, yellow], sizes: [140, 170], times: [0.05, 0.6]}
       - id: a05
         role: build
-        say: "Every single person has a line, and then some."
+        say: "Enough lines for every single person, twice."
         visual: {type: people, total: 100, cols: 10, from: 0, to: 100, color: yellow,
-                 title: "UAE: every person has a line, and then some"}
+                 title: "UAE: for every 100 people, 203 lines"}
       - id: a06
         role: context
         say: "In 98 of 129 countries, lines now outnumber people."
@@ -169,13 +168,11 @@ shorts:
       - id: b03
         role: build
         say: "44.6 by 2010. Past 100 by 2019."
-        visual: {type: milestones, start: 1996, end: 2028, color: yellow, gaps: false,
-                 items: [{label: "0.21", year: 2000, color: red}, {label: "44.6", year: 2010, color: orange}, {label: "> 100", year: 2019}]}
+        visual: {type: counter, value: {claim: bd2010}, from: 0.21, kicker: "BANGLADESH, 2010", label: "past 100 by 2019", color: orange, anim: 1.0}
       - id: b04
         role: turn
         say: "In 2024: 108."
-        visual: {type: counter, value: {claim: bd2024}, from: 0.21, kicker: "BANGLADESH, 2024", label: "mobile subscriptions per 100 people",
-                 color: yellow, anim: 1.0}
+        visual: {type: slam, lines: ["2024:", "108"], colors: [muted, yellow], sizes: [130, 260], times: [0.05, 0.5]}
       - id: b05
         role: context
         say: "More lines than people, like most countries now."
@@ -196,7 +193,7 @@ shorts:
                  color: cyan, anim: 1.0}
       - id: b07
         role: context
-        say: "And through those phones, 53.4 percent of Bangladeshis are now online."
+        say: "And 53.4 percent of Bangladeshis are now online."
         visual: {type: people, total: 100, cols: 10, from: 0, to: {claim: bd_net}, color: cyan,
                  title: "Out of every 100 Bangladeshis, online (2024)"}
       - id: b08

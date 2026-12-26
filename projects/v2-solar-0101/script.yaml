@@ -59,6 +59,23 @@ claims:
     vars:
       a: {dataset: owid_energy, entity: World, year: 2015, column: solar_electricity}
       b: {dataset: owid_energy, entity: World, year: 2025, column: solar_electricity}
+  w_fastest:
+    kind: assert
+    says: "2015-2025 world growth: solar grew more (in multiples) than wind, coal, gas, nuclear and hydro"
+    expr: "s1 / s0 > w1 / w0 and s1 / s0 > c1 / c0 and s1 / s0 > g1 / g0 and s1 / s0 > n1 / n0 and s1 / s0 > h1 / h0"
+    vars:
+      s0: {dataset: owid_energy, entity: World, year: 2015, column: solar_electricity}
+      s1: {dataset: owid_energy, entity: World, year: 2025, column: solar_electricity}
+      w0: {dataset: owid_energy, entity: World, year: 2015, column: wind_electricity}
+      w1: {dataset: owid_energy, entity: World, year: 2025, column: wind_electricity}
+      c0: {dataset: owid_energy, entity: World, year: 2015, column: coal_electricity}
+      c1: {dataset: owid_energy, entity: World, year: 2025, column: coal_electricity}
+      g0: {dataset: owid_energy, entity: World, year: 2015, column: gas_electricity}
+      g1: {dataset: owid_energy, entity: World, year: 2025, column: gas_electricity}
+      n0: {dataset: owid_energy, entity: World, year: 2015, column: nuclear_electricity}
+      n1: {dataset: owid_energy, entity: World, year: 2025, column: nuclear_electricity}
+      h0: {dataset: owid_energy, entity: World, year: 2015, column: hydro_electricity}
+      h1: {dataset: owid_energy, entity: World, year: 2025, column: hydro_electricity}
   br2015: {dataset: owid_energy, entity: Brazil, year: 2015, column: solar_share_elec, shown: "0.01"}
   br2020: {dataset: owid_energy, entity: Brazil, year: 2020, column: solar_share_elec, shown: "1.7"}
   br2025: {dataset: owid_energy, entity: Brazil, year: 2025, column: solar_share_elec, shown: "11.8"}
@@ -92,25 +109,11 @@ shorts:
     segments:
       - id: u01
         role: hook
-        say: "In 2024, the sun passed coal in Europe's electricity."
+        say: "In 2024, the sun passed coal in the EU's electricity."
         visual: {type: slam, lines: ["2024:", "SUN > COAL"], colors: [muted, yellow], sizes: [130, 220], times: [0.05, 0.5]}
       - id: u02
         role: build
-        say: "Ten years earlier, coal made 24.6 percent of EU power. Solar, just 3.5."
-        visual: {type: milestones, start: 2011, end: 2029, color: yellow, gaps: false,
-                 items: [{label: "COAL 24.6%", year: 2015, color: red}, {label: "SUN > COAL", year: 2024}]}
-      - id: u03
-        role: turn
-        say: "In 2024: solar 11.1 percent. Coal, 9.8."
-        visual: {type: slam, lines: ["SOLAR 11.1%", "COAL 9.8%"], colors: [yellow, red], sizes: [170, 150], times: [0.05, 0.7]}
-      - id: u04
-        role: build
-        say: "Germany alone now gets 17.9 percent from the sun."
-        visual: {type: globe, iso: DEU, from: [0, 30], zoom: 2.2, anim: 1.0, label: "GERMANY, 2025", value: {claim: de2025}, suffix: "%",
-                 title: "Solar share of electricity", color: yellow}
-      - id: u05
-        role: build
-        say: "Watch the two lines cross."
+        say: "In 2015, coal made 24.6 percent. Solar, just 3.5."
         visual:
           type: line
           title: "EU: share of electricity"
@@ -126,6 +129,14 @@ shorts:
           series:
             - {dataset: owid_energy, entity: European Union (27), column: coal_share_elec, color: red, label: "Coal"}
             - {dataset: owid_energy, entity: European Union (27), column: solar_share_elec, color: yellow, label: "Solar"}
+      - id: u03
+        role: turn
+        say: "In 2024: solar 11.1 percent. Coal, 9.8."
+        visual: {type: slam, lines: ["SOLAR 11.1%", "COAL 9.8%"], colors: [yellow, red], sizes: [170, 150], times: [0.05, 0.7]}
+      - id: u04
+        role: build
+        say: "Germany alone now gets 17.9 percent from the sun."
+        visual: {type: counter, value: {claim: de2025}, from: 0, suffix: "%", kicker: "GERMANY, 2025", label: "of electricity from solar", color: yellow, anim: 1.0}
       - id: u06
         role: context
         say: "Out of every 100 units of EU power, coal now makes about 9."
@@ -157,26 +168,12 @@ shorts:
         visual: {type: counter, value: {claim: w_x}, from: 1, suffix: "x", kicker: "WORLD SOLAR ELECTRICITY, 2015 → 2025", color: yellow, anim: 1.0}
       - id: s02
         role: build
-        say: "10.9 times, to be exact. From 256 terawatt-hours in 2015 to 2,779 in 2025."
+        say: "256 terawatt-hours then. 2,779 now."
         visual: {type: milestones, start: 2012, end: 2028, color: yellow, gaps: false,
                  items: [{label: "256 TWH", year: 2015, color: orange}, {label: "2,779 TWH", year: 2025}]}
-      - id: s03
-        role: build
-        say: "Some countries are far ahead. Spain: 21.8 percent of its power. Australia: 19.6. Germany: 17.9."
-        visual:
-          type: rank
-          title: "Solar share of electricity, 2025"
-          dataset: owid_energy
-          column: solar_share_elec
-          year: 2025
-          items: [{entity: Spain}, {entity: Australia}, {entity: Germany}, {entity: World}]
-          highlight: [World]
-          value_fmt: "{:.1f}%"
-          vmax: 25
-          anim: 0.9
       - id: s04
         role: turn
-        say: "The curve keeps bending up."
+        say: "And the curve is still bending up."
         visual:
           type: line
           title: "World: solar electricity (TWh)"
@@ -189,6 +186,24 @@ shorts:
           xticks: [2015, 2020, 2025]
           value_fmt: "{:,.0f}"
           series: [{dataset: owid_energy, entity: World, column: solar_electricity, color: yellow}]
+      - id: s03
+        role: build
+        say: "Some countries are far ahead. Spain: 21.8 percent of its power."
+        visual: {type: slam, lines: ["SPAIN", "21.8%", "FROM THE SUN"], colors: [text, yellow, text], sizes: [140, 230, 120], times: [0.05, 1.6, 2.6]}
+      - id: s03b
+        role: build
+        say: "Australia: 19.6. Germany: 17.9."
+        visual:
+          type: rank
+          title: "Solar share of electricity, 2025"
+          dataset: owid_energy
+          column: solar_share_elec
+          year: 2025
+          items: [{entity: Spain}, {entity: Australia}, {entity: Germany}, {entity: World}]
+          highlight: [World]
+          value_fmt: "{:.1f}%"
+          vmax: 25
+          anim: 0.9
       - id: s05
         role: build
         say: "Its share of the world's electricity: from 1.1 percent to 8.7."
@@ -196,7 +211,7 @@ shorts:
                  title: "World electricity from solar, out of 100 units"}
       - id: s06
         role: context
-        say: "Still small. But almost nothing else on the grid grows this fast."
+        say: "Still small. But no other big source grew this fast."
         visual: {type: slam, lines: ["STILL SMALL.", "GROWING FAST."], colors: [text, yellow], sizes: [150, 160], times: [0.05, 0.7]}
       - id: s07
         role: context
@@ -230,8 +245,8 @@ shorts:
       - id: z03
         role: build
         say: "By 2020: 1.7."
-        visual: {type: counter, value: {claim: br2020}, from: 0.01, suffix: "%", kicker: "BRAZIL, 2020", label: "solar share of electricity",
-                 color: orange, anim: 0.8}
+        visual: {type: milestones, start: 2012, end: 2023, color: yellow, gaps: false,
+                 items: [{label: "0.01%", year: 2015, color: red}, {label: "1.7%", year: 2020, color: orange}]}
       - id: z04
         role: turn
         say: "And by 2025: 11.8 percent."
@@ -251,13 +266,9 @@ shorts:
           series: [{dataset: owid_energy, entity: Brazil, column: solar_share_elec, color: yellow}]
       - id: z05
         role: build
-        say: "Solar passed coal there in 2022."
-        visual: {type: slam, lines: ["2022:", "SUN > COAL"], colors: [muted, yellow], sizes: [130, 200], times: [0.05, 0.6]}
-      - id: z06
-        role: build
-        say: "Coal is now just 2.3 percent."
-        visual: {type: counter, value: {claim: br_coal2025}, from: 4.6, suffix: "%", kicker: "BRAZIL, 2025", label: "coal share of electricity",
-                 color: red, anim: 0.8}
+        say: "Solar passed coal there in 2022. Coal is now just 2.3 percent."
+        visual: {type: milestones, start: 2018, end: 2028, color: yellow, gaps: false,
+                 items: [{label: "SUN > COAL", year: 2022}, {label: "COAL 2.3%", year: 2025, color: red}]}
       - id: z07
         role: context
         say: "Brazil now beats China and India on solar's share."
