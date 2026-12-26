@@ -7,7 +7,7 @@ Dönem: 2026-11-27 – 2026-12-24.
 - Uzun video izlenme saati (12 ay): 0.8 / 4000
 - Şimdiki hız: 0.21 saat/hafta (dönemdeki uzun video dakikalarından)
 - 12 ayda eşik için gereken: 76.9 saat/hafta
-- İzlenen uzun video: 3 / 4; video başına izlenme 23.3; ortalama izleme 0.73 dk (ortalama uzunluk 8.2 dk, tutma %8.9)
+- İzlenen uzun video: 3 / 5; video başına izlenme 23.3; ortalama izleme 0.73 dk (ortalama uzunluk 8.2 dk, tutma %8.9)
 
 ## Uzun videolara trafik nereden geliyor
 

@@ -47,6 +47,8 @@ Abone: **2** (dönemde net +2) · Dönem izlenmesi: **959** · Toplam izlenme: 1
 | Uzun | 45 Countries Outlive America While Spending Less | 2026-12-24 | 0 | %0 | 0:00 | - | 0 | 0.0 |
 | Short | In 1963, the average woman on Earth had 5.4 children #shorts | 2026-12-25 | 0 | %0 | 0:00 | - | 0 | 0.0 |
 | Short | Nigeria's cities now hold more people than all of Japan #shorts | 2026-12-25 | 0 | %0 | 0:00 | - | 0 | 0.0 |
+| Short | Germany or all of Africa: who made more solar power? #shorts (private) | 2026-12-26 | 0 | %0 | 0:00 | - | 0 | 0.0 |
+| Uzun | You'd Be 16 Times Poorer in 1800 (private) | 2026-12-26 | 0 | %0 | 0:00 | - | 0 | 0.0 |
 | Short | US health spending: 2.7x since 2000. Life expectancy: +0.8 years #shorts | 2026-12-26 | 0 | %0 | 0:00 | - | 0 | 0.0 |
 
 ## API'de olmayanlar
@@ -54,4 +56,4 @@ Abone: **2** (dönemde net +2) · Dönem izlenmesi: **959** · Toplam izlenme: 1
 - Gösterim ve tıklanma oranı (CTR), Shorts'ta "kaydırmak yerine izleyenler": yalnız YouTube Studio'da.
 - Veriler 2-3 gün gecikmeli; son iki gün rapora girmez.
 
-_Oluşturma: 2026-12-26T19:26:12Z_
+_Oluşturma: 2026-12-26T19:32:50Z_

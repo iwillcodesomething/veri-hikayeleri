@@ -1,5 +1,5 @@
 {
- "olusturma_utc": "2026-12-26T19:26:12Z",
+ "olusturma_utc": "2026-12-26T19:32:50Z",
  "kanal": {
   "ad": "Curvelore",
   "istatistik": {
@@ -16,6 +16,58 @@
   }
  },
  "videolar": [
+  {
+   "id": "RC2PuAQ8siE",
+   "baslik": "Germany or all of Africa: who made more solar power? #shorts",
+   "yayin": "2026-12-26T19:30:50Z",
+   "durum": {
+    "uploadStatus": "processed",
+    "privacyStatus": "private",
+    "publishAt": "2026-12-28T23:00:00Z",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false
+   },
+   "istatistik": {
+    "viewCount": "0",
+    "likeCount": "0",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "0"
+   },
+   "sure": "PT15S",
+   "bolge_kisiti": null,
+   "yas_kisiti": {},
+   "isleme": "succeeded"
+  },
+  {
+   "id": "IjL1CLgKfI8",
+   "baslik": "You'd Be 16 Times Poorer in 1800",
+   "yayin": "2026-12-26T19:29:15Z",
+   "durum": {
+    "uploadStatus": "processed",
+    "privacyStatus": "private",
+    "publishAt": "2026-12-28T00:00:00Z",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false
+   },
+   "istatistik": {
+    "viewCount": "0",
+    "likeCount": "0",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "0"
+   },
+   "sure": "PT10M45S",
+   "bolge_kisiti": null,
+   "yas_kisiti": {},
+   "isleme": "succeeded"
+  },
   {
    "id": "z20gJlpp2rM",
    "baslik": "US health spending: 2.7x since 2000. Life expectancy: +0.8 years #shorts",
@@ -55,7 +107,7 @@
     "selfDeclaredMadeForKids": false
    },
    "istatistik": {
-    "viewCount": "2",
+    "viewCount": "1",
     "likeCount": "0",
     "dislikeCount": "0",
     "favoriteCount": "0",

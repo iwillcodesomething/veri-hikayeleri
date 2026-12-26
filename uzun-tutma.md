@@ -6,6 +6,6 @@ Dönem: 2026-11-27 – 2026-12-24. Hedef: ortalama izlenme ≥ %25.
 
 Ortalama: veri yok
 
-- 4 uzun video 7 günden yeni ya da 50 izlenmenin altında; sayılmadı.
+- 5 uzun video 7 günden yeni ya da 50 izlenmenin altında; sayılmadı.
 
 Karar kuralı: docs/OLCUM-V14-V18.md §V15.
