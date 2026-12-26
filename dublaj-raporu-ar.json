@@ -1,0 +1,221 @@
+[
+ {
+  "key": "uzun-video",
+  "lang": "ar",
+  "ok": false,
+  "audio": "is/uzun-video-dublaj.ar.m4a",
+  "srt": "is/uzun-video-altyazi.ar.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "m15 (+0.6 sn)",
+   "m23 (+4.5 sn)",
+   "m24 (+3.1 sn)",
+   "m25 (+2.0 sn)",
+   "m29b (+0.7 sn)"
+  ],
+  "duration": 645.23,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: m15 (+0.6 sn), m23 (+4.5 sn), m24 (+3.1 sn), m25 (+2.0 sn), m29b (+0.7 sn) — kısaltın (hedef karakter: m15 ≤23, m22 ≤113, m22b ≤152, m23 ≤113, m29 ≤96, m29b ≤85)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "m15",
+    "metin": "من الأغنى إلى الأفقر: 13.5 مرة.",
+    "karakter": 31,
+    "hedef_karakter": 23
+   },
+   {
+    "bolum": "m22",
+    "metin": "كان لدى بوروندي نحو 620 دولارًا سنويًا في 1800، و 829 في 2023. أي 1.34 مرة. وفي السنوات نفسها نما المتوسط العالمي 16 مرة.",
+    "karakter": 121,
+    "hedef_karakter": 113
+   },
+   {
+    "bolum": "m22b",
+    "metin": "في 1800 كان لدى بوروندي نحو 52 بالمئة من المتوسط العالمي. فقيرة، لكن ليست بعيدة عن غيرها. وفي 2023 كان لديها 4.3 بالمئة. بالكاد تحركت بوروندي. العالم هو الذي ابتعد.",
+    "karakter": 164,
+    "hedef_karakter": 152
+   },
+   {
+    "bolum": "m23",
+    "metin": "الست الأخرى: كوريا الشمالية، 1.45 مرة. اليمن، 1.48. الصومال، 1.51. ليبيريا، 1.52. جنوب السودان، 1.54. وجمهورية أفريقيا الوسطى، 1.99، أقل من الضعف بقليل.",
+    "karakter": 152,
+    "hedef_karakter": 113
+   },
+   {
+    "bolum": "m29",
+    "metin": "ثم ينحني خط الصين أكثر من أي خط آخر تقريبًا. من 988 دولارًا في 1978 إلى 22,687 في 2023. 23 مرة في 45 سنة.",
+    "karakter": 105,
+    "hedef_karakter": 96
+   },
+   {
+    "bolum": "m29b",
+    "metin": "جاء تحول الهند متأخرًا وأبطأ، لكنه جاء. من 1,197 دولارًا في 1950 إلى 9,302 في 2023. 7.8 مرة.",
+    "karakter": 92,
+    "hedef_karakter": 85
+   }
+  ]
+ },
+ {
+  "key": "short-1-seven",
+  "lang": "ar",
+  "ok": false,
+  "audio": "is/short-1-seven-dublaj.ar.m4a",
+  "srt": "is/short-1-seven-altyazi.ar.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "s03b (+1.4 sn)",
+   "s04 (+2.1 sn)",
+   "s05 (+3.8 sn)",
+   "s05b (+4.2 sn)",
+   "s06 (+4.4 sn)",
+   "s07 (+3.6 sn)",
+   "s08 (+2.0 sn)",
+   "son bölüm videonun sonunu geçiyor (+4.0 sn)"
+  ],
+  "duration": 36.634,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: s03b (+1.4 sn), s04 (+2.1 sn), s05 (+3.8 sn), s05b (+4.2 sn), s06 (+4.4 sn), s07 (+3.6 sn), s08 (+2.0 sn), son bölüm videonun sonunu geçiyor (+4.0 sn) — kısaltın (hedef karakter: s03b ≤17, s04 ≤17, s05 ≤14, s05b ≤22, s06 ≤37)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "s03b",
+    "metin": "و 829 في 2023. 1.34 مرة.",
+    "karakter": 24,
+    "hedef_karakter": 17
+   },
+   {
+    "bolum": "s04",
+    "metin": "كوريا الشمالية: 1.45 مرة.",
+    "karakter": 25,
+    "hedef_karakter": 17
+   },
+   {
+    "bolum": "s05",
+    "metin": "اليمن 1.48. الصومال 1.51.",
+    "karakter": 25,
+    "hedef_karakter": 14
+   },
+   {
+    "bolum": "s05b",
+    "metin": "ليبيريا 1.52. جنوب السودان 1.54.",
+    "karakter": 32,
+    "hedef_karakter": 22
+   },
+   {
+    "bolum": "s06",
+    "metin": "وجمهورية أفريقيا الوسطى: 1.99. أقل من الضعف بقليل.",
+    "karakter": 50,
+    "hedef_karakter": 37
+   }
+  ]
+ },
+ {
+  "key": "short-2-korea-ghana",
+  "lang": "ar",
+  "ok": true,
+  "audio": "is/short-2-korea-ghana-dublaj.ar.m4a",
+  "srt": "is/short-2-korea-ghana-altyazi.ar.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 34.886,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "k02",
+    "metin": "2,664 دولارًا سنويًا للفرد في غانا.",
+    "karakter": 35,
+    "hedef_karakter": 31
+   },
+   {
+    "bolum": "k06",
+    "metin": "غانا، 6,809. كوريا الآن رقم 23 من 157.",
+    "karakter": 38,
+    "hedef_karakter": 33
+   },
+   {
+    "bolum": "k07",
+    "metin": "أغنى 7.4 مرة من البلد الذي كان يسبقها.",
+    "karakter": 38,
+    "hedef_karakter": 35
+   }
+  ]
+ },
+ {
+  "key": "short-3-two-days",
+  "lang": "ar",
+  "ok": false,
+  "audio": "is/short-3-two-days-dublaj.ar.m4a",
+  "srt": "is/short-3-two-days-altyazi.ar.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "g02 (+0.8 sn)",
+   "g03 (+1.0 sn)",
+   "g04b (+0.9 sn)",
+   "g05 (+2.2 sn)",
+   "g05b (+1.5 sn)",
+   "g06 (+2.3 sn)",
+   "son bölüm videonun sonunu geçiyor (+0.0 sn)"
+  ],
+  "duration": 36.112,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: g02 (+0.8 sn), g03 (+1.0 sn), g04b (+0.9 sn), g05 (+2.2 sn), g05b (+1.5 sn), g06 (+2.3 sn), son bölüm videonun sonunu geçiyor (+0.0 sn) — kısaltın (hedef karakter: g01 ≤44, g02 ≤33, g03 ≤10, g04 ≤29, g04b ≤28, g05 ≤19, g05b ≤8)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "g01",
+    "metin": "دخل 2.3 يوم في سنغافورة يساوي سنة كاملة في بوروندي.",
+    "karakter": 51,
+    "hedef_karakter": 44
+   },
+   {
+    "bolum": "g02",
+    "metin": "سنغافورة: 129,555 دولارًا سنويًا للفرد.",
+    "karakter": 39,
+    "hedef_karakter": 33
+   },
+   {
+    "bolum": "g03",
+    "metin": "بوروندي: 829.",
+    "karakter": 13,
+    "hedef_karakter": 10
+   },
+   {
+    "bolum": "g04",
+    "metin": "في 1800 كانت الفجوة 13.5 مرة فقط.",
+    "karakter": 33,
+    "hedef_karakter": 29
+   },
+   {
+    "bolum": "g04b",
+    "metin": "ثم ابتعد الأغنياء عن الجميع. بسرعة.",
+    "karakter": 35,
+    "hedef_karakter": 28
+   },
+   {
+    "bolum": "g05",
+    "metin": "1900: 19.7 مرة. 1950: 35.8.",
+    "karakter": 27,
+    "hedef_karakter": 19
+   },
+   {
+    "bolum": "g05b",
+    "metin": "اليوم: 156.",
+    "karakter": 11,
+    "hedef_karakter": 8
+   }
+  ]
+ }
+]
