@@ -459,7 +459,7 @@ long:
     - id: m13
       role: context
       chapter: "The gap that grew"
-      say: "But nobody lives in the average. So let's look at the two ends. We take every UN member with more than a million people, and compare the richest with the poorest."
+      say: "But who actually lives in the average? Nobody. So let's look at the two ends. We take every UN member with more than a million people, and compare the richest with the poorest."
       visual:
         type: map
         title: "Income per person, 1800 (2021 $, adjusted for prices)"
@@ -522,7 +522,7 @@ long:
     - id: m21
       role: build
       chapter: "Seven that missed it"
-      say: "Now the hardest number in this video. Of those 157 countries, 7 are not even twice as rich as they were in 1800. In two centuries, less than double."
+      say: "Of those 157 countries, 7 are not even twice as rich as they were in 1800. That is the hardest number in this video. In two centuries, less than double."
       visual: {type: counter, value: {claim: under2}, from: 0, kicker: "COUNTRIES, 1800 → 2023",
                label: "not even 2x richer", color: red, anim: 1.0}
     - id: m22
@@ -566,7 +566,7 @@ long:
     - id: m26
       role: turn
       chapter: "Going backwards"
-      say: "Here is a stranger finding. Some of the biggest countries on Earth were poorer in 1950 than in 1800."
+      say: "Could a country be poorer in 1950 than in 1800? Some of the biggest on Earth were."
       visual: {type: slam, lines: ["POORER IN 1950", "THAN IN 1800"], colors: [red, text], sizes: [150, 150], times: [0.1, 1.2]}
     - id: m27
       role: build
@@ -642,7 +642,7 @@ long:
     - id: m30
       role: question
       chapter: "The race that flipped"
-      say: "Quick question. In 1960, which country was richer: South Korea, or Ghana?"
+      say: "In 1960, which country was richer: South Korea, or Ghana?"
       visual: {type: slam, lines: ["1960:", "SOUTH KOREA", "OR GHANA?"], colors: [muted, text, yellow], sizes: [120, 150, 150], times: [0.1, 0.8, 1.5]}
     - id: m31
       role: turn
@@ -718,7 +718,7 @@ long:
     - id: m39
       role: caveat
       chapter: "How sure can we be"
-      say: "Before you quote any of this, three warnings. First, the figures for 1800 are estimates. For many countries, historians rebuilt them from very thin records. They could be off by a lot. So trust the big patterns, a doubling or a 10-fold gap, more than the exact decimals."
+      say: "How solid are the figures for 1800? Three warnings. First, they are estimates. For many countries, historians rebuilt them from very thin records. They could be off by a lot. So trust the big patterns, a doubling or a 10-fold gap, more than the exact decimals."
       visual: {type: slam, lines: ["1800 = ESTIMATES.", "TRUST THE PATTERN,", "NOT THE DECIMALS."], colors: [orange, text, text], sizes: [130, 110, 110], times: [0.1, 1.3, 2.2]}
     - id: m40
       role: caveat
@@ -727,7 +727,20 @@ long:
     - id: m41
       role: caveat
       say: "Third, the dataset runs further than 2023, but those later years are projections. That is why every number here stops at 2023. And small countries are left out, because one oil field or one bank can swing a tiny country's average."
-      visual: {type: slam, lines: ["STOPS AT 2023.", "BIG COUNTRIES ONLY."], colors: [text, text], sizes: [140, 130], times: [0.1, 1.5]}
+      visual:
+        type: line
+        box_left: 0.155
+        title: "The world: income per person, 1800–2023 (2021 $)"
+        start: 1800
+        end: 2023
+        anim: 4
+        ymin: 0
+        ymax: 20000
+        yticks: [0, 10000, 20000]
+        yfmt: "${:,.0f}"
+        xticks: [1800, 1900, 2023]
+        value_fmt: "${:,.0f}"
+        series: [{dataset: gapminder_fasttrack, entity: World, column: gdp, color: yellow}]
     - id: m41b
       role: caveat
       say: "And one more. Adjusting for prices is hard. A haircut costs very different amounts in Singapore and in Burundi, and the statisticians who build these numbers have to guess how to compare them. Different methods would change the exact multiples. They would not close a gap of 156 times."
@@ -735,17 +748,41 @@ long:
     - id: m42
       role: take
       say: "None of this tells you what any country should do. It tells you something simpler. The gap between rich and poor countries is not a law of nature. It is mostly a matter of when, and for some, whether, the line began to bend."
-      visual: {type: slam, lines: ["NOT A LAW OF NATURE.", "A MATTER OF WHEN."], colors: [text, yellow], sizes: [120, 140], times: [0.1, 1.7]}
+      visual:
+        type: map
+        title: "Income per person, 2023 (2021 $, adjusted for prices)"
+        dataset: gapminder_fasttrack
+        column: gdp
+        year: 2023
+        bins: [0, 2000, 10000, 40000, 1000000]
+        colors: [red, orange, cyan, yellow]
+        legend: ["under $2k", "$2k–10k", "$10k–40k", "over $40k"]
     # ---------- 9. What it adds up to
     - id: m43
       role: close
       chapter: "What it adds up to"
-      say: "So, the whole story in three numbers. The average person on Earth is 16 times richer than in 1800. The gap between the richest and the poorest country went from 13.5 times to 156. And 7 countries are still not even twice as rich."
+      say: "So what is the whole story in three numbers? The average person on Earth is 16 times richer than in 1800. The gap between the richest and the poorest country went from 13.5 times to 156. And 7 countries are still not even twice as rich."
       visual: {type: slam, lines: ["16X RICHER.", "GAP 13.5X → 156X.", "7 NOT EVEN 2X."], colors: [yellow, text, red], sizes: [140, 120, 120], times: [0.1, 1.5, 3.0]}
     - id: m44
       role: close
       say: "Where is your country on this chart? Was it rich early, did it bend late, or is it still waiting for the bend? Tell us in the comments."
-      visual: {type: slam, lines: ["WHEN DID", "YOUR LINE BEND?"], colors: [text, yellow], sizes: [170, 170], times: [0.1, 0.9]}
+      visual:
+        type: line
+        box_left: 0.18
+        title: "Income per person (2021 $)"
+        start: 1800
+        end: 2023
+        anim: 4
+        ymin: 0
+        ymax: 140000
+        yticks: [0, 50000, 100000]
+        yfmt: "${:,.0f}"
+        xticks: [1800, 1900, 2023]
+        value_fmt: "${:,.0f}"
+        series:
+          - {dataset: gapminder_fasttrack, entity: Singapore, column: gdp, color: yellow, label: "Singapore"}
+          - {dataset: gapminder_fasttrack, entity: USA, column: gdp, color: cyan, label: "USA"}
+          - {dataset: gapminder_fasttrack, entity: China, column: gdp, color: orange, label: "China"}
     - id: m44b
       role: close
       say: "If you want to look up your own country, the data is free and linked below. Find 1800, find today, and divide."
