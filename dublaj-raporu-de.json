@@ -1,0 +1,59 @@
+[
+ {
+  "key": "short-1-britain-coal",
+  "lang": "de",
+  "ok": true,
+  "audio": "is/short-1-britain-coal-dublaj.de.m4a",
+  "srt": "is/short-1-britain-coal-altyazi.de.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 35.885,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": []
+ },
+ {
+  "key": "short-2-denmark-wind",
+  "lang": "de",
+  "ok": true,
+  "audio": "is/short-2-denmark-wind-dublaj.de.m4a",
+  "srt": "is/short-2-denmark-wind-altyazi.de.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 29.439,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": []
+ },
+ {
+  "key": "short-3-greece-coal",
+  "lang": "de",
+  "ok": false,
+  "audio": "is/short-3-greece-coal-dublaj.de.m4a",
+  "srt": "is/short-3-greece-coal-altyazi.de.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "e03 (+0.9 sn)",
+   "e04 (+0.8 sn)"
+  ],
+  "duration": 30.437,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: e03 (+0.9 sn), e04 (+0.8 sn) — kısaltın (hedef karakter: e03 ≤74)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "e03",
+    "metin": "Dann der Absturz. Unter 10 Prozent 2021. Und 2022 überholte die Sonne die Kohle.",
+    "karakter": 80,
+    "hedef_karakter": 74
+   }
+  ]
+ }
+]
