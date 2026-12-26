@@ -1,0 +1,46 @@
+[
+ {
+  "key": "short-1-china-cities",
+  "lang": "de",
+  "ok": true,
+  "audio": "is/short-1-china-cities-dublaj.de.m4a",
+  "srt": "is/short-1-china-cities-altyazi.de.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 36.047,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "z02b",
+    "metin": "2024: 928 Millionen.",
+    "karakter": 20,
+    "hedef_karakter": 17
+   }
+  ]
+ },
+ {
+  "key": "short-2-india-countryside",
+  "lang": "de",
+  "ok": true,
+  "audio": "is/short-2-india-countryside-dublaj.de.m4a",
+  "srt": "is/short-2-india-countryside-altyazi.de.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 28.971,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "r04",
+    "metin": "Und es wächst weiter. 358 Millionen 1960.",
+    "karakter": 41,
+    "hedef_karakter": 37
+   }
+  ]
+ }
+]
