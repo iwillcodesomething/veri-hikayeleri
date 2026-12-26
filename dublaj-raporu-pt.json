@@ -1,0 +1,44 @@
+[
+ {
+  "key": "short-1-china-cities",
+  "lang": "pt",
+  "ok": false,
+  "audio": "is/short-1-china-cities-dublaj.pt.m4a",
+  "srt": "is/short-1-china-cities-altyazi.pt.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "z04b (+0.6 sn)",
+   "z05 (+0.8 sn)"
+  ],
+  "duration": 36.047,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: z04b (+0.6 sn), z05 (+0.8 sn) — kısaltın (hedef karakter: z04b ≤25)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "z04b",
+    "metin": "Cerca de 340 milhões de pessoas.",
+    "karakter": 32,
+    "hedef_karakter": 25
+   }
+  ]
+ },
+ {
+  "key": "short-2-india-countryside",
+  "lang": "pt",
+  "ok": true,
+  "audio": "is/short-2-india-countryside-dublaj.pt.m4a",
+  "srt": "is/short-2-india-countryside-altyazi.pt.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 28.971,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": []
+ }
+]
