@@ -1,0 +1,54 @@
+[
+ {
+  "key": "short-1-britain-coal",
+  "lang": "fr",
+  "ok": true,
+  "audio": "is/short-1-britain-coal-dublaj.fr.m4a",
+  "srt": "is/short-1-britain-coal-altyazi.fr.srt",
+  "preview": null,
+  "max_speed": 1.273,
+  "overflow": [],
+  "duration": 35.885,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": []
+ },
+ {
+  "key": "short-2-denmark-wind",
+  "lang": "fr",
+  "ok": true,
+  "audio": "is/short-2-denmark-wind-dublaj.fr.m4a",
+  "srt": "is/short-2-denmark-wind-altyazi.fr.srt",
+  "preview": null,
+  "max_speed": 1.275,
+  "overflow": [],
+  "duration": 29.439,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": []
+ },
+ {
+  "key": "short-3-greece-coal",
+  "lang": "fr",
+  "ok": true,
+  "audio": "is/short-3-greece-coal-dublaj.fr.m4a",
+  "srt": "is/short-3-greece-coal-altyazi.fr.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 30.437,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "e05",
+    "metin": "La Grèce est désormais numéro 3 du solaire parmi les grands producteurs.",
+    "karakter": 72,
+    "hedef_karakter": 67
+   }
+  ]
+ }
+]
