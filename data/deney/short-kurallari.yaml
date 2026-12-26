@@ -1,0 +1,12 @@
+# 27 Aralık 2026 izlenme incelemesinden çıkan Short kuralları (hat/short_kurallari.py). Açıklama: docs/FORMAT-V3.md §10.
+# "kesin" kural YouTube'un kendi belgesine dayanır ve kapıyı durdurur; "deneme" kuralları küçük örneğe dayanır,
+# yalnız uyarır ve gözden geçirme tarihinde sonuca göre kalır, değişir ya da silinir.
+baslangic: "2026-12-29"          # kuralların uygulandığı ilk üretim
+gozden_gecirme: "2027-01-19"     # deneme kuralları bu tarihte 4 haftalık karar raporuyla birlikte değerlendirilir
+ilgili_video_acik: false         # Studio'da "İlgili video" (gelişmiş özellikler) açılınca true: "link below" serbest kalır
+en_cok_kelime: 65                # deneme: yaklaşık 25 sn (am_puck, hız 1,12)
+cevap_sonrasi_en_cok: 0.35       # deneme: son cevaptan (payoff, yoksa turn) sonraki kelimelerin payı, kapanış dahil
+kapanis_en_cok_kelime: 8         # deneme: kapanış cümlesi
+# Kurallardan önce üretilmiş projeler: senaryoları yayındaki videoların kaydıdır, değiştirilmez; hepsi yalnız uyarır.
+onceki_projeler: [v2-korea, v2-earth-peak, v2-sun-1222, v2-cities-1222, v3-health-spending, v2-cities-1226,
+                  v2-energy-1226, v3-money-1800]

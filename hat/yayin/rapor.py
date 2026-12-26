@@ -75,6 +75,30 @@ def retention_at(client: Client, video_id: str, start: dt.date, end: dt.date, se
     return float(best["audienceWatchRatio"])
 
 
+def engaged_views(client: Client, start: dt.date, end: dt.date) -> dict[str, int]:
+    """Video başına engagedViews: açılış saniyelerini geçip izleyenler (döngüler sayılmaz). Okunamazsa boş döner."""
+    from .google import ApiError
+    try:
+        rows = query(client, start, end, ("views", "engagedViews"), dimensions="video", sort="-views", max_results=200)
+    except ApiError:
+        return {}
+    return {r["video"]: int(r["engagedViews"]) for r in rows if r.get("engagedViews") is not None}
+
+
+def kalma(row: dict) -> float | None:
+    """Kalma oranı = engagedViews / views. YouTube'un tutma eğrisi ve ortalama izleme yüzdesi Short'larda yalnız
+    kalanları anlatır; hemen kaydıranlar yalnız bu oranda görünür. Studio'daki "kaydırmak yerine izleyenler"in vekili."""
+    v, e = float(row.get("views") or 0), row.get("engagedViews")
+    return None if not v or e is None else float(e) / v
+
+
+def etkin_izleme(row: dict) -> float | None:
+    """Bir Short gösteriminin ortalama ne kadarını izletiyor (%): kalma × ortalama izleme. İzleme yüzdesi %100'de
+    kesilir: açık kalan tek bir ekran döngüyle ortalamayı şişirebilir (21.12.2026: 26 kalan izleyiciyle %887)."""
+    k = kalma(row)
+    return None if k is None else 100 * k * min(float(row.get("averageViewPercentage") or 0), 100.0) / 100
+
+
 def collect(client: Client, days: int = 28, end: dt.date | None = None, retention_top: int = 6) -> dict:
     # Analytics verisi 2-3 gün gecikmeli gelir; bitişi 2 gün geriye al.
     end = end or (dt.date.today() - dt.timedelta(days=2))
@@ -84,6 +108,7 @@ def collect(client: Client, days: int = 28, end: dt.date | None = None, retentio
                                               sort="-views", max_results=200)}
     daily = query(client, start, end, ("views", "subscribersGained", "subscribersLost"), dimensions="day",
                   sort="day")
+    engaged = engaged_views(client, start, end)
     rows = []
     for v in vids:
         dur = iso_duration(v["contentDetails"].get("duration", ""))
@@ -100,6 +125,7 @@ def collect(client: Client, days: int = 28, end: dt.date | None = None, retentio
             "toplam_begeni": int(v.get("statistics", {}).get("likeCount", 0)),
             "toplam_yorum": int(v.get("statistics", {}).get("commentCount", 0)),
             **{m: a.get(m, 0) for m in METRICS},
+            "engagedViews": engaged.get(v["id"]),
         })
     ranked = sorted((r for r in rows if r["views"]), key=lambda r: -r["views"])[:retention_top]
     for r in ranked:
@@ -146,12 +172,40 @@ def _mmss(sec) -> str:
     return f"{sec // 60}:{sec % 60:02d}"
 
 
+KALMA_ZAYIF = 0.60     # kalanların payı bunun altındaysa açılış kaydırılıyor (docs/OLCUM-VE-KONU-SECIMI.md)
+KALMA_EN_AZ = 30       # daha az izlenmede oran gürültü
+
+
+def short_signals(group: list[dict], shorts: list[dict], end: str) -> list[str]:
+    ripe = [v for v in group if float(v["views"]) >= KALMA_EN_AZ and kalma(v) is not None]
+    live = [v for v in shorts if v.get("gizlilik") == "public" and v.get("yayin", "") <= end]
+    dead = [v for v in live if float(v.get("toplam_izlenme", 0)) <= 5]
+    out = []
+    if ripe:
+        ripe.sort(key=lambda v: -etkin_izleme(v))
+        for v, ad in ((ripe[0], "En iyi"), (ripe[-1], "En zayıf"))[: 1 if len(ripe) == 1 else 2]:
+            out.append(f"{ad} Short: \"{v['baslik']}\" (kalma {_pct(100 * kalma(v))}, etkin izleme "
+                       f"{_pct(etkin_izleme(v))}).")
+        low = [v for v in ripe if kalma(v) < KALMA_ZAYIF]
+        if low:
+            out.append(f"{len(low)}/{len(ripe)} Short'ta izleyicinin %{100 - 100 * KALMA_ZAYIF:.0f}'ından fazlası ilk "
+                       "saniyelerde kaydırıyor: önce açılış düzeltilmeli.")
+    if dead:
+        out.append(f"{len(dead)}/{len(live)} yayındaki Short 5 izlenmeyi geçmedi (akışa girmedi); bunlar biçim hakkında "
+                   "bilgi vermez.")
+    return out
+
+
 def signals(data: dict) -> list[str]:
     """Konu ve başlık kararları için kısa, kurala dayalı gözlemler."""
     out = []
     vids = [v for v in data["videolar"] if v["views"]]
     for kind, label, good in (("short", "Short", 70), ("long", "uzun video", 40)):
-        group = sorted((v for v in vids if v["tur"] == kind), key=lambda v: -float(v["averageViewPercentage"]))
+        group = [v for v in vids if v["tur"] == kind]
+        if kind == "short" and any(kalma(v) is not None for v in group):
+            out += short_signals(group, [v for v in data["videolar"] if v["tur"] == "short"], data["donem"][1])
+            continue
+        group = sorted(group, key=lambda v: -float(v["averageViewPercentage"]))
         if not group:
             continue
         best, worst = group[0], group[-1]
@@ -188,16 +242,19 @@ def render_markdown(data: dict) -> str:
     lines += ["## Gözlemler", ""]
     lines += [f"- {x}" for x in signals(data)]
     lines += ["", "## Videolar (dönem içi)", "",
-              "| Tür | Başlık | Yayın | İzlenme | Ort. izleme | Ort. süre | İlk sn tutma | Abone + | İzleme saati |",
-              "|---|---|---|---:|---:|---:|---:|---:|---:|"]
+              "| Tür | Başlık | Yayın | İzlenme | Kalma | Ort. izleme | Ort. süre | İlk sn tutma | Abone + | İzleme saati |",
+              "|---|---|---|---:|---:|---:|---:|---:|---:|---:|"]
     for v in sorted(data["videolar"], key=lambda v: (-int(v["views"]), v["yayin"])):
         hold = f"{_pct(100 * v['tutma'])} ({v['tutma_ilk_sn']} sn)" if v.get("tutma") is not None else "-"
         title = v["baslik"].replace("|", "/")
         state = "" if v["gizlilik"] == "public" else f" ({v['gizlilik']})"
         lines.append(f"| {'Short' if v['tur'] == 'short' else 'Uzun'} | {title}{state} | {v['yayin']} | {v['views']} | "
+                     f"{'-' if kalma(v) is None else _pct(100 * kalma(v))} | "
                      f"{_pct(v['averageViewPercentage'])} | {_mmss(v['averageViewDuration'])} | {hold} | "
                      f"{v['subscribersGained']} | {float(v['estimatedMinutesWatched']) / 60:.1f} |")
-    lines += ["", "## API'de olmayanlar", "",
+    lines += ["", "Kalma: açılış saniyelerini geçenlerin payı (engagedViews / izlenme). Short'ta ortalama izleme ve ilk sn "
+              "tutma yalnız kalanları anlatır; kaydıranları göstermez.",
+              "", "## API'de olmayanlar", "",
               "- Gösterim ve tıklanma oranı (CTR), Shorts'ta \"kaydırmak yerine izleyenler\": yalnız YouTube Studio'da.",
               "- Veriler 2-3 gün gecikmeli; son iki gün rapora girmez.", "",
               f"_Oluşturma: {data['olusturma_utc']}_", ""]

@@ -66,6 +66,7 @@ claims:
 shorts:
   - id: short-1-uae
     title: "The UAE has 203 phone lines for every 100 people #shorts"
+    mechanism: recognition
     cover_lines: ["203 LINES", "PER 100 PEOPLE"]
     description: |
       In 2024, the United Arab Emirates had 203 mobile subscriptions for every 100 people, the highest of any UN member with more than a million people. In 2000 it was 40.9. South Korea had 173 and the United States 113. Subscriptions count lines, not people: many people carry two.
@@ -95,30 +96,13 @@ shorts:
         say: "In 2000, the UAE had 40.9. By 2005, 97.2."
         visual: {type: milestones, start: 1996, end: 2028, color: yellow, gaps: false,
                  items: [{label: "40.9", year: 2000, color: orange}, {label: "97.2", year: 2005}, {label: "203", year: 2024}]}
-      - id: a04
-        role: build
-        say: "That's more than 2 lines per person."
-        visual: {type: slam, lines: ["MORE THAN", "2 LINES EACH"], colors: [text, yellow], sizes: [140, 170], times: [0.05, 0.6]}
       - id: a05
         role: build
         say: "Enough lines for every single person, twice."
         visual: {type: people, total: 100, cols: 10, from: 0, to: 100, color: yellow,
                  title: "UAE: for every 100 people, 203 lines"}
-      - id: a06
-        role: context
-        say: "In 98 of 129 countries, lines now outnumber people."
-        visual:
-          type: map
-          title: "Mobile subscriptions per 100 people, 2024"
-          dataset: gapminder_digital
-          column: phones
-          year: 2024
-          bins: [0, 50, 100, 150, 400]
-          colors: [red, orange, cyan, yellow]
-          legend: ["under 50", "50–100", "100–150", "over 150"]
-          highlight: [ARE]
       - id: a07
-        role: context
+        role: payoff
         say: "Why two lines? Work and home. Calls on one network, data on another."
         visual:
           type: line
@@ -134,11 +118,12 @@ shorts:
           series: [{dataset: gapminder_digital, entity: UAE, column: phones, color: yellow}]
       - id: a08
         role: close
-        say: "Phones came first, the internet followed. The full story is below."
-        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
+        say: "How many lines do you have?"
+        visual: {type: endcard, text: "Full video on our channel", button: "WATCH", hide_source: true}
 
   - id: short-2-bangladesh
     title: "Bangladesh: 0.2 phone lines per 100 people in 2000. Now 108 #shorts"
+    mechanism: expectation
     cover_lines: ["0.2 → 108", "PER 100 PEOPLE"]
     description: |
       In 2000, Bangladesh had 0.21 mobile subscriptions per 100 people. In 2010 it had 44.6, and in 2024 108: about 188 million lines for 174 million people. It passed one line per person in 2019. 53.4% of Bangladeshis used the internet in 2024.
@@ -173,30 +158,17 @@ shorts:
         role: turn
         say: "In 2024: 108."
         visual: {type: slam, lines: ["2024:", "108"], colors: [muted, yellow], sizes: [130, 260], times: [0.05, 0.5]}
-      - id: b05
-        role: context
-        say: "More lines than people, like most countries now."
-        visual:
-          type: map
-          title: "Mobile subscriptions per 100 people, 2024"
-          dataset: gapminder_digital
-          column: phones
-          year: 2024
-          bins: [0, 50, 100, 150, 400]
-          colors: [red, orange, cyan, yellow]
-          legend: ["under 50", "50–100", "100–150", "over 150"]
-          highlight: [BGD]
-      - id: b06
-        role: build
-        say: "About 188 million lines, for 174 million people."
-        visual: {type: counter, value: {claim: bd_lines}, from: 0, suffix: "M", kicker: "BANGLADESH, 2024", label: "mobile lines for 174 million people",
-                 color: cyan, anim: 1.0}
       - id: b07
         role: context
         say: "And 53.4 percent of Bangladeshis are now online."
         visual: {type: people, total: 100, cols: 10, from: 0, to: {claim: bd_net}, color: cyan,
                  title: "Out of every 100 Bangladeshis, online (2024)"}
+      - id: b06
+        role: payoff
+        say: "About 188 million lines, for 174 million people."
+        visual: {type: counter, value: {claim: bd_lines}, from: 0, suffix: "M", kicker: "BANGLADESH, 2024", label: "mobile lines for 174 million people",
+                 color: cyan, anim: 1.0}
       - id: b08
         role: close
-        say: "Phones came first, the internet followed. The full story is below."
-        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
+        say: "Does your phone have two lines?"
+        visual: {type: endcard, text: "Full video on our channel", button: "WATCH", hide_source: true}

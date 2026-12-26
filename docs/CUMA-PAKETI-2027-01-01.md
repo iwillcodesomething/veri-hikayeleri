@@ -98,3 +98,9 @@ Bu dağılım 06–09.01 yuvalarını kullanıyor; 5 Ocak salı üretiminin Shor
 
 `python -m hat uret v3-internet`, `uret v2-phones-0101`, `uret v2-solar-0101`; kalite kapısı, 10 dil çeviri +
 dublaj, `ozgunluk-kaydet`. Üretim rutininin "hazır paketler" bölümüne 1 Ocak için bu üç proje eklenmeli.
+
+## 27.12 Short kuralları (FORMAT-V3 §10)
+
+8 Short kısaltıldı (39–65 kelime): en güçlü cevap sona yakın, kapanış tek kısa soru, "link below" yok, `mechanism`
+yazılı. Rakam doğrulaması ve çekim dizisi sınırı (< 0,60; önceki paketler sırayla eklenmiş sayılarak) yeniden geçti.
+Yukarıdaki sahne adlarından bir kısmı artık yok.

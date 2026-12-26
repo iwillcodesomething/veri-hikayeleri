@@ -44,6 +44,13 @@ def test_young_low_view_and_private_shorts_are_excluded():
     assert any("3 günlük" in n for n in res["notlar"]) and any("30 izlenme" in n for n in res["notlar"])
 
 
+def test_looping_screen_does_not_win_the_experiment():
+    """%887'lik tek Short ortalamayı hedefin üstüne taşımaz: izleme yüzdesi %100'de kesilir."""
+    new = [row(50 + i, "2026-12-27", p) for i, p in enumerate([887, 30, 31, 29, 32])]
+    res = S.analyze(report(OLD + new), CFG)
+    assert res["yeni"]["mean"] < 50 and res["karar"] != "SÜRDÜR"
+
+
 def test_better_but_below_target():
     new = [row(50 + i, "2026-12-27", p) for i, p in enumerate([44, 46, 41, 45, 43])]
     res = S.analyze(report(OLD + new), CFG)

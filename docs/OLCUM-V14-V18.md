@@ -7,7 +7,9 @@ neyin eksik olduğunu yazar; hiçbir araç eksik veriyi tahminle doldurmaz. Eşi
 
 ## V14 — Short tutma deneyi (`python -m hat short-deney`)
 
-- **Ölçüt:** Analytics `averageViewPercentage` (döngüyle %100'ü geçebilir). Hedef ≥ %50.
+- **Ölçüt:** Analytics `averageViewPercentage`, Short başına en çok %100 sayılır (27.12.2026: 26 kalan izleyicili tek
+  Short %887 gösterip grup ortalamasını %182'ye çıkarmıştı). Hedef ≥ %50. Kaydıranları içermez; açılış için kalma
+  oranına bakılır (docs/OLCUM-VE-KONU-SECIMI.md).
 - **Gruplar:** yeni = 23 Aralık 2026 ve sonrasında yayımlanan Short'lar (22 Aralık üretimi: ilk 2 sn'de tek rakam,
   "vay be" filtresi); eski = öncekiler. Elle gruplama `gruplar:` ile.
 - **Sayılanlar:** rapor bitişinden en az 3 gün önce yayımlanmış, herkese açık, en az 30 izlenmeli Short'lar.

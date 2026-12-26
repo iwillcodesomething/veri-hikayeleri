@@ -35,8 +35,9 @@ python -m hat radar --rapor /tmp/raporlar   # V3 + V21: build/radar.md — yakla
 #    Veri "eklenecek" ise önce data/sources.yaml'a ekle (Systema Globalis, CC BY 4.0) ve: python -m hat veri <veri-seti>
 # 2. projects/<yeni-id>/script.yaml yaz: format: v3 (şablon FORMAT-V3 §6, örnek görseller projects/v2-earth-peak).
 #    Uzun video 1.500–2.100 kelime (10–14 dk), ≥ 6 bölüm, her bölüm ≤ 2,5 dk; angle.thesis + counterpoint;
-#    en az 2 "Our read:" (role: take) ve 1 caveat; open_loop; son kart ≥ 8 sn; Short kapanış kartı
-#    "Full story: link below" / "WATCH". voice_intro.say yaz (Ekrem için 1–2 cümle, rakamsız). Ses dosyası
+#    en az 2 "Our read:" (role: take) ve 1 caveat; open_loop; son kart ≥ 8 sn; Short'lar FORMAT-V3 §10
+#    kurallarıyla: ≤ 65 kelime, en güçlü cevap sona yakın (role: payoff), kapanış ≤ 8 kelime, mechanism yazılı, kart
+#    "Full video on our channel" / "WATCH"; "link below" yok (tıklanmıyor, kapı durdurur). voice_intro.say yaz (Ekrem için 1–2 cümle, rakamsız). Ses dosyası
 #    /mnt/project-files/youtube/ses/<yeni-id>/ altında varsa voice_intro.file ile ver; yoksa video girişsiz üretilir.
 #    Başlık, kanca, Short metinleri, küçük resim yazısı ve "Our read" yazılırken .claude/skills/curvelore-metin/SKILL.md
 #    uygulanır (.beceriler/ altındaki viral-ortak + mizah-duygu, FORMAT-V3 §9). Becerilerden metin bu depoya kopyalanmaz.
@@ -45,7 +46,7 @@ python -m hat radar --rapor /tmp/raporlar   # V3 + V21: build/radar.md — yakla
 #      sonradan değiştirilmez; dalla birlikte main'e girer.
 python -m hat dogrula <yeni-id>      # her rakam veriyle eşleşmeli
 python -m hat ozgunluk <yeni-id>     # V3 kuralları + önceki videolarla benzerlik; ❌ varsa senaryoyu değiştir
-python -m hat viral <yeni-id>        # viral-ortak: başlık/açıklama/etiket + satış dili (danışma, build/<id>/viral-kontrol.md);
+python -m hat viral <yeni-id> --rapor /tmp/raporlar   # viral-ortak: başlık/açıklama/etiket + satış dili (danışma, build/<id>/viral-kontrol.md);
                                      # "geliştirilebilir" satırlarını V3'ü bozmadan düzelt; beceri deposu yoksa atlar
 python -m hat uret <yeni-id> --taslak   # hızlı önizleme (isteğe bağlı)
 python -m hat uret <yeni-id>         # son çıktı + kalite kapısı (0 = geçti, 2 = kaldı); geçerse özgünlük kaydı güncellenir

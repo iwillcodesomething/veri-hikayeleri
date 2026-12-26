@@ -587,6 +587,7 @@ long:
 shorts:
   - id: short-1-korea
     title: "South Korea: 0.02% online in 1990. 97.9% now #shorts"
+    mechanism: expectation
     cover_lines: ["0.02% → 97.9%", "SOUTH KOREA"]
     description: |
       In 1990, 0.02% of South Koreans used the internet. By 2000 it was 44.7%, and in 2024 97.9%. China went from 1.8% in 2000 to 92.0% in 2024.
@@ -624,22 +625,14 @@ shorts:
         role: build
         say: "One generation. From almost no one to almost everyone."
         visual: {type: slam, lines: ["ONE GENERATION.", "NOBODY → EVERYBODY."], colors: [text, yellow], sizes: [130, 120], times: [0.05, 0.8]}
-      - id: k06
-        role: context
-        say: "China came later: 1.8 percent in 2000, 92.0 today."
-        visual: {type: milestones, start: 1990, end: 2030, color: yellow, gaps: false,
-                 items: [{label: "CHINA 1.8%", year: 2000, color: red}, {label: "92.0%", year: 2024}]}
-      - id: k07
-        role: context
-        say: "Same story, a few years behind."
-        visual: {type: slam, lines: ["SAME STORY.", "LATER. FASTER."], colors: [text, yellow], sizes: [150, 150], times: [0.05, 0.7]}
       - id: k08
         role: close
-        say: "And which country jumped the most since 2010? Full story below."
-        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
+        say: "Which country jumped the most since 2010?"
+        visual: {type: endcard, text: "Full video on our channel", button: "WATCH", hide_source: true}
 
   - id: short-2-india
     title: "India has almost 3 times as many internet users as the USA #shorts"
+    mechanism: contest
     cover_lines: ["942 MILLION", "VS 327 MILLION"]
     description: |
       In 2024, 64.9% of people in India used the internet, against 94.7% in the United States. But India has about 1.45 billion people: that is about 942 million internet users, against 327 million in the US, almost 3 times as many. In 2000, only 0.5% of Indians were online.
@@ -673,12 +666,17 @@ shorts:
         say: "But India has 1.45 billion people."
         visual: {type: globe, iso: IND, from: [30, 20], zoom: 1.6, anim: 1.0, label: "INDIA, 2024", value: {claim: in_pop}, suffix: "B",
                  title: "Population", color: orange}
+      - id: d06
+        role: build
+        say: "Out of every 100 Indians, about 65 are online."
+        visual: {type: people, total: 100, cols: 10, from: 0, to: {claim: in2024}, color: yellow,
+                 title: "Out of every 100 Indians, online (2024)"}
       - id: d03b
-        role: payoff
+        role: turn
         say: "About 942 million of them are online."
         visual: {type: slam, lines: ["942 MILLION", "INDIANS ONLINE"], colors: [yellow, text], sizes: [160, 120], times: [0.05, 1.4]}
       - id: d04
-        role: build
+        role: payoff
         say: "And 327 million Americans."
         visual: {type: globe, iso: USA, from: [80, 20], zoom: 1.2, anim: 1.0, label: "USA, 2024", value: {claim: us_online}, suffix: "M",
                  title: "People using the internet", color: orange}
@@ -695,34 +693,14 @@ shorts:
           colors: [red, orange, cyan, yellow]
           legend: ["under 20%", "20–60%", "60–90%", "over 90%"]
           highlight: [IND, USA]
-      - id: d06
-        role: build
-        say: "Out of every 100 Indians, about 65 are online."
-        visual: {type: people, total: 100, cols: 10, from: 0, to: {claim: in2024}, color: yellow,
-                 title: "Out of every 100 Indians, online (2024)"}
-      - id: d07
-        role: context
-        say: "In 2000, only 0.5 percent were."
-        visual:
-          type: line
-          title: "India: share of people using the internet"
-          start: 2000
-          end: 2024
-          anim: 2.6
-          ymin: 0
-          ymax: 100
-          yticks: [0, 50, 100]
-          yfmt: "{:g}%"
-          xticks: [2000, 2012, 2024]
-          value_fmt: "{:.1f}%"
-          series: [{dataset: gapminder_digital, entity: India, column: internet, color: yellow}]
       - id: d08
         role: close
-        say: "Global online now means mostly Asia. The full story is below."
-        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
+        say: "Global online now means mostly Asia."
+        visual: {type: endcard, text: "Full video on our channel", button: "WATCH", hide_source: true}
 
   - id: short-3-offline
     title: "2.15 billion people are still offline #shorts"
+    mechanism: scale
     cover_lines: ["2.15 BILLION", "STILL OFFLINE"]
     description: |
       In 2024, 72.7% of people in the 147 countries with data (UN members with more than a million people) used the internet. That leaves about 2.15 billion people offline. In Burundi, only 8.6% of people use the internet; in Uganda about 9% and in Chad 12.6%, even though Uganda has 83.2 mobile subscriptions per 100 people.
@@ -744,11 +722,6 @@ shorts:
         say: "In Burundi, just 8.6 percent are online. Fewer than 1 in 10."
         visual: {type: globe, iso: BDI, from: [100, 0], zoom: 2.4, anim: 1.0, label: "BURUNDI, 2024", value: {claim: bi2024}, suffix: "%",
                  title: "Share of people online", color: red}
-      - id: o04
-        role: build
-        say: "In 2000, just 6.6 percent of the world was online."
-        visual: {type: milestones, start: 1996, end: 2028, color: yellow, gaps: false,
-                 items: [{label: "6.6%", year: 2000, color: orange}, {label: "28.5%", year: 2010}, {label: "72.7%", year: 2024}]}
       - id: o05
         role: build
         say: "Burundi crawled from 1.0 percent in 2010."
@@ -784,10 +757,10 @@ shorts:
         visual: {type: globe, iso: UGA, from: [80, 10], zoom: 2.2, anim: 1.0, label: "UGANDA, 2024", value: {claim: ug_phones},
                  title: "Mobile subscriptions per 100 people", color: cyan}
       - id: o07b
-        role: context
+        role: payoff
         say: "The signal is there. Affordable data isn't."
         visual: {type: slam, lines: ["SIGNAL: YES.", "DATA: TOO EXPENSIVE."], colors: [text, red], sizes: [150, 120], times: [0.05, 0.8]}
       - id: o08
         role: close
-        say: "Who got online the fastest? The full story is below."
-        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
+        say: "Who got online the fastest?"
+        visual: {type: endcard, text: "Full video on our channel", button: "WATCH", hide_source: true}

@@ -21,8 +21,10 @@ import yaml
 
 from . import config
 from .olcum import VERI_YETERSIZ, Stat, mature, report_end, stat, write_pair
+from .yayin.rapor import kalma
 
 CONFIG = config.DATA_DIR / "deney" / "short-tutma.yaml"
+IZLEME_TAVANI = 100.0   # açık kalan tek ekran döngüyle ortalamayı şişirir (Earth peak %887, 26 izleyici); üstü sayılmaz
 
 
 def load_config(path: Path = CONFIG) -> dict:
@@ -60,7 +62,8 @@ def split(data: dict, cfg: dict) -> tuple[dict[str, list[dict]], list[str]]:
 
 
 def _stat(rows: list[dict]) -> Stat:
-    return stat([float(r["averageViewPercentage"]) for r in rows], [float(r["views"]) for r in rows])
+    return stat([min(float(r["averageViewPercentage"]), IZLEME_TAVANI) for r in rows],
+                [float(r["views"]) for r in rows])
 
 
 def decide(old: Stat, new: Stat, cfg: dict) -> tuple[str, str]:
@@ -94,7 +97,8 @@ def analyze(data: dict, cfg: dict | None = None) -> dict:
     return {"donem": data.get("donem"), "hedef_yuzde": cfg["hedef_yuzde"], "yeni_baslangic": str(cfg["yeni_baslangic"]),
             "eski": old.__dict__, "yeni": new.__dict__, "karar": verdict, "gerekce": why, "notlar": notes,
             "videolar": {g: [{"id": r["id"], "baslik": r["baslik"], "yayin": r["yayin"], "izlenme": r["views"],
-                              "ort_izlenme_yuzde": r["averageViewPercentage"]} for r in rows]
+                              "ort_izlenme_yuzde": r["averageViewPercentage"],
+                              "kalma": kalma(r)} for r in rows]
                          for g, rows in groups.items()}}
 
 

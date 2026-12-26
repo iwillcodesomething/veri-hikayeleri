@@ -161,6 +161,13 @@ def _runs(seq) -> int:
     return worst
 
 
+def _shots(fp: dict) -> list[str]:
+    """Shot sequence without a Short's closing card: YouTube allows the same outro on every video, and in a 6–7 shot
+    Short that one card alone would add up to 0.17 to every comparison (FORMAT-V3 §3.2)."""
+    s = list(fp["shots"])
+    return s[:-1] if fp["kind"] == "short" and len(s) > 1 and s[-1] == "endcard" else s
+
+
 def content_checks(g, project) -> None:
     """V3 script rules that need no render: angle, commentary, open loop, honesty, persona, title."""
     raw, long = project.raw, project.long
@@ -233,7 +240,7 @@ def registry_checks(g, project, thumbs: dict[str, Path | str | None] | None = No
         tx = max(((jaccard(fp["ngrams"], e["ngrams"]), e) for e in same), default=(0.0, None), key=lambda x: x[0])
         g.add(grp, f"{piece.id}: metin örtüşmesi < {TEXT_MAX}", tx[0] < TEXT_MAX,
               f"en yüksek {tx[0]:.3f}" + (f" ({tx[1]['project']}/{tx[1]['piece']})" if tx[1] else ""))
-        st = max(((difflib.SequenceMatcher(None, fp["shots"], e["shots"]).ratio(), e) for e in same),
+        st = max(((difflib.SequenceMatcher(None, _shots(fp), _shots(e)).ratio(), e) for e in same),
                  default=(0.0, None), key=lambda x: x[0])
         g.add(grp, f"{piece.id}: çekim dizisi benzerliği < {STRUCT_MAX}", st[0] < STRUCT_MAX,
               f"en yüksek {st[0]:.2f}" + (f" ({st[1]['project']}/{st[1]['piece']})" if st[1] else ""))

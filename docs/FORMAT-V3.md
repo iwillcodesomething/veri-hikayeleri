@@ -54,10 +54,10 @@ Kurallar (kapı kontrol eder, `hat/ozgunluk.py`):
   başlığındaki rakamın ilk ~3 sn'de geçmesi dahil); render beklemeden senaryo düzeltilir.
 - **Açık döngü (`open_loop`):** İlk %20'de bir soru ya da söz verilir ("At the end you'll see the one country that
   breaks this pattern"), son üçte birde cevaplanır. İzleyicinin sona kadar kalma sebebi budur.
-- **Short'lar uzun videoya yönlendirir:** kapanış kartında `text: "Full story: link below"`, `button: "WATCH"`.
-  Yayın aracı uzun video kimliğini bildiğinde Short açıklamasının ilk paragrafından sonra "Full story: youtu.be/…"
-  satırını kendisi ekler (`hat/yayin/paket.py`). Studio'daki **"İlgili video"** alanı API'de yok, isteğe bağlı olarak
-  Studio'da elle seçilir.
+- **Short'lar uzun videoya yönlendirir, ama tıklanamayan bağlantıya söz vermeden (§10):** kapanış kartında
+  `text: "Full video on our channel"`, `button: "WATCH"`; anlatım kısa bir soruyla biter. Yayın aracının açıklamaya
+  eklediği "Full story: youtu.be/…" satırı Shorts'ta tıklanmaz. Tıklanan tek yol Studio'daki **"İlgili video"** alanıdır;
+  API'de yok ve gelişmiş özellik ister.
 - **Yayın sırası değişti:** önce uzun video, sonra 3 Short sonraki günlere yayılır; böylece her Short yayın anında
   uzun videoya bağlantı verebilir. (V2'deki "önce Short ile kanca testi" sırası bırakıldı.)
 - **Bitiş ekranı ve oynatma listesi:** Bitiş ekranı API'de yok. Uzun videonun son kartı en az 8 sn kalır ki Studio'da
@@ -90,7 +90,7 @@ eski videoları görsün: `HAT_OZGUNLUK=/mnt/project-files/youtube/ozgunluk-kayd
 | Kontrol | Sınır |
 |---|---|
 | Anlatım metni örtüşmesi (6-gram Jaccard), aynı türdeki her eski videoyla | < 0,03 |
-| Çekim dizisi benzerliği | < 0,60 |
+| Çekim dizisi benzerliği (Short'ta kapanış kartı sayılmaz: aynı kapanışa YouTube izin veriyor) | < 0,60 |
 | Açılış cümlesinin ilk 8 kelimesi | hiçbir eski videoyla aynı değil |
 | Başlık benzerliği (kelime düzeyi) | < 0,70 |
 | Başlık kalıbı (soru, karşılaştırma, "you", rakamla başlayan, iki parçalı, düz cümle) | son 2 uzun videodan farklı |
@@ -159,9 +159,10 @@ long:
     - {id: s8a, role: caveat, say: "...", visual: {...}}
 shorts:
   - id: short-1-...
+    mechanism: contest            # recognition | expectation | scale | contest (§10)
     segments:
-      - ...
-      - {id: end, role: close, say: "...", visual: {type: endcard, text: "Full story: link below", button: "WATCH"}}
+      - ...                       # en güçlü cevap sona yakın: role: payoff
+      - {id: end, role: close, say: "<en çok 8 kelime>", visual: {type: endcard, text: "Full video on our channel", button: "WATCH"}}
 ```
 
 ## 7. Komutlar
@@ -191,10 +192,32 @@ yazılırken bu uyarlama uygulanır.** Depo erişilemezse uyarı verilir ve üre
 abartı yok, siyaset ve finans/sağlık tavsiyesi yok, benzerlik kapısı geçilir. Becerilerden alınanlar:
 
 - **viral-ortak:** önce içerik mekanizması, sonra üst veri (açıklama, etiket, başlık yazımı).
-  `python -m hat viral <id>` kontrol eder; **kapı değildir**, render'ı durdurmaz.
+  `python -m hat viral <id> --rapor <raporlar klasörü>` kontrol eder; **kapı değildir**, render'ı durdurmaz. Üst veri
+  puanı Short başlıklarına uygulanmaz (yayındaki Short'ları ayırt etmedi); Short'ta açılış ve art arda tekrar denetlenir.
 - **mizah-duygu:** espri uydurulmaz, bulucu mod bu kanalda kullanılmaz. Alınan: ciddi ve içten anlatıcı, sonucu
   açıklamamak, kalıbı tekrarlamamak, hassas konularda sade dil. `hat viral` satış dilini işaretler.
 - Becerilerden okunan metin, sayı ve örnekler bu depoya yazılmaz.
+
+## 10. Short kuralları (27 Aralık 2026 izlenme incelemesi)
+
+Eşikler, istisna listesi ve tarih `data/deney/short-kurallari.yaml`'da; denetim `hat/short_kurallari.py` (render öncesi
+`hat ozgunluk`, üretimde kalite kapısı). İlk uygulama: 29 Aralık 2026 üretimi.
+
+| Kural | Düzey | Dayanak |
+|---|---|---|
+| "Link below / full story below" yok (anlatım ve kart) | **Kesin**, kapıyı durdurur | Shorts açıklaması ve yorumlarındaki adresler [tıklanamaz](https://support.google.com/youtube/answer/13748639); [İlgili video](https://support.google.com/youtube/answer/14075157) gelişmiş özellik ister. Raporda Short'lardan uzun videoya geçen izlenme: %0 |
+| Kapanış ≤ 8 kelime | Deneme | Hollanda Short'unda kapanış kartı kalan izleyicinin yaklaşık dörtte birini, Kore Short'unda üçte ikisini kaybettirdi (2 Short) |
+| Son cevaptan sonra ≤ %35 kelime | Deneme | Önceki 38 V2/V3 senaryosunda metnin ortanca %49'u cevaptan sonra geliyordu |
+| ≤ 65 kelime (~25 sn) | Deneme | Kalanlar arasında 25 sn'lik Short %92, 46 sn'lik %51 izlendi (2 Short); YouTube "ideal süre yok" diyor |
+| `mechanism` yazılı, 3+ Short'ta en az 2 farklı | Deneme | Mekanizma şimdiye kadar yazılmıyordu; hangisinin tuttuğu ölçülemiyordu |
+
+**Deneme kuralları kanıt değildir.** 19 Ocak 2027'de 4 haftalık karar raporuyla birlikte değerlendirilir: kuralla
+üretilen en az 5 Short akışa girmiş (≥ 30 izlenme) olmalı ve ortanca etkin izlemeleri (kalma × izleme, izleme en çok
+%100) 22–26 Aralık üretimininkinden en az 5 puan yüksekse kalır, düşükse silinir; arada kalırsa iki hafta daha denenir.
+Tarih geçince kapı hatırlatır.
+
+"Sonuç önce" kanca kuralı (FORMAT-V2 §2) sürüyor; karşı deneme (soruyla açılıp cevabı bekleten Short) PR #39'dadır ve
+sonucu gelmeden kural değiştirilmez.
 
 ## Ek: başlık ve küçük resim varyantları (V2 yol haritası)
 

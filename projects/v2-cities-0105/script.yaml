@@ -74,6 +74,7 @@ claims:
 shorts:
   - id: short-1-turkey
     title: "Turkey went from 23% urban to 89%. Part of it happened on paper #shorts"
+    mechanism: expectation
     cover_lines: ["23% → 89%", "TURKEY'S CITIES"]
     description: |
       In 1960, 23.4% of people in Turkey lived in cities. In 2024, 89.3% did: more than in the United States (80.1%). That rise of 65.9 percentage points is the biggest of any country with more than 10 million people. Part of it is administrative: Law No. 6360, passed in 2012, turned villages in the big-city provinces into neighbourhoods, so their people count as urban from then on. Turkey's city population went from 6.6 million to 76.4 million.
@@ -84,16 +85,20 @@ shorts:
     segments:
       - id: t01
         role: hook
-        say: "23 percent. That's how many people in Turkey lived in cities in 1960."
+        say: "23 percent of people in Turkey lived in cities in 1960."
         visual: {type: counter, value: {claim: tr1960_round}, from: 0, suffix: "%", kicker: "TURKEY, 1960", label: "of people lived in cities", color: orange, anim: 0.9}
       - id: t02
         role: turn
         say: "In 2024: 89.3 percent."
         visual: {type: globe, iso: TUR, from: [-10, 25], zoom: 2.0, anim: 0.9, label: "TURKEY, 2024", value: {claim: tr2024}, suffix: "%",
                  title: "Share of people living in cities", color: yellow}
+      - id: t08
+        role: build
+        say: "City population: from 6.6 million to 76.4 million."
+        visual: {type: slam, lines: ["6.6 MILLION", "→ 76.4 MILLION", "IN CITIES"], colors: [muted, cyan, text], sizes: [140, 150, 120], times: [0.05, 1.8, 3.2]}
       - id: t03
         role: build
-        say: "That's more urban than the United States, at 80.1."
+        say: "More urban than the United States, at 80.1."
         visual:
           type: rank
           title: "Share of people living in cities, 2024"
@@ -105,52 +110,23 @@ shorts:
           value_fmt: "{:.1f}%"
           vmax: 100
           anim: 0.9
-      - id: t04
-        role: build
-        say: "The line climbs for decades, then jumps after 2012."
-        visual:
-          type: line
-          title: "Turkey: share of people living in cities"
-          start: 1960
-          end: 2024
-          anim: 2.6
-          ymin: 0
-          ymax: 100
-          yticks: [0, 50, 100]
-          yfmt: "{:g}%"
-          xticks: [1960, 1992, 2024]
-          value_fmt: "{:.1f}%"
-          series: [{dataset: gapminder_urban, entity: Turkey, column: urban_pct, color: yellow}]
       - id: t05
-        role: payoff
+        role: build
         say: "Up 65.9 points. The most of any country over 10 million people."
         visual: {type: milestones, start: 1950, end: 2034, color: yellow, gaps: false,
                  items: [{label: "23.4%", year: 1960, color: orange}, {label: "89.3%", year: 2024}]}
       - id: t05b
-        role: turn
+        role: payoff
         say: "But part of it is paper. A 2012 law turned villages into city neighbourhoods."
         visual: {type: slam, lines: ["VILLAGES BECAME", "NEIGHBOURHOODS.", "ON PAPER."], colors: [text, yellow, muted], sizes: [120, 125, 140], times: [0.05, 2.4, 3.4]}
-      - id: t06
-        role: context
-        say: "Out of every 100 people, from about 23 in cities to 89."
-        visual: {type: people, total: 100, cols: 10, from: {claim: tr1960_round}, to: {claim: tr2024_round}, color: yellow,
-                 title: "Out of every 100 people in Turkey, living in cities: 1960 → 2024"}
-      - id: t07
-        role: context
-        say: "Turkey became a majority-city country in 1989."
-        visual: {type: milestones, start: 1948, end: 2036, color: yellow, gaps: false,
-                 items: [{label: "23.4%", year: 1960, color: orange}, {label: "> 50%", year: 1989}, {label: "89.3%", year: 2024}]}
-      - id: t08
-        role: build
-        say: "City population: from 6.6 million to 76.4 million."
-        visual: {type: slam, lines: ["6.6 MILLION", "→ 76.4 MILLION", "IN CITIES"], colors: [muted, cyan, text], sizes: [140, 150, 120], times: [0.05, 1.8, 3.2]}
       - id: t09
         role: close
-        say: "Where is the world headed next? The full story is below."
-        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
+        say: "Where is the world headed next?"
+        visual: {type: endcard, text: "Full video on our channel", button: "WATCH", hide_source: true}
 
   - id: short-2-egypt
     title: "Egypt's cities grew almost 5 times. Its urban share barely moved #shorts"
+    mechanism: expectation
     cover_lines: ["CITIES ×4.9", "SHARE: 38% → 43%"]
     description: |
       Egypt's city population grew from 10.2 million in 1960 to 49.9 million in 2024, almost 5 times. Yet the share of Egyptians living in cities only went from 37.8% to 42.8%, below the world's 57.6%. The reason: the countryside grew almost as fast, from 16.7 million to 66.7 million people.
@@ -164,6 +140,11 @@ shorts:
         say: "Almost 5 times: that's how much Egypt's cities grew since 1960."
         visual: {type: counter, value: {claim: eg_x}, from: 1, suffix: "x", kicker: "EGYPT: PEOPLE IN CITIES", label: "1960 → 2024",
                  color: yellow, anim: 1.0}
+      - id: e04
+        role: build
+        say: "City dwellers: from 10.2 million to 49.9 million."
+        visual: {type: counter, value: {claim: eg_upop2024}, from: 10.2, suffix: "M", kicker: "EGYPT: PEOPLE IN CITIES", label: "1960 → 2024",
+                 color: cyan, anim: 1.0}
       - id: e02
         role: turn
         say: "Yet only 42.8 percent of Egyptians live in cities. The world: 57.6."
@@ -194,11 +175,6 @@ shorts:
           xticks: [1960, 1992, 2024]
           value_fmt: "{:.1f}%"
           series: [{dataset: gapminder_urban, entity: Egypt, column: urban_pct, color: yellow}]
-      - id: e04
-        role: build
-        say: "City dwellers: from 10.2 million to 49.9 million."
-        visual: {type: counter, value: {claim: eg_upop2024}, from: 10.2, suffix: "M", kicker: "EGYPT: PEOPLE IN CITIES", label: "1960 → 2024",
-                 color: cyan, anim: 1.0}
       - id: e05
         role: payoff
         say: "So how? The countryside grew too."
@@ -208,26 +184,7 @@ shorts:
         say: "From 16.7 million to 66.7 million."
         visual: {type: milestones, start: 1950, end: 2034, color: orange, gaps: false,
                  items: [{label: "16.7M", year: 1960}, {label: "66.7M", year: 2024}]}
-      - id: e06
-        role: context
-        say: "Turkey: 89.3 percent. Egypt: 42.8."
-        visual:
-          type: rank
-          title: "Share of people living in cities, 2024"
-          dataset: gapminder_urban
-          column: urban_pct
-          year: 2024
-          items: [{entity: Turkey}, {entity: Egypt}]
-          highlight: [Egypt]
-          value_fmt: "{:.1f}%"
-          vmax: 100
-          anim: 0.9
-      - id: e08
-        role: context
-        say: "So the share: 37.8 percent then, 42.8 now."
-        visual: {type: milestones, start: 1948, end: 2036, color: yellow, gaps: false,
-                 items: [{label: "37.8%", year: 1960, color: orange}, {label: "42.8%", year: 2024}]}
       - id: e09
         role: close
-        say: "Where is the world headed next? The full story is below."
-        visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
+        say: "Where is the world headed next?"
+        visual: {type: endcard, text: "Full video on our channel", button: "WATCH", hide_source: true}

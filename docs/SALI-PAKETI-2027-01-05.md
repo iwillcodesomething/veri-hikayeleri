@@ -92,3 +92,9 @@ Aynı aile art arda en çok 1. Sonraki cuma (8 Oca) üretiminin Short'ları 13.0
 `python -m hat uret v3-work-hours`, `uret v2-cities-0105`, `uret v2-solar-0105`; kalite kapısı, 10 dil çeviri +
 dublaj, `ozgunluk-kaydet`. İş ailesi: "tavsiye değildir" satırı açıklamada. Üretim rutininin "hazır paketler"
 bölümüne 5 Ocak için bu üç proje eklenmeli.
+
+## 27.12 Short kuralları (FORMAT-V3 §10)
+
+6 Short kısaltıldı (39–65 kelime): en güçlü cevap sona yakın, kapanış tek kısa soru, "link below" yok, `mechanism`
+yazılı. Rakam doğrulaması ve çekim dizisi sınırı (< 0,60; önceki paketler sırayla eklenmiş sayılarak) yeniden geçti.
+Yukarıdaki sahne adlarından bir kısmı artık yok.

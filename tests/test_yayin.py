@@ -140,6 +140,9 @@ class FakeGoogle(google.Transport):
                 return self._json(403, {"error": {"errors": [{"reason": "accessNotConfigured"}], "message": "off"}})
             if "dimensions" not in q:
                 return self._json(200, {"columnHeaders": [{"name": "views"}], "rows": [[10]]})
+            if q["metrics"] == "views,engagedViews":
+                return self._json(200, {"columnHeaders": [{"name": n} for n in ("video", "views", "engagedViews")],
+                                        "rows": [["a1", 800, 700], ["b2", 2400, 1080]]})
             if q.get("dimensions") == "video":
                 return self._json(200, {"columnHeaders": [{"name": n} for n in ("video",) + rapor.METRICS],
                                         "rows": [["a1", 800, 2400, 180, 37.0, 5, 20, 2, 1],
@@ -365,11 +368,20 @@ def test_report_collect_and_markdown(tmp_path):
     assert by["b2"]["tutma_ilk_sn"] == 3 and by["b2"]["tutma"] == pytest.approx(0.81)  # 3/19 sn ≈ 0.16
     md = rapor.render_markdown(data)
     assert "Curvelore" in md and "net +13" in md and "tıklanma oranı" in md
-    assert "En iyi tutan Short" in md
+    # Short kalma oranıyla değerlendirilir: 1080/2400 = %45, etkin izleme 0,45 × 78 = %35
+    assert by["b2"]["engagedViews"] == 1080 and rapor.kalma(by["b2"]) == pytest.approx(0.45)
+    assert "En iyi Short" in md and "kalma %45, etkin izleme %35" in md and "1/1 Short'ta" in md
     # YPP: only the long video's minutes count (a1: 2400 min = 40 h), Shorts (b2) do not
     assert data["ypp"]["uzun_saat"] == pytest.approx(40.0) and "40.0 / 4000" in md
     paths = rapor.write_report(data, tmp_path)
     assert (tmp_path / "son.md").read_text() == md and paths[2].suffix == ".json"
+
+
+def test_etkin_izleme_dongu_sismesini_keser():
+    """Açık kalan tek ekranın döngüsü (%887) Short'u en iyi göstermez; engagedViews yoksa sayı uydurulmaz."""
+    dongu = {"views": 64, "engagedViews": 29, "averageViewPercentage": 886.65}
+    assert rapor.etkin_izleme(dongu) == pytest.approx(45.3, abs=0.1)
+    assert rapor.kalma({"views": 10, "engagedViews": None}) is None and rapor.etkin_izleme({"views": 0}) is None
 
 
 def test_report_only_reads():
