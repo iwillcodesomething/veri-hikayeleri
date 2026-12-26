@@ -1,0 +1,82 @@
+[
+ {
+  "key": "short-1-seven",
+  "lang": "hi",
+  "ok": false,
+  "audio": "is/short-1-seven-dublaj.hi.m4a",
+  "srt": "is/short-1-seven-altyazi.hi.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "s05 (+0.9 sn)",
+   "s05b (+1.6 sn)"
+  ],
+  "duration": 36.634,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: s05 (+0.9 sn), s05b (+1.6 sn) — kısaltın (hedef karakter: s04 ≤17, s05 ≤18, s05b ≤27)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "s04",
+    "metin": "उत्तर कोरिया: 1.45।",
+    "karakter": 19,
+    "hedef_karakter": 17
+   },
+   {
+    "bolum": "s05",
+    "metin": "यमन 1.48, सोमालिया 1.51।",
+    "karakter": 24,
+    "hedef_karakter": 18
+   },
+   {
+    "bolum": "s05b",
+    "metin": "लाइबेरिया 1.52, दक्षिण सूडान 1.54।",
+    "karakter": 34,
+    "hedef_karakter": 27
+   }
+  ]
+ },
+ {
+  "key": "short-2-korea-ghana",
+  "lang": "hi",
+  "ok": true,
+  "audio": "is/short-2-korea-ghana-dublaj.hi.m4a",
+  "srt": "is/short-2-korea-ghana-altyazi.hi.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 34.886,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": []
+ },
+ {
+  "key": "short-3-two-days",
+  "lang": "hi",
+  "ok": false,
+  "audio": "is/short-3-two-days-dublaj.hi.m4a",
+  "srt": "is/short-3-two-days-altyazi.hi.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "g05 (+0.6 sn)"
+  ],
+  "duration": 36.112,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: g05 (+0.6 sn) — kısaltın (hedef karakter: g05 ≤19)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "g05",
+    "metin": "1900: 19.7। 1950: 35.8।",
+    "karakter": 23,
+    "hedef_karakter": 19
+   }
+  ]
+ }
+]
