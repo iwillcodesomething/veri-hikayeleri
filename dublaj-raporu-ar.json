@@ -1,0 +1,130 @@
+[
+ {
+  "key": "short-1-britain-coal",
+  "lang": "ar",
+  "ok": false,
+  "audio": "is/short-1-britain-coal-dublaj.ar.m4a",
+  "srt": "is/short-1-britain-coal-altyazi.ar.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "b01 (+0.8 sn)",
+   "b05 (+1.1 sn)",
+   "b05b (+1.7 sn)",
+   "b06 (+1.8 sn)",
+   "b07 (+0.8 sn)",
+   "son bölüm videonun sonunu geçiyor (+0.2 sn)"
+  ],
+  "duration": 35.885,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: b01 (+0.8 sn), b05 (+1.1 sn), b05b (+1.7 sn), b06 (+1.8 sn), b07 (+0.8 sn), son bölüm videonun sonunu geçiyor (+0.2 sn) — kısaltın (hedef karakter: b01 ≤40, b03 ≤45, b04 ≤41, b05 ≤37, b05b ≤15, b06 ≤43)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "b01",
+    "metin": "في 2012 أنتج الفحم 39.2 بالمئة من كهرباء بريطانيا.",
+    "karakter": 50,
+    "hedef_karakter": 40
+   },
+   {
+    "bolum": "b03",
+    "metin": "ثم هبط. أقل من 10 بالمئة في 2016. وأقل من 1 في 2024.",
+    "karakter": 52,
+    "hedef_karakter": 45
+   },
+   {
+    "bolum": "b04",
+    "metin": "في 2025: 0.1 بالمئة. نحو 1 من كل 1,000 وحدة.",
+    "karakter": 44,
+    "hedef_karakter": 41
+   },
+   {
+    "bolum": "b05",
+    "metin": "ما البديل؟ الرياح غالبًا. 5.5 بالمئة في 2012.",
+    "karakter": 45,
+    "hedef_karakter": 37
+   },
+   {
+    "bolum": "b05b",
+    "metin": "29.4 بالمئة في 2025.",
+    "karakter": 20,
+    "hedef_karakter": 15
+   },
+   {
+    "bolum": "b06",
+    "metin": "13 سنة. من أكثر من ثلث الشبكة إلى لا شيء تقريبًا.",
+    "karakter": 49,
+    "hedef_karakter": 43
+   }
+  ]
+ },
+ {
+  "key": "short-2-denmark-wind",
+  "lang": "ar",
+  "ok": false,
+  "audio": "is/short-2-denmark-wind-dublaj.ar.m4a",
+  "srt": "is/short-2-denmark-wind-altyazi.ar.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "d05 (+1.1 sn)"
+  ],
+  "duration": 29.439,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: d05 (+1.1 sn) — kısaltın (hedef karakter: d05 ≤39)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "d05",
+    "metin": "الفحم الآن 2.7 بالمئة. وكل الوقود الأحفوري معًا: 8.8.",
+    "karakter": 53,
+    "hedef_karakter": 39
+   }
+  ]
+ },
+ {
+  "key": "short-3-greece-coal",
+  "lang": "ar",
+  "ok": false,
+  "audio": "is/short-3-greece-coal-dublaj.ar.m4a",
+  "srt": "is/short-3-greece-coal-altyazi.ar.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "e03 (+0.9 sn)",
+   "e04 (+1.4 sn)",
+   "e04b (+1.3 sn)",
+   "e05 (+0.9 sn)"
+  ],
+  "duration": 30.437,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: e03 (+0.9 sn), e04 (+1.4 sn), e04b (+1.3 sn), e05 (+0.9 sn) — kısaltın (hedef karakter: e02 ≤25, e03 ≤52, e04 ≤36)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "e02",
+    "metin": "بالضبط 64.8. نحو ثلثي الشبكة.",
+    "karakter": 29,
+    "hedef_karakter": 25
+   },
+   {
+    "bolum": "e03",
+    "metin": "ثم هبط. أقل من 10 بالمئة في 2021. وفي 2022 تجاوزت الشمس الفحم.",
+    "karakter": 62,
+    "hedef_karakter": 52
+   },
+   {
+    "bolum": "e04",
+    "metin": "في 2025 أنتج الفحم 4.7 بالمئة. أقل 13 مرة.",
+    "karakter": 42,
+    "hedef_karakter": 36
+   }
+  ]
+ }
+]
