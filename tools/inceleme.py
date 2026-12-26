@@ -37,6 +37,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--cikti", required=True)
     ap.add_argument("--baslangic", default="2026-12-15")
+    ap.add_argument("--ad", default=dt.date.today().isoformat())
     a = ap.parse_args()
     c = Client(Credentials.from_env())
     today = dt.date.today().isoformat()
@@ -75,6 +76,7 @@ def main() -> int:
     out["video_ozet"] = q(c, s, today, "views,averageViewPercentage,averageViewDuration,likes,comments,subscribersGained",
                           "video", sort="-views", maxr=200)
     out["engaged_deneme"] = q(c, s, today, "engagedViews", "day", sort="day")
+    out["video_engaged"] = q(c, s, today, "views,engagedViews", "video", sort="-views", maxr=200)
     pub = [v for v in vids if (v["durum"] or {}).get("privacyStatus") == "public"]
     out["video_gunluk"], out["video_trafik"] = {}, {}
     for v in pub:
@@ -84,7 +86,7 @@ def main() -> int:
     out["analytics_son_veri_gunu"] = days[-1]["day"] if days else None
     o = Path(a.cikti)
     o.mkdir(parents=True, exist_ok=True)
-    (o / "inceleme-2026-12-24.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    (o / f"inceleme-{a.ad}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print("analytics son veri günü:", out["analytics_son_veri_gunu"], "video:", len(vids), "açık:", len(pub))
     return 0
 

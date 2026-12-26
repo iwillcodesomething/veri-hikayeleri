@@ -43,7 +43,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-        run: python3 tools/inceleme.py --cikti "$RUNNER_TEMP/raporlar"
+        run: python3 tools/inceleme.py --cikti "$RUNNER_TEMP/raporlar" --ad "$(date -u +%F)"
 
       # V1: izlenme eğrisi analizi ve senaryo kuralları (salt okunur). Hata verirse rapor yine de yazılır.
       - name: İzlenme eğrisi analizi
