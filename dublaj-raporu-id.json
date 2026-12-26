@@ -1,0 +1,172 @@
+[
+ {
+  "key": "uzun-video",
+  "lang": "id",
+  "ok": false,
+  "audio": "is/uzun-video-dublaj.id.m4a",
+  "srt": "is/uzun-video-altyazi.id.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "m23 (+1.0 sn)",
+   "m40 (+1.2 sn)"
+  ],
+  "duration": 645.23,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: m23 (+1.0 sn), m40 (+1.2 sn) — kısaltın (hedef karakter: m15 ≤34, m23 ≤136, m40 ≤163)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "m15",
+    "metin": "Dari terkaya ke termiskin: 13,5 kali.",
+    "karakter": 37,
+    "hedef_karakter": 34
+   },
+   {
+    "bolum": "m23",
+    "metin": "Enam lainnya: Korea Utara, 1,45 kali. Yaman, 1,48. Somalia, 1,51. Liberia, 1,52. Sudan Selatan, 1,54. Dan Republik Afrika Tengah, 1,99, hampir dua kali.",
+    "karakter": 152,
+    "hedef_karakter": 136
+   },
+   {
+    "bolum": "m40",
+    "metin": "Kedua, ini rata-rata. Total produksi, dibagi semua orang. Tak ada kabar tentang bagaimana pendapatan dibagi. Rata-rata suatu negara bisa naik sementara banyak rakyatnya hanya merasakan sedikit.",
+    "karakter": 193,
+    "hedef_karakter": 163
+   }
+  ]
+ },
+ {
+  "key": "short-1-seven",
+  "lang": "id",
+  "ok": false,
+  "audio": "is/short-1-seven-dublaj.id.m4a",
+  "srt": "is/short-1-seven-altyazi.id.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "s05 (+1.4 sn)",
+   "s05b (+2.1 sn)",
+   "s06 (+2.0 sn)",
+   "s07 (+1.5 sn)",
+   "s08 (+0.6 sn)",
+   "son bölüm videonun sonunu geçiyor (+0.1 sn)"
+  ],
+  "duration": 36.634,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: s05 (+1.4 sn), s05b (+2.1 sn), s06 (+2.0 sn), s07 (+1.5 sn), s08 (+0.6 sn), son bölüm videonun sonunu geçiyor (+0.1 sn) — kısaltın (hedef karakter: s03 ≤43, s04 ≤21, s05 ≤16, s05b ≤27)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "s03",
+    "metin": "Burundi: sekitar 620 dolar per tahun pada 1800.",
+    "karakter": 47,
+    "hedef_karakter": 43
+   },
+   {
+    "bolum": "s04",
+    "metin": "Korea Utara: 1,45 kali.",
+    "karakter": 23,
+    "hedef_karakter": 21
+   },
+   {
+    "bolum": "s05",
+    "metin": "Yaman, 1,48. Somalia, 1,51.",
+    "karakter": 27,
+    "hedef_karakter": 16
+   },
+   {
+    "bolum": "s05b",
+    "metin": "Liberia, 1,52. Sudan Selatan, 1,54.",
+    "karakter": 35,
+    "hedef_karakter": 27
+   }
+  ]
+ },
+ {
+  "key": "short-2-korea-ghana",
+  "lang": "id",
+  "ok": true,
+  "audio": "is/short-2-korea-ghana-dublaj.id.m4a",
+  "srt": "is/short-2-korea-ghana-altyazi.id.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 34.886,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "k01",
+    "metin": "Tahun 1960, Ghana lebih kaya dari Korea Selatan.",
+    "karakter": 48,
+    "hedef_karakter": 39
+   },
+   {
+    "bolum": "k04",
+    "metin": "Lalu garis Korea melesat, dan Ghana naik pelan.",
+    "karakter": 47,
+    "hedef_karakter": 43
+   }
+  ]
+ },
+ {
+  "key": "short-3-two-days",
+  "lang": "id",
+  "ok": false,
+  "audio": "is/short-3-two-days-dublaj.id.m4a",
+  "srt": "is/short-3-two-days-altyazi.id.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "g05 (+1.5 sn)",
+   "g05b (+1.5 sn)",
+   "g06 (+1.8 sn)",
+   "g07 (+0.9 sn)",
+   "son bölüm videonun sonunu geçiyor (+0.4 sn)"
+  ],
+  "duration": 36.112,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: g05 (+1.5 sn), g05b (+1.5 sn), g06 (+1.8 sn), g07 (+0.9 sn), son bölüm videonun sonunu geçiyor (+0.4 sn) — kısaltın (hedef karakter: g03 ≤10, g04b ≤45, g05 ≤20, g05b ≤7, g06 ≤61)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "g03",
+    "metin": "Burundi: 829.",
+    "karakter": 13,
+    "hedef_karakter": 10
+   },
+   {
+    "bolum": "g04b",
+    "metin": "Lalu yang kaya melesat meninggalkan semua. Cepat.",
+    "karakter": 49,
+    "hedef_karakter": 45
+   },
+   {
+    "bolum": "g05",
+    "metin": "1900: 19,7 kali. 1950: 35,8.",
+    "karakter": 28,
+    "hedef_karakter": 20
+   },
+   {
+    "bolum": "g05b",
+    "metin": "Kini: 156.",
+    "karakter": 10,
+    "hedef_karakter": 7
+   },
+   {
+    "bolum": "g06",
+    "metin": "Dunia makin kaya. Tapi tidak serentak, dan tidak di semua tempat.",
+    "karakter": 65,
+    "hedef_karakter": 61
+   }
+  ]
+ }
+]
