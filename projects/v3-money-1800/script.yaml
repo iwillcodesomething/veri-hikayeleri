@@ -936,10 +936,20 @@ shorts:
       - id: g03b
         role: build
         say: "The richest country is now 156 times richer than the poorest."
-        visual: {type: counter, value: {claim: gap2023}, from: 1, suffix: "x", kicker: "RICHEST VS POOREST, 2023", label: "income per person", color: red, anim: 1.0}
+        visual: 
+          type: rank
+          title: "Income per person, 2023 (2021 $)"
+          dataset: gapminder_fasttrack
+          column: gdp
+          year: 2023
+          items: [{entity: Singapore}, {entity: Burundi}]
+          highlight: [Burundi]
+          value_fmt: "${:,.0f}"
+          vmax: 150000
+          anim: 0.9
       - id: g04
         role: turn
-        say: "In 1800, the Netherlands led DR Congo by just 13.5 times."
+        say: "In 1800, the gap was just 13.5 times."
         visual:
           type: rank
           title: "Income per person, 1800 (2021 $)"
@@ -976,7 +986,7 @@ shorts:
       - id: g05b
         role: payoff
         say: "Today: 156."
-        visual: {type: slam, lines: ["2023:", "156X"], colors: [muted, red], sizes: [140, 260], times: [0.05, 0.5]}
+        visual: {type: counter, value: {claim: gap2023}, from: 35.8, suffix: "x", kicker: "RICHEST VS POOREST, 2023", color: red, anim: 0.8}
       - id: g06
         role: context
         say: "The world got richer. Just not all at once, and not everywhere."
