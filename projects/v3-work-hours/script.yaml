@@ -264,13 +264,13 @@ long:
         column: hours
         year: 2023
         bins: [0, 35, 40, 45, 80]
-        colors: [cyan, yellow, orange, red]
+        colors: [cyan, text, yellow, red]
         legend: ["under 35", "35–40", "40–45", "45 or more"]
     # ---------- 2. Who works the most
     - id: w07
       role: build
       chapter: "Who works the most"
-      say: "Start with the longest weeks. Number 1 in 2023 is Jordan, at 48.8 hours. The UAE, 48.7. Mongolia, 47.2. Iran, 46.8."
+      say: "48.8 hours a week: that's Jordan, number 1 in 2023. The UAE, 48.7. Mongolia, 47.2. Iran, 46.8."
       visual:
         type: rank
         title: "Hours worked per week, 2023: the longest"
@@ -323,20 +323,20 @@ long:
     - id: w11
       role: build
       chapter: "Who works the least"
-      say: "Now the other end. The fewest hours of all 83: the Netherlands, 30.4. Then Rwanda, 31.1. Keep Rwanda in mind, we'll come back to it."
+      say: "And who works the least? The fewest hours of all 83: the Netherlands, 30.4. Then Rwanda, 31.1. Keep Rwanda in mind, we'll come back to it."
       visual:
         type: rank
         title: "Hours worked per week, 2023: the shortest"
         dataset: gapminder_work
         column: hours
         year: 2023
-        items: [{entity: Netherlands}, {entity: Rwanda}, {entity: Norway}, {entity: Denmark}, {entity: Germany}]
+        auto: {n: 6, ascending: true, where: "un_state > 0 and gdp_hour >= 0"}
         highlight: [Netherlands]
         value_fmt: "{:.1f} h"
         vmax: 50
     - id: w12
       role: build
-      say: "Then Norway, 32.8 hours a week. Denmark, 32.9. Germany, 33.4. And look at what their hours produce: Norway, 122.3 dollars an hour. Denmark, 94.1. Germany, 78.4."
+      say: "After tiny Tonga comes Norway, 32.8 hours a week. Denmark, 32.9. Germany, 33.4. And look at what their hours produce: Norway, 122.3 dollars an hour. Denmark, 94.1. Germany, 78.4."
       visual:
         type: rank
         title: "Output per hour worked, 2023 (constant 2021 $)"
@@ -349,8 +349,8 @@ long:
         vmax: 130
     - id: w13
       role: context
-      say: "In the Netherlands a lot of people work part-time, by choice. That pulls the average down. But even full-time Dutch weeks are not long by world standards."
-      visual: {type: slam, lines: ["PART-TIME,", "BY CHOICE."], colors: [text, cyan], sizes: [150, 160], times: [0.1, 0.9]}
+      say: "In the Netherlands a lot of people work part-time, many of them by choice. That pulls the average down. Full-timers there work longer than 30.4 hours. The average mixes both."
+      visual: {type: slam, lines: ["PART-TIME", "PULLS IT DOWN."], colors: [text, cyan], sizes: [150, 160], times: [0.1, 0.9]}
     # ---------- 4. What an hour is worth
     - id: w13b
       role: context
@@ -362,12 +362,12 @@ long:
         column: gdp_hour
         year: 2023
         bins: [0, 15, 40, 70, 400]
-        colors: [red, orange, cyan, yellow]
+        colors: [red, text, cyan, yellow]
         legend: ["under $15", "$15–40", "$40–70", "over $70"]
     - id: w14
       role: build
       chapter: "What an hour is worth"
-      say: "So let's look at output per hour on its own. Number 1 is Luxembourg, 160.9 dollars. Then Ireland, 140.9."
+      say: "How much does one hour of work produce? Number 1 is Luxembourg, 160.9 dollars. Then Ireland, 140.9."
       visual:
         type: rank
         title: "Output per hour worked, 2023 (constant 2021 $)"
@@ -392,13 +392,13 @@ long:
       visual: {type: slam, lines: ["1 HOUR IN LUXEMBOURG", "> 40 HOURS IN CAMBODIA"], colors: [yellow, red], sizes: [120, 120], times: [0.1, 1.2]}
     - id: w17
       role: context
-      say: "Think about what an hour means in each place. In one, a worker runs a machine that does the work of fifty people. In the other, the worker is the machine."
+      say: "Think about what an hour means in each place. In one, a worker runs a machine that does the work of many people. In the other, the worker is the machine."
       visual: {type: slam, lines: ["ONE RUNS THE MACHINE.", "ONE IS THE MACHINE."], colors: [text, red], sizes: [130, 140], times: [0.1, 1.2]}
     # ---------- 5. The pattern
     - id: w18
       role: payoff
       chapter: "The pattern"
-      say: "Now the pattern. There are 19 countries where people work under 36 hours a week. In 17 of them, an hour of work produces more than 50 dollars."
+      say: "In 19 countries, people work under 36 hours a week. Here is the pattern. In 17 of them, an hour of work produces more than 50 dollars."
       visual: {type: counter, value: {claim: n_lt36_50}, from: 0, kicker: "UNDER 36 HOURS A WEEK", label: "of 19 countries produce over $50 an hour",
                color: cyan, anim: 1.0}
     - id: w19
@@ -413,7 +413,7 @@ long:
                title: "Output per hour worked", color: yellow}
     - id: w21
       role: build
-      say: "Put every country on one chart and you see it. The short-week countries cluster where output is high. The long-week countries cluster where it's low."
+      say: "Line up six of them and you see it. The short-week countries sit where output is high. The long-week countries sit where it's low."
       visual:
         type: rank
         title: "Output per hour worked, 2023 (constant 2021 $)"
@@ -426,7 +426,7 @@ long:
         vmax: 100
     - id: w22
       role: take
-      say: "Our take: the hardest-working countries, by hours, are not where work pays the most. If anything, it's the opposite."
+      say: "Our take: the hardest-working countries, by hours, are not where an hour produces the most. If anything, it's the opposite."
       visual: {type: slam, lines: ["MOST HOURS,", "LEAST PER HOUR."], colors: [text, yellow], sizes: [160, 160], times: [0.1, 1.0]}
     # ---------- 6. America and Germany
     - id: w22b
@@ -436,7 +436,7 @@ long:
     - id: w23
       role: build
       chapter: "America and Germany"
-      say: "Here's a comparison closer to home for many of you. Americans work 37.8 hours a week. Germans, 33.4. That's 4.4 hours more every week."
+      say: "37.8 hours against 33.4: that's America and Germany, a comparison closer to home for many of you. Americans work 4.4 hours more every week."
       visual:
         type: rank
         title: "Hours worked per week, 2023"
@@ -485,12 +485,12 @@ long:
     - id: w28
       role: turn
       chapter: "The exceptions"
-      say: "Now, the exceptions. Remember Rwanda? 31.1 hours a week, the second shortest in the data. And 5.6 dollars an hour."
+      say: "So does working less make a country rich? Remember Rwanda. 31.1 hours a week, the second shortest in the data. And 5.6 dollars an hour."
       visual: {type: globe, iso: RWA, from: [30, -2], zoom: 2.6, anim: 1.0, label: "RWANDA, 2023", value: {claim: rw_g}, prefix: "$",
                title: "Output per hour worked", color: red}
     - id: w29
       role: caveat
-      say: "So working less does not make a country rich. In a poorer country, a short average week can simply mean there isn't enough paid work to go around. That is not a comfortable four-day week. It is people who would work more if they could."
+      say: "So no, working less does not make a country rich by itself. In a poorer country, a short average week can simply mean there isn't enough paid work to go around. That is not a comfortable four-day week. It is people who would work more if they could."
       visual: {type: slam, lines: ["FEWER HOURS", "≠ RICH."], colors: [text, red], sizes: [160, 170], times: [0.1, 0.9]}
     - id: w30
       role: context
@@ -509,7 +509,7 @@ long:
     - id: w33
       role: build
       chapter: "The biggest cut"
-      say: "In 2000, workers in this country put in 50.7 hours a week. More than anyone in Jordan does today."
+      say: "In 2000, workers in this country put in 50.7 hours a week. More than the average in Jordan, today's number 1."
       visual: {type: counter, value: {claim: kr2000}, from: 0, suffix: " h", kicker: "2000", label: "hours worked per week",
                color: red, anim: 1.0}
     - id: w34
@@ -548,7 +548,7 @@ long:
         series: [{dataset: gapminder_work, entity: South Korea, column: gdp_hour, color: yellow, label: "?"}]
     - id: w37
       role: payoff
-      say: "The country is South Korea. It cut its working week by 12.8 hours since 2000, more than any other country in the data. And its hours got more valuable, not less."
+      say: "The country is South Korea. It cut its working week by 12.8 hours since 2000, more than any other country with data for both years. And each hour got more productive, not less."
       visual: {type: globe, iso: KOR, from: [127, 36], zoom: 2.4, anim: 1.0, label: "SOUTH KOREA, 2000 → 2024", value: {claim: kr_cut}, prefix: "−", suffix: " h",
                title: "Cut in weekly working hours", color: yellow}
     - id: w38
@@ -564,7 +564,7 @@ long:
     - id: w39
       role: caveat
       chapter: "How sure we are"
-      say: "Before you quote any of this, three cautions. First, hours are averages over everyone with a job. A country full of part-timers looks short, even if full-timers work long weeks."
+      say: "Where could these numbers mislead you? Three places. First, hours are averages over everyone with a job. A country full of part-timers looks short, even if full-timers work long weeks."
       visual: {type: slam, lines: ["AVERAGES.", "PART-TIME COUNTS TOO."], colors: [orange, text], sizes: [150, 130], times: [0.1, 1.0]}
     - id: w40
       role: caveat
@@ -573,12 +573,12 @@ long:
     - id: w41
       role: caveat
       say: "Third, countries count hours with different surveys, in different years. Only 83 countries have both numbers for 2023. Trust the big gaps, not the decimals."
-      visual: {type: slam, lines: ["83 COUNTRIES.", "TRUST THE BIG GAPS."], colors: [text, yellow], sizes: [140, 130], times: [0.1, 1.2]}
+      visual: {type: counter, value: {claim: n2023}, from: 0, kicker: "COUNTRIES, 2023", label: "with both numbers. Trust the big gaps.", color: orange, anim: 1.0}
     # ---------- 10. What it adds up to
     - id: w42
       role: close
       chapter: "What it adds up to"
-      say: "So, the whole story. The Netherlands: 30.4 hours, 89.5 dollars an hour. India: 45.8 hours, 9.8 dollars. 17 of 19 short-week countries above 50 dollars, and 1 of 34 long-week countries. And South Korea, proof that a country can cut its hours and still get more out of each one."
+      say: "The Netherlands: 30.4 hours, 89.5 dollars an hour. India: 45.8 hours, 9.8 dollars. 17 of 19 short-week countries above 50 dollars, and 1 of 34 long-week countries. And South Korea, proof that a country can cut its hours and still get more out of each one."
       visual: {type: slam, lines: ["30.4 H → $89.5", "45.8 H → $9.8", "KOREA: −12.8 H"], colors: [cyan, red, yellow], sizes: [130, 130, 130], times: [0.1, 1.4, 2.8]}
     - id: w43
       role: close
@@ -605,7 +605,7 @@ shorts:
                  color: cyan, anim: 1.0}
       - id: h02
         role: build
-        say: "Most of the world works far longer."
+        say: "Most countries work longer."
         visual:
           type: map
           title: "Hours worked per week, 2023"
@@ -613,14 +613,13 @@ shorts:
           column: hours
           year: 2023
           bins: [0, 35, 40, 45, 80]
-          colors: [cyan, yellow, orange, red]
+          colors: [cyan, text, yellow, red]
           legend: ["under 35", "35–40", "40–45", "45 or more"]
           highlight: [NLD]
       - id: h03
         role: context
         say: "And it's not new. In 2000 it was already 31.5 hours."
-        visual: {type: milestones, start: 1996, end: 2027, color: cyan, gaps: false,
-                 items: [{label: "31.5 H", year: 2000, color: orange}, {label: "30.4 H", year: 2023}]}
+        visual: {type: slam, lines: ["2000: 31.5 H", "2023: 30.4 H"], colors: [muted, cyan], sizes: [140, 160], times: [0.05, 1.2]}
       - id: h04
         role: build
         say: "Picture a 40-hour week. The Dutch fill about 30 of those hours. Many work part-time, by choice."
@@ -633,7 +632,7 @@ shorts:
                  color: yellow, anim: 1.0}
       - id: h06
         role: build
-        say: "And output per hour kept climbing, while the week stayed short."
+        say: "And output per hour climbed, while the week stayed short."
         visual:
           type: line
           title: "Netherlands: output per hour worked (constant 2021 $)"
@@ -653,7 +652,7 @@ shorts:
                  color: red, anim: 1.0}
       - id: h08
         role: payoff
-        say: "And each hour produces 9.8 dollars. About 9 times less."
+        say: "And each hour produces 9.8 dollars. The Dutch hour: about 9 times as much."
         visual:
           type: rank
           title: "Output per hour worked, 2023 (constant 2021 $)"
@@ -685,7 +684,7 @@ shorts:
                  color: orange, anim: 1.0}
       - id: u02
         role: build
-        say: "Germany's week kept shrinking. America's barely moved."
+        say: "Germany's week shrank. America's barely moved."
         visual:
           type: line
           title: "Hours worked per week"
@@ -702,8 +701,8 @@ shorts:
             - {dataset: gapminder_work, entity: Germany, column: hours, color: cyan, label: "Germany"}
       - id: u03
         role: context
-        say: "Americans worked 38.7 hours in 1976. And 37.8 in 2023."
-        visual: {type: milestones, start: 1972, end: 2027, color: orange, gaps: false,
+        say: "In 1976, Americans worked 38.7 hours."
+        visual: {type: milestones, start: 1964, end: 2036, color: orange, gaps: false,
                  items: [{label: "38.7 H", year: 1976}, {label: "37.8 H", year: 2023}]}
       - id: u04
         role: build
@@ -720,7 +719,7 @@ shorts:
           column: hours
           year: 2023
           bins: [0, 35, 40, 45, 80]
-          colors: [cyan, yellow, orange, red]
+          colors: [cyan, text, yellow, red]
           legend: ["under 35", "35–40", "40–45", "45 or more"]
           highlight: [USA, DEU]
       - id: u06
@@ -744,7 +743,7 @@ shorts:
           anim: 0.9
       - id: u08
         role: context
-        say: "Of the 21 countries producing over 60 dollars an hour, only 2 work longer weeks than Americans."
+        say: "Of 21 countries over 60 dollars an hour, only 2 work longer weeks."
         visual: {type: counter, value: {claim: n_rich_more_us}, from: 21, kicker: "COUNTRIES OVER $60 AN HOUR", label: "work longer weeks than Americans",
                  color: orange, anim: 1.0}
       - id: u09
