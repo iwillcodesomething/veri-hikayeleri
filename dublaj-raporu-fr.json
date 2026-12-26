@@ -1,0 +1,32 @@
+[
+ {
+  "key": "short-1-china-cities",
+  "lang": "fr",
+  "ok": true,
+  "audio": "is/short-1-china-cities-dublaj.fr.m4a",
+  "srt": "is/short-1-china-cities-altyazi.fr.srt",
+  "preview": null,
+  "max_speed": 1.262,
+  "overflow": [],
+  "duration": 36.047,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": []
+ },
+ {
+  "key": "short-2-india-countryside",
+  "lang": "fr",
+  "ok": true,
+  "audio": "is/short-2-india-countryside-dublaj.fr.m4a",
+  "srt": "is/short-2-india-countryside-altyazi.fr.srt",
+  "preview": null,
+  "max_speed": 1.144,
+  "overflow": [],
+  "duration": 28.971,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": []
+ }
+]
