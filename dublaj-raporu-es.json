@@ -1,0 +1,39 @@
+[
+ {
+  "key": "short-1-china-cities",
+  "lang": "es",
+  "ok": true,
+  "audio": "is/short-1-china-cities-dublaj.es.m4a",
+  "srt": "is/short-1-china-cities-altyazi.es.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 36.047,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "z04b",
+    "metin": "Unos 340 millones de personas.",
+    "karakter": 30,
+    "hedef_karakter": 27
+   }
+  ]
+ },
+ {
+  "key": "short-2-india-countryside",
+  "lang": "es",
+  "ok": true,
+  "audio": "is/short-2-india-countryside-dublaj.es.m4a",
+  "srt": "is/short-2-india-countryside-altyazi.es.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 28.971,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": []
+ }
+]
