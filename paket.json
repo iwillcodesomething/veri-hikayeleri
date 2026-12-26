@@ -1,0 +1,29 @@
+{
+  "surum": 1,
+  "dosyalar": [
+    {
+      "ad": "short-1-germany-africa-altyazi.en.srt",
+      "boyut": 395,
+      "sha256": "78fdd2c9a96ebaf27f3dbe561e0cf03dfc33daf89933f9c202da6813aadb217a",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-germany-africa-kapak.png",
+      "boyut": 1757649,
+      "sha256": "c94c67581e289ceaa57c5357f34e35e2f47ba33f474f7dbf1c0b8d90062470aa",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-germany-africa-yukleme-metni.txt",
+      "boyut": 1306,
+      "sha256": "cb1b7d120721564a340a18a9a83ab072ef8626786959d67372c5f586648f260a",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-germany-africa.mp4",
+      "boyut": 7540201,
+      "sha256": "fa7f61b9e14cda20330088b4d98909417de3ae01886817dde363ed73a168694a",
+      "parcalar": []
+    }
+  ]
+}
