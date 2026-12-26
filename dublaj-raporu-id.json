@@ -1,0 +1,92 @@
+[
+ {
+  "key": "short-1-britain-coal",
+  "lang": "id",
+  "ok": true,
+  "audio": "is/short-1-britain-coal-dublaj.id.m4a",
+  "srt": "is/short-1-britain-coal-altyazi.id.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 35.885,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "b01",
+    "metin": "Tahun 2012, batu bara menghasilkan 39,2 persen listrik Inggris.",
+    "karakter": 63,
+    "hedef_karakter": 59
+   },
+   {
+    "bolum": "b03",
+    "metin": "Lalu jatuh. Di bawah 10 persen pada 2016. Di bawah 1 persen pada 2024.",
+    "karakter": 70,
+    "hedef_karakter": 63
+   },
+   {
+    "bolum": "b05b",
+    "metin": "29,4 persen pada 2025.",
+    "karakter": 22,
+    "hedef_karakter": 20
+   }
+  ]
+ },
+ {
+  "key": "short-2-denmark-wind",
+  "lang": "id",
+  "ok": true,
+  "audio": "is/short-2-denmark-wind-dublaj.id.m4a",
+  "srt": "is/short-2-denmark-wind-altyazi.id.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 29.439,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "d04b",
+    "metin": "Angin menyalip pada 2014. Melewati setengah jaringan pada 2019.",
+    "karakter": 63,
+    "hedef_karakter": 55
+   },
+   {
+    "bolum": "d05",
+    "metin": "Batu bara kini 2,7 persen. Semua bahan bakar fosil: 8,8.",
+    "karakter": 56,
+    "hedef_karakter": 50
+   }
+  ]
+ },
+ {
+  "key": "short-3-greece-coal",
+  "lang": "id",
+  "ok": false,
+  "audio": "is/short-3-greece-coal-dublaj.id.m4a",
+  "srt": "is/short-3-greece-coal-altyazi.id.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [
+   "e03 (+1.6 sn)",
+   "e04 (+1.1 sn)",
+   "e04b (+0.8 sn)"
+  ],
+  "duration": 30.437,
+  "video_duration": null,
+  "problems": [
+   "çeviri uzun: e03 (+1.6 sn), e04 (+1.1 sn), e04b (+0.8 sn) — kısaltın (hedef karakter: e03 ≤59)"
+  ],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "e03",
+    "metin": "Lalu jatuh. Di bawah 10 persen pada 2021. Pada 2022, matahari menyalip batu bara.",
+    "karakter": 81,
+    "hedef_karakter": 59
+   }
+  ]
+ }
+]
