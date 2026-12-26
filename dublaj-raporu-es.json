@@ -1,0 +1,24 @@
+[
+ {
+  "key": "uzun-video",
+  "lang": "es",
+  "ok": true,
+  "audio": "is/uzun-video-dublaj.es.m4a",
+  "srt": "is/uzun-video-altyazi.es.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 644.011,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "m26",
+    "metin": "Un hallazgo más extraño. Algunos de los países más grandes del mundo eran más pobres en 1950 que en 1800.",
+    "karakter": 105,
+    "hedef_karakter": 99
+   }
+  ]
+ }
+]
