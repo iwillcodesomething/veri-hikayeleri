@@ -36,3 +36,11 @@ def test_harita_kodlari_iso():
     from hat.v2.geo import countries
     c = countries()
     assert {"SSD", "PSE", "ESH", "SDN"} <= set(c) and "SDS" not in c
+
+
+def test_hizli_ortalama_ayni_sonuc():
+    import numpy as np
+    from hat.v2.audio import _box
+    x = np.abs(np.random.default_rng(1).normal(0, 1, 5000))
+    for win in (2, 7, 480, 1001):
+        assert np.allclose(_box(x, win), np.convolve(x, np.ones(win) / win, mode="same"), atol=1e-9)

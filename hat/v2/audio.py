@@ -206,6 +206,17 @@ def process_voice(x: np.ndarray, sr: int, chain: str = VOICE_CHAIN) -> np.ndarra
     return y * (0.95 / peak) if peak > 0.95 else y
 
 
+def _box(x: np.ndarray, win: int) -> np.ndarray:
+    """Moving average, same result as np.convolve(x, ones(win)/win, "same") but O(n): a 10-minute track needs
+    billions of steps with np.convolve, and its threaded BLAS calls stall when two renders share the CPU."""
+    if win <= 1 or len(x) < win:
+        return np.convolve(x, np.ones(win) / win, mode="same")
+    left = (win - 1) // 2
+    c = np.concatenate([[0.0], np.cumsum(x, dtype=np.float64)])
+    i = np.arange(len(x)) + left + 1
+    return (c[np.minimum(i, len(x))] - c[np.maximum(i - win, 0)]) / win
+
+
 def mix(voice: np.ndarray, voice_sr: int, duration: float, events: list[tuple[float, str]],
         music_kw: dict | None = None, music_db: float = -17.0, duck_db: float = -9.0) -> np.ndarray:
     """Voice (mono, any rate) + generated music ducked under speech + sound effects → stereo 48 kHz."""
@@ -230,11 +241,11 @@ def mix_with_stats(voice: np.ndarray, voice_sr: int, duration: float, events: li
     # sidechain: smoothed speech envelope drives music gain
     env = np.abs(v)
     win = int(0.12 * SR)
-    env = np.convolve(env, np.ones(win) / win, mode="same")
+    env = _box(env, win)
     active = np.clip(env / 0.02, 0, 1)
     smooth = int(0.25 * SR)       # kısmayı 250 ms'de yumuşat
     if smooth > 1 and n > smooth:
-        active = np.convolve(active, np.ones(smooth) / smooth, mode="same")
+        active = _box(active, smooth)
     gain_db = music_db + duck_db * active
     gain = 10 ** (gain_db / 20)
     m = music(duration, **(music_kw or {}))[:n]
