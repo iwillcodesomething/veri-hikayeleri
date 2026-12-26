@@ -67,9 +67,11 @@ shorts:
     segs:
       s01: 7 negara bahkan tidak dua kali lebih kaya dari tahun 1800.
       s02: Sementara itu, rata-rata orang di Bumi menjadi 16 kali lebih kaya.
-      s03: 'Burundi: sekitar 620 dolar per tahun pada 1800. 829 pada 2023. 1,34 kali.'
+      s03: 'Burundi: sekitar 620 dolar per tahun pada 1800.'
+      s03b: 829 pada 2023. 1,34 kali.
       s04: 'Korea Utara: 1,45 kali.'
-      s05: Yaman, 1,48. Somalia, 1,51. Liberia, 1,52. Sudan Selatan, 1,54.
+      s05: Yaman, 1,48. Somalia, 1,51.
+      s05b: Liberia, 1,52. Sudan Selatan, 1,54.
       s06: 'Dan Republik Afrika Tengah: 1,99. Hampir dua kali.'
       s07: Data tidak menjelaskan sebabnya. Tapi kebanyakan mengalami perang panjang belakangan ini.
       s08: Negara mana yang naik paling jauh? Kisah lengkapnya di bawah.
@@ -77,7 +79,8 @@ shorts:
     title: '1960: Ghana lebih kaya dari Korea Selatan. Kini Korea 7,4 kali lebih kaya #shorts'
     segs:
       k01: Tahun 1960, Ghana lebih kaya dari Korea Selatan.
-      k02: 2.664 dolar per orang per tahun di Ghana. 1.763 di Korea.
+      k02: 2.664 dolar per orang per tahun di Ghana.
+      k02b: 1.763 di Korea.
       k03: Dari 135 negara, Korea nomor 108.
       k04: Lalu garis Korea melesat, dan Ghana naik pelan.
       k05: '2023: Korea, 50.414 dolar.'
@@ -87,11 +90,13 @@ shorts:
   short-3-two-days:
     title: 'Penghasilan setahun di Burundi diraih Singapura dalam 2,3 hari #shorts'
     segs:
-      g01: 2,3 hari. Selama itulah rata-rata orang Singapura mendapatkan penghasilan setahun orang Burundi.
+      g01: Pendapatan 2,3 hari di Singapura setara setahun penuh di Burundi.
       g02: 'Singapura: 129.555 dolar per orang per tahun.'
-      g03: 'Burundi: 829. Negara terkaya kini 156 kali lebih kaya dari yang termiskin.'
+      g03: 'Burundi: 829.'
+      g03b: Negara terkaya kini 156 kali lebih kaya dari yang termiskin.
       g04: 'Tahun 1800, jaraknya 13,5 kali: Belanda melawan RD Kongo.'
       g04b: Lalu yang kaya melesat meninggalkan semua. Cepat.
-      g05: '1900: 19,7 kali. 1950: 35,8. Kini: 156.'
+      g05: '1900: 19,7 kali. 1950: 35,8.'
+      g05b: 'Kini: 156.'
       g06: Dunia makin kaya. Tapi tidak serentak, dan tidak di semua tempat.
       g07: Negara mana yang naik paling jauh sejak 1800? Kisah lengkapnya di bawah.

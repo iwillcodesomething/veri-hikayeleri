@@ -8,7 +8,8 @@ shorts:
       b02: Bu yüzyılın en yüksek payı. Kömür çağını başlatan ülke daha az değil, daha çok yakıyordu.
       b03: Sonra düştü. 2016'da yüzde 10'un altı. 2024'te yüzde 1'in altı.
       b04: 2025'te yüzde 0,1. Her 1.000 birimde yaklaşık 1.
-      b05: Yerine ne geldi? Çoğunlukla rüzgâr. 2012'de yüzde 5,5'ten 2025'te 29,4'e.
+      b05: Yerine ne geldi? Çoğunlukla rüzgâr. 2012'de yüzde 5,5.
+      b05b: 2025'te yüzde 29,4.
       b06: 13 yıl. Şebekenin üçte birinden fazlasından neredeyse sıfıra.
       b07: Kömürü sırada kim bırakacak? Tam hikâye uzun videomuzda.
   short-2-denmark-wind:
@@ -17,7 +18,8 @@ shorts:
       d01: Danimarka elektriğinin yüzde 58'i artık rüzgârdan geliyor.
       d02: Tam olarak 57,7. Yarısından fazlası.
       d03: Hiçbir büyük üretici rüzgârdan daha fazla pay almıyor.
-      d04: 2000'de kömür yüzde 46,5, rüzgâr 11,8'di. Rüzgâr kömürü 2014'te geçti. 2019'da şebekenin yarısını aştı.
+      d04: 2000'de kömür yüzde 46,5, rüzgâr 11,8'di.
+      d04b: Rüzgâr kömürü 2014'te geçti. 2019'da şebekenin yarısını aştı.
       d05: 'Kömür artık yüzde 2,7. Tüm fosil yakıtlar birlikte: 8,8.'
       d06: Danimarka'da rüzgâr yıllar önce kazandı. Dünyanın geri kalanı uzun videomuzda.
   short-3-greece-coal:
@@ -26,6 +28,7 @@ shorts:
       e01: 2000'de Yunanistan elektriğinin yüzde 65'i kömürdendi.
       e02: Tam olarak 64,8. Şebekenin neredeyse üçte ikisi.
       e03: Sonra düştü. 2021'de yüzde 10'un altı. 2022'de güneş kömürü geçti.
-      e04: '2025''te kömür yüzde 4,7. 13 kat daha küçük. Güneş: 2010''da yüzde 0,3, 2025''te 22,2.'
+      e04: 2025'te kömür yüzde 4,7. 13 kat daha küçük.
+      e04b: Güneş yüzde 22,2. 2010'da 0,3'tü.
       e05: Yunanistan artık büyük üreticiler arasında güneşte 3 numara.
       e06: Kömürü sırada hangi ülke bırakacak? Tam hikâye uzun videomuzda.

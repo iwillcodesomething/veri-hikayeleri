@@ -5,9 +5,12 @@ shorts:
     title: 'Las ciudades de China sumaron 738 millones de personas desde 1980 #shorts'
     segs:
       z01: Desde 1980, las ciudades chinas sumaron 738 millones de personas.
-      z02: En 1980, unos 190 millones de chinos vivían en ciudades. En 2024, 928 millones.
-      z03: De cada 100 personas en China, 19 vivían en ciudades en 1980. Hoy, 66.
-      z04: 'Solo el aumento es más del doble de toda la población de Estados Unidos: unos 340 millones.'
+      z02: En 1980, unos 190 millones de chinos vivían en ciudades.
+      z02b: En 2024, 928 millones.
+      z03: En 1980, 19 de cada 100 chinos vivían en ciudades.
+      z03b: Hoy, 66 de cada 100.
+      z04: Solo el aumento es más del doble de la población de Estados Unidos.
+      z04b: Unos 340 millones de personas.
       z05: En promedio, más de 45.000 nuevos urbanitas cada día, durante 44 años.
       z07: ¿De dónde vino tanta gente? La historia completa, en el video largo.
   short-2-india-countryside:
@@ -16,6 +19,7 @@ shorts:
       r01: 938 millones de personas viven en el campo de la India.
       r02: Más que Estados Unidos, Indonesia y Pakistán juntos.
       r03: 'Solo 2 países tienen más población total: China y la propia India.'
-      r04: 'Y sigue creciendo. 358 millones en 1960. 938 millones ahora: 2,6 veces más, un récord.'
+      r04: Y sigue creciendo. 358 millones en 1960.
+      r04b: '938 millones ahora: 2,6 veces más, un récord.'
       r05: De cada 100 indios, solo 35 viven en ciudades.
       r06: El mundo se volvió urbano. La India, todavía no. La historia completa, en el video largo.

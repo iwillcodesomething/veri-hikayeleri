@@ -148,13 +148,17 @@ shorts:
             - {label: "UNDER 1%", year: {claim: uk_under1}}
       - id: b04
         role: payoff
-        say: "In 2025: 0.1 percent. About 1 in every 1,000 units of electricity."
+        say: "In 2025: 0.1 percent. About 1 in every 1,000 units."
         visual: {type: people, total: 1000, cols: 40, from: 392, to: {claim: uk_coal_per1000}, color: red,
                  title: "UK electricity from coal, per 1,000 units (2025)"}
       - id: b05
         role: build
-        say: "What replaced it? Wind, mostly. From 5.5 percent in 2012 to 29.4 percent in 2025."
-        visual: {type: slam, lines: ["WIND", "5.5% → 29.4%"], colors: [cyan, text], sizes: [200, 130], times: [0.05, 0.7]}
+        say: "What replaced it? Wind, mostly. 5.5 percent in 2012."
+        visual: {type: slam, lines: ["WIND, 2012", "5.5%"], colors: [cyan, text], sizes: [130, 230], times: [0.05, 1.6]}
+      - id: b05b
+        role: build
+        say: "29.4 percent in 2025."
+        visual: {type: counter, value: {claim: uk_wind_2025}, from: 5.5, suffix: "%", kicker: "UK, 2025", label: "of electricity from wind", color: cyan, anim: 1.0}
       - id: b06
         role: context
         say: "13 years. From more than a third of the grid to almost nothing."
@@ -199,8 +203,12 @@ shorts:
           vmax: 65
           anim: 0.9
       - id: d04
+        role: build
+        say: "In 2000, coal made 46.5 percent and wind 11.8."
+        visual: {type: slam, lines: ["DENMARK, 2000", "COAL 46.5%", "WIND 11.8%"], colors: [muted, red, cyan], sizes: [110, 150, 150], times: [0.05, 0.6, 2.8]}
+      - id: d04b
         role: turn
-        say: "In 2000, coal made 46.5 percent and wind 11.8. Wind passed coal in 2014. It passed half the grid in 2019."
+        say: "Wind passed coal in 2014. It passed half the grid in 2019."
         visual:
           type: milestones
           gaps: false
@@ -255,7 +263,12 @@ shorts:
             - {label: "SUN > COAL", year: {claim: gr_solar_passes_coal}}
       - id: e04
         role: build
-        say: "In 2025, coal made 4.7 percent. 13 times smaller. Solar: 0.3 percent in 2010, 22.2 in 2025."
+        say: "In 2025, coal made 4.7 percent. 13 times smaller."
+        visual: {type: people, total: 100, cols: 10, from: 64.8, to: {claim: gr_coal_2025}, color: red,
+                 title: "Greek electricity from coal, per 100 units (2025)"}
+      - id: e04b
+        role: build
+        say: "Solar: 22.2 percent, up from 0.3 in 2010."
         visual: {type: counter, value: {claim: gr_solar_2025}, from: 0.3, suffix: "%", kicker: "GREECE, 2025", label: "of electricity from solar",
                  color: yellow, anim: 1.0}
       - id: e05

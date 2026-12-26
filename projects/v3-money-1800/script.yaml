@@ -766,7 +766,11 @@ shorts:
         visual: {type: slam, lines: ["THE WORLD:", "16X RICHER"], colors: [muted, yellow], sizes: [130, 200], times: [0.05, 0.6]}
       - id: s03
         role: build
-        say: "Burundi: about $620 a year in 1800. $829 in 2023. 1.34 times."
+        say: "Burundi, 1800: about $620 a year."
+        visual: {type: slam, lines: ["BURUNDI, 1800", "ABOUT $620", "A YEAR"], colors: [muted, text, text], sizes: [120, 170, 130], times: [0.05, 1.2, 2.6]}
+      - id: s03b
+        role: build
+        say: "2023: $829. 1.34 times."
         visual:
           type: line
           title: "Income per person: Burundi vs the world (2021 $)"
@@ -789,9 +793,12 @@ shorts:
                  title: "Income per person, 1800 → 2023", color: red}
       - id: s05
         role: build
-        say: "Yemen, 1.48. Somalia, 1.51. Liberia, 1.52. South Sudan, 1.54."
-        visual: {type: slam, lines: ["YEMEN 1.48X", "SOMALIA 1.51X", "LIBERIA 1.52X", "SOUTH SUDAN 1.54X"], colors: [text, text, text, text],
-                 sizes: [110, 110, 110, 110], times: [0.05, 0.5, 0.95, 1.4]}
+        say: "Yemen, 1.48. Somalia, 1.51."
+        visual: {type: slam, lines: ["YEMEN 1.48X", "SOMALIA 1.51X"], colors: [text, text], sizes: [130, 130], times: [0.05, 1.3]}
+      - id: s05b
+        role: build
+        say: "Liberia, 1.52. South Sudan, 1.54."
+        visual: {type: slam, lines: ["LIBERIA 1.52X", "SOUTH SUDAN 1.54X"], colors: [text, text], sizes: [130, 115], times: [0.05, 1.5]}
       - id: s06
         role: turn
         say: "And the Central African Republic: 1.99. Just under double."
@@ -829,7 +836,12 @@ shorts:
         visual: {type: slam, lines: ["1960:", "GHANA > SOUTH KOREA"], colors: [muted, yellow], sizes: [140, 130], times: [0.05, 0.5]}
       - id: k02
         role: build
-        say: "$2,664 a year per person in Ghana. $1,763 in Korea."
+        say: "Ghana: $2,664 a year per person."
+        visual: {type: globe, iso: GHA, from: [-40, 20], zoom: 2.0, anim: 1.0, label: "GHANA, 1960", value: {claim: gh1960}, prefix: "$",
+                 title: "Income per person, 1960 (2021 $)", color: orange}
+      - id: k02b
+        role: build
+        say: "South Korea: $1,763."
         visual:
           type: rank
           title: "Income per person, 1960 (2021 $)"
@@ -909,7 +921,7 @@ shorts:
     segments:
       - id: g01
         role: hook
-        say: "2.3 days. That's how long it takes the average person in Singapore to earn what someone in Burundi gets in a year."
+        say: "2.3 days of income in Singapore equal a full year in Burundi."
         visual: {type: slam, lines: ["2.3 DAYS", "= 1 YEAR"], colors: [yellow, red], sizes: [230, 170], times: [0.05, 0.6]}
       - id: g02
         role: build
@@ -918,12 +930,16 @@ shorts:
                  title: "Income per person, 2023 (2021 $)", color: yellow}
       - id: g03
         role: build
-        say: "Burundi: $829. The richest country is now 156 times richer than the poorest."
+        say: "Burundi: $829."
         visual: {type: globe, iso: BDI, from: [100, 0], zoom: 2.4, anim: 1.0, label: "BURUNDI", value: {claim: bi2023}, prefix: "$",
                  title: "Income per person, 2023 (2021 $)", color: red}
+      - id: g03b
+        role: build
+        say: "The richest country is now 156 times richer than the poorest."
+        visual: {type: counter, value: {claim: gap2023}, from: 1, suffix: "x", kicker: "RICHEST VS POOREST, 2023", label: "income per person", color: red, anim: 1.0}
       - id: g04
         role: turn
-        say: "In 1800, the gap was 13.5 times: the Netherlands against DR Congo."
+        say: "In 1800, the Netherlands led DR Congo by just 13.5 times."
         visual:
           type: rank
           title: "Income per person, 1800 (2021 $)"
@@ -955,9 +971,12 @@ shorts:
             - {dataset: gapminder_fasttrack, entity: World, column: gdp, scale: 1000, color: cyan, label: "World"}
       - id: g05
         role: build
-        say: "1900: 19.7 times. 1950: 35.8. Today: 156."
-        visual: {type: slam, lines: ["1800: 13.5X", "1900: 19.7X", "1950: 35.8X", "2023: 156X"], colors: [text, text, text, red],
-                 sizes: [110, 110, 110, 150], times: [0.05, 0.5, 0.95, 1.4]}
+        say: "1900: 19.7 times. 1950: 35.8."
+        visual: {type: slam, lines: ["1800: 13.5X", "1900: 19.7X", "1950: 35.8X"], colors: [muted, text, text], sizes: [120, 120, 120], times: [0.05, 0.5, 2.4]}
+      - id: g05b
+        role: payoff
+        say: "Today: 156."
+        visual: {type: slam, lines: ["2023:", "156X"], colors: [muted, red], sizes: [140, 260], times: [0.05, 0.5]}
       - id: g06
         role: context
         say: "The world got richer. Just not all at once, and not everywhere."

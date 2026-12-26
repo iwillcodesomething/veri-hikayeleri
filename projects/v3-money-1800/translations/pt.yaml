@@ -67,9 +67,11 @@ shorts:
     segs:
       s01: 7 países não têm nem o dobro da riqueza de 1800.
       s02: Enquanto isso, a pessoa média no planeta ficou 16 vezes mais rica.
-      s03: 'Burundi: cerca de 620 dólares por ano em 1800. 829 em 2023. 1,34 vez.'
+      s03: 'Burundi: cerca de 620 dólares por ano em 1800.'
+      s03b: 829 em 2023. 1,34 vez.
       s04: 'Coreia do Norte: 1,45 vez.'
-      s05: Iêmen, 1,48. Somália, 1,51. Libéria, 1,52. Sudão do Sul, 1,54.
+      s05: Iêmen, 1,48. Somália, 1,51.
+      s05b: Libéria, 1,52. Sudão do Sul, 1,54.
       s06: 'E a República Centro-Africana: 1,99. Quase o dobro.'
       s07: Os dados não dizem por quê. Mas a maioria viveu longas guerras nas últimas décadas.
       s08: E que país mais subiu? A história completa, abaixo.
@@ -77,7 +79,8 @@ shorts:
     title: '1960: Gana era mais rica que a Coreia do Sul. Hoje a Coreia é 7,4x mais rica #shorts'
     segs:
       k01: Em 1960, Gana era mais rica que a Coreia do Sul.
-      k02: 2.664 dólares por ano por pessoa em Gana. 1.763 na Coreia.
+      k02: 2.664 dólares por ano por pessoa em Gana.
+      k02b: 1.763 na Coreia.
       k03: Entre 135 países, a Coreia era a número 108.
       k04: Aí a linha da Coreia dispara, e a de Gana sobe devagar.
       k05: '2023: Coreia, 50.414 dólares.'
@@ -87,11 +90,13 @@ shorts:
   short-3-two-days:
     title: 'O que Burundi ganha em um ano, Singapura ganha em 2,3 dias #shorts'
     segs:
-      g01: 2,3 dias. É o tempo que a pessoa média em Singapura leva para ganhar o que alguém em Burundi recebe em um ano.
+      g01: 2,3 dias de renda em Singapura valem um ano inteiro em Burundi.
       g02: 'Singapura: 129.555 dólares por ano por pessoa.'
-      g03: 'Burundi: 829. O país mais rico é 156 vezes mais rico que o mais pobre.'
+      g03: 'Burundi: 829.'
+      g03b: O país mais rico é 156 vezes mais rico que o mais pobre.
       g04: 'Em 1800, a distância era de 13,5 vezes: Holanda contra RD Congo.'
       g04b: Depois os ricos se afastaram de todos. Rápido.
-      g05: '1900: 19,7 vezes. 1950: 35,8. Hoje: 156.'
+      g05: '1900: 19,7 vezes. 1950: 35,8.'
+      g05b: 'Hoje: 156.'
       g06: O mundo ficou mais rico. Mas não ao mesmo tempo, nem em todo lugar.
       g07: Que país mais subiu desde 1800? A história completa, abaixo.

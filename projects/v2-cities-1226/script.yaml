@@ -113,7 +113,11 @@ shorts:
         visual: {type: slam, lines: ["CHINA'S CITIES", "+738 MILLION"], colors: [text, yellow], sizes: [130, 190], times: [0.05, 0.6]}
       - id: z02
         role: build
-        say: "In 1980, about 190 million Chinese lived in cities. In 2024, 928 million."
+        say: "In 1980, about 190 million Chinese lived in cities."
+        visual: {type: slam, lines: ["1980:", "190 MILLION", "IN CITIES"], colors: [muted, yellow, text], sizes: [130, 170, 130], times: [0.05, 0.7, 2.6]}
+      - id: z02b
+        role: build
+        say: "In 2024, 928 million."
         visual:
           type: line
           title: "China: people living in cities (millions)"
@@ -129,17 +133,26 @@ shorts:
           series: [{dataset: gapminder_urban, entity: China, column: urban_pop, scale: 1.0e+6, color: yellow}]
       - id: z03
         role: build
-        say: "Out of every 100 people in China, 19 lived in cities in 1980. Today, 66."
+        say: "In 1980, 19 of every 100 Chinese lived in cities."
+        visual: {type: people, total: 100, cols: 10, from: 0, to: {claim: cn_pct_1980}, color: yellow,
+                 title: "Out of every 100 people in China, living in cities (1980)"}
+      - id: z03b
+        role: build
+        say: "Today, 66 of every 100."
         visual: {type: people, total: 100, cols: 10, from: 19, to: {claim: cn_pct_2024}, color: yellow,
                  title: "Out of every 100 people in China, living in cities"}
       - id: z04
         role: turn
-        say: "The increase alone is more than twice the whole population of the United States. That's about 340 million people."
+        say: "The increase alone is more than twice the population of the United States."
+        visual: {type: slam, lines: ["THE INCREASE:", "MORE THAN 2X", "THE USA"], colors: [muted, yellow, text], sizes: [120, 160, 150], times: [0.05, 0.9, 2.4]}
+      - id: z04b
+        role: context
+        say: "That's about 340 million people."
         visual: {type: globe, iso: USA, from: [20, 30], zoom: 1.2, anim: 1.0, label: "USA, 2024", value: {claim: us_total_2024}, suffix: "M",
                  title: "Total population", color: orange}
       - id: z05
         role: build
-        say: "On average, more than 45,000 new city dwellers every single day, for 44 years."
+        say: "On average, more than 45,000 new city dwellers a day, for 44 years."
         visual:
           type: line
           title: "China's city dwellers vs all Americans (millions)"
@@ -194,7 +207,11 @@ shorts:
         visual: {type: slam, lines: ["BIGGER THAN", "EVERY COUNTRY", "BUT 2"], colors: [text, text, yellow], sizes: [130, 130, 190], times: [0.05, 0.6, 1.2]}
       - id: r04
         role: build
-        say: "And it is still growing. 358 million in 1960. 938 million now: 2.6 times as many, and a record."
+        say: "And it is still growing. 358 million in 1960."
+        visual: {type: slam, lines: ["1960:", "358 MILLION"], colors: [muted, text], sizes: [140, 180], times: [0.05, 1.2]}
+      - id: r04b
+        role: build
+        say: "938 million now: 2.6 times as many, and a record."
         visual:
           type: line
           title: "India: people living outside cities (millions)"

@@ -8,7 +8,8 @@ shorts:
       b02: Sa plus forte part du siècle. Le pays qui a lancé l'ère du charbon en brûlait plus, pas moins.
       b03: Puis la chute. Moins de 10 pour cent en 2016. Moins de 1 en 2024.
       b04: 'En 2025 : 0,1 pour cent. Une unité sur 1 000.'
-      b05: Qui l'a remplacé ? Surtout le vent. De 5,5 pour cent en 2012 à 29,4 en 2025.
+      b05: Qui l'a remplacé ? Surtout le vent. 5,5 pour cent en 2012.
+      b05b: 29,4 pour cent en 2025.
       b06: 13 ans. De plus d'un tiers du réseau à presque rien.
       b07: Qui quittera le charbon ensuite ? L'histoire complète est dans la vidéo longue.
   short-2-denmark-wind:
@@ -17,7 +18,8 @@ shorts:
       d01: 58 pour cent de l'électricité danoise vient désormais du vent.
       d02: 57,7 exactement. Plus de la moitié.
       d03: Aucun autre grand producteur ne tire autant du vent.
-      d04: En 2000, le charbon faisait 46,5 pour cent, le vent 11,8. Le vent l'a dépassé en 2014. Et la moitié du réseau en 2019.
+      d04: En 2000, le charbon faisait 46,5 pour cent, le vent 11,8.
+      d04b: Le vent l'a dépassé en 2014. Et la moitié du réseau en 2019.
       d05: 'Le charbon n''est plus qu''à 2,7 pour cent. Tous les fossiles réunis : 8,8.'
       d06: Au Danemark, le vent a gagné depuis longtemps. Le reste du monde ? Dans la vidéo longue.
   short-3-greece-coal:
@@ -26,6 +28,7 @@ shorts:
       e01: En 2000, le charbon produisait 65 pour cent de l'électricité grecque.
       e02: 64,8 exactement. Presque deux tiers du réseau.
       e03: Puis la chute. Moins de 10 pour cent en 2021. Et en 2022, le soleil dépasse le charbon.
-      e04: 'En 2025, le charbon fait 4,7 pour cent. 13 fois moins. Le solaire : 0,3 pour cent en 2010, 22,2 en 2025.'
+      e04: En 2025, le charbon fait 4,7 pour cent. 13 fois moins.
+      e04b: 'Le solaire : 22,2 pour cent, contre 0,3 en 2010.'
       e05: La Grèce est désormais numéro 3 du solaire parmi les grands producteurs.
       e06: Quel pays quittera le charbon ensuite ? L'histoire complète est dans la vidéo longue.
