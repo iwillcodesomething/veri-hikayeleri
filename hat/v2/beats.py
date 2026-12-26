@@ -376,7 +376,9 @@ class Line(Beat):
         x0, y0, x1, y1 = self.ctx.zone
         top = y0 + (0.30 if self.spec.get("ticker") else 0.10) * (y1 - y0)
         bottom = 0.08 if self.ctx.vertical else 0.14
-        return self.ctx.W * 0.11, top, self.ctx.W * 0.86, y1 - bottom * (y1 - y0)
+        # wide frames are re-framed (zoomed, shifted) on every sentence: keep "$20,000" axis labels clear of the edge
+        left = float(self.spec.get("box_left", 0.11 if self.ctx.vertical else 0.155))
+        return self.ctx.W * left, top, self.ctx.W * 0.86, y1 - bottom * (y1 - y0)
 
     def draw(self, canvas, t, dur):
         ctx, u, s = self.ctx, self.u, self.spec
