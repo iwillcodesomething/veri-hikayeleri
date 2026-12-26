@@ -1,0 +1,67 @@
+[
+ {
+  "key": "short-1-seven",
+  "lang": "es",
+  "ok": true,
+  "audio": "is/short-1-seven-dublaj.es.m4a",
+  "srt": "is/short-1-seven-altyazi.es.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 36.634,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "s05",
+    "metin": "Yemen 1,48, Somalia 1,51.",
+    "karakter": 25,
+    "hedef_karakter": 22
+   },
+   {
+    "bolum": "s05b",
+    "metin": "Liberia 1,52, Sudán del Sur 1,54.",
+    "karakter": 33,
+    "hedef_karakter": 30
+   }
+  ]
+ },
+ {
+  "key": "short-2-korea-ghana",
+  "lang": "es",
+  "ok": true,
+  "audio": "is/short-2-korea-ghana-dublaj.es.m4a",
+  "srt": "is/short-2-korea-ghana-altyazi.es.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 34.886,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": [
+   {
+    "bolum": "k04",
+    "metin": "Entonces la línea de Corea despega, y la de Ghana sube despacio.",
+    "karakter": 64,
+    "hedef_karakter": 57
+   }
+  ]
+ },
+ {
+  "key": "short-3-two-days",
+  "lang": "es",
+  "ok": true,
+  "audio": "is/short-3-two-days-dublaj.es.m4a",
+  "srt": "is/short-3-two-days-altyazi.es.srt",
+  "preview": null,
+  "max_speed": 1.3,
+  "overflow": [],
+  "duration": 36.112,
+  "video_duration": null,
+  "problems": [],
+  "cer": null,
+  "budget": []
+ }
+]
