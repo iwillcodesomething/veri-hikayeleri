@@ -10,20 +10,16 @@
       "yayin_utc": "2026-12-30T11:00:00Z",
       "gizlilik": "private",
       "onay": "Ekrem, 2026-12-26 19:22 UTC, proje sohbeti (cmsg_01QsmUwM5sNG1oXU3osDgMJgNUYtPkBLaXDtozAdGe3e4u): \"Evet, 10unu da yayınla\" (takvim: cmsg_01QsmUwM5sNG1oXU3osDgMJg8crJAz4L3fAd3w6HM7AjQB)",
-      "durum": "bekliyor",
-      "video_id": null,
-      "eksik": [
-        "altyazi:en",
-        "altyazi:es",
-        "altyazi:pt",
-        "kucuk_resim"
-      ],
+      "durum": "tamam",
+      "video_id": "EwdCbQlxdAU",
+      "eksik": [],
       "sonraki_deneme_utc": null,
-      "deneme": 0,
+      "deneme": 1,
       "notlar": [
         "yayın saati Ekrem'in onayladığı takvimden tek tek yazıldı"
       ],
-      "eklendi_utc": "2026-12-26T19:31:21Z"
+      "eklendi_utc": "2026-12-26T19:31:21Z",
+      "yuklendi_utc": "2026-12-27T15:00:11Z"
     },
     {
       "kimlik": "paket/2026-12-26-money-1800-shortlar#short-1-china-cities",
@@ -34,20 +30,16 @@
       "yayin_utc": "2026-12-30T23:00:00Z",
       "gizlilik": "private",
       "onay": "Ekrem, 2026-12-26 19:22 UTC, proje sohbeti (cmsg_01QsmUwM5sNG1oXU3osDgMJgNUYtPkBLaXDtozAdGe3e4u): \"Evet, 10unu da yayınla\" (takvim: cmsg_01QsmUwM5sNG1oXU3osDgMJg8crJAz4L3fAd3w6HM7AjQB)",
-      "durum": "bekliyor",
-      "video_id": null,
-      "eksik": [
-        "altyazi:en",
-        "altyazi:es",
-        "altyazi:pt",
-        "kucuk_resim"
-      ],
+      "durum": "tamam",
+      "video_id": "8Y0tkpWAszw",
+      "eksik": [],
       "sonraki_deneme_utc": null,
-      "deneme": 0,
+      "deneme": 1,
       "notlar": [
         "yayın saati Ekrem'in onayladığı takvimden tek tek yazıldı"
       ],
-      "eklendi_utc": "2026-12-26T19:31:21Z"
+      "eklendi_utc": "2026-12-26T19:31:21Z",
+      "yuklendi_utc": "2026-12-27T15:00:51Z"
     },
     {
       "kimlik": "paket/2026-12-26-money-1800-shortlar#short-1-seven",
@@ -58,20 +50,16 @@
       "yayin_utc": "2026-12-29T11:00:00Z",
       "gizlilik": "private",
       "onay": "Ekrem, 2026-12-26 19:22 UTC, proje sohbeti (cmsg_01QsmUwM5sNG1oXU3osDgMJgNUYtPkBLaXDtozAdGe3e4u): \"Evet, 10unu da yayınla\" (takvim: cmsg_01QsmUwM5sNG1oXU3osDgMJg8crJAz4L3fAd3w6HM7AjQB)",
-      "durum": "bekliyor",
-      "video_id": null,
-      "eksik": [
-        "altyazi:en",
-        "altyazi:es",
-        "altyazi:pt",
-        "kucuk_resim"
-      ],
+      "durum": "tamam",
+      "video_id": "Kfi2h-4wark",
+      "eksik": [],
       "sonraki_deneme_utc": null,
-      "deneme": 0,
+      "deneme": 1,
       "notlar": [
         "yayın saati Ekrem'in onayladığı takvimden tek tek yazıldı"
       ],
-      "eklendi_utc": "2026-12-26T19:31:21Z"
+      "eklendi_utc": "2026-12-26T19:31:21Z",
+      "yuklendi_utc": "2026-12-27T14:59:35Z"
     },
     {
       "kimlik": "paket/2026-12-26-money-1800-shortlar#short-2-denmark-wind",
@@ -90,7 +78,7 @@
         "altyazi:pt",
         "kucuk_resim"
       ],
-      "sonraki_deneme_utc": null,
+      "sonraki_deneme_utc": "2026-12-28T08:10:00Z",
       "deneme": 0,
       "notlar": [
         "yayın saati Ekrem'in onayladığı takvimden tek tek yazıldı"
@@ -114,7 +102,7 @@
         "altyazi:pt",
         "kucuk_resim"
       ],
-      "sonraki_deneme_utc": null,
+      "sonraki_deneme_utc": "2026-12-28T08:10:00Z",
       "deneme": 0,
       "notlar": [
         "yayın saati Ekrem'in onayladığı takvimden tek tek yazıldı"
@@ -138,8 +126,8 @@
         "altyazi:pt",
         "kucuk_resim"
       ],
-      "sonraki_deneme_utc": null,
-      "deneme": 0,
+      "sonraki_deneme_utc": "2026-12-28T08:10:00Z",
+      "deneme": 1,
       "notlar": [
         "yayın saati Ekrem'in onayladığı takvimden tek tek yazıldı"
       ],
@@ -162,7 +150,7 @@
         "altyazi:pt",
         "kucuk_resim"
       ],
-      "sonraki_deneme_utc": null,
+      "sonraki_deneme_utc": "2026-12-28T08:10:00Z",
       "deneme": 0,
       "notlar": [
         "yayın saati Ekrem'in onayladığı takvimden tek tek yazıldı"
@@ -186,7 +174,7 @@
         "altyazi:pt",
         "kucuk_resim"
       ],
-      "sonraki_deneme_utc": null,
+      "sonraki_deneme_utc": "2026-12-28T08:10:00Z",
       "deneme": 0,
       "notlar": [
         "yayın saati Ekrem'in onayladığı takvimden tek tek yazıldı"
@@ -195,6 +183,7 @@
     }
   ],
   "harcama": {
-    "2026-12-26": 8200
+    "2026-12-26": 8200,
+    "2026-12-27": 8552
   }
 }
