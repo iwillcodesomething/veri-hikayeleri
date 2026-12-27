@@ -1,16 +1,16 @@
 {
   "donem": [
-    "2026-11-27",
-    "2026-12-24"
+    "2026-11-28",
+    "2026-12-25"
   ],
   "hedef_yuzde": 50,
   "yeni_baslangic": "2026-12-23",
   "eski": {
     "n": 6,
-    "mean": 50.428333333333335,
-    "sd": 26.23819309073448,
-    "se": 10.711697474153095,
-    "weighted": 43.140676691729325
+    "mean": 181.53666666666666,
+    "sd": 345.5763791503503,
+    "se": 141.08096601282227,
+    "weighted": 106.31538268506901
   },
   "yeni": {
     "n": 0,
@@ -22,8 +22,8 @@
   "karar": "VERİ YETERSİZ",
   "gerekce": "Yeni formatta 0 olgun Short var, karar için en az 5 gerekli.",
   "notlar": [
-    "15 Short henüz 3 günlük değil ya da yayında değil; sayılmadı.",
-    "2 Short 30 izlenmenin altında; yüzdesi gürültülü olduğu için sayılmadı."
+    "17 Short henüz 3 günlük değil ya da yayında değil; sayılmadı.",
+    "3 Short 30 izlenmenin altında; yüzdesi gürültülü olduğu için sayılmadı."
   ],
   "videolar": {
     "eski": [
@@ -32,48 +32,42 @@
         "baslik": "The day Earth stops growing: 10.29 billion in 2084 #shorts",
         "yayin": "2026-12-21",
         "izlenme": 64,
-        "ort_izlenme_yuzde": 886.65,
-        "kalma": 0.453125
+        "ort_izlenme_yuzde": 886.65
       },
       {
         "id": "cX5itbSLqT8",
         "baslik": "South Korea is disappearing: 100 people, 13 grandchildren #shorts",
         "yayin": "2026-12-20",
         "izlenme": 49,
-        "ort_izlenme_yuzde": 50.57000000000001,
-        "kalma": 0.6530612244897959
+        "ort_izlenme_yuzde": 50.57000000000001
       },
       {
         "id": "y1-oC5QJJC0",
         "baslik": "Today's cities hold more people than the whole world in 1960 #Shorts",
         "yayin": "2026-12-19",
-        "izlenme": 155,
-        "ort_izlenme_yuzde": 38.5,
-        "kalma": 0.38064516129032255
+        "izlenme": 154,
+        "ort_izlenme_yuzde": 38.5
       },
       {
         "id": "sPCrLSA6uO8",
         "baslik": "The year most people started living in cities #Shorts",
         "yayin": "2026-12-19",
         "izlenme": 123,
-        "ort_izlenme_yuzde": 53.06999999999999,
-        "kalma": 0.21951219512195122
+        "ort_izlenme_yuzde": 53.06999999999999
       },
       {
         "id": "R7dnssJPUH0",
         "baslik": "42% of the world's solar power comes from one country #Shorts",
         "yayin": "2026-12-19",
         "izlenme": 328,
-        "ort_izlenme_yuzde": 33.25,
-        "kalma": 0.17073170731707318
+        "ort_izlenme_yuzde": 33.25
       },
       {
         "id": "yrg5y4yE5bc",
         "baslik": "Pakistan's solar jump: 2.8% to 19% in five years #Shorts",
         "yayin": "2026-12-19",
         "izlenme": 79,
-        "ort_izlenme_yuzde": 27.18,
-        "kalma": 0.16455696202531644
+        "ort_izlenme_yuzde": 27.18
       }
     ],
     "yeni": []

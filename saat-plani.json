@@ -1,21 +1,21 @@
 {
   "donem": [
-    "2026-11-27",
-    "2026-12-24"
+    "2026-11-28",
+    "2026-12-25"
   ],
   "mevcut_saat": 0.8,
   "haftalik_saat": 0.21,
   "gereken_haftalik_saat": 76.9,
   "uzun_video": 5,
-  "izlenen_uzun_video": 3,
-  "izlenme_per_video": 23.3,
-  "ort_izleme_dk": 0.73,
-  "ort_uzunluk_dk": 8.2,
-  "tutma_yuzde": 8.9,
+  "izlenen_uzun_video": 4,
+  "izlenme_per_video": 17.2,
+  "ort_izleme_dk": 0.74,
+  "ort_uzunluk_dk": 8.6,
+  "tutma_yuzde": 8.6,
   "carpan": 361.9,
-  "tutma_carpani": 2.82,
+  "tutma_carpani": 2.91,
   "karar": "HIZLANMALI",
-  "gerekce": "Haftada 0.2 saat, gereken 76.9 (×361.9). Tutma %25'e çıkarsa ×2.82 gelir; kalan ×128.3 için ya video başına ~2993 izlenme (şimdi 23) ya da haftada ~257 uzun video gerekir.",
+  "gerekce": "Haftada 0.2 saat, gereken 76.9 (×361.9). Tutma %25'e çıkarsa ×2.91 gelir; kalan ×124.2 için ya video başına ~2143 izlenme (şimdi 17) ya da haftada ~248 uzun video gerekir.",
   "trafik": {
     "Abone akışı": 56.5,
     "Önerilen videolar": 33.3,
