@@ -25,7 +25,7 @@ python -m hat beceriler             # gizli iwillcodesomething/mizah-duygu (main
 # 0. Önce günlük ölçümü oku: git fetch -q origin olcumler && git show origin/olcumler:ozet.md
 #    (son 7 gün / 1.000 hedefi, tutan ve tutmayan Short'lar, konu ortancaları; docs/OLCUM-VE-KONU-SECIMI.md "Günlük ölçüm").
 #    Hazır paket yoksa konu ve sıra seçiminde bu sayılar radardan ve becerilerden önce gelir.
-#    Sonra izlenme raporunu oku: raporlar dalında son.md (en üstte 4.000 saat ilerlemesi); kurallar docs/OLCUM-VE-KONU-SECIMI.md
+#    Sonra izlenme raporunu oku: raporlar dalında son.md (en üstte 8.000 saat ilerlemesi; 1 Şubat 2027 eşiği); kurallar docs/OLCUM-VE-KONU-SECIMI.md
 #    + raporlar dalında tutma-kurallari.md (V1, izlenme eğrisinden çıkan kurallar): senaryoyu bu kurallara göre yaz;
 #      dosya yoksa ya da "Henüz eğri verisi yok" diyorsa FORMAT-V3 yeter.
 export HAT_RADAR_DURUM=/mnt/project-files/youtube/radar-durum.json   # V3: veri deposu durumunun ortak kopyası

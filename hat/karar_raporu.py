@@ -20,6 +20,7 @@ from pathlib import Path
 
 from . import dil_getirisi, short_deney, uzun_tutma, vay_kalibre
 from .olcum import REPORT_NAME, VERI_YETERSIZ, write_pair
+from .ypp import ABONE as YPP_ABONE, ABONE_YAZI, SAAT as YPP_SAAT, SAAT_YAZI
 
 BASLANGIC_ABONE = 1          # 20.12.2026, kanal yayına girdiğinde
 BASLANGIC = "2026-12-20"
@@ -53,6 +54,9 @@ def ypp_pace(reps: list[dict]) -> dict:
     cur = reps[-1]["ypp"] if reps and reps[-1].get("ypp") else None
     if not cur:
         return {"durum": None}
+    # Eski raporlar 4.000 saatlik eşiği yazmıştı; hedef her zaman güncel eşik (1 Şubat 2027 kuralı, hat/ypp.py).
+    cur = dict(cur, saat_esik=YPP_SAAT, abone_esik=YPP_ABONE,
+               saat_yuzde=round(100 * float(cur.get("uzun_saat", 0)) / YPP_SAAT, 1))
     out = {"durum": cur, "haftalik_saat": None, "kalan_hafta": None}
     if len(reps) >= 2 and reps[-2].get("ypp"):
         d0 = dt.date.fromisoformat(reps[-2]["donem"][1])
@@ -86,9 +90,9 @@ def decide_ypp(p: dict) -> tuple[str, str]:
     if not p.get("kalan_hafta"):
         return "UZUN VİDEOYA AĞIRLIK VER", "Uzun video izlenme saati son iki rapor arasında artmadı."
     if p["kalan_hafta"] > YPP_HAFTA:
-        return "UZUN VİDEOYA AĞIRLIK VER", (f"Bu hızla 4.000 saate ~{p['kalan_hafta']:.0f} hafta (tahmin, doğrusal); "
+        return "UZUN VİDEOYA AĞIRLIK VER", (f"Bu hızla {SAAT_YAZI} saate ~{p['kalan_hafta']:.0f} hafta (tahmin, doğrusal); "
                                             "12 ay sınırının dışında.")
-    return "SÜRDÜR", f"Bu hızla 4.000 saate ~{p['kalan_hafta']:.0f} hafta (tahmin, doğrusal)."
+    return "SÜRDÜR", f"Bu hızla {SAAT_YAZI} saate ~{p['kalan_hafta']:.0f} hafta (tahmin, doğrusal)."
 
 
 def build(folder: Path, scores: list[dict] | None = None, now: dt.date | None = None) -> dict:
@@ -142,8 +146,9 @@ def render_markdown(res: dict) -> str:
               f"- Son 7 gün izlenme: {_v(gr['son7_izlenme'], '{:.0f}')} (önceki 7 gün "
               f"{_v(gr['onceki7_izlenme'], '{:.0f}')}, değişim {_v(gr['degisim_yuzde'], '{:+.1f}%')})", "",
               "## YPP (para kazanma eşiği)", "",
-              f"- Uzun video izlenme saati: {_v(ypp.get('uzun_saat'))} / 4.000 ({_v(ypp.get('saat_yuzde'), '%{}')})",
-              f"- Abone: {_v(ypp.get('abone'))} / 1.000 ({_v(ypp.get('abone_yuzde'), '%{}')})",
+              f"- Uzun video izlenme saati: {_v(ypp.get('uzun_saat'))} / {SAAT_YAZI} ({_v(ypp.get('saat_yuzde'), '%{}')}; "
+              "1 Şubat 2027'den itibaren yeni başvuru eşiği)",
+              f"- Abone: {_v(ypp.get('abone'))} / {ABONE_YAZI} ({_v(ypp.get('abone_yuzde'), '%{}')})",
               f"- Haftalık hız: {_v(p.get('haftalik_saat'), '{} saat')}; eşiğe kalan: "
               f"{_v(p.get('kalan_hafta'), '~{} hafta (tahmin)')}", "",
               "Ayrıntılar: short-deney.md, uzun-tutma.md, dil-getirisi.md, vay-kalibre.md (aynı klasör). "

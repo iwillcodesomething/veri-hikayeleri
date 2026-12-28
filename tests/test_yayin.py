@@ -372,7 +372,7 @@ def test_report_collect_and_markdown(tmp_path):
     assert by["b2"]["engagedViews"] == 1080 and rapor.kalma(by["b2"]) == pytest.approx(0.45)
     assert "En iyi Short" in md and "kalma %45, etkin izleme %35" in md and "1/1 Short'ta" in md
     # YPP: only the long video's minutes count (a1: 2400 min = 40 h), Shorts (b2) do not
-    assert data["ypp"]["uzun_saat"] == pytest.approx(40.0) and "40.0 / 4000" in md
+    assert data["ypp"]["uzun_saat"] == pytest.approx(40.0) and "40.0 / 8000" in md
     paths = rapor.write_report(data, tmp_path)
     assert (tmp_path / "son.md").read_text() == md and paths[2].suffix == ".json"
 

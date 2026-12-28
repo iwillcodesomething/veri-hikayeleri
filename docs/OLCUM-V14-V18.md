@@ -88,7 +88,7 @@ neyin eksik olduğunu yazar; hiçbir araç eksik veriyi tahminle doldurmaz. Eşi
 
 - **Şimdiki hız:** rapor dönemindeki uzun video izlenme dakikaları / 60 / hafta (Shorts sayılmaz). İki rapor varsa
   YPP toplamı farkı da yazılır.
-- **Gereken hız:** (4.000 − mevcut saat) / 52 hafta.
+- **Gereken hız:** (8.000 − mevcut saat) / 52 hafta (1 Şubat 2027 eşiği, `hat/ypp.py`; önceden 4.000).
 - **Kaldıraçlar:** haftalık saat ≈ haftalık uzun video × video başına izlenme × ortalama izleme süresi. Gereken çarpan
   önce V15 tutma hedefinin (%25) getireceği paya, kalanı izlenme/video ya da haftalık uzun video sayısına bölünür.
 - **Durum:** izlenen uzun video yoksa VERİ YETERSİZ; çarpan ≤ 1 → YOLDA; > 1 → HIZLANMALI.

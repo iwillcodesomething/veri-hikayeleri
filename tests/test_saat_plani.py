@@ -18,7 +18,7 @@ def rep(rows, have=10.0, end="2027-01-17", start="2026-12-21"):
 
 def test_no_long_views_is_insufficient_but_need_is_given():
     res = S.plan(rep([lrow(1, 0, 0)]))
-    assert res["karar"] == olcum.VERI_YETERSIZ and res["gereken_haftalik_saat"] == round(3990 / 52, 1)
+    assert res["karar"] == olcum.VERI_YETERSIZ and res["gereken_haftalik_saat"] == round(7990 / 52, 1)
     assert "veri yok" in S.render_markdown(res)
 
 
@@ -27,7 +27,7 @@ def test_levers():
     res = S.plan(rep([lrow(1, 300, 450), lrow(2, 300, 450)]))
     assert res["haftalik_saat"] == 3.75 and res["karar"] == "HIZLANMALI"
     assert res["tutma_yuzde"] == 15.0 and abs(res["tutma_carpani"] - 25 / 15) < 0.01
-    assert res["carpan"] == round(76.7 / 3.75, 1)
+    assert res["carpan"] == round(153.7 / 3.75, 1)
     assert "video başına" in res["gerekce"] and "haftada" in res["gerekce"]
     # Short dakikaları sayılmadı
     assert res["izlenen_uzun_video"] == 2

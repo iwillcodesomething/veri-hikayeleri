@@ -154,7 +154,7 @@ def collect(client: Client, days: int = 28, end: dt.date | None = None, retentio
     }
 
 
-YPP_HOURS, YPP_SUBS = 4000, 1000
+from ..ypp import ABONE as YPP_SUBS, SAAT as YPP_HOURS  # 1 Şubat 2027 kuralı (hat/ypp.py)
 
 
 def ypp_progress(client: Client, end: dt.date, kinds: dict[str, str], subs: int) -> dict:
@@ -246,6 +246,8 @@ def render_markdown(data: dict) -> str:
                   f"- Uzun video izlenme saati, son 12 ay (tahmini): **{y['uzun_saat']:.1f} / {y['saat_esik']}** "
                   f"(%{y['saat_yuzde']:.1f}). Short izlenmesi bu saate sayılmaz.",
                   f"- Abone: **{y['abone']} / {y['abone_esik']}** (%{y['abone_yuzde']:.1f}).",
+                  "- Eşik 1 Şubat 2027'den itibaren yeni başvurular için (8.000 saat ya da 90 günde 20 milyon Short izlenmesi). "
+                  "500 abonelik fan desteği kademesi aynı: 3.000 saat ya da 3 milyon Short.",
                   "- Kesin sayı Studio → Kazanç sekmesinde.", ""]
     lines += ["## Gözlemler", ""]
     lines += [f"- {x}" for x in signals(data)]
