@@ -33,6 +33,10 @@ def add_parsers(sub) -> None:
     p.add_argument("--cikti", default="build/raporlar")
     p.set_defaults(yayin_cmd="rapor")
 
+    p = sub.add_parser("olcum", help="günde iki kez: salt okunur ölçüm, son 7 gün / 1.000 özeti (olcumler dalı)")
+    p.add_argument("--dizin", required=True, help="olcumler dalının klasörü (okumalar/, ozet.json, ozet.md)")
+    p.set_defaults(yayin_cmd="olcum")
+
     p = sub.add_parser("tutma", help="V1: salt okunur izlenme eğrisi analizi ve bir sonraki senaryo için kurallar")
     p.add_argument("--gun", type=int, default=28)
     p.add_argument("--cikti", default="build/raporlar")
@@ -224,6 +228,18 @@ def _rapor(args) -> int:
     return 0
 
 
+def _olcum(args) -> int:
+    from .google import ApiError, MissingCredentials
+    from . import olcum
+    try:
+        o = olcum.calistir(_client(), Path(args.dizin))
+    except (ApiError, MissingCredentials) as err:
+        print("ÖLÇÜM ALINAMADI:", err)
+        return 3
+    print(olcum.markdown(o).split("## Videolar")[0])
+    return 0
+
+
 def _tutma(args) -> int:
     from .google import ApiError, MissingCredentials
     from . import tutma
@@ -379,6 +395,8 @@ def run(args) -> int:
         return _yayinla(args)
     if args.yayin_cmd == "rapor":
         return _rapor(args)
+    if args.yayin_cmd == "olcum":
+        return _olcum(args)
     from . import tasima
     if args.yayin_cmd == "paket-bol":
         man = tasima.split(Path(args.dizin), Path(args.cikti))

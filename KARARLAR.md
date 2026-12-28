@@ -161,3 +161,12 @@ Kanal "Plot Twist Data" adıyla açılmıştı; aynı adlı başka kanallar oldu
   izin veriyor; 6–7 çekimlik Short'ta tek başına 0,17'ye kadar benzerlik ekliyordu. İçerik çekimlerinin denetimi sürüyor.
 - **Hazır üç paket (29 Aralık, 1 ve 5 Ocak; 20 Short) yeni kurallara göre kısaltıldı.** Rakam eklenmedi. 26 Aralık
   paketi onaylandığı gibi kaldı ve karşılaştırma grubu oldu.
+
+## Günde iki ölçüm, hedef haftada 1.000 izlenme (28.12.2026)
+
+- Kanal sahibinin hedefi haftada en az 1.000 yeni izlenme; önce gerçek sayıda neyin tuttuğuna bakılır, beceri deposu ikinci
+  sırada. İlk ölçüm: 730 (21–28 Aralık), bunun 351'i yalnız 21 Aralık'tan.
+- Ölçüm ayrı dalda (`olcumler`) durur: ana dal kirlenmez, günlük denetim YouTube'a erişmeden okuyabilir. Dal herkese açık
+  olduğu için zamanlanmış ve gizli videolar yazılmaz.
+- 29 Aralık paketinde nüfus Short'ları güneş Short'larıyla yer değiştirdi (deneme, karar 8 Ocak:
+  `docs/SALI-PAKETI-2026-12-29.md`).

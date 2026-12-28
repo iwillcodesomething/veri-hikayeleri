@@ -3,6 +3,26 @@
 Haftalık rapor (`raporlar` dalında `son.md`, her pazartesi 08:00 TR) bir sonraki konunun, başlığın ve kancanın
 seçiminde kullanılır. Haftalık üretim görevi konu seçmeden önce bu dosyayı okur.
 
+## Günlük ölçüm (hedef: haftada en az 1.000 yeni izlenme)
+
+"Gunluk olcum" iş akışı (`.github/workflows/olcum.yml`, `python -m hat olcum`) günde iki kez YouTube'u salt okunur okur ve
+**`olcumler`** dalına yazar:
+
+- `ozet.md`: kısa özet (son 7 gün / 1.000, tutan ve tutmayan Short'lar, konu ortancaları, ilk 48 saat, kalma).
+- `ozet.json`: aynı özetin makineyle okunur hali.
+- `okumalar/<YYYY-AA-GG>/<SSDD>Z.json`: her okumanın ham sayıları (UTC). 20–28 Aralık okumaları `raporlar` dalından taşındı.
+
+Okumak için: `git fetch origin olcumler && git show origin/olcumler:ozet.md`. Önce **okuma saatine** bak: GitHub
+zamanlanmış işleri 4–7 saat geciktirebiliyor; 18 saatten eski özet güncel sayılmaz.
+
+- **Son 7 gün:** 168 saat öncesine ±4 saat yakın bir okuma varsa iki okumanın sayaç farkı. Yoksa Analytics'in
+  kesinleşen günleri + sayaçların o günden sonra eklediği kısım. Kanal sayacı geriden gelebildiği için video
+  sayaçlarının toplamı kullanılır. Hangi yöntemin kullanıldığı ve dönem özette yazar.
+- **İlk 48 saat:** 48. saatin iki yanındaki okumalar alt ve üst sınırdır; erken okuma yoksa "bilinmiyor".
+- **Tutan / tutmayan:** 48 saati dolmuş en az 5 Short varsa, ortancanın ≥ 1,5 katı / ≤ yarısı. Konu ortancası 5 Short'un
+  altında "az örnek" işaretlidir; tek başına karar verdirmez.
+- **Sıra:** önce bu gerçek sayılar, sonra haftalık rapor, en son beceri deposunun önerileri (28.12.2026).
+
 ## Hangi sayı neyi söyler
 
 | Sayı | Nereden | Ne için |
