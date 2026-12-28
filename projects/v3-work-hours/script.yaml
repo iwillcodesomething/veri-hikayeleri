@@ -593,6 +593,7 @@ shorts:
   - id: short-1-dutch
     title: "30.4 hours a week: the shortest working week of 83 countries #shorts"
     mechanism: expectation
+    hook_line: ["SHORTEST WEEK.", "LOWEST OUTPUT?"]
     cover_lines: ["30.4 HOURS", "A WEEK"]
     description: |
       In 2023, people in the Netherlands worked 30.4 hours a week on average, the fewest of the 83 countries with data. Each hour produced $89.5 of output. In India, people worked 45.8 hours a week, and each hour produced $9.8.
@@ -608,7 +609,7 @@ shorts:
         role: build
         say: "Picture a 40-hour week. The Dutch fill about 30 of those hours."
         visual: {type: people, total: 40, cols: 8, from: 0, to: {claim: nl_h_round}, color: cyan,
-                 title: "Out of a 40-hour week, hours the average Dutch worker puts in"}
+                 title: "Average Dutch week, out of 40 hours"}
       - id: h05
         role: turn
         say: "But each of those hours produces 89.5 dollars of output."
@@ -641,6 +642,7 @@ shorts:
   - id: short-2-usa
     title: "Americans work 4.4 hours more a week than Germans. Same output per hour #shorts"
     mechanism: contest
+    hook_line: ["DO LONGER HOURS", "MAKE MORE?"]
     cover_lines: ["+4.4 HOURS", "SAME OUTPUT"]
     description: |
       In 2023, Americans worked 37.8 hours a week on average and Germans 33.4: 4.4 hours more every week, more than 5 extra 40-hour weeks a year. Output per hour worked was about the same: $77.7 in the US, $78.4 in Germany. Of the 21 countries producing more than $60 an hour, only 2 work longer weeks than Americans.

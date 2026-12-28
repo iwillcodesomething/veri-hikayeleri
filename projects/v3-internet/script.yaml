@@ -588,6 +588,7 @@ shorts:
   - id: short-1-korea
     title: "South Korea: 0.02% online in 1990. 97.9% now #shorts"
     mechanism: expectation
+    hook_line: ["HOW FAST CAN A", "COUNTRY GO ONLINE?"]
     cover_lines: ["0.02% → 97.9%", "SOUTH KOREA"]
     description: |
       In 1990, 0.02% of South Koreans used the internet. By 2000 it was 44.7%, and in 2024 97.9%. China went from 1.8% in 2000 to 92.0% in 2024.
@@ -633,6 +634,7 @@ shorts:
   - id: short-2-india
     title: "India has almost 3 times as many internet users as the USA #shorts"
     mechanism: contest
+    hook_line: ["INDIA OR USA:", "WHO IS MORE ONLINE?"]
     cover_lines: ["942 MILLION", "VS 327 MILLION"]
     description: |
       In 2024, 64.9% of people in India used the internet, against 94.7% in the United States. But India has about 1.45 billion people: that is about 942 million internet users, against 327 million in the US, almost 3 times as many. In 2000, only 0.5% of Indians were online.
@@ -701,6 +703,7 @@ shorts:
   - id: short-3-offline
     title: "2.15 billion people are still offline #shorts"
     mechanism: scale
+    hook_line: ["WHO IS STILL", "OFFLINE, AND WHY?"]
     cover_lines: ["2.15 BILLION", "STILL OFFLINE"]
     description: |
       In 2024, 72.7% of people in the 147 countries with data (UN members with more than a million people) used the internet. That leaves about 2.15 billion people offline. In Burundi, only 8.6% of people use the internet; in Uganda about 9% and in Chad 12.6%, even though Uganda has 83.2 mobile subscriptions per 100 people.

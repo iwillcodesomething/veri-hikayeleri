@@ -551,6 +551,7 @@ shorts:
   - id: short-1-one-island
     title: "Same island, 12 years apart: Haiti vs the Dominican Republic #shorts"
     mechanism: expectation
+    hook_line: ["ONE ISLAND.", "WHICH HALF LIVES LONGER?"]
     cover_lines: ["SAME ISLAND", "12 YEARS APART"]
     description: |
       Haiti and the Dominican Republic share the island of Hispaniola and have almost the same population (11.6 and 11.3 million). In 2023, life expectancy at birth was 73.0 years in the Dominican Republic and 61.0 in Haiti: 12.0 years apart. In 1950 it was 55.6 against 39.2.
@@ -601,6 +602,7 @@ shorts:
   - id: short-2-botswana
     title: "Botswana gained 21 years of life expectancy since 2000 #shorts"
     mechanism: expectation
+    hook_line: ["HOW DID BOTSWANA", "TURN IT AROUND?"]
     cover_lines: ["+21.3 YEARS", "SINCE 2000"]
     description: |
       Life expectancy at birth in Botswana went from 48.8 years in 2000, during the HIV epidemic, to 70.1 in 2023: 21.3 years more, the biggest gain of any UN member with more than a million people. Rwanda was second, from 43.8 to 64.7.
@@ -658,6 +660,7 @@ shorts:
   - id: short-3-russia-finland
     title: "Russia and Finland are neighbours. Their lives are 8.5 years apart #shorts"
     mechanism: contest
+    hook_line: ["SAME WINTERS.", "SAME LIFESPANS?"]
     cover_lines: ["RUSSIA 73.2", "FINLAND 81.7"]
     description: |
       In 2023, life expectancy at birth was 81.7 years in Finland and 73.2 in Russia: 8.5 years apart across one border. In 2000 the gap was 12.1 years (77.9 against 65.8), so it has shrunk, but it has not closed.

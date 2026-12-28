@@ -28,3 +28,5 @@ Render öncesi yalnız senaryo ve benzerlik: `python -m hat ozgunluk <proje>`.
 
 7. **Tıklanamayan bağlantıya söz yok** (kesin, durdurur); en çok 65 kelime, son cevaptan sonra en çok %35, kapanış en
    çok 8 kelime, `mechanism` yazılı (deneme, uyarır). Ayrıntı ve gözden geçirme tarihi: FORMAT-V3 §10.
+8. **İlk kare dolu** (kesin, durdurur): `hook_line` yazılı (1–2 satır, rakamsız, soru) ve render edilen videonun ilk
+   karesinde parlak alan ≥ %3. Sorunun cevabı metnin yarısından önce verilmez (deneme, uyarır). FORMAT-V3 §11.

@@ -149,3 +149,12 @@ def test_timeline_same_opening_twice_stays_in_order():
            "2\n00:00:04,000 --> 00:00:05,000\nOther words here.\n\n"
            "3\n00:00:08,000 --> 00:00:09,000\nIn 1800, life expectancy at birth again.\n")
     assert [s.start for s in tutma.timeline_from_segments(segs, 10, srt)] == [1.0, 4.0, 8.0]
+
+
+def test_short_bekletme_ve_kapanis_oranlari():
+    """28.12: 8. sn / 3. sn (cevap bekletiliyor mu) ve son 3 sn'de kalan; uzun videoda hesaplanmaz."""
+    from hat.yayin import tutma
+    pts = [(i / 100, 1.0 if i <= 20 else 0.6 if i <= 88 else 0.3, None) for i in range(1, 101)]
+    a = tutma.analyze(tutma.Analysis("x", "Baslik", "short", 25, 100, points=pts))
+    assert a.middle == 0.6 and a.outro == 0.5
+    assert tutma.analyze(tutma.Analysis("y", "Uzun", "long", 600, 100, points=pts)).middle is None

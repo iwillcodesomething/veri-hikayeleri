@@ -114,3 +114,8 @@ döner.
 
 **Uyum:** AB Short'unda u07 sayaç yerine 2022–2025 çizgisi oldu (Bangladeş Short'uyla çekim dizisi 0,67 idi, şimdi
 < 0,60); metin ve rakamlar aynı. Yeni üretim sırasıyla sekiz projenin rakam, içerik ve benzerlik denetimi geçti.
+
+**28.12 öğleden sonra, açılış düzeltmesi (FORMAT-V3 §11):** altı Short'a `hook_line` eklendi, cevap ikinci yarıya alındı,
+kapanış son grafiğin üstüne geldi. AB Short'u yeniden sıralandı ve başlığı soru oldu: "Coal or sun: which makes more of
+the EU's electricity?". İki konu grubu da aynı değişikliği aldığı için 8 Ocak karşılaştırması geçerli; 1,5 kat ve ≥ 75
+eşikleri aynı.

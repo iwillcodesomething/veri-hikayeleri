@@ -75,6 +75,7 @@ shorts:
   - id: short-1-turkey
     title: "Turkey went from 23% urban to 89%. Part of it happened on paper #shorts"
     mechanism: expectation
+    hook_line: ["DID TURKEY REALLY", "MOVE TO THE CITY?"]
     cover_lines: ["23% → 89%", "TURKEY'S CITIES"]
     description: |
       In 1960, 23.4% of people in Turkey lived in cities. In 2024, 89.3% did: more than in the United States (80.1%). That rise of 65.9 percentage points is the biggest of any country with more than 10 million people. Part of it is administrative: Law No. 6360, passed in 2012, turned villages in the big-city provinces into neighbourhoods, so their people count as urban from then on. Turkey's city population went from 6.6 million to 76.4 million.
@@ -127,6 +128,7 @@ shorts:
   - id: short-2-egypt
     title: "Egypt's cities grew almost 5 times. Its urban share barely moved #shorts"
     mechanism: expectation
+    hook_line: ["WHY ISN'T EGYPT", "MORE URBAN?"]
     cover_lines: ["CITIES ×4.9", "SHARE: 38% → 43%"]
     description: |
       Egypt's city population grew from 10.2 million in 1960 to 49.9 million in 2024, almost 5 times. Yet the share of Egyptians living in cities only went from 37.8% to 42.8%, below the world's 57.6%. The reason: the countryside grew almost as fast, from 16.7 million to 66.7 million people.

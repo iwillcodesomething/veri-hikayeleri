@@ -22,7 +22,7 @@ Ortak bulgular:
 ## 2. Kanca kuralları (ilk 3 saniye)
 
 1. **İlk karede rakam.** Video siyah ekran veya başlık kartıyla açılmaz; ilk kare videonun en şaşırtıcı sonucunu gösterir (ör. `100 → 13 grandchildren`).
-2. **Sonuç önce, açıklama sonra.** Kanca cümlesi videonun vardığı yeri söyler; sonraki vuruşlar "nasıl" sorusunu cevaplar.
+2. **Uzun videoda sonuç önce, açıklama sonra.** Kanca cümlesi videonun vardığı yeri söyler; sonraki vuruşlar "nasıl" sorusunu cevaplar. **Short'ta 28.12.2026'dan beri tersi (deneme):** ilk karede soru ve bir rakam, cevap ikinci yarıda (FORMAT-V3 §11).
 3. **Rakam 2,5 sn içinde ekranda durur.** Kalite kapısı ilk vuruşun `delay + anim` süresini ölçer.
 4. **Giriş konuşması yasak:** "Hi / Welcome / Today / In this video / Let's…" ile başlayan ilk cümle kapıdan geçmez.
 5. **İzleyiciye dokunsun.** Rakamı insan ölçeğine çevir: yüzde yerine "100 kişiden 13'ü", milyar yerine "her hafta 1,25 milyon".

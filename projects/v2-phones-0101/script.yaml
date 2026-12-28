@@ -67,6 +67,7 @@ shorts:
   - id: short-1-uae
     title: "The UAE has 203 phone lines for every 100 people #shorts"
     mechanism: recognition
+    hook_line: ["WHY SO MANY", "PHONE LINES?"]
     cover_lines: ["203 LINES", "PER 100 PEOPLE"]
     description: |
       In 2024, the United Arab Emirates had 203 mobile subscriptions for every 100 people, the highest of any UN member with more than a million people. In 2000 it was 40.9. South Korea had 173 and the United States 113. Subscriptions count lines, not people: many people carry two.
@@ -124,6 +125,7 @@ shorts:
   - id: short-2-bangladesh
     title: "Bangladesh: 0.2 phone lines per 100 people in 2000. Now 108 #shorts"
     mechanism: expectation
+    hook_line: ["MORE PHONE LINES", "THAN PEOPLE?"]
     cover_lines: ["0.2 → 108", "PER 100 PEOPLE"]
     description: |
       In 2000, Bangladesh had 0.21 mobile subscriptions per 100 people. In 2010 it had 44.6, and in 2024 108: about 188 million lines for 174 million people. It passed one line per person in 2019. 53.4% of Bangladeshis used the internet in 2024.
