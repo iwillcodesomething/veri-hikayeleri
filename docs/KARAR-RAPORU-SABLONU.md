@@ -20,7 +20,7 @@ yazılmaz; sayı eksikse "veri yok" kalır. Sohbette Ekrem'e giden özet yalnız
 - Son 7 gün izlenme ve önceki 7 güne göre değişim
 
 ## YPP (para kazanma eşiği)
-- Uzun video izlenme saati / 4.000
+- Uzun video izlenme saati / 8.000 (1 Şubat 2027'den itibaren yeni başvuru eşiği; `hat/ypp.py`)
 - Abone / 1.000
 - Haftalık hız ve eşiğe kalan hafta (doğrusal tahmin)
 

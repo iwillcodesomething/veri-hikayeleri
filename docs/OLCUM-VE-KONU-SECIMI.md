@@ -41,7 +41,7 @@ zamanlanmış işleri 4–7 saat geciktirebiliyor; 18 saatten eski özet güncel
 
 0. **Format V3 (para kazanma):** Raporun başındaki "Para kazanma eşiği" bölümü uzun video izlenme saatini (son 12 ay,
    tahmini) ve aboneyi gösterir. Konu ailesi seçiminde en büyük ağırlık **uzun videonun ortalama izleme süresi**ndedir;
-   Short'lar abone ve uzun videoya trafik için ölçülür (Short izlenmesi 4.000 saate sayılmaz).
+   Short'lar abone ve uzun videoya trafik için ölçülür (Short izlenmesi saat eşiğine sayılmaz; eşik 1 Şubat 2027'den itibaren 8.000 saat).
 
 1. **Konu ailesi:** Son 4 haftada en çok abone getiren ve ortalama izlemesi en yüksek konu ailesi (nüfus, enerji,
    şehirler, ekonomi, ömür…) sıradaki iki konudan birine öncelik alır. Hiçbir aile öne çıkmazsa `docs/KONULAR.md` sırası.

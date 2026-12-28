@@ -12,11 +12,14 @@ Hiçbir kural bir sonucu garanti etmez. Aşağıdaki rakamlı hedefler hesap ya 
 
 **Eşikler** ([YPP genel bakış](https://support.google.com/youtube/answer/72851?hl=en-GB),
 [genişletilmiş YPP](https://support.google.com/youtube/answer/13429240?hl=en)):
-- Reklam geliri için: **1.000 abone + son 12 ayda 4.000 nitelikli herkese açık izlenme saati**, ya da
-  **1.000 abone + son 90 günde 10 milyon nitelikli Short izlenmesi**.
-- Shorts akışındaki izlenme **4.000 saate sayılmaz**. Short'lar saate değil, uzun videoya izleyici ve abone getirmeye
+- Reklam geliri için, **1 Şubat 2027'den itibaren yeni başvurularda**: **1.000 abone + son 365 günde 8.000 nitelikli
+  herkese açık izlenme saati**, ya da **1.000 abone + son 90 günde 20 milyon nitelikli Short izlenmesi**
+  ([YouTube Yardım, 28 Aralık 2026'da okundu](https://support.google.com/youtube/answer/12843009)). 31 Ocak 2027'ye
+  kadar eşik 4.000 saat ya da 10 milyon Short izlenmesiydi; kanal o tarihe yetişemeyeceği için hedef yeni eşik.
+  Shorts Creator Pool'dan aylık kazanç için son 90 günde 10 milyon Short izlenmesi sürdürülmeli. Değerler `hat/ypp.py`.
+- Shorts akışındaki izlenme **saat eşiğine sayılmaz**. Short'lar saate değil, uzun videoya izleyici ve abone getirmeye
   yarar.
-- Alt kademe (500 abone, 90 günde 3 yükleme, 3.000 saat ya da 3 milyon Short izlenmesi) yalnız üyelik, Super Thanks,
+- Alt kademe (500 abone, 90 günde 3 yükleme, 3.000 saat ya da 3 milyon Short izlenmesi; 2027 değişikliğinden etkilenmez) yalnız üyelik, Super Thanks,
   alışveriş gibi özellikleri açar; **reklam geliri vermez**.
 - İnceleme **kanalın bütününe** bakar; genelde yaklaşık 1 ay sürer. Eşiği geçmek kabul anlamına gelmez. Reddedilirse
   21 gün içinde itiraz ya da 30 gün sonra yeniden başvuru; sonraki retlerde 90 gün beklenir.
@@ -40,9 +43,9 @@ Bu yüzden V3'ün iki ekseni var: uzun video saati (§2) ve özgünlük (§3).
 
 ## 2. Uzun videoya ağırlık
 
-**Hesap (söz değil):** 4.000 saat = 240.000 dakika. 12 dakikalık bir videoda ortalama %35 izlenirse izlenme başına
-≈ 4,2 dk; eşik için 12 ayda ≈ 57.000 uzun video izlenmesi gerekir. Bu, haftada 2 uzun videoyla video başına ortalama
-≈ 550 izlenme demek. Ortalama izleme süresindeki her dakika, gereken izlenme sayısını doğrudan düşürür.
+**Hesap (söz değil):** 8.000 saat = 480.000 dakika. 12 dakikalık bir videoda ortalama %35 izlenirse izlenme başına
+≈ 4,2 dk; eşik için 12 ayda ≈ 114.000 uzun video izlenmesi gerekir. Bu, haftada 2 uzun videoyla video başına ortalama
+≈ 1.100 izlenme demek. Ortalama izleme süresindeki her dakika, gereken izlenme sayısını doğrudan düşürür.
 
 Kurallar (kapı kontrol eder, `hat/ozgunluk.py`):
 - **Süre 10–14 dk hedef**, kapı 9–16 dk (V2: 8–12). Hedef, 1.500–2.100 kelime (`long_speed: 1.0` ≈ 150 kelime/dk).

@@ -15,7 +15,7 @@ from pathlib import Path
 from . import config
 
 TR = dt.timezone(dt.timedelta(hours=3))
-YPP_HOURS, YPP_SUBS = 4000, 1000
+from .ypp import ABONE as YPP_SUBS, SAAT as YPP_HOURS  # 1 Şubat 2027 kuralı (hat/ypp.py)
 
 CSS = """
 :root{--bg:#f6f7f9;--card:#fff;--text:#18202b;--muted:#5d6b7e;--line:#dfe4ea;--accent:#c98a00;--good:#1d7a46;

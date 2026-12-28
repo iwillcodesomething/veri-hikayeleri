@@ -31,8 +31,8 @@ def test_end_to_end_with_real_report_format(tmp_path):
 
 def rep(end, hours, subs, gunluk=None, videos=None):
     return {"donem": ["2026-12-21", end], "kanal": {"abone": subs, "toplam_izlenme": 5000, "video_sayisi": 30},
-            "ypp": {"uzun_saat": hours, "saat_esik": 4000, "abone": subs, "abone_esik": 1000,
-                    "saat_yuzde": round(hours / 40, 1), "abone_yuzde": subs / 10},
+            "ypp": {"uzun_saat": hours, "saat_esik": 8000, "abone": subs, "abone_esik": 1000,
+                    "saat_yuzde": round(hours / 80, 1), "abone_yuzde": subs / 10},
             "gunluk": gunluk or [], "videolar": videos or []}
 
 
@@ -52,12 +52,12 @@ def test_rules_with_two_reports(tmp_path):
     res = KR.build(tmp_path, scores=[])
     v = dict((a, (b, c)) for a, b, c in res["kararlar"])
     assert v["Kanal"][0] == "HIZLANDIR"
-    assert res["ypp"]["haftalik_saat"] == 20.0 and res["ypp"]["kalan_hafta"] == 198.5
+    assert res["ypp"]["haftalik_saat"] == 20.0 and res["ypp"]["kalan_hafta"] == 398.5
     assert v["YPP (para kazanma)"][0] == "UZUN VİDEOYA AĞIRLIK VER" and "tahmin" in v["YPP (para kazanma)"][1]
     assert res["buyume"]["degisim_yuzde"] == 100.0 and res["buyume"]["abone_net_28g"] == 28
     assert v["Diller (V16)"][0] == "DİLLERİ DARALT" and "es" in v["Diller (V16)"][1]
     md = KR.render_markdown(res)
-    assert "+100.0%" in md and "~198.5 hafta (tahmin)" in md
+    assert "+100.0%" in md and "~398.5 hafta (tahmin)" in md and "/ 8.000" in md
 
 
 def test_channel_thresholds():

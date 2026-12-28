@@ -1,6 +1,7 @@
 """V20: YPP izlenme saati planı ve uzun videoların trafik kaynağı.
 
-YouTube İş Ortağı Programı (reklam geliri) için son 12 ayda 4.000 saat herkese açık uzun video izlenmesi gerekir
+YouTube İş Ortağı Programı (reklam geliri) için yeni başvurularda 1 Şubat 2027'den itibaren son 12 ayda 8.000 saat
+herkese açık uzun video izlenmesi gerekir (önceden 4.000; hat/ypp.py)
 (Shorts akışındaki izlenme sayılmaz). Araç üç şeyi yan yana koyar:
 
 1. **Şimdiki hız:** rapor dönemindeki uzun video izlenme dakikaları → haftalık saat. İki rapor varsa YPP toplamının
@@ -20,8 +21,9 @@ import datetime as dt
 from pathlib import Path
 
 from .olcum import VERI_YETERSIZ, write_pair
+from .ypp import SAAT
 
-ESIK_SAAT = 4000.0
+ESIK_SAAT = float(SAAT)  # 1 Şubat 2027 kuralı (hat/ypp.py)
 HAFTA = 52.0
 HAFTALIK_UZUN = 2.0          # salı + cuma üretimi
 HEDEF_TUTMA = 25.0           # V15
