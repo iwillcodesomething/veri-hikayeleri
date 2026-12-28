@@ -1,28 +1,28 @@
 {
  "surum": 1,
- "okuma_utc": "2026-12-28T07:12:49Z",
- "okuma_tr": "28.12.2026 10:12",
- "okuma_sayisi": 18,
- "toplam_izlenme": 1205,
- "abone": 3,
+ "okuma_utc": "2026-12-28T17:40:40Z",
+ "okuma_tr": "28.12.2026 20:40",
+ "okuma_sayisi": 19,
+ "toplam_izlenme": 1213,
+ "abone": 5,
  "son_7_gun": {
-  "yeni_izlenme": 730,
+  "yeni_izlenme": 456,
   "hedef": 1000,
-  "fark": -270,
-  "yontem": "analytics_arti_sayac",
-  "baslangic_utc": "2026-12-21T08:00:00Z",
-  "bitis_utc": "2026-12-28T07:12:49Z",
-  "saat": 167.2,
-  "analytics_kesinlesen": 552,
-  "sayacla_tamamlanan": 178,
+  "fark": -544,
+  "yontem": "sayac_farki",
+  "baslangic_utc": "2026-12-21T18:02:20Z",
+  "bitis_utc": "2026-12-28T17:40:40Z",
+  "saat": 167.6,
+  "analytics_kesinlesen": null,
+  "sayacla_tamamlanan": null,
   "analytics_son_gun": "2026-12-25"
  },
  "analytics_son_gun": "2026-12-25",
  "analytics_hata": null,
  "kiyas": {
   "yeterli": true,
-  "olgun_short": 15,
-  "ortanca": 48,
+  "olgun_short": 16,
+  "ortanca": 45.0,
   "tutan": [
    "R7dnssJPUH0",
    "y1-oC5QJJC0",
@@ -67,13 +67,29 @@
    },
    {
     "konu": "sağlık",
-    "short": 1,
-    "ortanca": 0,
+    "short": 2,
+    "ortanca": 21.0,
     "az_ornek": true
    }
   ]
  },
  "videolar": [
+  {
+   "id": "Fn7yMdDpDUI",
+   "baslik": "$672 vs $12,434: who lives longer? #shorts",
+   "yayin_utc": "2026-12-28T11:00:27Z",
+   "tur": "short",
+   "sure_sn": 30,
+   "izlenme": 4,
+   "konu": "sağlık",
+   "ilk_48_saat": {
+    "durum": "suruyor",
+    "saat": 6.7,
+    "izlenme": 4
+   },
+   "kalma_yuzde": null,
+   "etkin_izleme_yuzde": null
+  },
   {
    "id": "IjL1CLgKfI8",
    "baslik": "You'd Be 16 Times Poorer in 1800",
@@ -84,7 +100,7 @@
    "konu": "para",
    "ilk_48_saat": {
     "durum": "suruyor",
-    "saat": 7.2,
+    "saat": 17.7,
     "izlenme": 0
    },
    "kalma_yuzde": null,
@@ -96,12 +112,12 @@
    "yayin_utc": "2026-12-27T11:00:12Z",
    "tur": "short",
    "sure_sn": 27,
-   "izlenme": 119,
+   "izlenme": 122,
    "konu": "güneş",
    "ilk_48_saat": {
     "durum": "suruyor",
-    "saat": 20.2,
-    "izlenme": 119
+    "saat": 30.7,
+    "izlenme": 122
    },
    "kalma_yuzde": null,
    "etkin_izleme_yuzde": null
@@ -115,8 +131,9 @@
    "izlenme": 42,
    "konu": "sağlık",
    "ilk_48_saat": {
-    "durum": "suruyor",
-    "saat": 44.2,
+    "durum": "tamam",
+    "alt": 42,
+    "ust": 42,
     "izlenme": 42
    },
    "kalma_yuzde": null,
@@ -162,7 +179,7 @@
    "yayin_utc": "2026-12-24T23:00:18Z",
    "tur": "short",
    "sure_sn": 31,
-   "izlenme": 50,
+   "izlenme": 51,
    "konu": "nüfus",
    "ilk_48_saat": {
     "durum": "tamam",

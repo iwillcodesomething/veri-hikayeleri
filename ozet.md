@@ -1,15 +1,15 @@
 # Curvelore ölçümü
 
-Okuma saati: **28.12.2026 10:12 (TR)**, 2026-12-28T07:12:49Z. 18 saatten eskiyse sayılar güncel sayılmaz.
+Okuma saati: **28.12.2026 20:40 (TR)**, 2026-12-28T17:40:40Z. 18 saatten eskiyse sayılar güncel sayılmaz.
 
-Son 7 gün: **730 / 1000** yeni izlenme (fark -270).
-Dönem: 21.12.2026 11:00 – 28.12.2026 10:12 TR (167.2 saat). Yöntem: 552 Analytics'te kesinleşti (son gün 2026-12-25), 178 sayaçtan tamamlandı.
+Son 7 gün: **456 / 1000** yeni izlenme (fark -544).
+Dönem: 21.12.2026 21:02 – 28.12.2026 20:40 TR (167.6 saat). Yöntem: iki okumanın sayaç farkı.
 
-Toplam izlenme: 1205 · Abone: 3 · Video: 22
+Toplam izlenme: 1213 · Abone: 5 · Video: 23
 
 ## Tutan ve tutmayan Short'lar
 
-48 saati dolmuş 15 Short; ilk 48 saatin ortancası 48 izlenme.
+48 saati dolmuş 16 Short; ilk 48 saatin ortancası 45 izlenme.
 
 **Tutan (ortancanın en az 1,5 katı):**
 
@@ -36,7 +36,7 @@ Akışa girmeyen (≤ 5 izlenme): 5.
 | güneş | 4 | 82 | az örnek |
 | şehirler | 4 | 70.5 | az örnek |
 | nüfus | 6 | 25.5 |  |
-| sağlık | 1 | 0 | az örnek |
+| sağlık | 2 | 21 | az örnek |
 
 ## Videolar
 
@@ -44,12 +44,13 @@ Kalma, Analytics'in son gününe kadar (2026-12-25) ve en az 30 izlenmede yazıl
 
 | Yayın (TR) | Tür | Başlık | Konu | Toplam | İlk 48 saat | Kalma | Etkin izleme |
 |---|---|---|---|---:|---:|---:|---:|
-| 28.12.2026 03:00 | Uzun | You'd Be 16 Times Poorer in 1800 | para | 0 | 0 (ilk 7 saat) |  |  |
-| 27.12.2026 14:00 | Short | Hungary's solar power grew 59 times in 10 years #shorts | güneş | 119 | 119 (ilk 20 saat) |  |  |
-| 26.12.2026 14:00 | Short | US health spending: 2.7x since 2000. Life expectancy: +0.8 years #shorts | sağlık | 42 | 42 (ilk 44 saat) |  |  |
+| 28.12.2026 14:00 | Short | $672 vs $12,434: who lives longer? #shorts | sağlık | 4 | 4 (ilk 7 saat) |  |  |
+| 28.12.2026 03:00 | Uzun | You'd Be 16 Times Poorer in 1800 | para | 0 | 0 (ilk 18 saat) |  |  |
+| 27.12.2026 14:00 | Short | Hungary's solar power grew 59 times in 10 years #shorts | güneş | 122 | 122 (ilk 31 saat) |  |  |
+| 26.12.2026 14:00 | Short | US health spending: 2.7x since 2000. Life expectancy: +0.8 years #shorts | sağlık | 42 | 42 |  |  |
 | 26.12.2026 02:00 | Short | In 1963, the average woman on Earth had 5.4 children #shorts | nüfus | 3 | 3 |  |  |
 | 25.12.2026 14:00 | Short | Nigeria's cities now hold more people than all of Japan #shorts | şehirler | 20 | 19 |  |  |
-| 25.12.2026 02:00 | Short | How did we get to 8 billion so fast? #shorts | nüfus | 50 | 50 | %44 | %29 |
+| 25.12.2026 02:00 | Short | How did we get to 8 billion so fast? #shorts | nüfus | 51 | 50 | %44 | %29 |
 | 24.12.2026 14:00 | Short | Japan pays a third of America's health bill and lives 6.6 years longer #shorts | sağlık | 0 | 0 |  |  |
 | 24.12.2026 03:00 | Uzun | 45 Countries Outlive America While Spending Less | sağlık | 2 | 1 |  |  |
 | 24.12.2026 02:00 | Short | By 2100, more than 1 in 3 people will live in Africa #shorts | nüfus | 1 | 1 |  |  |
