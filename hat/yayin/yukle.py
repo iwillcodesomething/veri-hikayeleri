@@ -108,7 +108,10 @@ def recent_uploads(client: Client) -> dict[str, str]:
     pl = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
     d = client.get(f"{API}/playlistItems", {"part": "snippet", "playlistId": pl, "maxResults": 50},
                    where="playlistItems.list")
-    return {it["snippet"]["title"]: it["snippet"]["resourceId"]["videoId"] for it in d.get("items", [])}
+    out: dict[str, str] = {}
+    for it in d.get("items", []):  # en yeni önce gelir; aynı başlıkta en yenisi kalır
+        out.setdefault(it["snippet"]["title"], it["snippet"]["resourceId"]["videoId"])
+    return out
 
 
 def load_results(path: Path) -> dict:

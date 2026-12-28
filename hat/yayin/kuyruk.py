@@ -391,6 +391,14 @@ class Runner:
             # Eski kopyayı silmek kuyruğun işi değildir (ayrı, elle çalıştırılan değişim aracı).
             self.log(f"{e['anahtar']}: kanaldaki aynı başlıklı {vid} değiştirilecek eski kopya; yeni kopya yükleniyor")
             vid = None
+        if vid and e.get("yerine"):
+            # Yeni kopya daha önce yüklenmiş ama kayıt yazılamamış (ör. çalışma yarıda kesildi): yeniden
+            # yükleme yok; altyazı ve kapak adımları yenide yapılmamış olabileceği için listede kalır.
+            e.update(video_id=vid, durum=UPLOADED)
+            e["notlar"].append("yeni kopya kanalda zaten vardı; yeniden yüklenmedi, kalan adımlar sürüyor")
+            self._record_result(e, {"not": "yeni kopya kanalda zaten vardı"})
+            self.log(f"{e['anahtar']}: yeni kopya kanalda var ({vid}), yeniden yüklenmedi")
+            return
         if vid:
             e.update(video_id=vid, durum=UPLOADED, eksik=[])
             e["notlar"].append("kanalda aynı başlıklı video vardı; yeniden yüklenmedi, adımlar atlandı")
