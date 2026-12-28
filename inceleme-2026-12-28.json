@@ -1,5 +1,5 @@
 {
- "olusturma_utc": "2026-12-28T06:59:44Z",
+ "olusturma_utc": "2026-12-28T10:41:23Z",
  "kanal": {
   "ad": "Curvelore",
   "istatistik": {
@@ -16,6 +16,84 @@
   }
  },
  "videolar": [
+  {
+   "id": "dhXIW0JmX_o",
+   "baslik": "India's countryside alone has 938 million people #shorts",
+   "yayin": "2026-12-28T10:30:38Z",
+   "durum": {
+    "uploadStatus": "processed",
+    "privacyStatus": "private",
+    "publishAt": "2027-01-01T11:00:00Z",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false
+   },
+   "istatistik": {
+    "viewCount": "0",
+    "likeCount": "0",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "0"
+   },
+   "sure": "PT29S",
+   "bolge_kisiti": null,
+   "yas_kisiti": {},
+   "isleme": "succeeded"
+  },
+  {
+   "id": "oDK7Caq7o10",
+   "baslik": "Denmark gets 58% of its electricity from wind #shorts",
+   "yayin": "2026-12-28T10:30:00Z",
+   "durum": {
+    "uploadStatus": "processed",
+    "privacyStatus": "private",
+    "publishAt": "2026-12-31T23:00:00Z",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false
+   },
+   "istatistik": {
+    "viewCount": "0",
+    "likeCount": "0",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "0"
+   },
+   "sure": "PT30S",
+   "bolge_kisiti": null,
+   "yas_kisiti": {},
+   "isleme": "succeeded"
+  },
+  {
+   "id": "8OozAyY9nBk",
+   "baslik": "1960: Ghana was richer than South Korea. Now Korea is 7.4x richer #shorts",
+   "yayin": "2026-12-28T10:29:20Z",
+   "durum": {
+    "uploadStatus": "processed",
+    "privacyStatus": "private",
+    "publishAt": "2026-12-31T11:00:00Z",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false
+   },
+   "istatistik": {
+    "viewCount": "0",
+    "likeCount": "0",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "0"
+   },
+   "sure": "PT35S",
+   "bolge_kisiti": null,
+   "yas_kisiti": {},
+   "isleme": "succeeded"
+  },
   {
    "id": "IjL1CLgKfI8",
    "baslik": "You'd Be 16 Times Poorer in 1800",
@@ -133,7 +211,7 @@
     "selfDeclaredMadeForKids": false
    },
    "istatistik": {
-    "viewCount": "119",
+    "viewCount": "120",
     "likeCount": "1",
     "dislikeCount": "0",
     "favoriteCount": "0",
@@ -259,7 +337,7 @@
     "selfDeclaredMadeForKids": false
    },
    "istatistik": {
-    "viewCount": "50",
+    "viewCount": "51",
     "likeCount": "2",
     "dislikeCount": "0",
     "favoriteCount": "0",

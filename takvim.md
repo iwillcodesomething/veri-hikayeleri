@@ -8,8 +8,8 @@
 | 2026-12-28 | 1 | 0 | eksik | 14:00 Short (bilinmeyen, kanal): $672 vs $12,434: who lives longer? #shorts |
 | 2026-12-29 | 2 | 0 |  | 02:00 Short (bilinmeyen, kanal): Germany or all of Africa: who made more solar power? #shorts<br>14:00 Short (bilinmeyen, kanal): 7 countries aren't even twice as rich as in 1800 #shorts |
 | 2026-12-30 | 1 | 0 | eksik | 14:00 Short (bilinmeyen, kanal): In 2012, coal made 39% of Britain's power. Now it's 0.1% #shorts |
-| 2026-12-31 | 2 | 0 |  | 02:00 Short (bilinmeyen, kanal): China's cities gained 738 million people since 1980 #shorts<br>14:00 Short (bilinmeyen, kuyruk): 1960: Ghana was richer than South Korea. Now Korea is 7.4x richer #shorts |
-| 2027-01-01 | 2 | 0 |  | 02:00 Short (bilinmeyen, kuyruk): Denmark gets 58% of its electricity from wind #shorts<br>14:00 Short (bilinmeyen, kuyruk): India's countryside alone has 938 million people #shorts |
+| 2026-12-31 | 2 | 0 |  | 02:00 Short (bilinmeyen, kanal): China's cities gained 738 million people since 1980 #shorts<br>14:00 Short (bilinmeyen, kanal): 1960: Ghana was richer than South Korea. Now Korea is 7.4x richer #shorts |
+| 2027-01-01 | 2 | 0 |  | 02:00 Short (bilinmeyen, kanal): Denmark gets 58% of its electricity from wind #shorts<br>14:00 Short (bilinmeyen, kanal): India's countryside alone has 938 million people #shorts |
 | 2027-01-02 | 2 | 0 |  | 02:00 Short (bilinmeyen, kuyruk): What Burundi earns in a year, Singapore earns in 2.3 days #shorts<br>14:00 Short (bilinmeyen, kuyruk): Greece: coal went from 65% of its power to 4.7% #shorts |
 | 2027-01-03 | 0 | 0 | boş |  |
 | 2027-01-04 | 0 | 0 | boş |  |

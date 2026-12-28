@@ -2,7 +2,7 @@
 
 Dönem: 2026-11-29 – 2026-12-26. Kayıtlı puan: 30.
 
-- 26 puanlı başlık raporda yok (henüz yayında değil ya da başlık değişti).
+- 23 puanlı başlık raporda yok (henüz yayında değil ya da başlık değişti).
 
 ## Short
 

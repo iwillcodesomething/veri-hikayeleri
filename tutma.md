@@ -104,4 +104,4 @@ Eğri verisi yok (izlenme az ya da veri henüz gelmedi).
 
 Eğri verisi yok (izlenme az ya da veri henüz gelmedi).
 
-_Oluşturma: 2026-12-28T07:00:06Z_
+_Oluşturma: 2026-12-28T10:42:01Z_

@@ -52,6 +52,9 @@ Abone: **3** (dönemde net +2) · Dönem izlenmesi: **1027** · Toplam izlenme: 
 | Short | In 2012, coal made 39% of Britain's power. Now it's 0.1% #shorts (private) | 2026-12-27 | 0 | %0 | 0:00 | - | 0 | 0.0 |
 | Short | 7 countries aren't even twice as rich as in 1800 #shorts (private) | 2026-12-27 | 0 | %0 | 0:00 | - | 0 | 0.0 |
 | Short | Hungary's solar power grew 59 times in 10 years #shorts | 2026-12-27 | 0 | %0 | 0:00 | - | 0 | 0.0 |
+| Short | India's countryside alone has 938 million people #shorts (private) | 2026-12-28 | 0 | %0 | 0:00 | - | 0 | 0.0 |
+| Short | Denmark gets 58% of its electricity from wind #shorts (private) | 2026-12-28 | 0 | %0 | 0:00 | - | 0 | 0.0 |
+| Short | 1960: Ghana was richer than South Korea. Now Korea is 7.4x richer #shorts (private) | 2026-12-28 | 0 | %0 | 0:00 | - | 0 | 0.0 |
 | Uzun | You'd Be 16 Times Poorer in 1800 | 2026-12-28 | 0 | %0 | 0:00 | - | 0 | 0.0 |
 
 ## API'de olmayanlar
@@ -59,4 +62,4 @@ Abone: **3** (dönemde net +2) · Dönem izlenmesi: **1027** · Toplam izlenme: 
 - Gösterim ve tıklanma oranı (CTR), Shorts'ta "kaydırmak yerine izleyenler": yalnız YouTube Studio'da.
 - Veriler 2-3 gün gecikmeli; son iki gün rapora girmez.
 
-_Oluşturma: 2026-12-28T06:59:44Z_
+_Oluşturma: 2026-12-28T10:41:23Z_
