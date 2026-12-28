@@ -21,6 +21,8 @@ zamanlanmış işleri 4–7 saat geciktirebiliyor; 18 saatten eski özet güncel
 - **İlk 48 saat:** 48. saatin iki yanındaki okumalar alt ve üst sınırdır; erken okuma yoksa "bilinmiyor".
 - **Tutan / tutmayan:** 48 saati dolmuş en az 5 Short varsa, ortancanın ≥ 1,5 katı / ≤ yarısı. Konu ortancası 5 Short'un
   altında "az örnek" işaretlidir; tek başına karar verdirmez.
+- **Hedefler:** `ozet.md`'deki "Hedefler" bölümü `docs/HEDEFLER.md` tablosunun ölçülebilen satırlarını gösterir. "GÜNÜ GELDİ"
+  yazan satır o gün değerlendirilir; durum `data/deney/hedefler.json`'a yazılır, belge `python -m hat hedefler` ile yenilenir.
 - **Sıra:** önce bu gerçek sayılar, sonra haftalık rapor, en son beceri deposunun önerileri (28.12.2026).
 
 ## Hangi sayı neyi söyler

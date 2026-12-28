@@ -37,6 +37,9 @@ def add_parsers(sub) -> None:
     p.add_argument("--dizin", required=True, help="olcumler dalının klasörü (okumalar/, ozet.json, ozet.md)")
     p.set_defaults(yayin_cmd="olcum")
 
+    p = sub.add_parser("hedefler", help="data/deney/hedefler.json'dan docs/HEDEFLER.md'yi yazar")
+    p.set_defaults(yayin_cmd="hedefler")
+
     p = sub.add_parser("tutma", help="V1: salt okunur izlenme eğrisi analizi ve bir sonraki senaryo için kurallar")
     p.add_argument("--gun", type=int, default=28)
     p.add_argument("--cikti", default="build/raporlar")
@@ -395,6 +398,11 @@ def run(args) -> int:
         return _yayinla(args)
     if args.yayin_cmd == "rapor":
         return _rapor(args)
+    if args.yayin_cmd == "hedefler":
+        from . import hedefler
+        hedefler.BELGE.write_text(hedefler.belge(hedefler.yukle()), encoding="utf-8")
+        print(hedefler.BELGE)
+        return 0
     if args.yayin_cmd == "olcum":
         return _olcum(args)
     from . import tasima
