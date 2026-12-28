@@ -1,5 +1,9 @@
 # Cuma 1.1.2027 paketi (önden hazır, render ve yükleme yok)
 
+> **28.12 değişikliği (deneme):** Cuma üretimi `v3-internet` + `v2-phones-0101` + **`v2-fertility-1229`** üretir.
+> `v2-solar-0101` 29 Aralık salı paketine geçti (gerekçe `docs/SALI-PAKETI-2026-12-29.md`, "28.12"). Aşağıdaki güneş
+> notları o proje için geçerlidir.
+
 Cuma 18:47 üretimi konu seçmez; bu üç projeyi üretir. Hazırlık 23.12.2026'da yapıldı; rakamlar o gün veriyle
 doğrulandı. Salı paketinin (`docs/SALI-PAKETI-2026-12-29.md`) üstüne kurulu. (Paket görevde "2 Ocak cuma" diye
 geçiyor; 2027'de cuma 1 Ocak. Üretim günü yılbaşı, rutin yine cuma 18:47'de çalışır.)
@@ -83,12 +87,12 @@ Kanal kaydına 26.12 (gerçek) ve 29.12 (hazır) paketleri eklenmiş varsayıld�
 |---|---|
 | Uzun video | Paz 03.01 03:00 (02:00 Short'undan 60 dk sonra) |
 | short-1-korea (teknoloji) | Çar 06.01 02:00 |
-| short-1-eu (enerji) | Çar 06.01 14:00 |
+| short-2-iran (nüfus) | Çar 06.01 14:00 |
 | short-2-india (teknoloji) | Per 07.01 02:00 |
-| short-2-world (enerji) | Per 07.01 14:00 |
+| short-1-two-thirds (nüfus) | Per 07.01 14:00 |
 | short-1-uae (teknoloji) | Cum 08.01 02:00 |
 | short-3-offline (teknoloji) | Cum 08.01 14:00 |
-| short-3-brazil (enerji) | Cmt 09.01 02:00 |
+| short-3-india (nüfus) | Cmt 09.01 02:00 |
 | short-2-bangladesh (teknoloji) | Cmt 09.01 14:00 |
 
 Bu dağılım 06–09.01 yuvalarını kullanıyor; 5 Ocak salı üretiminin Short'ları 10.01'den başlar. Yayın günü üretim
@@ -96,7 +100,7 @@ Bu dağılım 06–09.01 yuvalarını kullanıyor; 5 Ocak salı üretiminin Shor
 
 ## Cuma üretiminde kalan iş
 
-`python -m hat uret v3-internet`, `uret v2-phones-0101`, `uret v2-solar-0101`; kalite kapısı, 10 dil çeviri +
+`python -m hat uret v3-internet`, `uret v2-phones-0101`, `uret v2-fertility-1229`; kalite kapısı, 10 dil çeviri +
 dublaj, `ozgunluk-kaydet`. Üretim rutininin "hazır paketler" bölümüne 1 Ocak için bu üç proje eklenmeli.
 
 ## 27.12 Short kuralları (FORMAT-V3 §10)

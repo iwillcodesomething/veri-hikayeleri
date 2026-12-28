@@ -7,7 +7,8 @@ from hat.factcheck import check_project
 from hat.script import load_project
 from hat.uzun_tutma import check_script
 
-PAKET = ["v3-born-elsewhere", "v2-fertility-1229"]
+# 28.12: doğurganlık Short'ları 1 Ocak paketiyle yer değiştirdi (docs/SALI-PAKETI-2026-12-29.md)
+PAKET = ["v3-born-elsewhere", "v2-solar-0101"]
 
 
 @pytest.mark.parametrize("pid", PAKET)

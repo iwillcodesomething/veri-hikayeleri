@@ -7,7 +7,7 @@ from hat.factcheck import check_project
 from hat.script import load_project
 from hat.uzun_tutma import check_script
 
-PAKET = ["v3-internet", "v2-phones-0101", "v2-solar-0101"]
+PAKET = ["v3-internet", "v2-phones-0101", "v2-fertility-1229"]
 
 
 @pytest.mark.parametrize("pid", PAKET)
