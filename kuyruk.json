@@ -141,7 +141,8 @@
       "sonraki_deneme_utc": "2026-12-29T08:10:00Z",
       "deneme": 0,
       "notlar": [
-        "yayın saati Ekrem'in onayladığı takvimden tek tek yazıldı"
+        "yayın saati Ekrem'in onayladığı takvimden tek tek yazıldı",
+        "mp4 28.12'de yeni açılışlı kopyayla değişti (paket dalı ade344b)"
       ],
       "eklendi_utc": "2026-12-26T19:31:21Z"
     },
@@ -165,7 +166,8 @@
       "sonraki_deneme_utc": "2026-12-29T08:10:00Z",
       "deneme": 1,
       "notlar": [
-        "yayın saati Ekrem'in onayladığı takvimden tek tek yazıldı"
+        "yayın saati Ekrem'in onayladığı takvimden tek tek yazıldı",
+        "mp4 28.12'de yeni açılışlı kopyayla değişti (paket dalı ade344b)"
       ],
       "eklendi_utc": "2026-12-26T19:31:21Z"
     },
@@ -207,7 +209,7 @@
       "yayin_utc": "2026-12-30T23:00:00Z",
       "gizlilik": "private",
       "onay": "Ekrem, 2026-12-26 19:22 UTC, proje sohbeti (cmsg_01QsmUwM5sNG1oXU3osDgMJgNUYtPkBLaXDtozAdGe3e4u): \"Evet, 10unu da yayınla\" (takvim: cmsg_01QsmUwM5sNG1oXU3osDgMJg8crJAz4L3fAd3w6HM7AjQB)",
-      "durum": "yuklendi",
+      "durum": "iptal",
       "video_id": "8Y0tkpWAszw",
       "eksik": [
         "altyazi:ar",
@@ -223,7 +225,8 @@
       "deneme": 0,
       "oncelik": "dusuk",
       "notlar": [
-        "paketteki kalan çeviri altyazıları; düşük öncelik"
+        "paketteki kalan çeviri altyazıları; düşük öncelik",
+        "eski kopya silinecek; çeviri altyazıları yeni kopyada (otomatik düşük öncelik)"
       ],
       "eklendi_utc": "2026-12-28T10:33:47Z"
     },
@@ -265,7 +268,7 @@
       "yayin_utc": "2026-12-31T23:00:00Z",
       "gizlilik": "private",
       "onay": "Ekrem, 2026-12-26 19:22 UTC, proje sohbeti (cmsg_01QsmUwM5sNG1oXU3osDgMJgNUYtPkBLaXDtozAdGe3e4u): \"Evet, 10unu da yayınla\" (takvim: cmsg_01QsmUwM5sNG1oXU3osDgMJg8crJAz4L3fAd3w6HM7AjQB)",
-      "durum": "yuklendi",
+      "durum": "iptal",
       "video_id": "oDK7Caq7o10",
       "eksik": [
         "altyazi:ar",
@@ -281,7 +284,8 @@
       "deneme": 0,
       "oncelik": "dusuk",
       "notlar": [
-        "paketteki kalan çeviri altyazıları; düşük öncelik"
+        "paketteki kalan çeviri altyazıları; düşük öncelik",
+        "eski kopya silinecek; çeviri altyazıları yeni kopyada (otomatik düşük öncelik)"
       ],
       "eklendi_utc": "2026-12-28T10:33:47Z"
     },
@@ -294,7 +298,7 @@
       "yayin_utc": "2027-01-01T11:00:00Z",
       "gizlilik": "private",
       "onay": "Ekrem, 2026-12-26 19:22 UTC, proje sohbeti (cmsg_01QsmUwM5sNG1oXU3osDgMJgNUYtPkBLaXDtozAdGe3e4u): \"Evet, 10unu da yayınla\" (takvim: cmsg_01QsmUwM5sNG1oXU3osDgMJg8crJAz4L3fAd3w6HM7AjQB)",
-      "durum": "yuklendi",
+      "durum": "iptal",
       "video_id": "dhXIW0JmX_o",
       "eksik": [
         "altyazi:ar",
@@ -310,7 +314,8 @@
       "deneme": 0,
       "oncelik": "dusuk",
       "notlar": [
-        "paketteki kalan çeviri altyazıları; düşük öncelik"
+        "paketteki kalan çeviri altyazıları; düşük öncelik",
+        "eski kopya silinecek; çeviri altyazıları yeni kopyada (otomatik düşük öncelik)"
       ],
       "eklendi_utc": "2026-12-28T10:33:47Z"
     },
@@ -323,7 +328,7 @@
       "yayin_utc": "2026-12-31T11:00:00Z",
       "gizlilik": "private",
       "onay": "Ekrem, 2026-12-26 19:22 UTC, proje sohbeti (cmsg_01QsmUwM5sNG1oXU3osDgMJgNUYtPkBLaXDtozAdGe3e4u): \"Evet, 10unu da yayınla\" (takvim: cmsg_01QsmUwM5sNG1oXU3osDgMJg8crJAz4L3fAd3w6HM7AjQB)",
-      "durum": "yuklendi",
+      "durum": "iptal",
       "video_id": "8OozAyY9nBk",
       "eksik": [
         "altyazi:ar",
@@ -339,7 +344,8 @@
       "deneme": 0,
       "oncelik": "dusuk",
       "notlar": [
-        "paketteki kalan çeviri altyazıları; düşük öncelik"
+        "paketteki kalan çeviri altyazıları; düşük öncelik",
+        "eski kopya silinecek; çeviri altyazıları yeni kopyada (otomatik düşük öncelik)"
       ],
       "eklendi_utc": "2026-12-28T10:33:47Z"
     },
@@ -371,6 +377,110 @@
         "paketteki kalan çeviri altyazıları; düşük öncelik"
       ],
       "eklendi_utc": "2026-12-28T10:33:47Z"
+    },
+    {
+      "kimlik": "paket/2026-12-26-money-1800-shortlar#short-1-china-cities-yeni",
+      "dal": "paket/2026-12-26-money-1800-shortlar",
+      "anahtar": "short-1-china-cities-yeni",
+      "tur": "short",
+      "baslik": "China's cities gained 738 million people since 1980 #shorts",
+      "yayin_utc": null,
+      "sira_utc": "2026-12-30T23:00:00Z",
+      "gizlilik": "private",
+      "yerine": "8Y0tkpWAszw",
+      "onay": "Ekrem, 2026-12-28 14:40 UTC, izlenme görevi (cmsg_01QsmUwM5sNG1oXU3osDgMJg9pNCMefekfZtgNJvpFtAcX): \"Altısını değiştir\" (soru: cmsg_01QsmUwM5sNG1oXU3osDgMJgNahQFzd35igtopG5fpLZUH)",
+      "durum": "bekliyor",
+      "video_id": null,
+      "eksik": [
+        "altyazi:en",
+        "altyazi:es",
+        "altyazi:pt",
+        "kucuk_resim"
+      ],
+      "sonraki_deneme_utc": null,
+      "deneme": 0,
+      "notlar": [
+        "8Y0tkpWAszw yerine yeni açılışlı kopya; gizli ve tarihsiz yüklenir, saati ve eskinin silinmesi değişim aracında"
+      ],
+      "eklendi_utc": "2026-12-28T14:47:19Z"
+    },
+    {
+      "kimlik": "paket/2026-12-26-money-1800-shortlar#short-2-korea-ghana-yeni",
+      "dal": "paket/2026-12-26-money-1800-shortlar",
+      "anahtar": "short-2-korea-ghana-yeni",
+      "tur": "short",
+      "baslik": "1960: Ghana was richer than South Korea. Now Korea is 7.4x richer #shorts",
+      "yayin_utc": null,
+      "sira_utc": "2026-12-31T11:00:00Z",
+      "gizlilik": "private",
+      "yerine": "8OozAyY9nBk",
+      "onay": "Ekrem, 2026-12-28 14:40 UTC, izlenme görevi (cmsg_01QsmUwM5sNG1oXU3osDgMJg9pNCMefekfZtgNJvpFtAcX): \"Altısını değiştir\" (soru: cmsg_01QsmUwM5sNG1oXU3osDgMJgNahQFzd35igtopG5fpLZUH)",
+      "durum": "bekliyor",
+      "video_id": null,
+      "eksik": [
+        "altyazi:en",
+        "altyazi:es",
+        "altyazi:pt",
+        "kucuk_resim"
+      ],
+      "sonraki_deneme_utc": null,
+      "deneme": 0,
+      "notlar": [
+        "8OozAyY9nBk yerine yeni açılışlı kopya; gizli ve tarihsiz yüklenir, saati ve eskinin silinmesi değişim aracında"
+      ],
+      "eklendi_utc": "2026-12-28T14:47:19Z"
+    },
+    {
+      "kimlik": "paket/2026-12-26-money-1800-shortlar#short-2-denmark-wind-yeni",
+      "dal": "paket/2026-12-26-money-1800-shortlar",
+      "anahtar": "short-2-denmark-wind-yeni",
+      "tur": "short",
+      "baslik": "Denmark gets 58% of its electricity from wind #shorts",
+      "yayin_utc": null,
+      "sira_utc": "2026-12-31T23:00:00Z",
+      "gizlilik": "private",
+      "yerine": "oDK7Caq7o10",
+      "onay": "Ekrem, 2026-12-28 14:40 UTC, izlenme görevi (cmsg_01QsmUwM5sNG1oXU3osDgMJg9pNCMefekfZtgNJvpFtAcX): \"Altısını değiştir\" (soru: cmsg_01QsmUwM5sNG1oXU3osDgMJgNahQFzd35igtopG5fpLZUH)",
+      "durum": "bekliyor",
+      "video_id": null,
+      "eksik": [
+        "altyazi:en",
+        "altyazi:es",
+        "altyazi:pt",
+        "kucuk_resim"
+      ],
+      "sonraki_deneme_utc": null,
+      "deneme": 0,
+      "notlar": [
+        "oDK7Caq7o10 yerine yeni açılışlı kopya; gizli ve tarihsiz yüklenir, saati ve eskinin silinmesi değişim aracında"
+      ],
+      "eklendi_utc": "2026-12-28T14:47:19Z"
+    },
+    {
+      "kimlik": "paket/2026-12-26-money-1800-shortlar#short-2-india-countryside-yeni",
+      "dal": "paket/2026-12-26-money-1800-shortlar",
+      "anahtar": "short-2-india-countryside-yeni",
+      "tur": "short",
+      "baslik": "India's countryside alone has 938 million people #shorts",
+      "yayin_utc": null,
+      "sira_utc": "2027-01-01T11:00:00Z",
+      "gizlilik": "private",
+      "yerine": "dhXIW0JmX_o",
+      "onay": "Ekrem, 2026-12-28 14:40 UTC, izlenme görevi (cmsg_01QsmUwM5sNG1oXU3osDgMJg9pNCMefekfZtgNJvpFtAcX): \"Altısını değiştir\" (soru: cmsg_01QsmUwM5sNG1oXU3osDgMJgNahQFzd35igtopG5fpLZUH)",
+      "durum": "bekliyor",
+      "video_id": null,
+      "eksik": [
+        "altyazi:en",
+        "altyazi:es",
+        "altyazi:pt",
+        "kucuk_resim"
+      ],
+      "sonraki_deneme_utc": null,
+      "deneme": 0,
+      "notlar": [
+        "dhXIW0JmX_o yerine yeni açılışlı kopya; gizli ve tarihsiz yüklenir, saati ve eskinin silinmesi değişim aracında"
+      ],
+      "eklendi_utc": "2026-12-28T14:47:19Z"
     }
   ],
   "harcama": {
