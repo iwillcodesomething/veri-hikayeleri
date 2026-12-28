@@ -107,8 +107,10 @@ def main() -> int:
                 sorun.append("eski ve yeni başlık aynı değil")
             if os_.get("privacyStatus") != "private" or os_.get("publishAt") != when:
                 sorun.append(f"eski artık planlanan durumda değil ({os_.get('privacyStatus')}, {tr(os_.get('publishAt'))})")
-            if dt.datetime.fromisoformat(when.replace("Z", "+00:00")) < now + PAY:
-                sorun.append("yayın saatine 30 dakikadan az kaldı")
+        # 30 dk payı YouTube'daki yayın saatinden: eski kopyanın publishAt'ı (yoksa planlanan saat).
+        yt = (o or {}).get("status", {}).get("publishAt") or when
+        if min(dt.datetime.fromisoformat(x.replace("Z", "+00:00")) for x in (yt, when)) < now + PAY:
+            sorun.append(f"yayın saatine 30 dakikadan az kaldı (YouTube'daki saat {tr(yt)})")
         if sorun:
             print("  ATLANDI: " + "; ".join(sorun)); hata += 1; continue
         print("  denetim tamam: yeni gizli, işlenmiş, aynı başlık, İngilizce altyazı var; eski hâlâ yayınlanmamış")
