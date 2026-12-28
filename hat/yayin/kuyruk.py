@@ -32,7 +32,9 @@ from .paket import ISTANBUL, Entry, Item, discover, parse_time, schedule, video_
 SURUM = 1
 DAILY_QUOTA = 10_000
 DEFAULT_BUDGET = 9_000          # rapor, düzen ve yerelleştirme için ~1.000 birim pay
-COST = {"video": 1600, "kucuk_resim": 50, "altyazi": 400, "okuma": 1}
+# videos.insert artık ayrı kova: günde 100 çağrı, her biri 1 (10.000 birimlik ortak kotadan düşmez).
+# Kaynak: developers.google.com/youtube/v3/determine_quota_cost (son güncelleme 2026-12-03).
+COST = {"video": 1, "kucuk_resim": 50, "altyazi": 400, "okuma": 1}
 RESET_MARGIN = dt.timedelta(minutes=10)
 MIN_LEAD = dt.timedelta(minutes=15)
 QUOTA_REASONS = {"quotaExceeded", "dailyLimitExceeded"}
@@ -441,7 +443,8 @@ class Runner:
             self.log(f"{e['anahtar']}: paket bulunamadı ({e['dal']}), atlandı")
             return
         if e["durum"] == WAITING:
-            if not self._fits(entry_cost(e) if e["tur"] == "short" else COST["video"]):
+            # Video ayrı kovada; uzun videoda en az İngilizce altyazı aynı gün sığmalı.
+            if not self._fits(entry_cost(e) if e["tur"] == "short" else COST["video"] + COST["altyazi"]):
                 raise QuotaStop("tahmini bütçe", next_reset(self.now()))
             self._upload_video(e, item)
         while e["eksik"]:

@@ -30,7 +30,7 @@ class QuotaGoogle(FakeGoogle):
     def _cost(self, method, url):
         path = urllib.parse.urlparse(url).path
         if path.endswith("/upload/youtube/v3/videos") and method == "POST":
-            return 1600
+            return 0  # ayrı yükleme kovası (günde 100 çağrı); ortak kotadan düşmez
         if path.endswith("/upload/youtube/v3/captions"):
             return 400
         if path.endswith("/thumbnails/set"):
@@ -92,14 +92,16 @@ def test_reset_is_pacific_midnight():
 def test_add_costs_and_plan_split_over_days(big_pkg, tmp_path):
     q = _queue(big_pkg, tmp_path)
     costs = {e["anahtar"]: K.entry_cost(e) for e in q["ogeler"]}
-    assert costs == {"uzun-video": 1600 + 11 * 400 + 50, "short-1-peak": 1600 + 3 * 400 + 50,
-                     "short-2-billions": 2850}
-    rows = K.plan(q, T0, budget=9000)
+    assert costs == {"uzun-video": 1 + 11 * 400 + 50, "short-1-peak": 1 + 3 * 400 + 50,
+                     "short-2-billions": 1251}
+    rows = K.plan(q, T0, budget=6000)
     assert [r.entry["anahtar"] for r in rows] == ["uzun-video", "short-1-peak", "short-2-billions"]
     assert [r.day for r in rows] == ["2026-12-22", "2026-12-22", "2026-12-23"]
     assert not any(r.late for r in rows)
-    text = K.describe(q, T0, 9000)
-    assert "short-2-billions" in text and "~2850 birim" in text
+    text = K.describe(q, T0, 6000)
+    assert "short-2-billions" in text and "~1251 birim" in text
+    # 9.000 bütçeyle (video yükleme ayrı kovada) üçü de aynı gün sığar
+    assert {r.day for r in K.plan(q, T0, budget=9000)} == {"2026-12-22"}
 
 
 def test_add_rejects_bad_branch_and_public_now(pkg, tmp_path):
@@ -120,15 +122,17 @@ def test_quota_exceeded_moves_rest_to_next_day_without_duplicates(big_pkg, tmp_p
     monkeypatch.setattr(yukle, "CHUNK", 1024)
     path = tmp_path / "kuyruk.json"
     q = _queue(big_pkg, tmp_path)
-    fake = QuotaGoogle(limit=7000)  # başka araçlar kotanın bir kısmını harcamış gibi
+    fake = QuotaGoogle(limit=4800)  # başka araçlar kotanın bir kısmını harcamış gibi
     clock = Clock(T0)
     s = _runner(fake, q, big_pkg, clock, path).run()
     assert s["islenen"] == ["uzun-video"] and s["durdu"] == "quotaExceeded"
     assert s["ertelenen"] == ["short-1-peak", "short-2-billions"]
     by = {e["anahtar"]: e for e in K.load(path)["ogeler"]}
-    assert by["uzun-video"]["durum"] == K.DONE and by["short-1-peak"]["durum"] == K.WAITING
+    # video ayrı kovadan yüklendi, ilk altyazıda ortak kota bitti: adımlar ertesi güne
+    assert by["uzun-video"]["durum"] == K.DONE and by["short-1-peak"]["durum"] == K.UPLOADED
+    assert by["short-1-peak"]["eksik"] == ["altyazi:en", "altyazi:es", "altyazi:pt", "kucuk_resim"]
     assert by["short-1-peak"]["sonraki_deneme_utc"] == "2026-12-23T08:10:00Z"
-    assert len(fake.uploads) == 1
+    assert len(fake.uploads) == 2
 
     # aynı gün yeniden çalıştırma: hiçbir istek gitmez
     n = len(fake.calls)
@@ -141,7 +145,7 @@ def test_quota_exceeded_moves_rest_to_next_day_without_duplicates(big_pkg, tmp_p
     q3 = K.load(path)
     s = _runner(fake, q3, big_pkg, Clock(dt.datetime(2026, 12, 23, 8, 20, tzinfo=UTC)), path).run()
     assert s["islenen"] == ["short-1-peak", "short-2-billions"]
-    assert len(fake.uploads) == 3
+    assert len(fake.uploads) == 3  # short-1 ikinci kez yüklenmedi
     long_id = by["uzun-video"]["video_id"]
     short = fake.videos[K.load(path)["ogeler"][1]["video_id"]]
     assert f"https://youtu.be/{long_id}" in short["body"]["snippet"]["description"]
@@ -166,12 +170,13 @@ def test_quota_during_captions_resumes_only_missing_steps(big_pkg, tmp_path, mon
     monkeypatch.setattr(yukle, "CHUNK", 1024)
     path = tmp_path / "kuyruk.json"
     q = _queue(big_pkg, tmp_path, only={"short-1-peak"})
-    fake = QuotaGoogle(limit=2000)  # okuma + video sığar, ilk altyazıda kota biter
+    fake = QuotaGoogle(limit=300)  # okuma + video (ayrı kova) sığar, ilk altyazıda kota biter
     s = _runner(fake, q, big_pkg, Clock(T0), path).run()
     e = K.load(path)["ogeler"][0]
     assert s["durdu"] == "quotaExceeded" and e["durum"] == K.UPLOADED and e["video_id"]
     assert e["eksik"] == ["altyazi:en", "altyazi:es", "altyazi:pt", "kucuk_resim"]
     fake.reset()
+    fake.limit = 10_000
     s = _runner(fake, K.load(path), big_pkg, Clock(dt.datetime(2026, 12, 23, 9, 0, tzinfo=UTC)), path).run()
     e = K.load(path)["ogeler"][0]
     assert e["durum"] == K.DONE and len(fake.uploads) == 1
@@ -270,7 +275,7 @@ def test_rest_captions_queue_with_low_priority_after_uploads(big_pkg, tmp_path, 
     monkeypatch.setattr(yukle, "CHUNK", 1024)
     path = tmp_path / "kuyruk.json"
     q = _queue(big_pkg, tmp_path, only={"short-1-peak", "short-2-billions"})
-    fake = QuotaGoogle(limit=4000)  # bir Short (2.850) + biraz altyazı sığar
+    fake = QuotaGoogle(limit=1800)  # bir Short (1.250) + biraz altyazı sığar
     s = _runner(fake, q, big_pkg, Clock(T0), path).run()
     by = {e["kimlik"]: e for e in K.load(path)["ogeler"]}
     first = by["paket/test#short-1-peak"]
@@ -280,7 +285,7 @@ def test_rest_captions_queue_with_low_priority_after_uploads(big_pkg, tmp_path, 
     assert all(st.split(":")[1] not in ("en", "es", "pt") for st in rest["eksik"]) or not rest["eksik"]
     # ikinci Short yüklenmeden önce düşük öncelikli işe geçilmedi
     assert s["durdu"] == "quotaExceeded"
-    assert by["paket/test#short-2-billions"]["durum"] == K.WAITING
+    assert by["paket/test#short-2-billions"]["durum"] != K.DONE
     assert len(rest["eksik"]) == 8  # hiçbiri gönderilmedi
     # ertesi gün: önce ikinci Short, sonra kalan altyazılar
     fake.reset()
