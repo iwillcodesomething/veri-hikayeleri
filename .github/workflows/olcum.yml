@@ -1,0 +1,51 @@
+# Günde iki kez, salt okunur ölçüm: son 7 günde gelen yeni izlenme / 1.000 hedefi.
+# Sonuç `olcumler` dalına yazılır: okumalar/<gün>/<saat>Z.json, ozet.json, ozet.md.
+# GitHub zamanlanmış işleri saatlerce geciktirebiliyor (bu depoda 4–7 saat görüldü); saatler sabah ve akşam
+# denetimlerinden (10:56 ve 20:56 TR) önce bitecek biçimde erkene konuldu. Özet kendi okuma saatini taşır.
+name: Gunluk olcum
+
+on:
+  schedule:
+    - cron: "17 0 * * *"    # 03:17 TR
+    - cron: "17 10 * * *"   # 13:17 TR
+  workflow_dispatch:
+
+concurrency:
+  group: gunluk-olcum
+  cancel-in-progress: false
+
+permissions:
+  contents: write  # yalnız olcumler dalına yazılır
+
+jobs:
+  olcum:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Veri dalını al
+        run: |
+          if git fetch -q --depth=1 origin refs/heads/olcumler; then
+            git worktree add -q "$RUNNER_TEMP/dal" FETCH_HEAD
+          else
+            git worktree add -q --detach "$RUNNER_TEMP/dal" HEAD
+            (cd "$RUNNER_TEMP/dal" && git checkout -q --orphan olcumler-yeni && git rm -rqf .)
+          fi
+
+      - name: Ölç
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          python3 -m hat olcum --dizin "$RUNNER_TEMP/dal"
+          cat "$RUNNER_TEMP/dal/ozet.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: olcumler dalına yaz
+        run: |
+          cd "$RUNNER_TEMP/dal"
+          git add okumalar ozet.json ozet.md
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Ölçüm $(date -u +%FT%H:%MZ)" || exit 0
+          git push -q origin HEAD:refs/heads/olcumler

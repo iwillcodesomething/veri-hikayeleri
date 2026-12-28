@@ -46,12 +46,20 @@ def query(client: Client, start: dt.date, end: dt.date, metrics, dimensions=None
     return _rows(client.get(ANALYTICS, p, where="reports.query"))
 
 
-def channel_videos(client: Client, limit: int = 50) -> tuple[dict, list[dict]]:
+def channel_videos(client: Client, limit: int = 500) -> tuple[dict, list[dict]]:
     ch = client.get(f"{API}/channels", {"part": "snippet,statistics,contentDetails", "mine": "true"},
                     where="channels.list")["items"][0]
     pl = ch["contentDetails"]["relatedPlaylists"]["uploads"]
-    items = client.get(f"{API}/playlistItems", {"part": "contentDetails", "playlistId": pl, "maxResults": limit},
-                       where="playlistItems.list").get("items", [])
+    items, token = [], None
+    while len(items) < limit:              # sayfa başına en çok 50; kanal 50 videoyu geçince eskiler düşmesin
+        p = {"part": "contentDetails", "playlistId": pl, "maxResults": 50}
+        if token:
+            p["pageToken"] = token
+        d = client.get(f"{API}/playlistItems", p, where="playlistItems.list")
+        items += d.get("items", [])
+        token = d.get("nextPageToken")
+        if not token:
+            break
     ids = [i["contentDetails"]["videoId"] for i in items]
     vids = []
     for k in range(0, len(ids), 50):
