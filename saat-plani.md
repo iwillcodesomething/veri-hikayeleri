@@ -1,6 +1,6 @@
 # YPP izlenme saati planı (V20)
 
-Dönem: 2026-11-28 – 2026-12-25.
+Dönem: 2026-11-29 – 2026-12-26.
 
 **Durum: HIZLANMALI** — Haftada 0.2 saat, gereken 76.9 (×361.9). Tutma %25'e çıkarsa ×2.91 gelir; kalan ×124.2 için ya video başına ~2143 izlenme (şimdi 17) ya da haftada ~248 uzun video gerekir.
 

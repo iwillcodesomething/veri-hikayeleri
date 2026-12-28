@@ -1,6 +1,6 @@
 # Tutma kuralları (otomatik, haftalık)
 
-Dönem: 2026-11-28 – 2026-12-25
+Dönem: 2026-11-29 – 2026-12-26
 
 1. Short girişleri tutuyor (ilk 3 sn ≥ %80, 8 video): giriş kalıbı korunsun, yalnız konu değişsin.
 2. Uzun video girişi: 1/1 uzun videoda ilk 30 sn'de tutma %65'in altında ("The Day Earth Stops Growing" %62). Girişte vaat (open_loop) ilk 15 sn'ye çekilsin; bağlam ve tanımlar ilk bölümden sonraya alınsın.

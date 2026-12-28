@@ -1,4 +1,4 @@
-# İzlenme eğrisi analizi (2026-11-28 – 2026-12-25)
+# İzlenme eğrisi analizi (2026-11-29 – 2026-12-26)
 
 Salt okunur. Eğri: izlenme başına o anda izleyen oranı; göreli = aynı uzunluktaki YouTube videolarına göre (0,5 orta).
 
@@ -42,7 +42,7 @@ Salt okunur. Eğri: izlenme başına o anda izleyen oranı; göreli = aynı uzun
 
 ### Short: Netherlands or Australia: who gets more power from the sun? #shorts
 
-- İzlenme: 89 · süre 0:25 · senaryo `v2-sun-1222/short-1-netherlands`
+- İzlenme: 87 · süre 0:25 · senaryo `v2-sun-1222/short-1-netherlands`
 - İlk 3 sn'de kalan: **%145** · sona (%95) kalan: %48 · göreli tutma ort.: 0.51
 - Düşüş 0:05: −%9 · turn / "": "Australia, with all its sunshine?"
 - Düşüş 0:06: −%6 · turn / "": "Australia, with all its sunshine?"
@@ -59,8 +59,8 @@ Salt okunur. Eğri: izlenme başına o anda izleyen oranı; göreli = aynı uzun
 
 ### Short: The day Earth stops growing: 10.29 billion in 2084 #shorts
 
-- İzlenme: 64 · süre 0:19 · senaryo `v2-earth-peak/short-1-peak`
-- İlk 3 sn'de kalan: **%934** · sona (%95) kalan: %866 · göreli tutma ort.: 0.71
+- İzlenme: 65 · süre 0:19 · senaryo `v2-earth-peak/short-1-peak`
+- İlk 3 sn'de kalan: **%907** · sona (%95) kalan: %837 · göreli tutma ort.: 0.70
 - Düşüş 0:05: −%7 · build / "": "Every year since 1800, there have been more of us."
 - Düşüş 0:05: −%7 · build / "": "Every year since 1800, there have been more of us."
 - Düşüş 0:17: −%7 · close / "": "Follow Curvelore for the full story."
@@ -77,7 +77,7 @@ Salt okunur. Eğri: izlenme başına o anda izleyen oranı; göreli = aynı uzun
 
 ### Short: How did we get to 8 billion so fast? #shorts
 
-- İzlenme: 49 · süre 0:31
+- İzlenme: 50 · süre 0:31
 - İlk 3 sn'de kalan: **%132** · sona (%95) kalan: %41 · göreli tutma ort.: 0.61
 - Düşüş 0:05: −%9
 - Düşüş 0:05: −%14
@@ -92,6 +92,10 @@ Salt okunur. Eğri: izlenme başına o anda izleyen oranı; göreli = aynı uzun
 - Düşüş 0:07: −%6 · build / "": "Those 36 have 13 kids."
 - Düşüş 0:14: −%6 · context / "": "0.72 children per woman."
 
+### Short: Nigeria's cities now hold more people than all of Japan #shorts
+
+Eğri verisi yok (izlenme az ya da veri henüz gelmedi).
+
 ### Short: Cities won, but the countryside is at a record high #Shorts
 
 Eğri verisi yok (izlenme az ya da veri henüz gelmedi).
@@ -100,8 +104,4 @@ Eğri verisi yok (izlenme az ya da veri henüz gelmedi).
 
 Eğri verisi yok (izlenme az ya da veri henüz gelmedi).
 
-### Uzun: Solar Just Passed Wind. Nuclear Is Next.
-
-Eğri verisi yok (izlenme az ya da veri henüz gelmedi).
-
-_Oluşturma: 2026-12-27T15:02:14Z_
+_Oluşturma: 2026-12-28T07:00:06Z_

@@ -1,6 +1,6 @@
-# Curvelore: izlenme raporu (2026-11-28 – 2026-12-25)
+# Curvelore: izlenme raporu (2026-11-29 – 2026-12-26)
 
-Abone: **3** (dönemde net +2) · Dönem izlenmesi: **1015** · Toplam izlenme: 1087 · Video: 21
+Abone: **3** (dönemde net +2) · Dönem izlenmesi: **1027** · Toplam izlenme: 1204 · Video: 22
 
 ## Para kazanma eşiği (Partner Programı)
 
@@ -10,7 +10,7 @@ Abone: **3** (dönemde net +2) · Dönem izlenmesi: **1015** · Toplam izlenme: 
 
 ## Gözlemler
 
-- En iyi tutan Short: "The day Earth stops growing: 10.29 billion in 2084 #shorts" (ortalama izleme %887).
+- En iyi tutan Short: "The day Earth stops growing: 10.29 billion in 2084 #shorts" (ortalama izleme %859).
 - En zayıf Short: "A billion more people every 12 years, until now #shorts" (%0).
 - 4 Short ortalama izlemede %35'in altında: kanca ya da konu tutmuyor.
 - En iyi tutan uzun video: "The Day Earth Stops Growing" (ortalama izleme %27).
@@ -25,13 +25,14 @@ Abone: **3** (dönemde net +2) · Dönem izlenmesi: **1015** · Toplam izlenme: 
 | Short | 42% of the world's solar power comes from one country #Shorts | 2026-12-19 | 328 | %33 | 0:11 | %104 (3 sn) | 1 | 0.3 |
 | Short | Today's cities hold more people than the whole world in 1960 #Shorts | 2026-12-19 | 154 | %38 | 0:13 | %100 (3 sn) | 0 | 0.2 |
 | Short | The year most people started living in cities #Shorts | 2026-12-19 | 123 | %53 | 0:19 | %104 (3 sn) | 0 | 0.2 |
-| Short | Netherlands or Australia: who gets more power from the sun? #shorts | 2026-12-23 | 89 | %88 | 0:22 | %145 (3 sn) | 0 | 0.3 |
+| Short | Netherlands or Australia: who gets more power from the sun? #shorts | 2026-12-23 | 87 | %88 | 0:22 | %145 (3 sn) | 0 | 0.3 |
 | Short | Pakistan's solar jump: 2.8% to 19% in five years #Shorts | 2026-12-19 | 79 | %27 | 0:09 | %100 (3 sn) | 0 | 0.1 |
-| Short | The day Earth stops growing: 10.29 billion in 2084 #shorts | 2026-12-21 | 64 | %887 | 2:48 | %934 (3 sn) | 0 | 1.4 |
+| Short | The day Earth stops growing: 10.29 billion in 2084 #shorts | 2026-12-21 | 65 | %859 | 2:43 | %907 (3 sn) | 0 | 1.4 |
 | Uzun | The Day Earth Stops Growing | 2026-12-21 | 59 | %27 | 2:10 | - | 0 | 0.8 |
+| Short | How did we get to 8 billion so fast? #shorts | 2026-12-24 | 50 | %65 | 0:20 | - | 0 | 0.1 |
 | Short | South Korea is disappearing: 100 people, 13 grandchildren #shorts | 2026-12-20 | 49 | %51 | 0:23 | - | 0 | 0.2 |
-| Short | How did we get to 8 billion so fast? #shorts | 2026-12-24 | 49 | %65 | 0:20 | - | 0 | 0.1 |
-| Short | Cities won, but the countryside is at a record high #Shorts | 2026-12-19 | 9 | %97 | 0:30 | - | 0 | 0.0 |
+| Short | Nigeria's cities now hold more people than all of Japan #shorts | 2026-12-25 | 11 | %70 | 0:16 | - | 0 | 0.0 |
+| Short | Cities won, but the countryside is at a record high #Shorts | 2026-12-19 | 10 | %97 | 0:30 | - | 0 | 0.0 |
 | Uzun | The Year Humanity Became Urban | 2026-12-19 | 7 | %6 | 0:27 | - | 0 | 0.1 |
 | Uzun | Solar Just Passed Wind. Nuclear Is Next. | 2026-12-19 | 2 | %2 | 0:08 | - | 0 | 0.0 |
 | Short | A billion more people every 12 years, until now #shorts | 2026-12-22 | 1 | %0 | 0:00 | - | 0 | 0.0 |
@@ -45,18 +46,17 @@ Abone: **3** (dönemde net +2) · Dönem izlenmesi: **1015** · Toplam izlenme: 
 | Short | $672 vs $12,434: who lives longer? #shorts (private) | 2026-12-23 | 0 | %0 | 0:00 | - | 0 | 0.0 |
 | Short | Japan pays a third of America's health bill and lives 6.6 years longer #shorts | 2026-12-24 | 0 | %0 | 0:00 | - | 0 | 0.0 |
 | Short | In 1963, the average woman on Earth had 5.4 children #shorts | 2026-12-25 | 0 | %0 | 0:00 | - | 0 | 0.0 |
-| Short | Nigeria's cities now hold more people than all of Japan #shorts | 2026-12-25 | 0 | %0 | 0:00 | - | 0 | 0.0 |
 | Short | Germany or all of Africa: who made more solar power? #shorts (private) | 2026-12-26 | 0 | %0 | 0:00 | - | 0 | 0.0 |
-| Uzun | You'd Be 16 Times Poorer in 1800 (private) | 2026-12-26 | 0 | %0 | 0:00 | - | 0 | 0.0 |
 | Short | US health spending: 2.7x since 2000. Life expectancy: +0.8 years #shorts | 2026-12-26 | 0 | %0 | 0:00 | - | 0 | 0.0 |
 | Short | China's cities gained 738 million people since 1980 #shorts (private) | 2026-12-27 | 0 | %0 | 0:00 | - | 0 | 0.0 |
 | Short | In 2012, coal made 39% of Britain's power. Now it's 0.1% #shorts (private) | 2026-12-27 | 0 | %0 | 0:00 | - | 0 | 0.0 |
 | Short | 7 countries aren't even twice as rich as in 1800 #shorts (private) | 2026-12-27 | 0 | %0 | 0:00 | - | 0 | 0.0 |
 | Short | Hungary's solar power grew 59 times in 10 years #shorts | 2026-12-27 | 0 | %0 | 0:00 | - | 0 | 0.0 |
+| Uzun | You'd Be 16 Times Poorer in 1800 | 2026-12-28 | 0 | %0 | 0:00 | - | 0 | 0.0 |
 
 ## API'de olmayanlar
 
 - Gösterim ve tıklanma oranı (CTR), Shorts'ta "kaydırmak yerine izleyenler": yalnız YouTube Studio'da.
 - Veriler 2-3 gün gecikmeli; son iki gün rapora girmez.
 
-_Oluşturma: 2026-12-27T15:02:00Z_
+_Oluşturma: 2026-12-28T06:59:44Z_

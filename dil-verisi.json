@@ -1,9 +1,29 @@
 {
  "donem": [
-  "2026-11-28",
-  "2026-12-25"
+  "2026-11-29",
+  "2026-12-26"
  ],
  "videolar": [
+  {
+   "id": "IjL1CLgKfI8",
+   "baslik": "You'd Be 16 Times Poorer in 1800",
+   "yayin": "2026-12-28",
+   "tur": "long",
+   "diller": [
+    "ar",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "hi",
+    "id",
+    "ja",
+    "pt",
+    "ru",
+    "tr"
+   ],
+   "ulkeler": {}
+  },
   {
    "id": "8Y0tkpWAszw",
    "baslik": "China's cities gained 738 million people since 1980 #shorts",
@@ -91,26 +111,6 @@
    "tur": "short",
    "diller": [
     "en"
-   ],
-   "ulkeler": {}
-  },
-  {
-   "id": "IjL1CLgKfI8",
-   "baslik": "You'd Be 16 Times Poorer in 1800",
-   "yayin": "2026-12-26",
-   "tur": "long",
-   "diller": [
-    "ar",
-    "de",
-    "en",
-    "es",
-    "fr",
-    "hi",
-    "id",
-    "ja",
-    "pt",
-    "ru",
-    "tr"
    ],
    "ulkeler": {}
   },

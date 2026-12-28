@@ -1,29 +1,29 @@
 {
   "donem": [
-    "2026-11-28",
-    "2026-12-25"
+    "2026-11-29",
+    "2026-12-26"
   ],
   "hedef_yuzde": 50,
   "yeni_baslangic": "2026-12-23",
   "eski": {
     "n": 6,
-    "mean": 181.53666666666666,
-    "sd": 345.5763791503503,
-    "se": 141.08096601282227,
-    "weighted": 106.31538268506901
+    "mean": 176.92333333333332,
+    "sd": 334.280893959955,
+    "se": 136.4696034938835,
+    "weighted": 105.03860902255639
   },
   "yeni": {
-    "n": 0,
-    "mean": null,
+    "n": 1,
+    "mean": 88.31,
     "sd": null,
     "se": null,
-    "weighted": null
+    "weighted": 88.31
   },
   "karar": "VERİ YETERSİZ",
-  "gerekce": "Yeni formatta 0 olgun Short var, karar için en az 5 gerekli.",
+  "gerekce": "Yeni formatta 1 olgun Short var, karar için en az 5 gerekli.",
   "notlar": [
-    "17 Short henüz 3 günlük değil ya da yayında değil; sayılmadı.",
-    "3 Short 30 izlenmenin altında; yüzdesi gürültülü olduğu için sayılmadı."
+    "15 Short henüz 3 günlük değil ya da yayında değil; sayılmadı.",
+    "4 Short 30 izlenmenin altında; yüzdesi gürültülü olduğu için sayılmadı."
   ],
   "videolar": {
     "eski": [
@@ -31,8 +31,8 @@
         "id": "y51oNJM8ZTw",
         "baslik": "The day Earth stops growing: 10.29 billion in 2084 #shorts",
         "yayin": "2026-12-21",
-        "izlenme": 64,
-        "ort_izlenme_yuzde": 886.65
+        "izlenme": 65,
+        "ort_izlenme_yuzde": 858.97
       },
       {
         "id": "cX5itbSLqT8",
@@ -70,6 +70,14 @@
         "ort_izlenme_yuzde": 27.18
       }
     ],
-    "yeni": []
+    "yeni": [
+      {
+        "id": "NAzfvmraacQ",
+        "baslik": "Netherlands or Australia: who gets more power from the sun? #shorts",
+        "yayin": "2026-12-23",
+        "izlenme": 87,
+        "ort_izlenme_yuzde": 88.31
+      }
+    ]
   }
 }

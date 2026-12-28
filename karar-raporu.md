@@ -1,6 +1,6 @@
-# 4 haftalık karar raporu (V18) — 2026-12-27
+# 4 haftalık karar raporu (V18) — 2026-12-28
 
-Dönem: 2026-11-28 – 2026-12-25. Kaynak: 2 haftalık rapor. Bütün sayılar YouTube Analytics'ten; "tahmin" yazanlar doğrusal hesap.
+Dönem: 2026-11-29 – 2026-12-26. Kaynak: 2 haftalık rapor. Bütün sayılar YouTube Analytics'ten; "tahmin" yazanlar doğrusal hesap.
 
 ## Kararlar
 
@@ -8,7 +8,7 @@ Dönem: 2026-11-28 – 2026-12-25. Kaynak: 2 haftalık rapor. Bütün sayılar Y
 |---|---|---|
 | Kanal | **DEĞİŞTİR** | 2026-12-20'dan bu yana +2 abone (eşik 20). Format ya da konu ailesi değişmeli; Short ve konu kararları neyin değişeceğini gösterir. |
 | YPP (para kazanma) | **UZUN VİDEOYA AĞIRLIK VER** | Uzun video izlenme saati son iki rapor arasında artmadı. |
-| Short formatı (V14) | **VERİ YETERSİZ** | Yeni formatta 0 olgun Short var, karar için en az 5 gerekli. |
+| Short formatı (V14) | **VERİ YETERSİZ** | Yeni formatta 1 olgun Short var, karar için en az 5 gerekli. |
 | Uzun video (V15) | **VERİ YETERSİZ** | 0 olgun uzun video var (7+ gün, 50+ izlenme); karar için en az 2 gerekli. |
 | Konu seçimi / vay be (V17) | **VERİ YETERSİZ** | 0 puanlı olgun Short var; kalibrasyon için en az 8 gerekli. |
 | Diller (V16) | **VERİ YETERSİZ** | Kanalın dönemdeki toplam izlenmesi 246; ülke payları için en az 1000 gerekli. |
@@ -16,8 +16,8 @@ Dönem: 2026-11-28 – 2026-12-25. Kaynak: 2 haftalık rapor. Bütün sayılar Y
 ## Kanal
 
 - Abone: 3 (başlangıç 1, 2026-12-20); son 28 günde net +2
-- Toplam izlenme: 1087; video sayısı: 21
-- Son 7 gün izlenme: 1015 (önceki 7 gün 0, değişim veri yok)
+- Toplam izlenme: 1204; video sayısı: 22
+- Son 7 gün izlenme: 729 (önceki 7 gün 298, değişim +144.6%)
 
 ## YPP (para kazanma eşiği)
 
