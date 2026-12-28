@@ -1,6 +1,7 @@
 # Video üretimi (salı ve cuma 18:47, İstanbul)
 
-Zamanlanmış görev **Format V3** ile her çalışmada 1 uzun video + 3 Short üretir (haftada 2 uzun + 6 Short). Kurallar:
+Zamanlanmış görev **Format V3** ile her çalışmada 1 uzun video + Short paketi üretir. Paket boyu ve yuvalar
+`docs/URETIM-PLANI-2027-01.md`'dedir (13 Ocak 2027'den itibaren günde 3 Short: 02:00, 14:00, 20:00 TR). Kurallar:
 `docs/FORMAT-V3.md` (V3'ün eklediği ve değiştirdiği), `docs/FORMAT-V2.md` (görsel dil, ses, kanca, dürüstlük). Dal: `main`.
 
 Öncelik **uzun video**: para kazanma eşiği uzun video izlenme saatiyle dolar, Short'lar uzun videoya izleyici getirir.
@@ -67,7 +68,9 @@ python -m hat varyant <yeni-id>      # V2: 3 başlık + 3 küçük resim (build/
                                      # 2 = uyarı (title_options < 3 ya da farklı küçük resim çıkmadı) → senaryoya ekle
 ```
 
-Süre: uzun video ~20–30 dk render (4 çekirdek), her Short ~2 dk.
+Süre: uzun video ~20–30 dk render (4 çekirdek), her Short ~2 dk. Ölçülen: 26 Aralık, senaryo ve çeviri hazırken 1 uzun + 8
+Short 1 sa 23 dk; 22 Aralık, senaryo da yazılırken 1 uzun + 6 Short 2 sa 14 dk. Dublaj bunun dışında 5–6 saat sürer:
+teslimi bekletmez, videolar bitince ayrı iş olarak sürer.
 
 ## Çıktılar (`build/<id>/`)
 
@@ -107,8 +110,8 @@ python -m hat yayinla /mnt/project-files/youtube/<YYYY-MM-DD>-<konu> --zaman <il
 python -m hat paket-gonder /mnt/project-files/youtube/<YYYY-MM-DD>-<konu>                           # paket/<ad> dalı
 ```
 
-**Takvim (V3):** önce uzun video, Short'lar sonraki 3 güne (TR 02:00–04:00) yayılır; böylece her Short açıklamasındaki
-"Full story" bağlantısı yayın anında çalışır. Takvimi Ekrem'e sor. Yükleme yalnız onun "yayınla" onayından sonra,
+**Takvim:** Short'lar `python -m hat takvim --oner <sayı>` ile sıradaki boş yuvalara dağıtılır, aynı konudan art arda en çok 3;
+uzun video kendi Short'larından önce, 03:00'te çıkar. Takvim yayın onayı mesajında dosyalarla birlikte sorulur. Yükleme yalnız onun "yayınla" onayından sonra,
 sohbetteki oturum tarafından başlatılır (`.claude/skills/kanal-yonetimi/SKILL.md`). Zamanlanmış görev kendisi yükleme
 başlatmaz; hesap girişi ve para harcama yok.
 

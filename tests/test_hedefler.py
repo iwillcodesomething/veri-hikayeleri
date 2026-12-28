@@ -70,3 +70,15 @@ def test_ozete_yazilir_ve_bozuk_tablo_olcumu_durdurmaz():
     del bozuk["adimlar"][0]["hedef"]
     o = olcum.hedef_ekle(olcum.ozetle(k), k, bozuk)
     assert o["hedefler"] == [] and "KeyError" in olcum.markdown(o)
+
+
+def test_gunde_uc_short_karsilastirmasi():
+    onceki = [video(f"o{i}", YAYIN - saat(48), 50) for i in range(4)] + [video("n", YAYIN - saat(48), 500, "8 billion people")]
+    yeni = [video(f"y{i}", YAYIN, n) for i, n in enumerate((40, 20))] + [video("n2", YAYIN, 0, "More kids")]
+    o = olcum.ozetle([okuma(YAYIN - saat(1), onceki), okuma(YAYIN + saat(47), onceki + yeni), okuma(T, onceki + yeni)])
+    bas = olcum.yaz(YAYIN - saat(1))
+    satir = {"hedef": 90, "en_az": 2, "olcu": {"tur": "tempo", "baslangic": bas, "ref_baslangic": olcum.yaz(YAYIN - saat(72)),
+                                                "haric": ["nüfus"]}}
+    d = H.deger(satir, o, {})
+    assert d["deger"] == 60 and d["n"] == 2 and d["tuttu"] is False      # nüfus Short'ları iki tarafta da sayılmadı
+    assert H.deger({**satir, "en_az": 3}, o, {})["tuttu"] is None
