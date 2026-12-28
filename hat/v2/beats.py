@@ -718,7 +718,8 @@ class Milestones(Beat):
             big = ctx.vertical and s.get("big", False)       # Shorts: labels readable on a phone at arm's length
             size, ysize, off = (118 * u, 52 * u, 96 * u) if big else (64 * u, 34 * u, 70 * u)
             if big:
-                size = fit_size(lbl, "black", ctx.W * 0.56, size)
+                # 3+ stops: every second label shares a side, so each may take less than half of the frame
+                size = fit_size(lbl, "black", ctx.W * (0.56 if len(s["items"]) < 3 else 0.40), size)
             ly = ay - off if up else ay + off
             d1, d2 = size * 0.47, size * 0.375 if not big else size * 0.30
             lx = X(yr)
