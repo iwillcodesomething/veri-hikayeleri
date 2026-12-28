@@ -1,8 +1,8 @@
 {
  "surum": 1,
- "okuma_utc": "2026-12-28T07:09:54Z",
- "okuma_tr": "28.12.2026 10:09",
- "okuma_sayisi": 17,
+ "okuma_utc": "2026-12-28T07:12:49Z",
+ "okuma_tr": "28.12.2026 10:12",
+ "okuma_sayisi": 18,
  "toplam_izlenme": 1205,
  "abone": 3,
  "son_7_gun": {
@@ -11,7 +11,7 @@
   "fark": -270,
   "yontem": "analytics_arti_sayac",
   "baslangic_utc": "2026-12-21T08:00:00Z",
-  "bitis_utc": "2026-12-28T07:09:54Z",
+  "bitis_utc": "2026-12-28T07:12:49Z",
   "saat": 167.2,
   "analytics_kesinlesen": 552,
   "sayacla_tamamlanan": 178,
