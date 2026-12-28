@@ -89,6 +89,16 @@ def deger(satir: dict, ozet: dict, analytics: dict) -> dict:
         return {"deger": x, "n": len(a) + len(b),
                 "metin": f"{o['konu']} {x:g} ({len(a)} Short), {o['kiyas']} {y:g} ({len(b)} Short)",
                 "tuttu": x >= satir["hedef"] and x >= satir["oran"] * y}
+    if t == "tempo":     # yeni tempoda Short başına ilk 48 saat ÷ önceki dönem, yüzde (ortalama; nüfus gibi hariç konular düşülür)
+        def olgun(bas, bit=None):
+            return _olgun([v for v in _aralik(ozet, {"baslangic": bas, "bitis": bit}, "short") if v["konu"] not in o["haric"]])
+        a, b = olgun(o["baslangic"]), olgun(o["ref_baslangic"], o["baslangic"])
+        if not a or not b or not sum(b):
+            return bos
+        yeni, once = statistics.mean(a), statistics.mean(b)
+        x = 100 * yeni / once
+        return {"deger": round(x, 1), "n": len(a), "metin": f"%{x:.0f}: Short başına {yeni:.0f} ({len(a)}), önce {once:.0f} ({len(b)})",
+                "tuttu": x >= satir["hedef"] if len(a) >= satir.get("en_az", 1) else None}
     if t == "video":
         v = next((v for v in ozet["videolar"] if v["id"] == o["video_id"]), None)
         if not v:
@@ -155,29 +165,30 @@ KURAL = """## Günü gelen hedef
 ## Etkiler nasıl ayrılır
 
 - **Ayrılabilenler:** A1 sayıyla, A2 aynı pakette güneş ve sağlık Short'larıyla (ikisi de yeni açılışlı), A3 kalmayla,
-  A4 8. saniyeyle ölçülür. Her birinin ölçüsü başkadır.
+  A4 8. saniyeyle, A12 Short başına izlenmeyle ölçülür. Her birinin ölçüsü başkadır.
 - **Ayrılamayanlar:** A3, A4 ve A5 aynı Short'larda birlikte var. Haftalık izlenme artarsa payları birbirinden ayrılamaz;
   yalnız kendi ölçülerinin düzelip düzelmediği söylenir.
 - **Karışan etken:** 21–28 Aralık ile Ocak haftaları arasında tatil dönemi ve ülke dağılımı da değişir. Tek haftanın
   artışı tek adıma yazılmaz; iki hafta üst üste aranır.
+- **Üçüncü Short'un etkisi:** 13 Ocak'tan önceki ve sonraki dönem aynı açılışı kullanır; konu karışımı değişirse aynı
+  konudaki Short'lar ayrıca karşılaştırılır. 19 Ocak değerlendirmesi (A4, A5) yayın sayısından etkilenmez: kalma ve
+  izleme yüzdesine bakar.
 - "Tahmin et" (A6) tek Short'tur; sonucu yön gösterir, kanıt değildir."""
 
 
 def belge(t: dict) -> str:
-    L = [GIRIS, "", "## Hesap: şimdiki adımlar nereye çıkarır", "", "| Adım | Haftalık toplam | Katkı | Dayanak |",
+    L = [GIRIS, "", "## Hesap: kabul edilen adımlar nereye çıkarır", "", "| Adım | Haftalık toplam | Katkı | Dayanak |",
          "|---|---:|---:|---|"]
     for h in t["hesap"]:
         katki = "" if h["katki"] is None else f"+{h['katki']}"
         L.append(f"| {h['ad']} | {h['toplam']} | {katki} | {h['not']} |")
     son = t["hesap"][-1]["toplam"]
-    L += ["", f"**Şimdiki adımların toplamı haftada yaklaşık {son}; 1.000'e yaklaşık {t['ana_hedef']['deger'] - son} izlenme "
-          "eksik.** Katkılar sırayla eklendi: her adım bir öncekinin üstüne hesaplandı, aynı izlenme iki kez sayılmadı.", "",
-          "Açığı kapatacak ek adımlar, etki sırasıyla:", "", "| | Ek adım | Beklenen katkı | Onay | Karar günü |",
+    L += ["", f"**Hepsi tutarsa haftada yaklaşık {son}.** Katkılar sırayla eklendi: her adım bir öncekinin üstüne "
+          "hesaplandı, aynı izlenme iki kez sayılmadı.", "", "Onay bekleyen ek adım:", "", "| | Ek adım | Beklenen katkı | Onay | Karar günü |",
           "|---|---|---|---|---|"]
     L += [f"| {e['id']} | {e['ad']} | {e['katki']} | {e['onay']} | {e['karar']} |" for e in t["oneriler"]]
-    L += ["", "Üst üste konursa: şimdiki adımlar 655, E2 ile 700, E1 ile 1.050. Son 12 Short'un dağılımıyla yapılan "
-          "benzetimde bir haftanın 1.000'i geçme olasılığı şimdiki adımlarla %3, E2 ile %7, E1 ve E2 birlikte %57; üçüncü "
-          "Short izlenmeyi bölüp Short başına %25 düşürürse %12.", "",
+    L += ["", "Son 12 Short'un dağılımıyla yapılan benzetimde bir haftanın 1.000'i geçme olasılığı %57; üçüncü Short "
+          "izlenmeyi bölüp Short başına %25 düşürürse %12.", "", "Üretim ve yuvalar: docs/URETIM-PLANI-2027-01.md.", "",
           "## Haftalık basamaklar", "", "| | Gün | Hedef | Tutmadı sınırı | Durum | Not |", "|---|---|---:|---:|---|---|"]
     L += [f"| {b['id']} | {_gun(b['tarih'])} | {b['hedef']} | < {b['sinir']} | {b['durum']} | {b['not']} |"
           for b in t["basamaklar"]]

@@ -79,3 +79,14 @@ def test_calistir_prints_suggestions(tmp_path):
     T.calistir(5, None, offline=True, out=out, now=START, suggest_n=2, family="energy")
     md = out.read_text()
     assert "Önerilen yuvalar" in md and "2026-12-24T14:00 (TR)" in md and "2026-12-25T02:00 (TR)" in md
+
+
+def test_third_daily_slot_starts_on_13_january():
+    assert [T.yuvalar(dt.date(2027, 1, d)) for d in (12, 13)] == [(2, 14), (2, 14, 20)]
+    start = dt.datetime(2027, 1, 10, 23, 30, tzinfo=UTC)      # 11.01 02:30 TR
+    out = [t.astimezone(T.ISTANBUL).strftime("%d %H") for t in T.suggest([], start, 5, "bilinmeyen")]
+    assert out == ["12 14", "13 02", "13 14", "13 20", "14 02"]
+    iki = [T.Slot(dt.datetime(2027, 1, d, h, tzinfo=T.ISTANBUL).astimezone(UTC), f"{d} {h}", "short", "bilinmeyen", "kanal")
+           for d in (12, 13) for h in (2, 14)]
+    marks = {r["gun"]: r["isaret"] for r in T.check(iki, start, 3)["gunler"]}
+    assert marks["2027-01-12"] == "" and marks["2027-01-13"] == "eksik" and marks["2027-01-11"] == "boş"
