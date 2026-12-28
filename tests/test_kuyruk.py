@@ -303,3 +303,28 @@ def test_low_priority_sorts_last():
     a = {"dal": "paket/a", "tur": "short", "yayin_utc": "2026-12-29T11:00:00Z", "anahtar": "x", "oncelik": K.DUSUK}
     b = {"dal": "paket/b", "tur": "short", "yayin_utc": "2027-01-05T11:00:00Z", "anahtar": "y"}
     assert [e["anahtar"] for e in K.order([a, b])] == ["y", "x"]
+
+
+def test_replacement_copy_uploads_despite_same_title_and_sorts_by_sira(pkg, tmp_path):
+    """Yeni açılışlı kopya: kanalda aynı başlıklı eski kopya (yerine) varken de yüklenir, tarihsiz ve gizli."""
+    path = tmp_path / "kuyruk.json"
+    q = _queue(pkg, tmp_path, only={"short-1-peak"})
+    e = q["ogeler"][0]
+    e.update(yerine="ESKI1", yayin_utc=None, gizlilik="private", sira_utc="2026-12-30T23:00:00Z")
+    fake = QuotaGoogle(existing={"Short number 1 #shorts": "ESKI1"})
+    _runner(fake, q, pkg, Clock(T0), path).run()
+    e = K.load(path)["ogeler"][0]
+    assert e["video_id"] and e["video_id"] != "ESKI1" and len(fake.uploads) == 1
+    body = fake.videos[e["video_id"]]["body"]
+    assert body["status"]["privacyStatus"] == "private" and "publishAt" not in body["status"]
+    # başka bir eski kimlikte (yerine eşleşmiyor) koruma sürer
+    (pkg / "yayin-sonucu.json").unlink()
+    (tmp_path / "b").mkdir()
+    q2 = _queue(pkg, tmp_path / "b", only={"short-1-peak"})
+    q2["ogeler"][0].update(yerine="BASKA")
+    fake2 = QuotaGoogle(existing={"Short number 1 #shorts": "ESKI1"})
+    _runner(fake2, q2, pkg, Clock(T0), tmp_path / "b" / "kuyruk.json").run()
+    assert not fake2.uploads and K.load(tmp_path / "b" / "kuyruk.json")["ogeler"][0]["video_id"] == "ESKI1"
+    a = {"dal": "d", "tur": "short", "yayin_utc": None, "sira_utc": "2026-12-30T23:00:00Z", "anahtar": "a"}
+    b = {"dal": "d", "tur": "short", "yayin_utc": "2027-01-01T23:00:00Z", "anahtar": "b"}
+    assert [x["anahtar"] for x in K.order([b, a])] == ["a", "b"]
