@@ -12,6 +12,7 @@ import statistics
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from . import hedefler
 from .google import ApiError, Client
 from .rapor import (KALMA_EN_AZ, SHORT_MAX_SEC, channel_videos, engaged_views, etkin_izleme, iso_duration, kalma,
                     query)
@@ -184,6 +185,16 @@ def ozetle(okumalar: list[dict]) -> dict:
             "analytics_hata": son["analytics"].get("hata"), "kiyas": tutanlar(satirlar), "videolar": satirlar}
 
 
+def hedef_ekle(o: dict, okumalar: list[dict], tablo: dict | None = None) -> dict:
+    """Hedef satırlarının güncel değeri. Tablo okunamazsa ölçüm yine yazılır, hata özete düşer."""
+    try:
+        son = max(okumalar, key=lambda x: x["okuma_utc"])
+        o["hedefler"] = hedefler.satirlar(tablo or hedefler.yukle(), o, son["analytics"]["videolar"])
+    except (OSError, ValueError, KeyError) as err:
+        o["hedefler"], o["hedef_hatasi"] = [], f"{type(err).__name__}: {err}"
+    return o
+
+
 # ------------------------------------------------------------ yazım
 
 def _48(x: dict) -> str:
@@ -223,6 +234,10 @@ def markdown(o: dict) -> str:
               "| Konu | Short | Ortanca (48 saat) | |", "|---|---:|---:|---|"]
         L += [f"| {x['konu']} | {x['short']} | {x['ortanca']:g} | {'az örnek' if x['az_ornek'] else ''} |"
               for x in k["konular"]]
+    if o.get("hedefler"):
+        L += ["", hedefler.ozet_bolumu(o["hedefler"]).rstrip()]
+    elif o.get("hedef_hatasi"):
+        L += ["", f"Hedef tablosu okunamadı ({o['hedef_hatasi']})."]
     L += ["", "## Videolar", "",
           f"Kalma, Analytics'in son gününe kadar ({o['analytics_son_gun'] or 'yok'}) ve en az {KALMA_EN_AZ} izlenmede "
           "yazılır; boşsa bilinmiyor.", "",
@@ -254,7 +269,8 @@ def okumayi_kaydet(dizin: Path, okuma: dict) -> Path:
 def calistir(client: Client, dizin: Path, simdi: dt.datetime | None = None) -> dict:
     """Oku, kaydet, bütün okumalardan özeti yeniden yaz."""
     okumayi_kaydet(dizin, oku(client, simdi))
-    o = ozetle(okumalari_yukle(dizin))
+    okumalar = okumalari_yukle(dizin)
+    o = hedef_ekle(ozetle(okumalar), okumalar)
     (dizin / "ozet.json").write_text(json.dumps(o, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (dizin / "ozet.md").write_text(markdown(o), encoding="utf-8")
     return o

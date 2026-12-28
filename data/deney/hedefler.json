@@ -1,0 +1,319 @@
+{
+ "surum": 1,
+ "olusturma": "2026-12-28",
+ "dayanak_okuma_utc": "2026-12-28T17:40:40Z",
+ "ana_hedef": {
+  "deger": 1000,
+  "birim": "son 7 günde yeni izlenme",
+  "soz": "Kanal sahibi, 28.12.2026: haftada en az 1.000. Düşürülmez; ara hedefler yenilenebilir."
+ },
+ "hesap": [
+  {
+   "ad": "Son haftanın 11 yeni Short'u",
+   "toplam": 397,
+   "katki": null,
+   "not": "Sayaç, 28.12 20:40. Aynı haftada eski videolar 59 daha getirdi; bu kısım kalıcı sayılmadı."
+  },
+  {
+   "ad": "Haftada 14 Short (günde 2, boş yuva yok)",
+   "toplam": 509,
+   "katki": 112,
+   "not": "21 Aralık'tan beri çıkan 12 Short'un ortalaması 36,3 izlenme × 14. Aralık: 0 ile 250."
+  },
+  {
+   "ad": "Konu: nüfus yerine güneş ve şehir",
+   "toplam": 600,
+   "katki": 91,
+   "not": "Konu ortalaması az örnekle geldiği için genel ortalamaya çekildi (4 Short'luk ağırlık): güneş 59, nüfus 31, sağlık 27. 3–12 Ocak karışımı Short başına 42,9. Aralık: 0 ile 275."
+  },
+  {
+   "ad": "Yeni açılış: kalma %47'den %55'e",
+   "toplam": 651,
+   "katki": 51,
+   "not": "Varsayım: kalma artışının yarısı izlenmeye geçer. Kendi verimiz bunu göstermiyor (8 Short'ta kalma ile izlenme ters yönde). Aralık: 0 ile 102."
+  },
+  {
+   "ad": "Diğer adımlar (bağlantı, yorum, dublaj, uzun video)",
+   "toplam": 655,
+   "katki": 4,
+   "not": "Şu ana kadarki toplam katkıları sıfıra yakın; ölçülür ama hesaba güvenilmez."
+  }
+ ],
+ "basamaklar": [
+  {
+   "id": "B1",
+   "tarih": "2027-01-04",
+   "hedef": 400,
+   "sinir": 300,
+   "not": "12 Short çıkar; dokuzu yeni açılışla (altısı değiştirilen, üçü 29 Aralık paketi). Bugünkü 456'dan düşük, çünkü ilk haftanın eski videolardan gelen 59 izlenmesi ve en çok izlenen günleri hesaptan çıkıyor.",
+   "olcu": {
+    "tur": "hafta"
+   },
+   "durum": "bekliyor"
+  },
+  {
+   "id": "B2",
+   "tarih": "2027-01-11",
+   "hedef": 600,
+   "sinir": 450,
+   "not": "14 Short'un hepsi yeni açılışla; güneş payı üçte bir.",
+   "olcu": {
+    "tur": "hafta"
+   },
+   "durum": "bekliyor"
+  },
+  {
+   "id": "B3",
+   "tarih": "2027-01-18",
+   "hedef": 650,
+   "sinir": 480,
+   "not": "15 ve 17 Ocak'ta planlı iki nüfus Short'u var.",
+   "olcu": {
+    "tur": "hafta"
+   },
+   "durum": "bekliyor"
+  },
+  {
+   "id": "B4",
+   "tarih": "2027-01-25",
+   "hedef": 900,
+   "sinir": 700,
+   "not": "Günde 3. Short onayına bağlı. Onay yoksa beklenen yaklaşık 700.",
+   "olcu": {
+    "tur": "hafta"
+   },
+   "durum": "bekliyor"
+  },
+  {
+   "id": "B5",
+   "tarih": "2027-02-01",
+   "hedef": 1000,
+   "sinir": 1000,
+   "not": "Ana hedef. Günde 3. Short onayına bağlı; onay yoksa beklenen yaklaşık 700.",
+   "olcu": {
+    "tur": "hafta"
+   },
+   "durum": "bekliyor"
+  }
+ ],
+ "adimlar": [
+  {
+   "id": "A1",
+   "ad": "Haftada 14 Short",
+   "simdi": "11 (21–28 Aralık)",
+   "katki": "+112 izlenme/hafta (tahmin, 0–250)",
+   "hedef_metin": "14",
+   "hedef": 14,
+   "sinir": 13,
+   "tarih": "2027-01-11",
+   "yontem": "Günlük özet: son 7 günde yayına giren Short sayısı",
+   "neden": "Onay geç mi geldi, kuyruk çalışmadı mı, kapı mı durdurdu?",
+   "yedek": "Hazır paketten iki Short'u yedek tut; onayı üretimle aynı akşam iste.",
+   "olcu": {
+    "tur": "cikan_short"
+   },
+   "durum": "bekliyor"
+  },
+  {
+   "id": "A2",
+   "ad": "Güneş ağırlığı",
+   "simdi": "Güneş ortancası 82 (4 Short), sağlık 21 (2 Short); az örnek",
+   "katki": "+91 izlenme/hafta (tahmin, 0–275)",
+   "hedef_metin": "Güneş ≥ 75 ve sağlığın ≥ 1,5 katı",
+   "hedef": 75,
+   "oran": 1.5,
+   "sinir": 75,
+   "tarih": "2027-01-08",
+   "yontem": "docs/SALI-PAKETI-2026-12-29.md kuralı: 3 güneş ve 3 sağlık Short'unun ilk 48 saati",
+   "neden": "Güneş Short'ları akışa girdi mi; girdiyse kalma mı düşük?",
+   "yedek": "Konu dağılımı eskisine döner; ülke yarışması kalıbı şehir ve para konularında denenir.",
+   "olcu": {
+    "tur": "konu",
+    "konu": "güneş",
+    "kiyas": "sağlık",
+    "baslangic": "2027-01-02T20:00:00Z",
+    "bitis": "2027-01-05T20:00:00Z"
+   },
+   "durum": "bekliyor"
+  },
+  {
+   "id": "A3",
+   "ad": "Yeni açılış: soru ilk karede",
+   "simdi": "Kalma %47 (4 Short, 251 izlenme); dolu kareyle açılan ikisinde %55",
+   "katki": "+51 izlenme/hafta (tahmin, 0–102)",
+   "hedef_metin": "Kalma ≥ %55, en az 5 Short",
+   "hedef": 55,
+   "sinir": 47,
+   "en_az": 5,
+   "tarih": "2027-01-11",
+   "yontem": "Günlük özet: 31 Aralık'tan beri çıkan, en az 30 izlenmeli Short'ların toplu kalması (Analytics 2–3 gün geriden)",
+   "neden": "Soru mu ilgisiz, ilk rakam mı zayıf? En iyi ve en kötü ikişer Short'un ilk karesi yan yana konur.",
+   "yedek": "Soru bandı yerine tek dev rakam ya da iki seçenekli kart; sıradaki pakette yarı yarıya.",
+   "olcu": {
+    "tur": "kalma",
+    "baslangic": "2026-12-30T20:00:00Z"
+   },
+   "durum": "bekliyor"
+  },
+  {
+   "id": "A4",
+   "ad": "Cevap ikinci yarıda",
+   "simdi": "3. saniyede izleyenlerin %62'si 8. saniyede kalıyor (ortanca, 8 Short)",
+   "katki": "İzlenmeye ayrı katkı yazılmadı; A3 ile birlikte etkin izlemeyi artırır",
+   "hedef_metin": "≥ %75, en az 5 Short",
+   "hedef": 75,
+   "sinir": 62,
+   "tarih": "2027-01-19",
+   "yontem": "Haftalık tutma.md; gözden geçirme FORMAT-V3 §10 ile aynı gün",
+   "neden": "Eğri hangi cümlede kırılıyor?",
+   "yedek": "Kırılan yerdeki sahne kısalır; ara cevap 5. saniyeye konur.",
+   "olcu": null,
+   "durum": "bekliyor"
+  },
+  {
+   "id": "A5",
+   "sinir_dahil": true,
+   "ad": "Kısa Short, kısa kapanış",
+   "simdi": "22–26 Aralık üretiminin ortanca etkin izlemesi karşılaştırma değeridir",
+   "katki": "Ayrı katkı ölçülemez; A3 ve A4 ile aynı Short'larda",
+   "hedef_metin": "Etkin izleme ≥ 5 puan yüksek",
+   "hedef": 5,
+   "sinir": 0,
+   "tarih": "2027-01-19",
+   "yontem": "FORMAT-V3 §10: akışa girmiş en az 5 Short",
+   "neden": "Süre mi, konu mu? Aynı konudaki kısa ve uzun Short karşılaştırılır.",
+   "yedek": "§10'daki kural: düşükse silinir, arada kalırsa iki hafta daha.",
+   "olcu": null,
+   "durum": "bekliyor"
+  },
+  {
+   "id": "A6",
+   "sinir_dahil": true,
+   "ad": "\"Tahmin et\" denemesi",
+   "simdi": "29 Aralık 02:00'de yayına giriyor",
+   "katki": "Tek Short; haftalık hesaba katılmadı",
+   "hedef_metin": "Kalma ≥ %55 ve 72 saatte ≥ 30 izlenme",
+   "hedef": 55,
+   "sinir": 37,
+   "tarih": "2027-01-03",
+   "yontem": "DENEY.md kuralı; yayından 5 gün sonra okunur",
+   "neden": "≤ 5 izlenme: akışa girmedi, biçim hakkında bilgi yok.",
+   "yedek": "Akışa girmediyse aynı biçimle ikinci Short; %38–54 arasında bir deneme daha.",
+   "olcu": {
+    "tur": "video",
+    "video_id": "RC2PuAQ8siE"
+   },
+   "durum": "bekliyor"
+  },
+  {
+   "id": "A7",
+   "sinir_dahil": true,
+   "ad": "Akışa giren Short payı",
+   "simdi": "%58 (21 Aralık'tan beri 12 Short'un 7'si)",
+   "katki": "Ayrı sayılmaz; kazancı A1–A3'ün içinde",
+   "hedef_metin": "≥ %75",
+   "hedef": 75,
+   "sinir": 58,
+   "en_az": 8,
+   "tarih": "2027-01-11",
+   "yontem": "Günlük özet: 31 Aralık'tan beri çıkan, 48 saati dolmuş Short'larda 5'ten çok izlenenler",
+   "neden": "Neden bilinmiyor; girenle girmeyen konu, saat ve başlıkta karşılaştırılır.",
+   "yedek": "Girmeyen Short'un konusu yeni başlık ve açılışla yeniden yapılır (yeni yayın: onay ister).",
+   "olcu": {
+    "tur": "giren",
+    "baslangic": "2026-12-30T20:00:00Z"
+   },
+   "durum": "bekliyor"
+  },
+  {
+   "id": "A8",
+   "ad": "Short'tan uzun videoya bağlantı",
+   "simdi": "0 izlenme",
+   "katki": "Haftada 5'in altında; ölçülemeyecek kadar küçük",
+   "hedef_metin": "≥ 5 izlenme/hafta",
+   "hedef": 5,
+   "sinir": 1,
+   "tarih": "2027-01-18",
+   "yontem": "Haftalık rapor: uzun videoların trafik kaynağı",
+   "neden": "Short izlenmesi mi az, bağlantı mı görünmüyor?",
+   "yedek": "Kapanış sorusu uzun videonun başlığına bağlanır.",
+   "olcu": null,
+   "durum": "bekliyor"
+  },
+  {
+   "id": "A9",
+   "ad": "Sabit yorumlar",
+   "simdi": "25 Aralık'a kadar 1 yorum",
+   "katki": "İzlenmeye katkısı ölçülemez",
+   "hedef_metin": "≥ 3 izleyici yorumu",
+   "hedef": 3,
+   "sinir": 1,
+   "tarih": "2027-01-11",
+   "yontem": "Haftalık yorum listesi (raporlar/yorumlar.md)",
+   "neden": "Yorum yayından kaç saat sonra sabitlendi?",
+   "yedek": "Soru tek kelimeyle cevaplanır hale getirilir.",
+   "olcu": null,
+   "durum": "bekliyor"
+  },
+  {
+   "id": "A10",
+   "ad": "On dilde dublaj ve altyazı",
+   "simdi": "Dublajlı uzun video 18 saatte 0",
+   "katki": "Ölçülemeyecek kadar küçük; izlenme olmayan videoda dil fark yaratmaz",
+   "hedef_metin": "Dublajlı videoda ≥ 10 izlenme",
+   "hedef": 10,
+   "sinir": 1,
+   "tarih": "2027-01-04",
+   "yontem": "4 Ocak dublaj değerlendirmesi",
+   "neden": "Video hiç gösterildi mi?",
+   "yedek": "Yeni dublaj yüklemesi durur; önce en az 50 izlenen bir videoda denenir.",
+   "olcu": {
+    "tur": "video",
+    "video_id": "IjL1CLgKfI8"
+   },
+   "durum": "bekliyor"
+  },
+  {
+   "id": "A11",
+   "ad": "Uzun video",
+   "simdi": "Son ikisi: 48 saatte 1, 18 saatte 0",
+   "katki": "Haftada en çok 20; hesaba katılmadı",
+   "hedef_metin": "Yeni uzun videolarda ilk 48 saat ortancası ≥ 10",
+   "hedef": 10,
+   "sinir": 5,
+   "tarih": "2027-01-18",
+   "yontem": "Günlük özet: 31 Aralık'tan beri çıkan uzun videolar",
+   "neden": "Gösterim var ama tıklanmıyor mu, hiç gösterilmiyor mu? Gösterim sayısı Studio'dan okunur.",
+   "yedek": "Uzun videonun konusu o haftanın en çok izlenen Short'undan seçilir.",
+   "olcu": {
+    "tur": "uzun48",
+    "baslangic": "2026-12-30T20:00:00Z"
+   },
+   "durum": "bekliyor"
+  }
+ ],
+ "oneriler": [
+  {
+   "id": "E1",
+   "ad": "Günde 3 Short (02:00, 14:00, 20:00), 13 Ocak'tan itibaren",
+   "katki": "+350 izlenme/hafta (tahmin; Short başına izlenme düşmezse). %25 düşerse +90. Üretim yarı yarıya artar; yükleme kotası engel değil",
+   "onay": "Kanal sahibinin onayı gerekir: yeni yayın",
+   "karar": "8 Ocak üretiminden önce"
+  },
+  {
+   "id": "E2",
+   "ad": "Short'ların yarısı güneş ve enerji",
+   "katki": "+49 izlenme/hafta (tahmin)",
+   "onay": "A2 tutarsa zaten geçerli kural; ek onay gerekmez",
+   "karar": "8 Ocak"
+  },
+  {
+   "id": "E3",
+   "ad": "Akışa girmeyen beş Short'u yeni açılış ve başlıkla yeniden yayınlama",
+   "katki": "Bir defalık +180 (tahmin)",
+   "onay": "Kanal sahibinin onayı gerekir: yeni yayın; eskilerin silinmesi ayrı onay",
+   "karar": "A7 sonucundan sonra, 11 Ocak"
+  }
+ ],
+ "gecmis": []
+}
