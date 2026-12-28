@@ -207,10 +207,15 @@ def order(entries: list[dict]) -> list[dict]:
     far = "9999"
     first = {}
     for e in entries:
-        first[e["dal"]] = min(first.get(e["dal"], far), e["yayin_utc"] or far)
+        first[e["dal"]] = min(first.get(e["dal"], far), _sira(e) or far)
     # Düşük öncelikli işler (Short'ların kalan çeviri altyazıları) hep en sonda: yüklemelerin kotasını yemez.
     return sorted(entries, key=lambda e: (e.get("oncelik") == DUSUK, first[e["dal"]], e["dal"], e["tur"] != "long",
-                                          e["yayin_utc"] or far, e["anahtar"]))
+                                          _sira(e) or far, e["anahtar"]))
+
+
+def _sira(e: dict) -> str | None:
+    """Sıralama zamanı: tarihsiz (gizli) yüklenen yedek kopyalar `sira_utc` ile yerini bilir."""
+    return e.get("sira_utc") or e.get("yayin_utc")
 
 
 # ----------------------------------------------------------------------- plan (salt okunur)
@@ -381,6 +386,11 @@ class Runner:
             self.log(f"{e['anahtar']}: paket sonucunda var ({prev['id']}), yeniden yüklenmedi")
             return
         vid = self._on_channel().get(e["baslik"])
+        if vid and vid == e.get("yerine"):
+            # Yenisiyle değiştirilecek eski kopya aynı başlığı taşıyor: bu öğe bilerek yeni kopya yükler.
+            # Eski kopyayı silmek kuyruğun işi değildir (ayrı, elle çalıştırılan değişim aracı).
+            self.log(f"{e['anahtar']}: kanaldaki aynı başlıklı {vid} değiştirilecek eski kopya; yeni kopya yükleniyor")
+            vid = None
         if vid:
             e.update(video_id=vid, durum=UPLOADED, eksik=[])
             e["notlar"].append("kanalda aynı başlıklı video vardı; yeniden yüklenmedi, adımlar atlandı")
