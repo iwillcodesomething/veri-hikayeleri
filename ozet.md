@@ -1,9 +1,9 @@
 # Curvelore ölçümü
 
-Okuma saati: **28.12.2026 23:32 (TR)**, 2026-12-28T20:32:36Z. 18 saatten eskiyse sayılar güncel sayılmaz.
+Okuma saati: **28.12.2026 23:50 (TR)**, 2026-12-28T20:50:36Z. 18 saatten eskiyse sayılar güncel sayılmaz.
 
 Son 7 gün: **457 / 1000** yeni izlenme (fark -543).
-Dönem: 21.12.2026 21:02 – 28.12.2026 23:32 TR (170.5 saat). Yöntem: iki okumanın sayaç farkı.
+Dönem: 21.12.2026 21:02 – 28.12.2026 23:50 TR (170.8 saat). Yöntem: iki okumanın sayaç farkı.
 
 Toplam izlenme: 1214 · Abone: 5 · Video: 23
 
@@ -63,13 +63,13 @@ Kalma, Analytics'in son gününe kadar (2026-12-26) ve en az 30 izlenmede yazıl
 
 | Yayın (TR) | Tür | Başlık | Konu | Toplam | İlk 48 saat | Kalma | Etkin izleme |
 |---|---|---|---|---:|---:|---:|---:|
-| 28.12.2026 14:00 | Short | $672 vs $12,434: who lives longer? #shorts | sağlık | 5 | 5 (ilk 10 saat) |  |  |
-| 28.12.2026 03:00 | Uzun | You'd Be 16 Times Poorer in 1800 | para | 0 | 0 (ilk 20 saat) |  |  |
+| 28.12.2026 14:00 | Short | $672 vs $12,434: who lives longer? #shorts | sağlık | 4 | 4 (ilk 10 saat) |  |  |
+| 28.12.2026 03:00 | Uzun | You'd Be 16 Times Poorer in 1800 | para | 0 | 0 (ilk 21 saat) |  |  |
 | 27.12.2026 14:00 | Short | Hungary's solar power grew 59 times in 10 years #shorts | güneş | 122 | 122 (ilk 34 saat) |  |  |
 | 26.12.2026 14:00 | Short | US health spending: 2.7x since 2000. Life expectancy: +0.8 years #shorts | sağlık | 42 | 42 | %2 | %0 |
 | 26.12.2026 02:00 | Short | In 1963, the average woman on Earth had 5.4 children #shorts | nüfus | 3 | 3 |  |  |
 | 25.12.2026 14:00 | Short | Nigeria's cities now hold more people than all of Japan #shorts | şehirler | 20 | 19 |  |  |
-| 25.12.2026 02:00 | Short | How did we get to 8 billion so fast? #shorts | nüfus | 51 | 50 | %44 | %29 |
+| 25.12.2026 02:00 | Short | How did we get to 8 billion so fast? #shorts | nüfus | 52 | 50 | %44 | %29 |
 | 24.12.2026 14:00 | Short | Japan pays a third of America's health bill and lives 6.6 years longer #shorts | sağlık | 0 | 0 |  |  |
 | 24.12.2026 03:00 | Uzun | 45 Countries Outlive America While Spending Less | sağlık | 2 | 1 |  |  |
 | 24.12.2026 02:00 | Short | By 2100, more than 1 in 3 people will live in Africa #shorts | nüfus | 1 | 1 |  |  |
