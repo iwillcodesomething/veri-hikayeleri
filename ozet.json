@@ -1,23 +1,23 @@
 {
  "surum": 1,
- "okuma_utc": "2026-12-28T17:40:40Z",
- "okuma_tr": "28.12.2026 20:40",
- "okuma_sayisi": 19,
- "toplam_izlenme": 1213,
+ "okuma_utc": "2026-12-28T20:32:36Z",
+ "okuma_tr": "28.12.2026 23:32",
+ "okuma_sayisi": 20,
+ "toplam_izlenme": 1214,
  "abone": 5,
  "son_7_gun": {
-  "yeni_izlenme": 456,
+  "yeni_izlenme": 457,
   "hedef": 1000,
-  "fark": -544,
+  "fark": -543,
   "yontem": "sayac_farki",
   "baslangic_utc": "2026-12-21T18:02:20Z",
-  "bitis_utc": "2026-12-28T17:40:40Z",
-  "saat": 167.6,
+  "bitis_utc": "2026-12-28T20:32:36Z",
+  "saat": 170.5,
   "analytics_kesinlesen": null,
   "sayacla_tamamlanan": null,
-  "analytics_son_gun": "2026-12-25"
+  "analytics_son_gun": "2026-12-26"
  },
- "analytics_son_gun": "2026-12-25",
+ "analytics_son_gun": "2026-12-26",
  "analytics_hata": null,
  "kiyas": {
   "yeterli": true,
@@ -80,12 +80,12 @@
    "yayin_utc": "2026-12-28T11:00:27Z",
    "tur": "short",
    "sure_sn": 30,
-   "izlenme": 4,
+   "izlenme": 5,
    "konu": "sağlık",
    "ilk_48_saat": {
     "durum": "suruyor",
-    "saat": 6.7,
-    "izlenme": 4
+    "saat": 9.5,
+    "izlenme": 5
    },
    "kalma_yuzde": null,
    "etkin_izleme_yuzde": null
@@ -100,7 +100,7 @@
    "konu": "para",
    "ilk_48_saat": {
     "durum": "suruyor",
-    "saat": 17.7,
+    "saat": 20.5,
     "izlenme": 0
    },
    "kalma_yuzde": null,
@@ -116,7 +116,7 @@
    "konu": "güneş",
    "ilk_48_saat": {
     "durum": "suruyor",
-    "saat": 30.7,
+    "saat": 33.5,
     "izlenme": 122
    },
    "kalma_yuzde": null,
@@ -136,8 +136,8 @@
     "ust": 42,
     "izlenme": 42
    },
-   "kalma_yuzde": null,
-   "etkin_izleme_yuzde": null
+   "kalma_yuzde": 2,
+   "etkin_izleme_yuzde": 0
   },
   {
    "id": "NAXCqi3tlI8",
@@ -289,8 +289,8 @@
     "ust": 64,
     "izlenme": 60
    },
-   "kalma_yuzde": 46,
-   "etkin_izleme_yuzde": 46
+   "kalma_yuzde": 47,
+   "etkin_izleme_yuzde": 47
   },
   {
    "id": "FFLgXHLtjtQ",
@@ -323,8 +323,8 @@
     "ust": 49,
     "izlenme": 48
    },
-   "kalma_yuzde": 65,
-   "etkin_izleme_yuzde": 33
+   "kalma_yuzde": 64,
+   "etkin_izleme_yuzde": 32
   },
   {
    "id": "O2FtNdfhGnc",
@@ -461,6 +461,140 @@
    },
    "kalma_yuzde": null,
    "etkin_izleme_yuzde": null
+  }
+ ],
+ "hedefler": [
+  {
+   "id": "B1",
+   "ad": "Son 7 günün izlenmesi",
+   "guncel": 457,
+   "guncel_metin": "457",
+   "ornek": null,
+   "hedef": "≥ 400",
+   "tarih": "2027-01-04",
+   "durum": "bekliyor",
+   "sinyal": "günü gelmedi"
+  },
+  {
+   "id": "B2",
+   "ad": "Son 7 günün izlenmesi",
+   "guncel": 457,
+   "guncel_metin": "457",
+   "ornek": null,
+   "hedef": "≥ 600",
+   "tarih": "2027-01-11",
+   "durum": "bekliyor",
+   "sinyal": "günü gelmedi"
+  },
+  {
+   "id": "B3",
+   "ad": "Son 7 günün izlenmesi",
+   "guncel": 457,
+   "guncel_metin": "457",
+   "ornek": null,
+   "hedef": "≥ 650",
+   "tarih": "2027-01-18",
+   "durum": "bekliyor",
+   "sinyal": "günü gelmedi"
+  },
+  {
+   "id": "B4",
+   "ad": "Son 7 günün izlenmesi",
+   "guncel": 457,
+   "guncel_metin": "457",
+   "ornek": null,
+   "hedef": "≥ 900",
+   "tarih": "2027-01-25",
+   "durum": "bekliyor",
+   "sinyal": "günü gelmedi"
+  },
+  {
+   "id": "B5",
+   "ad": "Son 7 günün izlenmesi",
+   "guncel": 457,
+   "guncel_metin": "457",
+   "ornek": null,
+   "hedef": "≥ 1000",
+   "tarih": "2027-02-01",
+   "durum": "bekliyor",
+   "sinyal": "günü gelmedi"
+  },
+  {
+   "id": "A1",
+   "ad": "Haftada 14 Short",
+   "guncel": 11,
+   "guncel_metin": "11 Short",
+   "ornek": null,
+   "hedef": "14",
+   "tarih": "2027-01-11",
+   "durum": "bekliyor",
+   "sinyal": "günü gelmedi"
+  },
+  {
+   "id": "A2",
+   "ad": "Güneş ağırlığı",
+   "guncel": null,
+   "guncel_metin": "henüz veri yok",
+   "ornek": 0,
+   "hedef": "Güneş ≥ 75 ve sağlığın ≥ 1,5 katı",
+   "tarih": "2027-01-08",
+   "durum": "bekliyor",
+   "sinyal": "günü gelmedi"
+  },
+  {
+   "id": "A3",
+   "ad": "Yeni açılış: soru ilk karede",
+   "guncel": null,
+   "guncel_metin": "henüz veri yok",
+   "ornek": 0,
+   "hedef": "Kalma ≥ %55, en az 5 Short",
+   "tarih": "2027-01-11",
+   "durum": "bekliyor",
+   "sinyal": "günü gelmedi"
+  },
+  {
+   "id": "A6",
+   "ad": "\"Tahmin et\" denemesi",
+   "guncel": null,
+   "guncel_metin": "yayında değil",
+   "ornek": 0,
+   "hedef": "Kalma ≥ %55 ve 72 saatte ≥ 30 izlenme",
+   "tarih": "2027-01-03",
+   "durum": "bekliyor",
+   "sinyal": "günü gelmedi"
+  },
+  {
+   "id": "A7",
+   "ad": "Akışa giren Short payı",
+   "guncel": null,
+   "guncel_metin": "henüz veri yok",
+   "ornek": 0,
+   "hedef": "≥ %75",
+   "tarih": "2027-01-11",
+   "durum": "bekliyor",
+   "sinyal": "günü gelmedi"
+  },
+  {
+   "id": "A10",
+   "ad": "On dilde dublaj ve altyazı",
+   "guncel": 0,
+   "guncel_metin": "0 izlenme",
+   "ornek": 1,
+   "hedef": "Dublajlı videoda ≥ 10 izlenme",
+   "tarih": "2027-01-04",
+   "durum": "bekliyor",
+   "sinyal": "günü gelmedi"
+  },
+  {
+   "id": "A11",
+   "ad": "Uzun video",
+   "guncel": null,
+   "guncel_metin": "henüz veri yok",
+   "ornek": 0,
+   "hedef": "Yeni uzun videolarda ilk 48 saat ortancası ≥ 10",
+   "tarih": "2027-01-18",
+   "durum": "bekliyor",
+   "sinyal": "günü gelmedi"
   }
  ]
 }
