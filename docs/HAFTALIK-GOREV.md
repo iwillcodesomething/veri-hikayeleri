@@ -39,7 +39,7 @@ python -m hat radar --rapor /tmp/raporlar   # V3 + V21: build/radar.md — yakla
 # 2. projects/<yeni-id>/script.yaml yaz: format: v3 (şablon FORMAT-V3 §6, örnek görseller projects/v2-earth-peak).
 #    Uzun video 1.500–2.100 kelime (10–14 dk), ≥ 6 bölüm, her bölüm ≤ 2,5 dk; angle.thesis + counterpoint;
 #    en az 2 "Our read:" (role: take) ve 1 caveat; open_loop; son kart ≥ 8 sn; Short'lar FORMAT-V3 §10
-#    kurallarıyla: ≤ 65 kelime, en güçlü cevap sona yakın (role: payoff), kapanış ≤ 8 kelime, mechanism yazılı, kart
+#    ve §11 kurallarıyla: hook_line (ilk karede rakamsız soru; yoksa kapı durdurur), cevap ikinci yarıda, ≤ 65 kelime, en güçlü cevap sona yakın (role: payoff), kapanış ≤ 8 kelime, mechanism yazılı, kart
 #    "Full video on our channel" / "WATCH"; "link below" yok (tıklanmıyor, kapı durdurur). voice_intro.say yaz (Ekrem için 1–2 cümle, rakamsız). Ses dosyası
 #    /mnt/project-files/youtube/ses/<yeni-id>/ altında varsa voice_intro.file ile ver; yoksa video girişsiz üretilir.
 #    Başlık, kanca, Short metinleri, küçük resim yazısı ve "Our read" yazılırken .claude/skills/curvelore-metin/SKILL.md

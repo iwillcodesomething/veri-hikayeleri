@@ -84,6 +84,7 @@ shorts:
   - id: short-1-two-thirds
     title: "67% of people now live where families have fewer than 2.1 kids #shorts"
     mechanism: scale
+    hook_line: ["WHEN DID FAMILIES", "GET THIS SMALL?"]
     cover_lines: ["67% OF HUMANITY", "BELOW 2.1"]
     description: |
       In 2023, 67.1% of people in UN member states lived in countries where the average woman has fewer than 2.1 children, the level needed for each generation to replace the last. In 1960 it was 3.7%; in 1990, 23.3%; in 2000, 45.8%. The world average fell from 4.74 children per woman in 1960 to 2.18 in 2023.
@@ -146,6 +147,7 @@ shorts:
   - id: short-2-iran
     title: "Iran went from 6.6 children per woman to 2.0 in 20 years #shorts"
     mechanism: expectation
+    hook_line: ["HOW FAST CAN", "FAMILIES SHRINK?"]
     cover_lines: ["6.6 → 2.0", "IN 20 YEARS"]
     description: |
       In 1980, the average woman in Iran had 6.63 children. By 2000 it was 2.0, and it fell below the replacement level of 2.1 in 1999. In 2023 it was 1.7, close to the United States (1.62).
@@ -208,6 +210,7 @@ shorts:
   - id: short-3-india
     title: "India now has fewer than 2.1 children per woman #shorts"
     mechanism: scale
+    hook_line: ["IS INDIA STILL A", "BIG-FAMILY COUNTRY?"]
     cover_lines: ["INDIA: 1.98", "BELOW 2.1"]
     description: |
       India, the world's most populous country (1.44 billion people in 2023), fell below the replacement level of 2.1 children per woman in 2020. In 2023 the average was 1.98. In 1960 it was 5.91, and in 2000, 3.35.

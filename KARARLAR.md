@@ -170,3 +170,12 @@ Kanal "Plot Twist Data" adıyla açılmıştı; aynı adlı başka kanallar oldu
   olduğu için zamanlanmış ve gizli videolar yazılmaz.
 - 29 Aralık paketinde nüfus Short'ları güneş Short'larıyla yer değiştirdi (deneme, karar 8 Ocak:
   `docs/SALI-PAKETI-2026-12-29.md`).
+
+## Short açılışı ve konu sırası (28.12.2026)
+
+- **Boş ilk kare kusur sayıldı ve kapıya bağlandı:** 17 Short'un 13'ü boş açılıyordu. Etkisinin büyüklüğü bilinmiyor ama
+  boş karenin savunulacak yanı yok; ölçüm beklenmedi.
+- **Dört değişiklik aynı anda:** kural "her seferinde tek değişiklik"ti. Burada ayrıldık çünkü her birinin kendi ölçüsü var
+  (kalma, 8. sn / 3. sn, son 3 sn, 48 saatlik izlenme). Hangi Short'ta ne olduğu `data/deney/short-degisiklikleri.yaml`'da.
+- **Nüfus Short'ları yedeğe:** 1 Ocak'ta üç doğurganlık Short'u en zayıf konuyu tekrarlıyordu; güneş ve şehir öne geldi.
+- **Akışa hiç girmeyen 5 Short için neden bulunamadı;** uydurma bir kural eklenmedi.

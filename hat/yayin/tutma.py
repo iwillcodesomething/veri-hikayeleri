@@ -141,6 +141,8 @@ class Analysis:
     drops: list[dict] = field(default_factory=list)
     rewatches: list[dict] = field(default_factory=list)
     project: str | None = None
+    middle: float | None = None  # Short: 8. sn / 3. sn (cevap bekletiliyor mu; 28.12 denemesi, FORMAT-V3 §11)
+    outro: float | None = None   # Short: son kare / bitişten 3 sn önce (kapanışta kaybedilmeyenler)
     stay: float | None = None   # kalma: engagedViews / views (Short açılışının gerçek ölçüsü)
 
     def as_dict(self) -> dict:
@@ -165,6 +167,10 @@ def _value_at(points, ratio: float) -> float | None:
     return min(points, key=lambda p: abs(p[0] - ratio))[1]
 
 
+def _oran(a: float | None, b: float | None) -> float | None:
+    return round(a / b, 3) if a is not None and b else None
+
+
 def analyze(a: Analysis, spans: list[Span] | None = None, top: int = 3) -> Analysis:
     pts = a.points
     if not pts or a.duration <= 0:
@@ -172,6 +178,9 @@ def analyze(a: Analysis, spans: list[Span] | None = None, top: int = 3) -> Analy
     a.hold_mark = HOLD_MARK[a.kind]
     a.hold = _value_at(pts, min(1.0, a.hold_mark / a.duration))
     a.end_ratio = _value_at(pts, 0.95)
+    if a.kind == "short" and a.duration > 12:
+        a.middle = _oran(_value_at(pts, 8 / a.duration), _value_at(pts, 3 / a.duration))
+        a.outro = _oran(_value_at(pts, 0.99), _value_at(pts, 1 - 3 / a.duration))
     rels = [p[2] for p in pts if p[2] is not None]
     a.relative_mean = round(sum(rels) / len(rels), 3) if rels else None
     steps = []
@@ -370,6 +379,9 @@ def render_markdown(data: dict) -> str:
                   f"- İlk {int(v['hold_mark'])} sn'de kalan: **{_pct(v['hold'])}** · sona (%95) kalan: "
                   f"{_pct(v['end_ratio'])} · göreli tutma ort.: "
                   + ("-" if v["relative_mean"] is None else f"{v['relative_mean']:.2f}")]
+        if v.get("middle") is not None:
+            lines.append(f"- 3. sn'de izleyenlerin 8. sn'de kalanı: **{_pct(v['middle'])}** · son 3 sn'de kalan: "
+                         f"{_pct(v.get('outro'))}")
         for d in v["drops"]:
             where = f" · {d['rol']} / \"{d.get('baslik_bolum', '')}\": \"{d.get('cumle', '')}\"" if d.get("rol") else ""
             lines.append(f"- Düşüş {_mmss(d['sn'])}: −{_pct(d['kayip'])}{where}")

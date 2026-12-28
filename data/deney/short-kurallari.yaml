@@ -3,10 +3,13 @@
 # yalnız uyarır ve gözden geçirme tarihinde sonuca göre kalır, değişir ya da silinir.
 baslangic: "2026-12-29"          # kuralların uygulandığı ilk üretim
 gozden_gecirme: "2027-01-19"     # deneme kuralları bu tarihte 4 haftalık karar raporuyla birlikte değerlendirilir
-ilgili_video_acik: false         # Studio'da "İlgili video" (gelişmiş özellikler) açılınca true: "link below" serbest kalır
+ilgili_video_acik: false         # özellik 28.12'de açıldı ama her yeni yüklemede Studio'dan elle bağlanıyor; bağlanmadan yayına
+                                 # giren Short'ta söz boşa çıkar, o yüzden "link below" yasağı sürüyor
 en_cok_kelime: 65                # deneme: yaklaşık 25 sn (am_puck, hız 1,12)
 cevap_sonrasi_en_cok: 0.35       # deneme: son cevaptan (payoff, yoksa turn) sonraki kelimelerin payı, kapanış dahil
 kapanis_en_cok_kelime: 8         # deneme: kapanış cümlesi
+ilk_kare_en_az: 0.03             # kesin (28.12): ilk karede parlak piksel payı; boş kare 0, soru bandı ~0,10
+ilk_cevap_en_az: 0.50            # deneme (28.12): ilk payoff'tan önceki kelimelerin payı; ölçü: eğride 8. sn / 3. sn
 # Kurallardan önce üretilmiş projeler: senaryoları yayındaki videoların kaydıdır, değiştirilmez; hepsi yalnız uyarır.
 onceki_projeler: [v2-korea, v2-earth-peak, v2-sun-1222, v2-cities-1222, v3-health-spending, v2-cities-1226,
                   v2-energy-1226, v3-money-1800]

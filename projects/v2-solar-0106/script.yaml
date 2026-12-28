@@ -1,0 +1,238 @@
+# Format V2 — 2 Short (güneş serisi, salı 5 Oca 2027 paketi). 28.12 incelemesinden: kanalda en çok izlenen kalıp "ülke +
+# güneş" (Hollanda/Avustralya, Macaristan). İki soru: Polonya mı Çin mi, Almanya mı Pakistan mı.
+# Veri: owid_energy (Ember + Energy Institute via OWID), 2025 son yıl. Paylar elektrik üretimindeki pay.
+id: v2-solar-0106
+format: v2
+look: gunes
+voice: am_puck
+speed: 1.12
+datasets: [owid_energy]
+music: {bpm: 104, seed: 113}
+music_db: -17
+caption_emphasis: [sun, solar, coal, more, half]
+disclosure:
+  realistic_synthetic_people: false
+  real_person_likeness_or_voice: false
+  altered_real_events: false
+  realistic_synthetic_scenes: false
+
+tags: [solar power, solar energy, Poland, China, Pakistan, Germany, coal, renewable energy, electricity, Ember,
+       Our World in Data, data visualization, shorts]
+hashtags: ["#shorts", "#solar", "#energy", "#dataviz"]
+
+thumbnail:
+  beat: a4
+  lines: ["POLAND 11.3%", "CHINA 11.1%"]
+
+title_basis:
+  "Poland or China: who gets a bigger share of its power from the sun": [pl_beats_cn]
+  "Germany was solar's pioneer. Is it still ahead of Pakistan": [pk_beats_de]
+
+allowed_numbers:
+  "4.0": "Lisans adı: CC BY 4.0"
+  "4": "'about 4 of every 100': pk2022 (4.4) yuvarlaması, pk_4 iddiası"
+  "100": "Oran ifadesi: her 100 birim elektrikten"
+  "10": "'in 10 years': 2015'ten 2025'e"
+
+claims:
+  pl_coal: {dataset: owid_energy, entity: Poland, year: 2025, column: coal_share_elec, shown: "50.4"}
+  pl_half:
+    kind: assert
+    says: "Coal makes about half of Poland's electricity in 2025 (between 48% and 52%)"
+    expr: "s > 48 and s < 52"
+    vars: {s: {dataset: owid_energy, entity: Poland, year: 2025, column: coal_share_elec}}
+  pl2015: {dataset: owid_energy, entity: Poland, year: 2015, column: solar_share_elec, shown: "0.04"}
+  pl2020: {dataset: owid_energy, entity: Poland, year: 2020, column: solar_share_elec, shown: "1.2"}
+  pl2025: {dataset: owid_energy, entity: Poland, year: 2025, column: solar_share_elec, shown: "11.3"}
+  cn2025: {dataset: owid_energy, entity: China, year: 2025, column: solar_share_elec, shown: "11.1"}
+  cn_twh: {dataset: owid_energy, entity: China, year: 2025, column: solar_electricity, shown: "1,175"}
+  cn_rank: {kind: rank, dataset: owid_energy, entity: China, year: 2025, column: solar_electricity, shown: "1"}
+  pl_beats_cn:
+    kind: assert
+    says: "Poland's solar share of electricity is above China's in 2025"
+    expr: "p > c"
+    vars:
+      p: {dataset: owid_energy, entity: Poland, year: 2025, column: solar_share_elec}
+      c: {dataset: owid_energy, entity: China, year: 2025, column: solar_share_elec}
+  de2015: {dataset: owid_energy, entity: Germany, year: 2015, column: solar_share_elec, shown: "6.0"}
+  pk2015: {dataset: owid_energy, entity: Pakistan, year: 2015, column: solar_share_elec, shown: "0.3"}
+  de2022: {dataset: owid_energy, entity: Germany, year: 2022, column: solar_share_elec, shown: "10.6"}
+  pk2022: {dataset: owid_energy, entity: Pakistan, year: 2022, column: solar_share_elec, shown: "4.4"}
+  de2025: {dataset: owid_energy, entity: Germany, year: 2025, column: solar_share_elec, shown: "17.9"}
+  pk2025: {dataset: owid_energy, entity: Pakistan, year: 2025, column: solar_share_elec, shown: "18.8"}
+  pk_4:
+    kind: assert
+    says: "Pakistan's 2022 solar share rounds to 4 of every 100 units"
+    expr: "s > 3.5 and s < 4.5"
+    vars: {s: {dataset: owid_energy, entity: Pakistan, year: 2022, column: solar_share_elec}}
+  pk_x:
+    kind: derived
+    expr: "b / a"
+    vars:
+      a: {dataset: owid_energy, entity: Pakistan, year: 2015, column: solar_share_elec}
+      b: {dataset: owid_energy, entity: Pakistan, year: 2025, column: solar_share_elec}
+    floor: true
+    shown: "55"
+  pl_ahead_2023:
+    kind: assert
+    says: "Poland was below China in 2018-2022 and above it from 2023 (checked 2022, 2023, 2024)"
+    expr: "p2 < c2 and p3 > c3 and p4 > c4"
+    vars:
+      p2: {dataset: owid_energy, entity: Poland, year: 2022, column: solar_share_elec}
+      c2: {dataset: owid_energy, entity: China, year: 2022, column: solar_share_elec}
+      p3: {dataset: owid_energy, entity: Poland, year: 2023, column: solar_share_elec}
+      c3: {dataset: owid_energy, entity: China, year: 2023, column: solar_share_elec}
+      p4: {dataset: owid_energy, entity: Poland, year: 2024, column: solar_share_elec}
+      c4: {dataset: owid_energy, entity: China, year: 2024, column: solar_share_elec}
+  pk_beats_de:
+    kind: assert
+    says: "Pakistan's solar share of electricity is above Germany's in 2025"
+    expr: "p > d"
+    vars:
+      p: {dataset: owid_energy, entity: Pakistan, year: 2025, column: solar_share_elec}
+      d: {dataset: owid_energy, entity: Germany, year: 2025, column: solar_share_elec}
+
+shorts:
+  - id: short-1-poland-china
+    title: "Poland or China: who gets a bigger share of its power from the sun? #shorts"
+    mechanism: contest
+    hook_line: ["POLAND OR CHINA:", "WHOSE GRID IS MORE SOLAR?"]
+    cover_lines: ["POLAND 11.3%", "CHINA 11.1%"]
+    description: |
+      In 2025, solar panels made 11.3% of Poland's electricity and 11.1% of China's. In 2015, solar was 0.04% in Poland. Coal still made 50.4% of Polish electricity in 2025. In total output China is far ahead: 1,175 terawatt-hours of solar electricity, the most of any country.
+
+      Data: Ember and Energy Institute, via Our World in Data (CC BY 4.0). Shares of total electricity generation.
+    segments:
+      - id: a1
+        role: hook
+        say: "Poland still gets 50.4 percent of its power from coal."
+        visual: {type: people, total: 100, cols: 10, from: 0, to: {claim: pl_coal}, color: red, end_color: red, anim: 1.0,
+                 title: "Of 100 units of Polish power: coal"}
+      - id: a2
+        role: build
+        say: "China makes more solar power than any other country."
+        visual: {type: globe, iso: CHN, from: [60, 30], zoom: 1.2, anim: 1.0, label: "CHINA, 2025", value: {claim: cn_twh}, suffix: " TWh",
+                 title: "Solar electricity", color: yellow}
+      - id: a3
+        role: build
+        say: "In 2015, Poland was just 0.04 percent solar."
+        visual:
+          type: line
+          title: "Poland: solar share of electricity"
+          start: 2015
+          end: 2020
+          anim: 2.6
+          ymin: 0
+          ymax: 2
+          yticks: [0, 1, 2]
+          yfmt: "{:g}%"
+          xticks: [2015, 2020]
+          value_fmt: "{:.1f}%"
+          ticker: true
+          series: [{dataset: owid_energy, entity: Poland, column: solar_share_elec, color: yellow}]
+      - id: a4
+        role: payoff
+        say: "Yet in 2025: Poland, 11.3 percent. China, 11.1."
+        visual:
+          type: rank
+          title: "Solar share of electricity, 2025"
+          dataset: owid_energy
+          column: solar_share_elec
+          year: 2025
+          items: [{entity: Poland}, {entity: China}]
+          highlight: [Poland]
+          value_fmt: "{:.1f}%"
+          vmax: 13
+          anim: 0.9
+      - id: a5
+        role: context
+        say: "Poland moved ahead in 2023."
+        visual:
+          type: line
+          title: "Solar share of electricity"
+          start: 2018
+          end: 2025
+          anim: 1.6
+          ymin: 0
+          ymax: 14
+          yticks: [0, 5, 10]
+          yfmt: "{:g}%"
+          xticks: [2018, 2023, 2025]
+          value_fmt: "{:.1f}%"
+          series:
+            - {dataset: owid_energy, entity: Poland, column: solar_share_elec, color: yellow, label: "Poland"}
+            - {dataset: owid_energy, entity: China, column: solar_share_elec, color: cyan, label: "China"}
+      - id: a6
+        role: close
+        say: "Which country surprises us next?"
+        visual: {type: endcard, text: "Full video on our channel", button: "WATCH", hide_source: true}
+
+  - id: short-2-germany-pakistan
+    title: "Germany was solar's pioneer. Is it still ahead of Pakistan? #shorts"
+    mechanism: expectation
+    hook_line: ["GERMANY OR PAKISTAN:", "WHO RUNS ON MORE SUN?"]
+    cover_lines: ["GERMANY 17.9%", "PAKISTAN ?"]
+    description: |
+      In 2015, solar made 6.0% of Germany's electricity and 0.3% of Pakistan's. In 2022 it was 10.6% against 4.4%. In 2025 Pakistan was ahead: 18.8% against 17.9%. These are shares of each country's own electricity generation, not total output.
+
+      Data: Ember and Energy Institute, via Our World in Data (CC BY 4.0). Shares of total electricity generation.
+    segments:
+      - id: b1
+        role: hook
+        say: "In 2015, Germany was 6.0 percent solar. Pakistan, 0.3."
+        visual:
+          type: line
+          title: "Solar share of electricity"
+          start: 2015
+          end: 2020
+          anim: 2.3
+          ymin: 0
+          ymax: 14
+          yticks: [0, 5, 10]
+          yfmt: "{:g}%"
+          xticks: [2015, 2020]
+          value_fmt: "{:.1f}%"
+          series:
+            - {dataset: owid_energy, entity: Germany, column: solar_share_elec, color: cyan, label: "Germany"}
+            - {dataset: owid_energy, entity: Pakistan, column: solar_share_elec, color: yellow, label: "Pakistan"}
+      - id: b2
+        role: build
+        say: "By 2022, Germany was at 10.6. Pakistan, 4.4."
+        visual:
+          type: rank
+          title: "Solar share of electricity, 2022"
+          dataset: owid_energy
+          column: solar_share_elec
+          year: 2022
+          items: [{entity: Germany}, {entity: Pakistan}]
+          highlight: [Germany]
+          value_fmt: "{:.1f}%"
+          vmax: 21
+          anim: 0.9
+      - id: b3
+        role: turn
+        say: "About 4 of every 100 units of Pakistan's power. Then it took off."
+        visual: {type: people, total: 100, cols: 10, from: {claim: pk2015}, to: {claim: pk2022}, color: yellow, end_color: yellow,
+                 title: "Of 100 units of Pakistani power: solar"}
+      - id: b4
+        role: payoff
+        say: "2025: Pakistan, 18.8 percent. Germany, 17.9."
+        visual:
+          type: rank
+          title: "Solar share of electricity, 2025"
+          dataset: owid_energy
+          column: solar_share_elec
+          year: 2025
+          items: [{entity: Pakistan}, {entity: Germany}]
+          highlight: [Pakistan]
+          value_fmt: "{:.1f}%"
+          vmax: 21
+          anim: 0.9
+      - id: b5
+        role: context
+        say: "Pakistan's share grew 55 times in 10 years."
+        visual: {type: counter, value: {claim: pk_x}, from: 1, suffix: "x", kicker: "PAKISTAN", label: "solar share, 2015 to 2025", color: yellow, anim: 1.0}
+      - id: b6
+        role: close
+        say: "Who gets overtaken next?"
+        visual: {type: endcard, text: "Full video on our channel", button: "WATCH", hide_source: true}

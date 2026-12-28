@@ -139,7 +139,7 @@ puanlar:
     tarih: 2026-12-23
     rakam: "0.2 → 108"
     olcutler: [rakam, ters, buyukluk, kaynak]
-  - baslik: "In 2024, the sun passed coal in EU electricity #shorts"
+  - baslik: "Coal or sun: which makes more of the EU's electricity? #shorts"
     proje: v2-solar-0101
     parca: short-1-eu
     tarih: 2026-12-23
@@ -193,3 +193,15 @@ puanlar:
     tarih: 2026-12-23
     rakam: "×1,000"
     olcutler: [rakam, ters, buyukluk, kaynak]   # ters: sonra durdu, payı %10,3 → %7,4
+  - baslik: "Poland or China: who gets a bigger share of its power from the sun? #shorts"
+    proje: v2-solar-0106
+    parca: short-1-poland-china
+    tarih: 2026-12-28
+    rakam: "11.3 vs 11.1"
+    olcutler: [rakam, ters, buyukluk, kaynak]   # ters: elektriğinin yarısı kömür olan ülke güneşin en büyük üreticisini geçti
+  - baslik: "Germany was solar's pioneer. Is it still ahead of Pakistan? #shorts"
+    proje: v2-solar-0106
+    parca: short-2-germany-pakistan
+    tarih: 2026-12-28
+    rakam: "18.8 vs 17.9"
+    olcutler: [rakam, ters, buyukluk, kaynak]   # ters: Pakistan'ın payı 2015'te Almanya'nınkinin yaklaşık on yedide biriydi

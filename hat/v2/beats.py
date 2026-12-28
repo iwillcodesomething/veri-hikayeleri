@@ -18,7 +18,7 @@ from .style import C, col
 
 
 class Ctx:
-    def __init__(self, project, w: int, h: int):
+    def __init__(self, project, w: int, h: int, headline: bool = False):
         self.project = project
         self.W, self.H = w, h
         self.u = min(w, h) / 1080
@@ -28,6 +28,9 @@ class Ctx:
             self.title_y = 0.118 * h
             self.cap_y = 0.705 * h
             self.src_y = 0.787 * h
+            if headline:            # a Short's first beat: the question takes the top, the picture moves down a little
+                self.zone = (0, int(0.222 * h), w, int(0.645 * h))
+                self.title_y = 0.192 * h
         else:
             self.zone = (0, int(0.15 * h), w, int(0.87 * h))
             self.title_y = 0.085 * h
@@ -712,10 +715,19 @@ class Milestones(Beat):
             if q <= 0:
                 continue
             up = k % 2 == 0
-            ly = ay - 70 * u if up else ay + 70 * u
-            text(canvas, lbl, X(yr), ly - (30 * u if up else -30 * u), "black", 64 * u, c or s.get("color", "yellow"),
-                 scale=back_out(q), alpha=clamp(q * 2))
-            text(canvas, str(yr), X(yr), ly + (24 * u if up else -24 * u), "bold", 34 * u, "muted", alpha=clamp(q * 2))
+            big = ctx.vertical and s.get("big", False)       # Shorts: labels readable on a phone at arm's length
+            size, ysize, off = (118 * u, 52 * u, 96 * u) if big else (64 * u, 34 * u, 70 * u)
+            if big:
+                size = fit_size(lbl, "black", ctx.W * 0.56, size)
+            ly = ay - off if up else ay + off
+            d1, d2 = size * 0.47, size * 0.375 if not big else size * 0.30
+            lx = X(yr)
+            if big:                                          # keep a wide label inside the frame
+                half = text_img(lbl, "black", int(size), (0, 0, 0)).width / 2 + 44 * u
+                lx = min(max(lx, half), ctx.W - half)
+            text(canvas, lbl, lx, ly - (d1 if up else -d1) - (0 if not big else (18 * u if up else -18 * u)), "black", size,
+                 c or s.get("color", "yellow"), scale=back_out(q), alpha=clamp(q * 2))
+            text(canvas, str(yr), X(yr), ly + (d2 if up else -d2), "bold", ysize, "muted", alpha=clamp(q * 2))
             if k and s.get("gaps", True):
                 prev = shown[k - 1][1]
                 gx = (X(prev) + X(yr)) / 2

@@ -14,6 +14,7 @@ from ..package import mmss
 from ..factcheck import check_project
 from ..quality import Gate, disclosure_decision
 from ..script import load_project
+from ..short_kurallari import ayar as short_ayar, ilk_kare_payi
 from ..subtitles import srt
 from . import audio
 from .render import render_piece, still
@@ -132,6 +133,10 @@ def run_gate_v2(project, built: dict) -> Gate:
         g.add(grp, "Ses yüksekliği −14 LUFS (±1.5)", abs(sh["lufs"] + 14) <= 1.5, f"{sh['lufs']:.1f} LUFS")
         _gap_check(g, grp, sh)
         g.add(grp, "Altyazı/anlatım senkronu ≤ 0.25 sn", sh["sync"] <= 0.25, f"{sh['sync'] * 1000:.0f} ms")
+        if "ilk_kare" in sh:   # Shorts akışında karar ilk karede verilir; boş kare kaydırılır (FORMAT-V3 §11)
+            kural = short_ayar()
+            g.add(grp, "İlk kare dolu (soru ya da rakam görünüyor)", sh["ilk_kare"] >= kural["ilk_kare_en_az"],
+                  f"parlak alan %{100 * sh['ilk_kare']:.1f}", warn_only=project.id in kural["onceki_projeler"])
         g.add(grp, "Kapak görseli var", Path(sh["cover"]).exists(), Path(sh["cover"]).name)
         g.add(grp, "Başlık ≤ 100 karakter", len(piece.title) <= 100, f"{len(piece.title)} karakter")
     lg = built.get("long")
@@ -232,6 +237,7 @@ def build_project_v2(name: str, draft: bool = False, only: str | None = None) ->
         info["beats"] = r.beat_durations
         info["ses"] = _ses_stats(out / "render", piece.id)
         info["sync"] = sync_error(r.narration_wav, r.timings)
+        info["ilk_kare"] = ilk_kare_payi(r.video)
         th = project.raw.get("thumbnail", {})
         seg = next((s for s in piece.segments if s.id == th.get("beat")), piece.segments[0])
         raw_sh = next((x for x in project.raw.get("shorts", []) if x.get("id") == piece.id), {})

@@ -122,6 +122,39 @@ def rounded(canvas, box, radius, fill, alpha=1.0):
     canvas.alpha_composite(layer)
 
 
+def hook_banner(canvas, lines: list[str], ctx) -> None:
+    """The Short's question, black on yellow, readable in frame 0 and at thumbnail size."""
+    u, gap = ctx.u, 10 * ctx.u
+    size = min(fit_size(ln, "black", ctx.W * 0.84, 92 * u) for ln in lines)
+    h = size * 1.32
+    y = 0.108 * ctx.H - (h * len(lines) + gap * (len(lines) - 1)) / 2
+    for ln in lines:
+        im = text_img(ln, "black", size, (12, 12, 14))
+        w = im.width + 44 * u
+        rounded(canvas, (ctx.W / 2 - w / 2, y, ctx.W / 2 + w / 2, y + h), 16 * u, C["yellow"])
+        place(canvas, im, ctx.W / 2, y + h / 2)
+        y += h + gap
+
+
+def hook_pin(canvas, line: str, ctx) -> None:
+    """The same question, small, above the chart until it is answered."""
+    size = fit_size(line, "black", ctx.W * 0.74, 44 * ctx.u)
+    im = text_img(line, "black", size, (12, 12, 14))
+    w, h, y = im.width + 30 * ctx.u, size * 1.4, 0.072 * ctx.H
+    rounded(canvas, (ctx.W / 2 - w / 2, y - h / 2, ctx.W / 2 + w / 2, y + h / 2), h * 0.3, C["yellow"])
+    place(canvas, im, ctx.W / 2, y)
+
+
+def watch_strip(canvas, spec: dict, ctx, t: float) -> None:
+    """Closing call to action over the last chart (instead of a separate end card)."""
+    line = f"{spec.get('text', '')}".upper()
+    size = fit_size(line, "black", ctx.W * 0.72, 46 * ctx.u)
+    im = text_img(line, "black", size, (255, 255, 255))
+    w, h, y = im.width + 56 * ctx.u, size * 1.9, 0.776 * ctx.H
+    rounded(canvas, (ctx.W / 2 - w / 2, y - h / 2, ctx.W / 2 + w / 2, y + h / 2), h / 2, (226, 34, 52), clamp(t / 0.12))
+    place(canvas, im, ctx.W / 2, y, 1.0, clamp(t / 0.12))
+
+
 class SS:
     """Supersampled drawing layer for a region (lines, polygons, bars)."""
 

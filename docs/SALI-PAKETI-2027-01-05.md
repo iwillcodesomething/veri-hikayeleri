@@ -1,5 +1,10 @@
 # Salı 5.1.2027 paketi (önden hazır, render ve yükleme yok)
 
+> **Geçerli liste (28.12):** Salı üretimi `v3-work-hours` (uzun + 2 Short) + **`v2-solar-0106`** (2) + **`v2-phones-0101`**
+> (2) üretir: 1 uzun + 6 Short. `v2-cities-0105` ve `v2-solar-0105` 1 Ocak'a geçti.
+> `v2-solar-0106` yeni: "Poland or China" ve "Germany … still ahead of Pakistan?". Kanalın en çok izlenen kalıbı ülke +
+> güneş (Hollanda/Avustralya 87, Macaristan 120). Rakam, içerik ve benzerlik denetimi yeni sırayla geçti.
+
 Salı 18:47 üretimi konu seçmez; bu üç projeyi üretir. Hazırlık 23.12.2026'da yapıldı; rakamlar o gün veriyle
 doğrulandı. Cuma 1 Oca paketinin (`docs/CUMA-PAKETI-2027-01-01.md`, PR #35) üstüne kurulu.
 
@@ -77,19 +82,19 @@ Kanal kaydına 26.12 (gerçek), 29.12 ve 1.1 (hazır) paketleri eklenmiş varsay
 | Parça | TR saati |
 |---|---|
 | Uzun video | Per 07.01 03:00 (02:00 Short'undan 60 dk sonra) |
+| short-1-poland-china (güneş) | Cmt 09.01 14:00 |
 | short-1-dutch (iş) | Paz 10.01 02:00 |
-| short-1-turkey (şehir) | Paz 10.01 14:00 |
-| short-1-chile (güneş) | Pzt 11.01 02:00 |
+| short-1-uae (teknoloji) | Paz 10.01 14:00 |
+| short-2-germany-pakistan (güneş) | Pzt 11.01 02:00 |
 | short-2-usa (iş) | Pzt 11.01 14:00 |
-| short-2-egypt (şehir) | Sal 12.01 02:00 |
-| short-2-vietnam (güneş) | Sal 12.01 14:00 |
+| short-2-bangladesh (teknoloji) | Sal 12.01 02:00 |
 
-Aynı aile art arda en çok 1. Sonraki cuma (8 Oca) üretiminin Short'ları 13.01'den başlar. Yayın günü üretim
+Aynı aile art arda en çok 1. Sonraki cuma (8 Oca) üretiminin Short'ları 12.01 14:00'ten başlar. Yayın günü üretim
 `python -m hat takvim --oner 6` ile yeniden kontrol eder.
 
 ## Salı üretiminde kalan iş
 
-`python -m hat uret v3-work-hours`, `uret v2-cities-0105`, `uret v2-solar-0105`; kalite kapısı, 10 dil çeviri +
+`python -m hat uret v3-work-hours`, `uret v2-solar-0106`, `uret v2-phones-0101`; kalite kapısı, 10 dil çeviri +
 dublaj, `ozgunluk-kaydet`. İş ailesi: "tavsiye değildir" satırı açıklamada. Üretim rutininin "hazır paketler"
 bölümüne 5 Ocak için bu üç proje eklenmeli.
 

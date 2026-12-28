@@ -68,7 +68,7 @@ kullanılmaz, videoya başkasının içeriği girmez. Alınanlar:
 | Metin | Uygula | Kontrol |
 |---|---|---|
 | Uzun video başlığı ve `title_options` | Title Case, kanca rakamı ya da soru; tek mekanizma | `hat viral`, `hat ozgunluk` |
-| Kanca (ilk 3 sn) | Sonuç önce; tanıma ya da ölçek kayması | `hat dogrula` |
+| Kanca (ilk 3 sn) | Uzun video: sonuç önce. Short: `hook_line` sorusu + cevabı vermeyen bir rakam (FORMAT-V3 §11) | `hat dogrula`, `hat ozgunluk` |
 | Short metinleri | Mekanizma `mechanism` alanına yazılır (recognition, expectation, scale, contest); 3 Short'ta en az 2 farklı; en güçlü cevap sona yakın; satış dili ve "link below" yok | `hat ozgunluk` (FORMAT-V3 §10), `hat viral` |
 | Küçük resim yazısı | ≤ 4 kelime, tek dönüşüm; başlığı tekrarlamaz | V2 §7 |
 | "Our read" / `angle.thesis` | Veri neden sezgiye ters; tavsiye yok | `hat ozgunluk` |

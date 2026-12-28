@@ -219,8 +219,36 @@ Eşikler, istisna listesi ve tarih `data/deney/short-kurallari.yaml`'da; denetim
 %100) 22–26 Aralık üretimininkinden en az 5 puan yüksekse kalır, düşükse silinir; arada kalırsa iki hafta daha denenir.
 Tarih geçince kapı hatırlatır.
 
-"Sonuç önce" kanca kuralı (FORMAT-V2 §2) sürüyor; karşı deneme (soruyla açılıp cevabı bekleten Short) PR #39'dadır ve
-sonucu gelmeden kural değiştirilmez.
+"Sonuç önce" kanca kuralı 28 Aralık'ta Short'lar için değişti (§11).
+
+## 11. Short açılışı (28 Aralık 2026 kare kare inceleme)
+
+Yayındaki 17 Short'un ilk kareleri, izlenme eğrileri ve kalma oranları karşılaştırıldı.
+
+| Bulgu | Sayı | Güven | Üretimdeki karşılığı |
+|---|---|---|---|
+| Video boş kareyle açılıyor | 17 Short'un 13'ü. Kalma: uzun boşluk %23, 1–3 boş kare %41, dolu kare %55 | Kusur kesin; etkinin büyüklüğü değil (8 ölçülebilir Short, ülke dağılımı da farklı) | `hook_line`: soru, rakam ve altyazı ilk karede. **Kapıyı durdurur** |
+| İlk cümle cevabı verince ikinci kayıp | 8 Short'un 6'sında 4–7. sn; 3. sn'de izleyenlerin ortanca %62'si 8. sn'de kalıyor | Orta (aynı yer, 6/8) | İlk `payoff` metnin ≥ %50'sinden sonra; soru o ana kadar üstte. Deneme, uyarır |
+| Kapanış kartında kayıp | Son 3 sn'de ortanca %84 kalıyor; Kore ve şehir Short'unda %25 | Zayıf–orta | Kapanış sorusu son grafiğin üstünde, ayrı kart yok. Deneme |
+| Yayın saati | 02:00 ortanca 26, 14:00 ortanca 42; aralıklar iç içe | Sonuç yok | Değişmedi |
+| Hiç akışa girmeyen 5 Short (≤ 5 izlenme) | Boş kare, saat, süre, konu, kodlama ve ses düzeyi akışa girenlerle aynı | Ortak neden bulunamadı | Yok |
+
+**Senaryoda:** her Short'a `hook_line: ["COAL VS SUN:", "WHO LEADS IN EUROPE?"]` yazılır: 1–2 satır, satır ≤ 26 harf,
+rakamsız, soru işaretiyle biter. İlk cümlede yine doğrulanmış bir rakam olur ama bu, sorunun cevabı değildir. Cevap
+`role: payoff` bölümündedir. Başlık cevabı ele veriyorsa başlık da soruya çevrilir.
+
+**Render (`hat/v2/render.py`):** `hook_line` olan Short'ta ilk sahne kendi animasyonunun 0,6. saniyesinden başlar; soru
+bandı cevaba kadar kalır; `close` bölümü kart yerine önceki grafiğin üstüne yazılır; son boşluk 0,35 sn. Alanı olmayan eski
+projeler aynı görüntüyü üretir.
+
+**Ölçü:** hangi Short'ta hangi değişiklik olduğu `data/deney/short-degisiklikleri.yaml`'da. Her değişikliğin ölçüsü ayrıdır:
+kalma (A), 8. sn / 3. sn (B), son 3 sn (C), 48 saatlik izlenme (D). Haftalık `tutma.md` B ve C'yi yazar.
+
+**Süren denemelere etkisi:** 8 Ocak güneş–sağlık karşılaştırmasının iki tarafı da aynı değişikliği aldığı için geçerli
+kalır; önceki paketlerle karşılaştırma yapılırken A–C hatırlanır. "Tahmin et" Short'u (PR #39) yayına hazır haliyle
+duruyor, dokunulmadı; onun 3 Ocak sonucu B'nin ilk bağımsız işaretidir. Sonuç olumsuzsa B kuralı 19 Ocak beklenmeden
+gözden geçirilir. B'yi o sonuç gelmeden uygulama nedeni, eğrilerdeki 4–7. saniye kaybının zaten yayındaki 8 Short'un
+6'sında görülmesidir.
 
 ## Ek: başlık ve küçük resim varyantları (V2 yol haritası)
 
