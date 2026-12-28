@@ -9,8 +9,6 @@ on:
     - cron: "17 0 * * *"    # 03:17 TR
     - cron: "17 10 * * *"   # 13:17 TR
   workflow_dispatch:
-  push:
-    branches: [olcum/gunde-iki]
 
 concurrency:
   group: gunluk-olcum
