@@ -1,9 +1,9 @@
 # Curvelore ölçümü
 
-Okuma saati: **28.12.2026 09:59 (TR)**, 2026-12-28T06:59:44Z. 18 saatten eskiyse sayılar güncel sayılmaz.
+Okuma saati: **28.12.2026 10:09 (TR)**, 2026-12-28T07:09:54Z. 18 saatten eskiyse sayılar güncel sayılmaz.
 
 Son 7 gün: **730 / 1000** yeni izlenme (fark -270).
-Dönem: 21.12.2026 11:00 – 28.12.2026 09:59 TR (167 saat). Yöntem: 552 Analytics'te kesinleşti (son gün 2026-12-25), 178 sayaçtan tamamlandı.
+Dönem: 21.12.2026 11:00 – 28.12.2026 10:09 TR (167.2 saat). Yöntem: 552 Analytics'te kesinleşti (son gün 2026-12-25), 178 sayaçtan tamamlandı.
 
 Toplam izlenme: 1205 · Abone: 3 · Video: 22
 
