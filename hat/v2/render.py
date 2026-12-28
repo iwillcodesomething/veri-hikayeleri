@@ -134,6 +134,8 @@ def _render_beat(job: dict) -> str:
     pre = PREROLL if hook and first else 0.0
     if pre and job["visual"].get("type") == "globe":      # the country is lit and its number is up in frame 0
         pre = max(pre, 0.9 * beat.anim(job["frames"] / config.FPS, 1.7))
+    if pre and job["visual"].get("type") == "counter":    # frame 0 shows the finished number, not a value still counting
+        pre = max(pre, 0.08 + beat.anim(job["frames"] / config.FPS, 1.1))
     caps = Captions([Word(*w) for w in job["words"]], ctx.u, W) if job["words"] else None
     bg = background(W, H).convert("RGBA")
     proc = subprocess.Popen(

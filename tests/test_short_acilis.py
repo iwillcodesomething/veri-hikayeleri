@@ -21,3 +21,10 @@ def test_degisiklik_kaydi_her_projeyi_ve_harfi_taniyor():
         assert set(k["degisiklik"]) <= set(d["degisiklikler"]) and all(hook_line(p, s) for s in p.shorts)
         assert ("C" in k["degisiklik"]) == all(s.segments[-1].role == "close" for s in p.shorts)
     assert not set(d["yedek"]) & set(d["projeler"])
+
+
+def test_cevap_vurusundan_once_cevabi_soyleyen_sahne_yok():
+    """AB Short'u soruyu 7. saniyede cevaplıyordu: "sun passed" cümlesi payoff'tan önce gelemez."""
+    s = next(x for x in load_project("v2-solar-0101").shorts if x.id == "short-1-eu").segments
+    ilk = next(i for i, x in enumerate(s) if x.role == "payoff")
+    assert "passed coal" in s[ilk].say and not any("passed coal" in x.say for x in s[:ilk])

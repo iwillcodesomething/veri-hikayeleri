@@ -115,7 +115,7 @@ shorts:
                  title: "Solar electricity", color: yellow}
       - id: a3
         role: build
-        say: "And Poland started from nothing: 0.04 percent solar in 2015. 1.2 by 2020."
+        say: "In 2015, Poland was just 0.04 percent solar."
         visual:
           type: line
           title: "Poland: solar share of electricity"
@@ -179,7 +179,7 @@ shorts:
     segments:
       - id: b1
         role: hook
-        say: "In 2015, Germany got 6.0 percent of its power from the sun. Pakistan, 0.3."
+        say: "In 2015, Germany was 6.0 percent solar. Pakistan, 0.3."
         visual:
           type: line
           title: "Solar share of electricity"
