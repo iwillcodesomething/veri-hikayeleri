@@ -37,7 +37,8 @@ RESET_MARGIN = dt.timedelta(minutes=10)
 MIN_LEAD = dt.timedelta(minutes=15)
 QUOTA_REASONS = {"quotaExceeded", "dailyLimitExceeded"}
 UPLOAD_LIMIT_REASONS = {"uploadLimitExceeded"}
-SHORT_CAPTION_LANGS = ("es", "pt")  # yukle.py ile aynı: Short'lara en + es + pt
+SHORT_CAPTION_LANGS = ("es", "pt")  # yukle.py ile aynı: Short'lara önce en + es + pt
+DUSUK = "dusuk"  # öncelik: kalan çeviri altyazıları, yalnız o günün yüklemelerinden artan kotayla
 DONE, WAITING, UPLOADED, CANCELLED = "tamam", "bekliyor", "yuklendi", "iptal"
 
 try:  # Pasifik saati (yaz saatiyle); zoneinfo yoksa kış saati (UTC−8) varsayılır
@@ -207,8 +208,9 @@ def order(entries: list[dict]) -> list[dict]:
     first = {}
     for e in entries:
         first[e["dal"]] = min(first.get(e["dal"], far), e["yayin_utc"] or far)
-    return sorted(entries, key=lambda e: (first[e["dal"]], e["dal"], e["tur"] != "long", e["yayin_utc"] or far,
-                                          e["anahtar"]))
+    # Düşük öncelikli işler (Short'ların kalan çeviri altyazıları) hep en sonda: yüklemelerin kotasını yemez.
+    return sorted(entries, key=lambda e: (e.get("oncelik") == DUSUK, first[e["dal"]], e["dal"], e["tur"] != "long",
+                                          e["yayin_utc"] or far, e["anahtar"]))
 
 
 # ----------------------------------------------------------------------- plan (salt okunur)
@@ -253,6 +255,8 @@ def describe(q: dict, now: dt.datetime | None = None, budget: int = DEFAULT_BUDG
         e = r.entry
         what = "video + " + ", ".join(e["eksik"]) if e["durum"] == WAITING else "yalnız " + ", ".join(e["eksik"])
         flag = "  ⚠ yayın zamanından önce sığmıyor, zaman kaydırılacak" if r.late else ""
+        if e.get("oncelik") == DUSUK:
+            what += " (düşük öncelik, yüklemelerden artan kotayla)"
         lines.append(f"- {e['anahtar']} ({e['dal']}): {what}; ~{entry_cost(e)} birim; "
                      f"en erken {_tr(r.start)}; yayın {_tr(_parse(e.get('yayin_utc')))}{flag}")
     done = [e for e in q["ogeler"] if e["durum"] == DONE]
@@ -438,6 +442,16 @@ class Runner:
         e["durum"] = DONE
         e["sonraki_deneme_utc"] = None
         self.log(f"{e['anahtar']}: tamam → {e['video_id']}")
+        self._queue_rest_captions(e, item)
+
+    def _queue_rest_captions(self, e: dict, item: Item) -> None:
+        """Kuyruğun yüklediği bir Short'un paketteki öbür çeviri altyazıları (ar, de, fr …) düşük öncelikli ayrı
+        bir iş olarak kuyruğa girer: yüklemelerden artan kotayla sonraki çalıştırmalarda tamamlanır."""
+        if e["tur"] != "short" or e.get("oncelik") or not e.get("yuklendi_utc") or not e.get("video_id"):
+            return
+        rest = add_rest_captions(self.q, e, item)
+        if rest:
+            self.log(f"{e['anahtar']}: {len(rest['eksik'])} çeviri altyazısı düşük öncelikle kuyrukta")
 
     def run(self) -> dict:
         now = self.now()
@@ -468,6 +482,28 @@ class Runner:
             finally:
                 self.save_cb()
         return summary
+
+
+def rest_caption_steps(item: Item) -> list[str]:
+    """Short'un ilk yüklemede gönderilmeyen çeviri altyazıları (en/es/pt dışındakiler)."""
+    if item.kind != "short":
+        return []
+    return [f"altyazi:{lg}" for lg in sorted(item.extra_srts) if lg not in SHORT_CAPTION_LANGS]
+
+
+def add_rest_captions(q: dict, e: dict, item: Item, now: dt.datetime | None = None) -> dict | None:
+    """Yüklenmiş bir Short için düşük öncelikli çeviri altyazısı işi ekler (aynısı varsa eklemez)."""
+    steps = rest_caption_steps(item)
+    kimlik = f"{e['kimlik']}#ceviri"
+    if not steps or not e.get("video_id") or any(o["kimlik"] == kimlik for o in q["ogeler"]):
+        return None
+    row = {"kimlik": kimlik, "dal": e["dal"], "anahtar": e["anahtar"], "tur": "short", "baslik": e["baslik"],
+           "yayin_utc": e.get("yayin_utc"), "gizlilik": e.get("gizlilik"), "onay": e.get("onay", ""),
+           "durum": UPLOADED, "video_id": e["video_id"], "eksik": steps, "sonraki_deneme_utc": None,
+           "deneme": 0, "oncelik": DUSUK, "notlar": ["paketteki kalan çeviri altyazıları; düşük öncelik"],
+           "eklendi_utc": _iso(now or utcnow())}
+    q["ogeler"].append(row)
+    return row
 
 
 def due_branches(q: dict, now: dt.datetime | None = None) -> list[str]:

@@ -262,3 +262,44 @@ def test_kuyruk_workflow_is_dry_run_unless_explicit():
     for line in text.splitlines():  # girdiler betiklere doğrudan gömülmez
         if "${{ inputs." in line:
             assert line.strip().split(":")[0] in {"GERCEK_GIRDI", "BUTCE"}
+
+
+def test_rest_captions_queue_with_low_priority_after_uploads(big_pkg, tmp_path, monkeypatch):
+    """Short yüklenince ar/de/fr … altyazıları düşük öncelikli ayrı iş olur; yeni yüklemelerin kotasını yemez."""
+    from hat.yayin import yukle
+    monkeypatch.setattr(yukle, "CHUNK", 1024)
+    path = tmp_path / "kuyruk.json"
+    q = _queue(big_pkg, tmp_path, only={"short-1-peak", "short-2-billions"})
+    fake = QuotaGoogle(limit=4000)  # bir Short (2.850) + biraz altyazı sığar
+    s = _runner(fake, q, big_pkg, Clock(T0), path).run()
+    by = {e["kimlik"]: e for e in K.load(path)["ogeler"]}
+    first = by["paket/test#short-1-peak"]
+    assert first["durum"] == K.DONE
+    rest = by["paket/test#short-1-peak#ceviri"]
+    assert rest["oncelik"] == K.DUSUK and rest["video_id"] == first["video_id"]
+    assert all(st.split(":")[1] not in ("en", "es", "pt") for st in rest["eksik"]) or not rest["eksik"]
+    # ikinci Short yüklenmeden önce düşük öncelikli işe geçilmedi
+    assert s["durdu"] == "quotaExceeded"
+    assert by["paket/test#short-2-billions"]["durum"] == K.WAITING
+    assert len(rest["eksik"]) == 8  # hiçbiri gönderilmedi
+    # ertesi gün: önce ikinci Short, sonra kalan altyazılar
+    fake.reset()
+    s = _runner(fake, K.load(path), big_pkg, Clock(dt.datetime(2026, 12, 23, 9, 0, tzinfo=UTC)), path).run()
+    # ertesi gün: önce ikinci Short (normal öncelik), kalan kota düşük öncelikli altyazılara gider
+    assert s["islenen"] == ["short-2-billions"] and "short-1-peak" in s["ertelenen"]
+    by = {e["kimlik"]: e for e in K.load(path)["ogeler"]}
+    assert by["paket/test#short-2-billions"]["durum"] == K.DONE
+    assert 0 < 8 - len(by["paket/test#short-1-peak#ceviri"]["eksik"]) < 8  # bir kısmı gönderildi, kalanı ertelendi
+    assert by["paket/test#short-1-peak#ceviri"]["sonraki_deneme_utc"] == "2026-12-24T08:10:00Z"
+    assert len(by["paket/test#short-2-billions#ceviri"]["eksik"]) == 8
+    # aynı iş ikinci kez eklenmez
+    from hat.yayin import paket
+    items = {i.key: i for i in paket.discover(big_pkg, use_probe=False)}
+    q2 = K.load(path)
+    assert K.add_rest_captions(q2, by["paket/test#short-1-peak"], items["short-1-peak"]) is None
+
+
+def test_low_priority_sorts_last():
+    a = {"dal": "paket/a", "tur": "short", "yayin_utc": "2026-12-29T11:00:00Z", "anahtar": "x", "oncelik": K.DUSUK}
+    b = {"dal": "paket/b", "tur": "short", "yayin_utc": "2027-01-05T11:00:00Z", "anahtar": "y"}
+    assert [e["anahtar"] for e in K.order([a, b])] == ["y", "x"]
