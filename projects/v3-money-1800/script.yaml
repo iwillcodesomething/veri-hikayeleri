@@ -869,6 +869,7 @@ shorts:
         visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
 
   - id: short-2-korea-ghana
+    hook_line: ["GHANA OR KOREA:", "WHO GOT RICHER?"]
     title: "1960: Ghana was richer than South Korea. Now Korea is 7.4x richer #shorts"
     cover_lines: ["GHANA WAS RICHER", "NOW KOREA: 7.4X"]
     description: |
@@ -958,6 +959,7 @@ shorts:
         visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
 
   - id: short-3-two-days
+    hook_line: ["HOW WIDE IS THE", "RICH-POOR GAP?"]
     title: "What Burundi earns in a year, Singapore earns in 2.3 days #shorts"
     cover_lines: ["1 YEAR IN BURUNDI", "= 2.3 DAYS IN SINGAPORE"]
     description: |

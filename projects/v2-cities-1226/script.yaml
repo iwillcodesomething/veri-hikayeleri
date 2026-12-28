@@ -98,6 +98,7 @@ claims:
 
 shorts:
   - id: short-1-china-cities
+    hook_line: ["HOW FAST DID CHINA", "MOVE TO CITIES?"]
     title: "China's cities gained 738 million people since 1980 #shorts"
     cover_lines: ["+738 MILLION", "CITY DWELLERS"]
     description: |
@@ -173,6 +174,7 @@ shorts:
         visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
 
   - id: short-2-india-countryside
+    hook_line: ["WHERE DO MOST", "INDIANS LIVE?"]
     title: "India's countryside alone has 938 million people #shorts"
     cover_lines: ["938 MILLION", "IN THE COUNTRYSIDE"]
     description: |

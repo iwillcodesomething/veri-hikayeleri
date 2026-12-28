@@ -169,6 +169,7 @@ shorts:
         visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
 
   - id: short-2-denmark-wind
+    hook_line: ["DID WIND BEAT COAL", "IN DENMARK?"]
     title: "Denmark gets 58% of its electricity from wind #shorts"
     cover_lines: ["57.7% WIND", "NUMBER 1"]
     description: |
@@ -230,6 +231,7 @@ shorts:
         visual: {type: endcard, text: "Full story: link below", button: "WATCH", hide_source: true}
 
   - id: short-3-greece-coal
+    hook_line: ["CAN GREECE", "QUIT COAL?"]
     title: "Greece: coal went from 65% of its power to 4.7% #shorts"
     cover_lines: ["COAL 64.8%", "→ 4.7%"]
     description: |
