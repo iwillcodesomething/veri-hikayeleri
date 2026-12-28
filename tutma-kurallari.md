@@ -2,7 +2,7 @@
 
 Dönem: 2026-11-29 – 2026-12-26
 
-1. Short girişleri tutuyor (ilk 3 sn ≥ %80, 8 video): giriş kalıbı korunsun, yalnız konu değişsin.
+1. Short açılışı kaydırılıyor: 7/8 Short'ta izleyicinin %40'ından fazlası ilk saniyelerde gidiyor (en zayıf "Pakistan's solar jump: 2.8% to 19% in five years #Shorts" %16 kaldı, en iyi "South Korea is disappearing: 100 people, 13 grandchildren #shorts" %65). Yeni Short en iyi kalanın açılış türüyle ya da denenmemiş bir açılışla kurulsun; en zayıfın açılışı tekrarlanmasın.
 2. Uzun video girişi: 1/1 uzun videoda ilk 30 sn'de tutma %65'in altında ("The Day Earth Stops Growing" %62). Girişte vaat (open_loop) ilk 15 sn'ye çekilsin; bağlam ve tanımlar ilk bölümden sonraya alınsın.
 3. 'hook' bölümlerinde tekrar eden düşüş (8 düşüş, 3 video): bu rol kısaltılsın (≤ 3 cümle) ve yeni bir rakamla ya da soruyla açılsın.
 4. 'build' bölümlerinde tekrar eden düşüş (5 düşüş, 3 video): bu rol kısaltılsın (≤ 3 cümle) ve yeni bir rakamla ya da soruyla açılsın.

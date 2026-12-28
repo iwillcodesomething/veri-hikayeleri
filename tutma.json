@@ -3,7 +3,7 @@
   "2026-11-29",
   "2026-12-26"
  ],
- "olusturma_utc": "2026-12-28T10:42:01Z",
+ "olusturma_utc": "2026-12-28T13:45:41Z",
  "videolar": [
   {
    "id": "R7dnssJPUH0",
@@ -550,7 +550,10 @@
     }
    ],
    "rewatches": [],
-   "project": "p01-solar/short-3-china"
+   "project": "p01-solar/short-3-china",
+   "middle": 0.431,
+   "outro": 0.751,
+   "stay": 0.17073170731707318
   },
   {
    "id": "y1-oC5QJJC0",
@@ -1097,7 +1100,10 @@
     }
    ],
    "rewatches": [],
-   "project": "p02-cities/short-2-bigger-than-1960"
+   "project": "p02-cities/short-2-bigger-than-1960",
+   "middle": 0.627,
+   "outro": 0.25,
+   "stay": 0.38311688311688313
   },
   {
    "id": "sPCrLSA6uO8",
@@ -1644,7 +1650,10 @@
     }
    ],
    "rewatches": [],
-   "project": "p02-cities/short-1-turning-point"
+   "project": "p02-cities/short-1-turning-point",
+   "middle": 0.607,
+   "outro": 0.875,
+   "stay": 0.21951219512195122
   },
   {
    "id": "NAzfvmraacQ",
@@ -2202,7 +2211,10 @@
      "cumle": "The full story of solar is in our long video."
     }
    ],
-   "project": "v2-sun-1222/short-1-netherlands"
+   "project": "v2-sun-1222/short-1-netherlands",
+   "middle": 0.646,
+   "outro": 0.8,
+   "stay": 0.3793103448275862
   },
   {
    "id": "yrg5y4yE5bc",
@@ -2692,7 +2704,10 @@
     }
    ],
    "rewatches": [],
-   "project": null
+   "project": null,
+   "middle": 0.308,
+   "outro": 1.0,
+   "stay": 0.16455696202531644
   },
   {
    "id": "y51oNJM8ZTw",
@@ -3239,7 +3254,10 @@
     }
    ],
    "rewatches": [],
-   "project": "v2-earth-peak/short-1-peak"
+   "project": "v2-earth-peak/short-1-peak",
+   "middle": 0.963,
+   "outro": 0.98,
+   "stay": 0.46153846153846156
   },
   {
    "id": "FFLgXHLtjtQ",
@@ -3807,7 +3825,10 @@
      "cumle": "In many places, it already has."
     }
    ],
-   "project": "v2-earth-peak/long"
+   "project": "v2-earth-peak/long",
+   "middle": null,
+   "outro": null,
+   "stay": 0.3559322033898305
   },
   {
    "id": "HAPioYItogY",
@@ -4349,7 +4370,10 @@
      "goreli": 0.48255
     }
    ],
-   "project": null
+   "project": null,
+   "middle": 0.586,
+   "outro": 0.889,
+   "stay": 0.44
   },
   {
    "id": "cX5itbSLqT8",
@@ -4896,7 +4920,10 @@
     }
    ],
    "rewatches": [],
-   "project": "v2-korea/short-v2-korea"
+   "project": "v2-korea/short-v2-korea",
+   "middle": 0.788,
+   "outro": 0.25,
+   "stay": 0.6530612244897959
   },
   {
    "id": "cb_HHomfWcc",
@@ -4911,7 +4938,10 @@
    "relative_mean": null,
    "drops": [],
    "rewatches": [],
-   "project": "v2-cities-1222/short-1-nigeria"
+   "project": "v2-cities-1222/short-1-nigeria",
+   "middle": null,
+   "outro": null,
+   "stay": 0.18181818181818182
   },
   {
    "id": "O2FtNdfhGnc",
@@ -4926,7 +4956,10 @@
    "relative_mean": null,
    "drops": [],
    "rewatches": [],
-   "project": "p02-cities/short-3-countryside"
+   "project": "p02-cities/short-3-countryside",
+   "middle": null,
+   "outro": null,
+   "stay": 0.3
   },
   {
    "id": "WsGSRIEBJVY",
@@ -4941,11 +4974,14 @@
    "relative_mean": null,
    "drops": [],
    "rewatches": [],
-   "project": "p02-cities/long"
+   "project": "p02-cities/long",
+   "middle": null,
+   "outro": null,
+   "stay": 1.0
   }
  ],
  "kurallar": [
-  "Short girişleri tutuyor (ilk 3 sn ≥ %80, 8 video): giriş kalıbı korunsun, yalnız konu değişsin.",
+  "Short açılışı kaydırılıyor: 7/8 Short'ta izleyicinin %40'ından fazlası ilk saniyelerde gidiyor (en zayıf \"Pakistan's solar jump: 2.8% to 19% in five years #Shorts\" %16 kaldı, en iyi \"South Korea is disappearing: 100 people, 13 grandchildren #shorts\" %65). Yeni Short en iyi kalanın açılış türüyle ya da denenmemiş bir açılışla kurulsun; en zayıfın açılışı tekrarlanmasın.",
   "Uzun video girişi: 1/1 uzun videoda ilk 30 sn'de tutma %65'in altında (\"The Day Earth Stops Growing\" %62). Girişte vaat (open_loop) ilk 15 sn'ye çekilsin; bağlam ve tanımlar ilk bölümden sonraya alınsın.",
   "'hook' bölümlerinde tekrar eden düşüş (8 düşüş, 3 video): bu rol kısaltılsın (≤ 3 cümle) ve yeni bir rakamla ya da soruyla açılsın.",
   "'build' bölümlerinde tekrar eden düşüş (5 düşüş, 3 video): bu rol kısaltılsın (≤ 3 cümle) ve yeni bir rakamla ya da soruyla açılsın.",

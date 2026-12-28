@@ -6,7 +6,7 @@ Dönem: 2026-11-29 – 2026-12-26. Yeni format: 2026-12-23 ve sonrası. Hedef: o
 
 | Grup | Ortalama izlenme yüzdesi |
 |---|---|
-| Eski | 176.9% ± 136.5 (n=6, izlenme ağırlıklı 105.0%) |
+| Eski | 50.4% ± 10.7 (n=6, izlenme ağırlıklı 43.2%) |
 | Yeni | 88.3% (n=1, izlenme ağırlıklı 88.3%) |
 
 - 18 Short henüz 3 günlük değil ya da yayında değil; sayılmadı.

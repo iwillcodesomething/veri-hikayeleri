@@ -1,8 +1,8 @@
 # "Vay be" puanı kalibrasyonu (V17)
 
-Dönem: 2026-11-29 – 2026-12-26. Kayıtlı puan: 30.
+Dönem: 2026-11-29 – 2026-12-26. Kayıtlı puan: 32.
 
-- 23 puanlı başlık raporda yok (henüz yayında değil ya da başlık değişti).
+- 25 puanlı başlık raporda yok (henüz yayında değil ya da başlık değişti).
 
 ## Short
 

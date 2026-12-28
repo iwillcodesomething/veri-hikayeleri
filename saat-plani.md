@@ -2,11 +2,11 @@
 
 Dönem: 2026-11-29 – 2026-12-26.
 
-**Durum: HIZLANMALI** — Haftada 0.2 saat, gereken 76.9 (×361.9). Tutma %25'e çıkarsa ×2.91 gelir; kalan ×124.2 için ya video başına ~2143 izlenme (şimdi 17) ya da haftada ~248 uzun video gerekir.
+**Durum: HIZLANMALI** — Haftada 0.2 saat, gereken 153.8 (×723.9). Tutma %25'e çıkarsa ×2.91 gelir; kalan ×248.5 için ya video başına ~4287 izlenme (şimdi 17) ya da haftada ~497 uzun video gerekir.
 
-- Uzun video izlenme saati (12 ay): 0.8 / 4000
+- Uzun video izlenme saati (12 ay): 0.8 / 8000
 - Şimdiki hız: 0.21 saat/hafta (dönemdeki uzun video dakikalarından)
-- 12 ayda eşik için gereken: 76.9 saat/hafta
+- 12 ayda eşik için gereken: 153.8 saat/hafta
 - İzlenen uzun video: 4 / 5; video başına izlenme 17.2; ortalama izleme 0.74 dk (ortalama uzunluk 8.6 dk, tutma %8.6)
 
 ## Uzun videolara trafik nereden geliyor

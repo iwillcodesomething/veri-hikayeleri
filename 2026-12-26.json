@@ -1,13 +1,13 @@
 {
   "ypp": {
     "uzun_saat": 0.8,
-    "saat_esik": 4000,
+    "saat_esik": 8000,
     "abone": 3,
     "abone_esik": 1000,
     "saat_yuzde": 0.0,
     "abone_yuzde": 0.3
   },
-  "olusturma_utc": "2026-12-28T10:41:23Z",
+  "olusturma_utc": "2026-12-28T13:45:35Z",
   "donem": [
     "2026-11-29",
     "2026-12-26"
@@ -16,7 +16,7 @@
     "ad": "Curvelore",
     "abone": 3,
     "toplam_izlenme": 1204,
-    "video_sayisi": 22
+    "video_sayisi": 23
   },
   "gunluk": [
     {
@@ -184,6 +184,27 @@
   ],
   "videolar": [
     {
+      "id": "Fn7yMdDpDUI",
+      "baslik": "$672 vs $12,434: who lives longer? #shorts",
+      "yayin": "2026-12-28",
+      "gizlilik": "public",
+      "yayin_zamani": null,
+      "tur": "short",
+      "sure_sn": 30,
+      "toplam_izlenme": 1,
+      "toplam_begeni": 0,
+      "toplam_yorum": 0,
+      "views": 0,
+      "estimatedMinutesWatched": 0,
+      "averageViewDuration": 0,
+      "averageViewPercentage": 0,
+      "subscribersGained": 0,
+      "likes": 0,
+      "shares": 0,
+      "comments": 0,
+      "engagedViews": null
+    },
+    {
       "id": "dhXIW0JmX_o",
       "baslik": "India's countryside alone has 938 million people #shorts",
       "yayin": "2026-12-28",
@@ -201,7 +222,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": null
     },
     {
       "id": "oDK7Caq7o10",
@@ -221,7 +243,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": null
     },
     {
       "id": "8OozAyY9nBk",
@@ -241,7 +264,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": null
     },
     {
       "id": "IjL1CLgKfI8",
@@ -261,7 +285,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": null
     },
     {
       "id": "8Y0tkpWAszw",
@@ -281,7 +306,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": null
     },
     {
       "id": "EwdCbQlxdAU",
@@ -301,7 +327,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": null
     },
     {
       "id": "Kfi2h-4wark",
@@ -321,7 +348,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": null
     },
     {
       "id": "rDlVIgDBvTY",
@@ -331,7 +359,7 @@
       "yayin_zamani": null,
       "tur": "short",
       "sure_sn": 27,
-      "toplam_izlenme": 119,
+      "toplam_izlenme": 120,
       "toplam_begeni": 1,
       "toplam_yorum": 0,
       "views": 0,
@@ -341,7 +369,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": null
     },
     {
       "id": "RC2PuAQ8siE",
@@ -361,7 +390,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": null
     },
     {
       "id": "z20gJlpp2rM",
@@ -381,7 +411,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": null
     },
     {
       "id": "NAXCqi3tlI8",
@@ -401,7 +432,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": null
     },
     {
       "id": "cb_HHomfWcc",
@@ -421,7 +453,8 @@
       "subscribersGained": 0,
       "likes": 1,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": 2
     },
     {
       "id": "HAPioYItogY",
@@ -441,7 +474,8 @@
       "subscribersGained": 0,
       "likes": 2,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": 22
     },
     {
       "id": "vZfLz0ZtTf0",
@@ -461,7 +495,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": null
     },
     {
       "id": "Kanu7-hyiiI",
@@ -481,7 +516,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": 0
     },
     {
       "id": "j7phGgWIX38",
@@ -501,7 +537,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": 1
     },
     {
       "id": "NAzfvmraacQ",
@@ -522,28 +559,9 @@
       "likes": 0,
       "shares": 0,
       "comments": 1,
+      "engagedViews": 33,
       "tutma_ilk_sn": 3,
       "tutma": 1.4545
-    },
-    {
-      "id": "Fn7yMdDpDUI",
-      "baslik": "$672 vs $12,434: who lives longer? #shorts",
-      "yayin": "2026-12-23",
-      "gizlilik": "private",
-      "yayin_zamani": "2026-12-28T11:00:00Z",
-      "tur": "short",
-      "sure_sn": 30,
-      "toplam_izlenme": 0,
-      "toplam_begeni": 0,
-      "toplam_yorum": 0,
-      "views": 0,
-      "estimatedMinutesWatched": 0,
-      "averageViewDuration": 0,
-      "averageViewPercentage": 0,
-      "subscribersGained": 0,
-      "likes": 0,
-      "shares": 0,
-      "comments": 0
     },
     {
       "id": "X5P4Rh_I588",
@@ -563,7 +581,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": 0
     },
     {
       "id": "l_ivB1Siu-4",
@@ -583,7 +602,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": null
     },
     {
       "id": "y51oNJM8ZTw",
@@ -604,6 +624,7 @@
       "likes": 1,
       "shares": 0,
       "comments": 0,
+      "engagedViews": 30,
       "tutma_ilk_sn": 3,
       "tutma": 9.066699999999999
     },
@@ -625,7 +646,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": null
     },
     {
       "id": "HDa1gHRlS2U",
@@ -645,7 +667,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": null
     },
     {
       "id": "O9uuIKFkh_8",
@@ -665,7 +688,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": null
     },
     {
       "id": "FFLgXHLtjtQ",
@@ -685,7 +709,8 @@
       "subscribersGained": 0,
       "likes": 0,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": 21
     },
     {
       "id": "cX5itbSLqT8",
@@ -705,7 +730,8 @@
       "subscribersGained": 0,
       "likes": 1,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": 32
     },
     {
       "id": "O2FtNdfhGnc",
@@ -725,7 +751,8 @@
       "subscribersGained": 0,
       "likes": 1,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": 3
     },
     {
       "id": "y1-oC5QJJC0",
@@ -746,6 +773,7 @@
       "likes": 4,
       "shares": 0,
       "comments": 0,
+      "engagedViews": 59,
       "tutma_ilk_sn": 3,
       "tutma": 1.0
     },
@@ -768,6 +796,7 @@
       "likes": 3,
       "shares": 0,
       "comments": 0,
+      "engagedViews": 27,
       "tutma_ilk_sn": 3,
       "tutma": 1.037
     },
@@ -790,6 +819,7 @@
       "likes": 3,
       "shares": 0,
       "comments": 0,
+      "engagedViews": 56,
       "tutma_ilk_sn": 3,
       "tutma": 1.0356999999999998
     },
@@ -812,6 +842,7 @@
       "likes": 2,
       "shares": 0,
       "comments": 0,
+      "engagedViews": 13,
       "tutma_ilk_sn": 3,
       "tutma": 1.0
     },
@@ -833,7 +864,8 @@
       "subscribersGained": 0,
       "likes": 1,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": 0
     },
     {
       "id": "WsGSRIEBJVY",
@@ -853,7 +885,8 @@
       "subscribersGained": 0,
       "likes": 2,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": 7
     },
     {
       "id": "IpHkXKfqcAc",
@@ -873,7 +906,8 @@
       "subscribersGained": 0,
       "likes": 1,
       "shares": 0,
-      "comments": 0
+      "comments": 0,
+      "engagedViews": 1
     }
   ]
 }

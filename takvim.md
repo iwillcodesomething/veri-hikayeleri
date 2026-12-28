@@ -1,11 +1,11 @@
-# Yayın takvimi (14 gün, 10 zamanlanmış video)
+# Yayın takvimi (14 gün, 9 zamanlanmış video)
 
-- ⚠ Short'suz gün: 8 (01-03, 01-04, 01-05, 01-06, 01-07, 01-08, 01-09 …)
+- ⚠ Short'suz gün: 9 (12-28, 01-03, 01-04, 01-05, 01-06, 01-07, 01-08 …)
 - ⚠ Uzun video yok: 12-28 ile 01-03 arası 7 gün
 
 | Gün | Short | Uzun | Not | Videolar (TR) |
 |---|---:|---:|---|---|
-| 2026-12-28 | 1 | 0 | eksik | 14:00 Short (bilinmeyen, kanal): $672 vs $12,434: who lives longer? #shorts |
+| 2026-12-28 | 0 | 0 | boş |  |
 | 2026-12-29 | 2 | 0 |  | 02:00 Short (bilinmeyen, kanal): Germany or all of Africa: who made more solar power? #shorts<br>14:00 Short (bilinmeyen, kanal): 7 countries aren't even twice as rich as in 1800 #shorts |
 | 2026-12-30 | 1 | 0 | eksik | 14:00 Short (bilinmeyen, kanal): In 2012, coal made 39% of Britain's power. Now it's 0.1% #shorts |
 | 2026-12-31 | 2 | 0 |  | 02:00 Short (bilinmeyen, kanal): China's cities gained 738 million people since 1980 #shorts<br>14:00 Short (bilinmeyen, kanal): 1960: Ghana was richer than South Korea. Now Korea is 7.4x richer #shorts |

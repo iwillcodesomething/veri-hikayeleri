@@ -9,7 +9,7 @@
     "ad": "Curvelore",
     "abone": 3,
     "toplam_izlenme": 1204,
-    "video_sayisi": 22
+    "video_sayisi": 23
   },
   "buyume": {
     "son7_izlenme": 729.0,
@@ -20,7 +20,7 @@
   "ypp": {
     "durum": {
       "uzun_saat": 0.8,
-      "saat_esik": 4000,
+      "saat_esik": 8000,
       "abone": 3,
       "abone_esik": 1000,
       "saat_yuzde": 0.0,
@@ -71,10 +71,10 @@
       "yeni_baslangic": "2026-12-23",
       "eski": {
         "n": 6,
-        "mean": 176.92333333333332,
-        "sd": 334.280893959955,
-        "se": 136.4696034938835,
-        "weighted": 105.03860902255639
+        "mean": 50.428333333333335,
+        "sd": 26.23819309073448,
+        "se": 10.711697474153095,
+        "weighted": 43.21774436090226
       },
       "yeni": {
         "n": 1,
@@ -96,42 +96,48 @@
             "baslik": "The day Earth stops growing: 10.29 billion in 2084 #shorts",
             "yayin": "2026-12-21",
             "izlenme": 65,
-            "ort_izlenme_yuzde": 858.97
+            "ort_izlenme_yuzde": 858.97,
+            "kalma": 0.46153846153846156
           },
           {
             "id": "cX5itbSLqT8",
             "baslik": "South Korea is disappearing: 100 people, 13 grandchildren #shorts",
             "yayin": "2026-12-20",
             "izlenme": 49,
-            "ort_izlenme_yuzde": 50.57000000000001
+            "ort_izlenme_yuzde": 50.57000000000001,
+            "kalma": 0.6530612244897959
           },
           {
             "id": "y1-oC5QJJC0",
             "baslik": "Today's cities hold more people than the whole world in 1960 #Shorts",
             "yayin": "2026-12-19",
             "izlenme": 154,
-            "ort_izlenme_yuzde": 38.5
+            "ort_izlenme_yuzde": 38.5,
+            "kalma": 0.38311688311688313
           },
           {
             "id": "sPCrLSA6uO8",
             "baslik": "The year most people started living in cities #Shorts",
             "yayin": "2026-12-19",
             "izlenme": 123,
-            "ort_izlenme_yuzde": 53.06999999999999
+            "ort_izlenme_yuzde": 53.06999999999999,
+            "kalma": 0.21951219512195122
           },
           {
             "id": "R7dnssJPUH0",
             "baslik": "42% of the world's solar power comes from one country #Shorts",
             "yayin": "2026-12-19",
             "izlenme": 328,
-            "ort_izlenme_yuzde": 33.25
+            "ort_izlenme_yuzde": 33.25,
+            "kalma": 0.17073170731707318
           },
           {
             "id": "yrg5y4yE5bc",
             "baslik": "Pakistan's solar jump: 2.8% to 19% in five years #Shorts",
             "yayin": "2026-12-19",
             "izlenme": 79,
-            "ort_izlenme_yuzde": 27.18
+            "ort_izlenme_yuzde": 27.18,
+            "kalma": 0.16455696202531644
           }
         ],
         "yeni": [
@@ -140,7 +146,8 @@
             "baslik": "Netherlands or Australia: who gets more power from the sun? #shorts",
             "yayin": "2026-12-23",
             "izlenme": 87,
-            "ort_izlenme_yuzde": 88.31
+            "ort_izlenme_yuzde": 88.31,
+            "kalma": 0.3793103448275862
           }
         ]
       }
@@ -170,9 +177,9 @@
         "2026-11-29",
         "2026-12-26"
       ],
-      "puanli": 30,
+      "puanli": 32,
       "notlar": [
-        "23 puanlı başlık raporda yok (henüz yayında değil ya da başlık değişti)."
+        "25 puanlı başlık raporda yok (henüz yayında değil ya da başlık değişti)."
       ],
       "gruplar": {
         "short": {
