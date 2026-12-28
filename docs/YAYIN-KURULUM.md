@@ -105,7 +105,7 @@ Bu yüzden araç, PR'lar `main`'e birleştirildiğinde kullanılabilir hâle gel
 ## Kota dolunca: yayın kuyruğu (V12)
 
 Günlük kota 10.000 birim; Pasifik gece yarısı (İstanbul 11:00, yaz saatinde 10:00) sıfırlanır. Tahmini maliyet:
-uzun video ~6.050 birim (yükleme 1.600 + 11 altyazı × 400 + küçük resim 50), Short ~2.850 birim (en + es + pt).
+uzun video ~4.450 birim (11 altyazı × 400 + küçük resim 50), Short ~1.250 birim (en + es + pt). Video yüklemenin kendisi 3 Aralık 2026'dan beri ayrı kovada: günde 100 çağrı, ortak 10.000 birimden düşmez.
 Bir paket tek güne sığmıyorsa onaylı paket kuyruğa eklenir:
 
 ```
