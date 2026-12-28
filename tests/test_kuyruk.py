@@ -323,8 +323,35 @@ def test_replacement_copy_uploads_despite_same_title_and_sorts_by_sira(pkg, tmp_
     q2 = _queue(pkg, tmp_path / "b", only={"short-1-peak"})
     q2["ogeler"][0].update(yerine="BASKA")
     fake2 = QuotaGoogle(existing={"Short number 1 #shorts": "ESKI1"})
+    fake2.videos["ESKI1"] = {}  # yerine eşleşmiyor: kanaldaki aynı başlıklı video yeni kopya sayılır, adımlar sürer
     _runner(fake2, q2, pkg, Clock(T0), tmp_path / "b" / "kuyruk.json").run()
     assert not fake2.uploads and K.load(tmp_path / "b" / "kuyruk.json")["ogeler"][0]["video_id"] == "ESKI1"
     a = {"dal": "d", "tur": "short", "yayin_utc": None, "sira_utc": "2026-12-30T23:00:00Z", "anahtar": "a"}
     b = {"dal": "d", "tur": "short", "yayin_utc": "2027-01-01T23:00:00Z", "anahtar": "b"}
     assert [x["anahtar"] for x in K.order([b, a])] == ["a", "b"]
+
+
+def test_replacement_already_uploaded_is_adopted_with_steps(pkg, tmp_path):
+    """Yeni kopya yüklenmiş ama kayıt yazılamamışsa (yarıda kesilen çalışma) ikinci kez yüklenmez; adımlar sürer."""
+    path = tmp_path / "kuyruk.json"
+    q = _queue(pkg, tmp_path, only={"short-1-peak"})
+    q["ogeler"][0].update(yerine="ESKI1", yayin_utc=None, gizlilik="private")
+    fake = QuotaGoogle(existing={"Short number 1 #shorts": "YENI1"})
+    fake.videos["YENI1"] = {}
+    _runner(fake, q, pkg, Clock(T0), path).run()
+    e = K.load(path)["ogeler"][0]
+    assert not fake.uploads and e["video_id"] == "YENI1" and e["durum"] == K.DONE
+    assert any("yeni kopya kanalda zaten vardı" in n for n in e["notlar"])
+    assert fake.videos["YENI1"].get("caption") and fake.videos["YENI1"].get("thumb")
+
+
+def test_recent_uploads_keeps_newest_of_same_title():
+    from hat.yayin.yukle import recent_uploads
+
+    class C:
+        def get(self, url, params, where=""):
+            if url.endswith("/channels"):
+                return {"items": [{"contentDetails": {"relatedPlaylists": {"uploads": "UU1"}}}]}
+            return {"items": [{"snippet": {"title": "T", "resourceId": {"videoId": v}}} for v in ("YENI", "ESKI")]}
+
+    assert recent_uploads(C())["T"] == "YENI"
