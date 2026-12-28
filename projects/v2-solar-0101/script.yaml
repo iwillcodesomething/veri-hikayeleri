@@ -146,8 +146,21 @@ shorts:
       - id: u07
         role: payoff
         say: "And in 2025 the gap grew: solar 13.1, coal 9.2."
-        visual: {type: counter, value: {claim: eu_solar2025}, from: 9.2, suffix: "%", kicker: "EU SOLAR, 2025", label: "coal: 9.2%",
-                 color: yellow, anim: 1.0}
+        visual:
+          type: line
+          title: "EU: share of electricity since 2022"
+          start: 2022
+          end: 2025
+          anim: 2.2
+          ymin: 0
+          ymax: 20
+          yticks: [0, 10, 20]
+          yfmt: "{:g}%"
+          xticks: [2022, 2025]
+          value_fmt: "{:.1f}%"
+          series:
+            - {dataset: owid_energy, entity: European Union (27), column: coal_share_elec, color: red, label: "Coal"}
+            - {dataset: owid_energy, entity: European Union (27), column: solar_share_elec, color: yellow, label: "Solar"}
       - id: u08
         role: close
         say: "Who is next?"

@@ -1,6 +1,10 @@
 # Salı 29.12.2026 paketi (önden hazır, render ve yükleme yok)
 
-Salı 18:47 üretimi konu seçmez; bu iki projeyi üretir. Hazırlık 23.12.2026'da yapıldı; rakamlar o gün veriyle
+> **28.12 değişikliği (deneme):** Salı üretimi `v3-born-elsewhere` + **`v2-solar-0101`** üretir.
+> `v2-fertility-1229` 1 Ocak cuma paketine geçti. Gerekçe, saatler ve karar kuralı: en alttaki "28.12" bölümü.
+> Aşağıdaki doğurganlık notları o proje için geçerlidir; yeri değişti, içeriği değişmedi.
+
+Salı 18:47 üretimi konu seçmez; hazır iki projeyi üretir. Hazırlık 23.12.2026'da yapıldı; rakamlar o gün veriyle
 doğrulandı. Cuma paketinin (`docs/CUMA-PAKETI-2026-12-26.md`) üstüne kurulu.
 
 ## Konu seçimi
@@ -63,20 +67,20 @@ Aynı ses ve hızla sahne süreleri ölçüldü; kanal kaydında artık cuma pak
 |---|---|
 | Uzun video | Per 31.12 03:00 |
 | short-1-one-island (sağlık) | Paz 03.01 02:00 |
-| short-2-iran (nüfus) | Paz 03.01 14:00 |
+| short-3-brazil (güneş) | Paz 03.01 14:00 |
 | short-2-botswana (sağlık) | Pzt 04.01 02:00 |
-| short-1-two-thirds (nüfus) | Pzt 04.01 14:00 |
+| short-1-eu (güneş) | Pzt 04.01 14:00 |
 | short-3-russia-finland (sağlık) | Sal 05.01 02:00 |
-| short-3-india (nüfus) | Sal 05.01 14:00 |
+| short-2-world (güneş) | Sal 05.01 14:00 |
 
-Bu sırada iki nüfus Short'u arasında hep bir sağlık Short'u ve 24 saat var; sıra korunmalı.
+Sağlık ve güneş dönüşümlü; 28.12 denemesinin karşılaştırması bu sıraya dayanıyor, korunmalı.
 
 Cuma Short'ları 29.12–02.01 yuvalarını dolduruyor; ilk boş yuva 03.01. Yayın günü üretim
 `python -m hat takvim --oner 6` ile yeniden kontrol eder.
 
 ## Salı üretiminde kalan iş
 
-`python -m hat uret v3-born-elsewhere`, `uret v2-fertility-1229`; kalite kapısı, 10 dil çeviri + dublaj,
+`python -m hat uret v3-born-elsewhere`, `uret v2-solar-0101`; kalite kapısı, 10 dil çeviri + dublaj,
 `ozgunluk-kaydet`. Sağlık ailesi: "tavsiye değildir" satırı otomatik; Ekrem'in sesli girişi isteğe bağlı.
 
 ## 27.12 Short kuralları (FORMAT-V3 §10)
@@ -84,3 +88,29 @@ Cuma Short'ları 29.12–02.01 yuvalarını dolduruyor; ilk boş yuva 03.01. Yay
 6 Short kısaltıldı (39–65 kelime): en güçlü cevap sona yakın, kapanış tek kısa soru, "link below" yok, `mechanism`
 yazılı. Rakam doğrulaması ve çekim dizisi sınırı (< 0,60; önceki paketler sırayla eklenmiş sayılarak) yeniden geçti.
 Yukarıdaki sahne adlarından bir kısmı artık yok.
+
+## 28.12: güneş Short'ları öne alındı (deneme)
+
+**Ne değişti:** `v2-solar-0101` (3 Short) 1 Ocak'tan bu pakete geldi, `v2-fertility-1229` (3 Short) 1 Ocak'a gitti.
+
+**Dayanak, kendi sayılarımız (28.12 09:59 TR, YouTube sayacı, yayından sonraki ilk 48 saat):**
+
+| Konu | Short başına izlenme | Ortanca |
+|---|---|---:|
+| Güneş enerjisi | 328, 119 (ilk 20 saat), 87, 79, 0 | 87 |
+| Şehirler | 154, 123, 19, 9 | 71 |
+| Nüfus | 64, 50, 49, 3, 1, 1 | 26 |
+| Sağlık | 42 (44 saat), 0 | 21 |
+
+İlk günün pilotları çıkarılsa da sonuç aynı: 21 Aralık'tan beri yayına giren 11 Short'un en çok izlenen ikisi güneş
+(Macaristan 119, Hollanda 87); sonraki en iyi 64. Bu paketteki altı Short ise en zayıf iki konudandı.
+
+**Neden deneme:** konu başına 2–6 Short var, konu sonradan seçildi, güneş Short'larının kalması yüksek değil
+(%16–38). Çok gösterilmek beğenilmek demek değil.
+
+**Karar, 8 Ocak:** 3 güneş ve 3 sağlık Short'unun 48 saatlik izlenmesi karşılaştırılır. Güneşin ortancası sağlığınkinin
+en az 1,5 katı ve ≥ 75 ise sonraki paketlerin Short'larının yarısı güneş/enerji olur; değilse konu dağılımı eskisine
+döner.
+
+**Uyum:** AB Short'unda u07 sayaç yerine 2022–2025 çizgisi oldu (Bangladeş Short'uyla çekim dizisi 0,67 idi, şimdi
+< 0,60); metin ve rakamlar aynı. Yeni üretim sırasıyla sekiz projenin rakam, içerik ve benzerlik denetimi geçti.
