@@ -111,9 +111,9 @@ def add_parsers(sub) -> None:
     p.set_defaults(yayin_cmd="paket-gonder")
 
 
-def _client():
+def _client(kanal: str | None = None):
     from .google import Client, Credentials
-    return Client(Credentials.from_env())
+    return Client(Credentials.from_env(kanal=kanal))
 
 
 def check_access(client) -> list[str]:
@@ -185,11 +185,16 @@ def _yayinla(args) -> int:
         print("\nİlk öğe için YouTube'a gidecek bilgi (örnek):")
         print(json.dumps(sample, ensure_ascii=False, indent=2)[:3000])
         import os
-        from .google import ENV_NAMES, ApiError
-        if all(os.environ.get(n) for n in ENV_NAMES):
+        from .google import KANAL_TOKENLARI, ApiError
+        kanal = entries[0].item.kanal if entries else "ana"
+        print(f"Kanal: {kanal}")
+        if all(os.environ.get(n) for n in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", KANAL_TOKENLARI[kanal])):
             print("\nErişim denetimi (salt okunur):")
             try:
-                problems = check_access(_client())
+                from .kanal import dogrula
+                client = _client(kanal)
+                problems = check_access(client)
+                print(f"Kanal kimliği denetimi: {kanal} = {dogrula(client, kanal)}")
             except (ApiError, RuntimeError) as err:
                 problems = [str(err)]
             for p in problems:
@@ -202,7 +207,7 @@ def _yayinla(args) -> int:
     from .google import ApiError, MissingCredentials
     from .yukle import publish
     try:
-        client = _client()
+        client = _client(entries[0].item.kanal if entries else None)
         res = publish(client, entries, Path(args.sonuc or folder / "yayin-sonucu.json"),
                       synthetic=args.sentetik, thumb_wait_min=args.kucuk_resim_bekle)
     except (ApiError, MissingCredentials, RuntimeError) as err:
