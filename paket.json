@@ -1,0 +1,35 @@
+{
+  "surum": 1,
+  "dosyalar": [
+    {
+      "ad": "paket-ayar.json",
+      "boyut": 55,
+      "sha256": "e9a8a8f1d432c9cf5b9d5b58524bc9eca82e92f9048bcadf25df4b73e6f031e1",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-package-altyazi.en.srt",
+      "boyut": 1074,
+      "sha256": "9ff22b0b86700b6e59c2bff74f76ca6984110b2fc225c2015813d308bb5d9cd2",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-package-kapak.png",
+      "boyut": 1155986,
+      "sha256": "b101f955724566b3bcca160b0c9c65697b5f8b4e42c52807cb9cc967888d08e9",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-package-yukleme-metni.txt",
+      "boyut": 462,
+      "sha256": "3a3c52afed3d65ddc2b6fca646c4867ce7b06b75077aa4b0c3ce0bd785d09b60",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-package.mp4",
+      "boyut": 23110438,
+      "sha256": "97de11c0bbced1be47218460299419f1f4f49bb1f4742b9a6f9559f9f046c0ad",
+      "parcalar": []
+    }
+  ]
+}
