@@ -1,171 +1,31 @@
-# Haftalık, salt okunur izlenme raporu. Sonuç `raporlar` dalına yazılır (son.md her zaman en yenisi).
-# Pazartesi 08:00 İstanbul (05:00 UTC). Zamanlanmış çalışma yalnız varsayılan dalda (main) tanımlıysa olur.
+# GEÇİCİ (birleştirilmez): iki kanalın token denetimi, salt okunur.
 name: Izlenme raporu
-
 on:
-  schedule:
-    - cron: "0 5 * * 1"
   workflow_dispatch:
     inputs:
       gun:
-        description: "Kaç günlük dönem"
         required: false
-        default: "28"
-
-concurrency:
-  group: izlenme-raporu
-  cancel-in-progress: false
-
+        default: "0"
 permissions:
-  contents: write  # yalnız raporlar dalına yazılır
-
+  contents: read
 jobs:
-  rapor:
+  oku:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-
-      - name: Raporu al
+      - name: Ana kanal
+        continue-on-error: true
         env:
-          GUN: ${{ inputs.gun || '28' }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-        run: |
-          [[ "$GUN" =~ ^[0-9]{1,3}$ ]] || { echo "Geçersiz gün: $GUN"; exit 1; }
-          python3 -m hat rapor --gun "$GUN" --cikti "$RUNNER_TEMP/raporlar"
-          cat "$RUNNER_TEMP/raporlar/son.md" >> "$GITHUB_STEP_SUMMARY"
-
-      # İkinci kanal (aynı Google projesi): sır yoksa hatasız atlanır; rapor raporlar/global altına ayrı yazılır.
-      - name: Raporu al (global kanal)
+        run: python3 tools/oku_kanal.py
+      - name: Global kanal
         continue-on-error: true
         env:
-          GUN: ${{ inputs.gun || '28' }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN_GLOBAL: ${{ secrets.YT_REFRESH_TOKEN_GLOBAL }}
           YT_KANAL: global
-        run: |
-          if [[ -z "$YT_REFRESH_TOKEN_GLOBAL" ]]; then echo "Global kanal sırrı yok; atlandı."; exit 0; fi
-          [[ "$GUN" =~ ^[0-9]{1,3}$ ]] || { echo "Geçersiz gün: $GUN"; exit 1; }
-          python3 -m hat rapor --gun "$GUN" --cikti "$RUNNER_TEMP/raporlar/global"
-          { echo; echo "## Global kanal"; cat "$RUNNER_TEMP/raporlar/global/son.md"; } >> "$GITHUB_STEP_SUMMARY"
-
-      # V1: izlenme eğrisi analizi ve senaryo kuralları (salt okunur). Hata verirse rapor yine de yazılır.
-      - name: İzlenme eğrisi analizi
-        continue-on-error: true
-        env:
-          GUN: ${{ inputs.gun || '28' }}
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-        run: |
-          python3 -m pip install -q pyyaml || true
-          python3 -m hat tutma --gun "$GUN" --cikti "$RUNNER_TEMP/raporlar"
-          cat "$RUNNER_TEMP/raporlar/tutma-kurallari.md" >> "$GITHUB_STEP_SUMMARY"
-
-      # V4: kanal düzeni planı (deneme; hiçbir şey yazılmaz). Uygulamak için "Kanal düzeni" iş akışı, gercek=true.
-      - name: Kanal düzeni planı (deneme)
-        continue-on-error: true
-        env:
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-        run: python3 -m hat duzen --cikti "$RUNNER_TEMP/raporlar"
-
-      # V6: yorumlar (salt okunur) ve cevap taslakları; hiçbir cevap gönderilmez.
-      - name: Yorumlar ve cevap taslakları
-        continue-on-error: true
-        env:
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-        run: python3 -m hat yorumlar --cikti "$RUNNER_TEMP/raporlar"
-
-      # V14 + V15: Short tutma deneyi ve uzun video tutma kararı (aynı rapordan, ek API isteği yok)
-      - name: Tutma deneyleri
-        continue-on-error: true
-        run: |
-          python3 -m hat short-deney --rapor "$RUNNER_TEMP/raporlar"
-          python3 -m hat uzun-tutma --rapor "$RUNNER_TEMP/raporlar"
-          cat "$RUNNER_TEMP/raporlar/short-deney.md" "$RUNNER_TEMP/raporlar/uzun-tutma.md" >> "$GITHUB_STEP_SUMMARY"
-
-      # V17: "vay be" puanı kalibrasyonu (data/vay-puanlari.yaml + aynı rapor; ek API isteği yok)
-      - name: Vay be kalibrasyonu
-        continue-on-error: true
-        run: |
-          python3 -m hat vay-kalibre --rapor "$RUNNER_TEMP/raporlar"
-          cat "$RUNNER_TEMP/raporlar/vay-kalibre.md" >> "$GITHUB_STEP_SUMMARY"
-
-      # V16: dil getirisi (ülke vekili) ve dublaj maliyeti; dublaj raporları dublaj-cikti/* dallarından okunur
-      - name: Dil getirisi
-        continue-on-error: true
-        env:
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-        run: |
-          git fetch -q --depth=1 origin '+refs/heads/dublaj-cikti/*:refs/remotes/origin/dublaj-cikti/*' || true
-          python3 -m hat dil-getirisi --canli --dublaj-git . --cikti "$RUNNER_TEMP/raporlar"
-          cat "$RUNNER_TEMP/raporlar/dil-getirisi.md" >> "$GITHUB_STEP_SUMMARY"
-
-      # V20: YPP izlenme saati planı + uzun videolara trafik kaynağı (Analytics okuma)
-      - name: Saat planı
-        continue-on-error: true
-        env:
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-        run: |
-          python3 -m hat saat-plani --trafik --rapor "$RUNNER_TEMP/raporlar"
-          cat "$RUNNER_TEMP/raporlar/saat-plani.md" >> "$GITHUB_STEP_SUMMARY"
-
-      # V22: önümüzdeki 14 günün yayın takvimi (çakışma, boş gün, konu serisi); Data API okuma, 3 birim
-      - name: Yayın takvimi
-        continue-on-error: true
-        env:
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-        run: |
-          kuyruk_arg=()
-          if git fetch -q --depth=1 origin refs/heads/kuyruk; then
-            git show FETCH_HEAD:kuyruk.json > "$RUNNER_TEMP/kuyruk.json" && kuyruk_arg=(--kuyruk "$RUNNER_TEMP/kuyruk.json")
-          fi
-          python3 -m hat takvim "${kuyruk_arg[@]}" --cikti "$RUNNER_TEMP/raporlar/takvim.md"
-          cat "$RUNNER_TEMP/raporlar/takvim.md" >> "$GITHUB_STEP_SUMMARY"
-
-      # V18: karar raporu (aynı klasördeki çıktılardan; ek API isteği yok). Eğilim için bir önceki rapor raporlar
-      # dalından alınır.
-      - name: Karar raporu
-        continue-on-error: true
-        run: |
-          if git fetch -q --depth=1 origin refs/heads/raporlar; then
-            onceki=$(git ls-tree --name-only FETCH_HEAD | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2}[.]json$' | sort | tail -n 1)
-            if [[ -n "$onceki" && ! -f "$RUNNER_TEMP/raporlar/$onceki" ]]; then
-              git show "FETCH_HEAD:$onceki" > "$RUNNER_TEMP/raporlar/$onceki"
-            fi
-          fi
-          python3 -m hat karar-raporu --rapor "$RUNNER_TEMP/raporlar"
-          cat "$RUNNER_TEMP/raporlar/karar-raporu.md" >> "$GITHUB_STEP_SUMMARY"
-
-      # V10: tek sayfalık kanal paneli (statik HTML) → raporlar dalında panel.html
-      - name: Kanal paneli
-        continue-on-error: true
-        run: python3 -m hat panel --rapor "$RUNNER_TEMP/raporlar"
-
-      - name: raporlar dalına yaz
-        run: |
-          if git fetch -q --depth=1 origin refs/heads/raporlar; then
-            git worktree add -q "$RUNNER_TEMP/dal" FETCH_HEAD
-          else
-            git worktree add -q --detach "$RUNNER_TEMP/dal" HEAD
-            (cd "$RUNNER_TEMP/dal" && git checkout -q --orphan raporlar-yeni && git rm -rqf .)
-          fi
-          cp -r "$RUNNER_TEMP"/raporlar/* "$RUNNER_TEMP/dal/"
-          cd "$RUNNER_TEMP/dal"
-          git add -A
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -q -m "İzlenme raporu $(date -u +%F)" || exit 0
-          git push -q origin HEAD:refs/heads/raporlar
+        run: python3 tools/oku_kanal.py
