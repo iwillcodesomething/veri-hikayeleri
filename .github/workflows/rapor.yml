@@ -25,4 +25,4 @@ jobs:
         run: |
           args=()
           [[ "$GERCEK" == "evet" ]] && args+=(--gercek)
-          python3 tools/oku_video.py ana TeMyV40MsnM
+          python3 tools/oku_video.py global k70NaSIpUBQ
