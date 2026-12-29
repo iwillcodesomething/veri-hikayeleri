@@ -1,0 +1,67 @@
+1
+00:00:00,040 --> 00:00:01,075
+Kapının önündeyim!
+
+2
+00:00:01,095 --> 00:00:02,691
+Üç yüz yıldır kapının önündeyim!
+
+3
+00:00:02,711 --> 00:00:05,983
+Kargo şirketi aynı mesajı attı: Adreste bulunamadınız.
+
+4
+00:00:06,003 --> 00:00:08,402
+Kemal Bey bunu olgunlukla karşıladı.
+
+5
+00:00:09,052 --> 00:00:10,319
+Adres sana geliyor!
+
+6
+00:00:10,719 --> 00:00:12,406
+Kemal Bey! Çamaşır asıyorum!
+
+7
+00:00:12,426 --> 00:00:13,990
+Tutunun Müzeyyen Hanım!
+
+8
+00:00:14,090 --> 00:00:15,954
+Yolda trafik vardı, uzaydan gitti.
+
+9
+00:00:15,974 --> 00:00:17,054
+Çamaşırlarım uzayda!
+
+10
+00:00:17,074 --> 00:00:18,006
+Daha çabuk kurur!
+
+11
+00:00:18,026 --> 00:00:18,941
+Ay'da inecek var!
+
+12
+00:00:18,961 --> 00:00:20,143
+İnecek yer yok!
+
+13
+00:00:21,393 --> 00:00:23,115
+İşte adres! Buldunuz mu?
+
+14
+00:00:23,135 --> 00:00:24,793
+Dünya biraz yana kaydı.
+
+15
+00:00:24,843 --> 00:00:26,765
+Kurye az önce size çıktı.
+
+16
+00:00:27,365 --> 00:00:28,481
+Evde yoklar.
+
+17
+00:00:28,981 --> 00:00:31,146
+Pakette ne mi vardı? Kemal Bey.

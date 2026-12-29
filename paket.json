@@ -1,0 +1,35 @@
+{
+  "surum": 1,
+  "dosyalar": [
+    {
+      "ad": "paket-ayar.json",
+      "boyut": 52,
+      "sha256": "94dd1a49f329d8a649b6f1241085046dd6dca88f7bc955d5f42a05a0350ee0bd",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-kargo-altyazi.tr.srt",
+      "boyut": 1057,
+      "sha256": "27071a61a315857361279bfc68162853b79250a203d92bd17bc82de19763a777",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-kargo-kapak.png",
+      "boyut": 1124182,
+      "sha256": "78bf9e607158009ce1751d2ecacdbae4421720199d842645572a1f1082881bc8",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-kargo-yukleme-metni.txt",
+      "boyut": 441,
+      "sha256": "69cb5fe59524644aed43b81f7a9a21a8a9c3b6dee42e38255d176cfbee8a3237",
+      "parcalar": []
+    },
+    {
+      "ad": "short-1-kargo.mp4",
+      "boyut": 18801670,
+      "sha256": "00490770fb46eacc66f4d0200edd1aa320c7a3c7a57f7017c9eff15afee40759",
+      "parcalar": []
+    }
+  ]
+}
