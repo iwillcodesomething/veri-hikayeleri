@@ -114,7 +114,7 @@ def steps_for(item: Item) -> list[str]:
     """Bir videonun yükleme sonrası adımları (videonun kendisi hariç)."""
     out = []
     if item.srt:
-        out.append("altyazi:en")
+        out.append(f"altyazi:{item.lang}")
     langs = sorted(item.extra_srts)
     if item.kind == "short":
         langs = [lg for lg in langs if lg in SHORT_CAPTION_LANGS]
@@ -423,7 +423,7 @@ class Runner:
         vid = e["video_id"]
         if step.startswith("altyazi:"):
             lang = step.split(":", 1)[1]
-            path = item.srt if lang == "en" else item.extra_srts.get(lang)
+            path = item.srt if lang == item.lang else item.extra_srts.get(lang)
             if not path:
                 e["notlar"].append(f"{lang} altyazı dosyası pakette yok; adım düşürüldü")
                 return

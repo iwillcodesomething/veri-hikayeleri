@@ -29,6 +29,9 @@ CAPTION_MAX = 20 * 1024 * 1024
 SHORT_MAX_SEC = 180
 
 CATEGORY_EDUCATION = "27"
+CATEGORY_COMEDY = "23"
+SETTINGS_FILE = "paket-ayar.json"  # isteğe bağlı: {"dil": "tr", "kategori": "23"}; yoksa İngilizce + Eğitim
+CATEGORIES = {"egitim": CATEGORY_EDUCATION, "komedi": CATEGORY_COMEDY, "eglence": "24", "insanlar": "22"}
 SRT_TIME = re.compile(r"\d\d:\d\d:\d\d,\d{3} --> \d\d:\d\d:\d\d,\d{3}")
 
 
@@ -46,6 +49,8 @@ class Item:
     info: dict = field(default_factory=dict)  # ffprobe: süre, en, boy
     extra_srts: dict = field(default_factory=dict)     # V5: dil → çeviri altyazısı (<anahtar>-altyazi.<dil>.srt)
     localizations: dict = field(default_factory=dict)  # V5: dil → {title, description} (<anahtar>-yerel.json)
+    lang: str = "en"                    # video dili: defaultLanguage, defaultAudioLanguage, ana altyazı
+    category: str = CATEGORY_EDUCATION  # YouTube kategori kimliği
 
 
 @dataclass
@@ -97,8 +102,26 @@ def probe(path: Path) -> dict:
         return {}
 
 
+def read_settings(folder: Path) -> tuple[str, str]:
+    """Paket dili ve kategorisi (paket-ayar.json). Geçersiz değer hata verir; dosya yoksa en + Eğitim."""
+    from ..diller import LANGS
+    f = Path(folder) / SETTINGS_FILE
+    if not f.is_file():
+        return "en", CATEGORY_EDUCATION
+    d = json.loads(f.read_text(encoding="utf-8"))
+    lang = str(d.get("dil") or "en").strip()
+    if lang != "en" and lang not in LANGS:
+        raise ValueError(f"{SETTINGS_FILE}: desteklenmeyen dil {lang!r} (en ya da {', '.join(sorted(LANGS))})")
+    cat = str(d.get("kategori") or CATEGORY_EDUCATION).strip().lower()
+    cat = CATEGORIES.get(cat, cat)
+    if not cat.isdigit():
+        raise ValueError(f"{SETTINGS_FILE}: kategori sayı ya da {', '.join(CATEGORIES)} olmalı, {cat!r} değil")
+    return lang, cat
+
+
 def discover(folder: Path, use_probe: bool = True) -> list[Item]:
     folder = Path(folder)
+    lang, category = read_settings(folder)
     items = []
     for txt in sorted(folder.glob("*" + TEXT_SUFFIX)):
         key = txt.name[: -len(TEXT_SUFFIX)]
@@ -115,11 +138,12 @@ def discover(folder: Path, use_probe: bool = True) -> list[Item]:
             thumbs += [folder / "kucuk-resim.png", folder / "kucuk-resim.jpg"]
         video = _first(cands)
         item = Item(key=key, kind=kind, video=video, thumb=_first(thumbs),
-                    srt=_first([folder / f"{key}-altyazi.en.srt", folder / f"{key}.srt"]), **meta)
+                    srt=_first([folder / f"{key}-altyazi.{lang}.srt", folder / f"{key}.srt"]), **meta,
+                    lang=lang, category=category)
         for extra in sorted(folder.glob(f"{key}-altyazi.*.srt")):
-            lang = extra.name[len(key) + len("-altyazi."):-len(".srt")]
-            if lang and lang != "en" and re.fullmatch(r"[a-z]{2}(-[A-Z]{2})?", lang):
-                item.extra_srts[lang] = extra
+            lg = extra.name[len(key) + len("-altyazi."):-len(".srt")]
+            if lg and lg != lang and re.fullmatch(r"[a-z]{2}(-[A-Z]{2})?", lg):
+                item.extra_srts[lg] = extra
         loc = folder / f"{key}-yerel.json"
         if loc.is_file():
             item.localizations = json.loads(loc.read_text(encoding="utf-8"))
@@ -266,7 +290,8 @@ def video_body(item: Item, entry: Entry, synthetic: bool = False, long_video_id:
     desc = item.description
     if item.kind == "short" and long_video_id:
         first, _, rest = desc.partition("\n\n")
-        desc = f"{first}\n\nFull story: https://youtu.be/{long_video_id}" + (f"\n\n{rest}" if rest else "")
+        label = {"tr": "Videonun tamamı"}.get(item.lang, "Full story")
+        desc = f"{first}\n\n{label}: https://youtu.be/{long_video_id}" + (f"\n\n{rest}" if rest else "")
     tags, _ = fit_tags(item.tags)
     status = {
         "privacyStatus": entry.privacy,
@@ -282,9 +307,9 @@ def video_body(item: Item, entry: Entry, synthetic: bool = False, long_video_id:
             "title": item.title,
             "description": desc[:DESCRIPTION_MAX],
             "tags": tags,
-            "categoryId": CATEGORY_EDUCATION,
-            "defaultLanguage": "en",
-            "defaultAudioLanguage": "en",
+            "categoryId": item.category,
+            "defaultLanguage": item.lang,
+            "defaultAudioLanguage": item.lang,
         },
         "status": status,
     }

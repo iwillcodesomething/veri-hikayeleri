@@ -158,7 +158,8 @@ def publish(client: Client, entries: list[Entry], result_path: Path, synthetic: 
             long_id = vid
         if it.srt:
             try:
-                insert_caption(client, vid, it.srt)
+                insert_caption(client, vid, it.srt, language=it.lang,
+                               name="English" if it.lang == "en" else LANG_NAMES.get(it.lang, it.lang))
                 rec["altyazi"] = True
             except ApiError as err:
                 rec["uyarilar"].append(f"altyazı yüklenemedi: {err}")
