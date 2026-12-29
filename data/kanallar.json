@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Yüklemeden önce token'ın kanalı denetlenir. 'kimlik' (UC…) ya da o kanalda yayınlanmış bir 'ornek_video' gerekir; ikisi de yoksa o kanala yükleme yapılmaz.",
-  "ana": {"ad": "Curvelore", "kimlik": null, "ornek_video": "IjL1CLgKfI8"},
-  "global": {"ad": "Tell Me Yours", "kimlik": null, "ornek_video": null}
+  "_aciklama": "Yüklemeden önce token'ın kanalı bu kimlikle denetlenir (kanal adı değişebilir, kimlik değişmez). Kimlik yoksa 'ornek_video'nun kanalı kullanılır; ikisi de yoksa o kanala yükleme yapılmaz. Kimlikler 29.12.2026'da token'lardan okundu.",
+  "ana": {"ad": "Curvelore (Kaotik Apartman olacak)", "kimlik": "UCALpGwmw6sK60wNbsbueB-w", "ornek_video": "IjL1CLgKfI8"},
+  "global": {"ad": "Tell Me Yours (Everyone Stayed Calm olacak)", "kimlik": "UCJdm6l4NSGinC-rs-lfm3tA", "ornek_video": "lZL2naAtz00"}
 }
