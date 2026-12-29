@@ -1,31 +1,36 @@
-# GEÇİCİ (birleştirilmez): iki kanalın token denetimi, salt okunur.
+# GEÇİCİ (birleştirilmez): 18 planlı eski videonun tarihini kaldırma + silme kuru çalışması.
 name: Izlenme raporu
 on:
   workflow_dispatch:
     inputs:
       gun:
+        description: "evet = tarihleri GERÇEKTEN kaldır; başka her şey deneme"
         required: false
-        default: "0"
+        default: "hayir"
 permissions:
   contents: read
 jobs:
-  oku:
+  durdur:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      YT_REFRESH_TOKEN_GLOBAL: ${{ secrets.YT_REFRESH_TOKEN_GLOBAL }}
+      GERCEK: ${{ inputs.gun }}
     steps:
       - uses: actions/checkout@v4
-      - name: Ana kanal
+      - name: Tarihleri kaldır
+        run: |
+          args=()
+          [[ "$GERCEK" == "evet" ]] && args+=(--gercek)
+          python3 tools/durdur.py "${args[@]}"
+      - name: Silme kuru çalışması (silmez)
+        if: always()
         continue-on-error: true
-        env:
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-        run: python3 tools/oku_kanal.py
-      - name: Global kanal
-        continue-on-error: true
-        env:
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN_GLOBAL: ${{ secrets.YT_REFRESH_TOKEN_GLOBAL }}
-          YT_KANAL: global
-        run: python3 tools/oku_kanal.py
+        run: |
+          python3 tools/sil_hazirlik.py --kanal ana --kimlik UCALpGwmw6sK60wNbsbueB-w --say 9 \
+            --liste EwdCbQlxdAU,8Y0tkpWAszw,8OozAyY9nBk,oDK7Caq7o10,dhXIW0JmX_o,O9uuIKFkh_8,HDa1gHRlS2U,W72l9MRVHeQ,l_ivB1Siu-4
+          python3 tools/sil_hazirlik.py --kanal global --kimlik UCJdm6l4NSGinC-rs-lfm3tA --say 9 \
+            --liste sLMbuPs1hQE,voL0NrNSj5M,G7TJHF5IQwo,Y6MaJixYecY,V_7GCOR6WM0,unc5f6F4G5M,qr6i0mjiKII,1jRud3Ypl2E,f3P3xDomOGs
