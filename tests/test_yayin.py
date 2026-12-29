@@ -350,7 +350,7 @@ def test_cli_real_rejects_past_time_and_public_schedule(pkg, capsys):
 def test_cli_real_upload_with_fake(pkg, monkeypatch):
     import hat.yayin.cli as ycli
     fake = FakeGoogle()
-    monkeypatch.setattr(ycli, "_client", lambda: client(fake))
+    monkeypatch.setattr(ycli, "_client", lambda *a: client(fake))
     assert _cli(["yayinla", str(pkg), "--gercek", "--zaman", "2099-01-01T02:00", "--yalniz", "short-2-billions"]) == 0
     assert len(fake.uploads) == 1
     assert _cli(["yayinla", str(pkg), "--yalniz", "short-9"]) == 1
@@ -482,7 +482,7 @@ def test_dry_run_checks_access_when_secrets_present(pkg, monkeypatch, capsys):
     for n in google.ENV_NAMES:
         monkeypatch.setenv(n, "x")
     fake = FakeGoogle()
-    monkeypatch.setattr(ycli, "_client", lambda: client(fake))
+    monkeypatch.setattr(ycli, "_client", lambda *a: client(fake))
     assert _cli(["yayinla", str(pkg), "--zaman", "2099-01-01T02:00"]) == 0
     out = capsys.readouterr().out
     assert "Kanal: Curvelore" in out and "Analiz API: erişilebilir" in out and "YOK" not in out
@@ -493,10 +493,10 @@ def test_dry_run_reports_missing_scope_and_disabled_analytics(pkg, monkeypatch, 
     import hat.yayin.cli as ycli
     for n in google.ENV_NAMES:
         monkeypatch.setenv(n, "x")
-    monkeypatch.setattr(ycli, "_client", lambda: client(FakeGoogle(analytics_enabled=False)))
+    monkeypatch.setattr(ycli, "_client", lambda *a: client(FakeGoogle(analytics_enabled=False)))
     assert _cli(["yayinla", str(pkg)]) == 3
     assert "Analytics API Google Cloud projesinde etkin değil" in capsys.readouterr().out
-    monkeypatch.setattr(ycli, "_client", lambda: client(FakeGoogle(scopes=google.SCOPES[1:])))
+    monkeypatch.setattr(ycli, "_client", lambda *a: client(FakeGoogle(scopes=google.SCOPES[1:])))
     assert _cli(["yayinla", str(pkg)]) == 3
     assert "'yükleme/küçük resim/altyazı' izni verilmemiş" in capsys.readouterr().out
 
