@@ -1,0 +1,51 @@
+1
+00:00:00,040 --> 00:00:01,003
+Ben ödeyeceğim!
+
+2
+00:00:01,023 --> 00:00:02,241
+Ölürüm de ödetmem!
+
+3
+00:00:02,261 --> 00:00:03,841
+Hesap iki çaydı.
+
+4
+00:00:04,241 --> 00:00:06,558
+Kart makinesini yedi!
+
+5
+00:00:06,578 --> 00:00:09,244
+Evimi veriyorum! Üstü kalsın!
+
+6
+00:00:09,264 --> 00:00:11,207
+Parayı yasakladım! Artık para yok!
+
+7
+00:00:11,357 --> 00:00:13,900
+Kıtayı aldım! Kiracımsın kiracım!
+
+8
+00:00:13,950 --> 00:00:16,820
+Dünyayı aldım! Hesabı ben keserim!
+
+9
+00:00:16,840 --> 00:00:19,004
+Akşama doğru satılık gezegen kalmadı.
+
+10
+00:00:19,154 --> 00:00:21,255
+Durun! Çaylar ikramdı!
+
+11
+00:00:22,155 --> 00:00:23,834
+Bahşiş benden.
+
+12
+00:00:24,084 --> 00:00:25,483
+Ölürüm de verdirmem!
+
+13
+00:00:25,733 --> 00:00:28,143
+Evren patladı. Baştan başladı.

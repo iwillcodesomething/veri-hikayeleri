@@ -1,0 +1,35 @@
+{
+  "surum": 1,
+  "dosyalar": [
+    {
+      "ad": "paket-ayar.json",
+      "boyut": 52,
+      "sha256": "94dd1a49f329d8a649b6f1241085046dd6dca88f7bc955d5f42a05a0350ee0bd",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-hesap-altyazi.tr.srt",
+      "boyut": 808,
+      "sha256": "0abe8afdcd4dab65ef23b8a612eefdc9d43680c8763e56f20ca572dac68690b4",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-hesap-kapak.png",
+      "boyut": 742642,
+      "sha256": "f96fb86528e28a61c0c6b06f018717efb96e0bbdffe6117ee9c1033ef33b6149",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-hesap-yukleme-metni.txt",
+      "boyut": 364,
+      "sha256": "b15bff4f1a26878446b4dd0d1012485de3adfd8a4952c2e94bac15d82d582778",
+      "parcalar": []
+    },
+    {
+      "ad": "short-2-hesap.mp4",
+      "boyut": 19089545,
+      "sha256": "42c6fd4d059fabe1d3c9a9daff09bd5e0889b9e90381b6afa8f7681a52b25e8c",
+      "parcalar": []
+    }
+  ]
+}
