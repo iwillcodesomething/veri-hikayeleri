@@ -30,7 +30,7 @@ SHORT_MAX_SEC = 180
 
 CATEGORY_EDUCATION = "27"
 CATEGORY_COMEDY = "23"
-SETTINGS_FILE = "paket-ayar.json"  # isteğe bağlı: {"dil": "tr", "kategori": "23"}; yoksa İngilizce + Eğitim
+SETTINGS_FILE = "paket-ayar.json"  # isteğe bağlı: {"dil": "tr", "kategori": "23", "kanal": "global"}; yoksa en + Eğitim + ana
 CATEGORIES = {"egitim": CATEGORY_EDUCATION, "komedi": CATEGORY_COMEDY, "eglence": "24", "insanlar": "22"}
 SRT_TIME = re.compile(r"\d\d:\d\d:\d\d,\d{3} --> \d\d:\d\d:\d\d,\d{3}")
 
@@ -51,6 +51,7 @@ class Item:
     localizations: dict = field(default_factory=dict)  # V5: dil → {title, description} (<anahtar>-yerel.json)
     lang: str = "en"                    # video dili: defaultLanguage, defaultAudioLanguage, ana altyazı
     category: str = CATEGORY_EDUCATION  # YouTube kategori kimliği
+    kanal: str = "ana"                  # hangi kanala (google.KANAL_TOKENLARI)
 
 
 @dataclass
@@ -102,12 +103,13 @@ def probe(path: Path) -> dict:
         return {}
 
 
-def read_settings(folder: Path) -> tuple[str, str]:
-    """Paket dili ve kategorisi (paket-ayar.json). Geçersiz değer hata verir; dosya yoksa en + Eğitim."""
+def read_settings(folder: Path) -> tuple[str, str, str]:
+    """Paket dili, kategorisi ve kanalı (paket-ayar.json). Geçersiz değer hata verir; dosya yoksa en + Eğitim + ana."""
     from ..diller import LANGS
+    from .google import KANAL_TOKENLARI
     f = Path(folder) / SETTINGS_FILE
     if not f.is_file():
-        return "en", CATEGORY_EDUCATION
+        return "en", CATEGORY_EDUCATION, "ana"
     d = json.loads(f.read_text(encoding="utf-8"))
     lang = str(d.get("dil") or "en").strip()
     if lang != "en" and lang not in LANGS:
@@ -116,12 +118,15 @@ def read_settings(folder: Path) -> tuple[str, str]:
     cat = CATEGORIES.get(cat, cat)
     if not cat.isdigit():
         raise ValueError(f"{SETTINGS_FILE}: kategori sayı ya da {', '.join(CATEGORIES)} olmalı, {cat!r} değil")
-    return lang, cat
+    kanal = str(d.get("kanal") or "ana").strip()
+    if kanal not in KANAL_TOKENLARI:
+        raise ValueError(f"{SETTINGS_FILE}: bilinmeyen kanal {kanal!r} ({', '.join(KANAL_TOKENLARI)})")
+    return lang, cat, kanal
 
 
 def discover(folder: Path, use_probe: bool = True) -> list[Item]:
     folder = Path(folder)
-    lang, category = read_settings(folder)
+    lang, category, kanal = read_settings(folder)
     items = []
     for txt in sorted(folder.glob("*" + TEXT_SUFFIX)):
         key = txt.name[: -len(TEXT_SUFFIX)]
@@ -139,7 +144,7 @@ def discover(folder: Path, use_probe: bool = True) -> list[Item]:
         video = _first(cands)
         item = Item(key=key, kind=kind, video=video, thumb=_first(thumbs),
                     srt=_first([folder / f"{key}-altyazi.{lang}.srt", folder / f"{key}.srt"]), **meta,
-                    lang=lang, category=category)
+                    lang=lang, category=category, kanal=kanal)
         for extra in sorted(folder.glob(f"{key}-altyazi.*.srt")):
             lg = extra.name[len(key) + len("-altyazi."):-len(".srt")]
             if lg and lg != lang and re.fullmatch(r"[a-z]{2}(-[A-Z]{2})?", lg):

@@ -37,6 +37,21 @@ jobs:
           python3 -m hat rapor --gun "$GUN" --cikti "$RUNNER_TEMP/raporlar"
           cat "$RUNNER_TEMP/raporlar/son.md" >> "$GITHUB_STEP_SUMMARY"
 
+      # İkinci kanal (aynı Google projesi): sır yoksa hatasız atlanır; rapor raporlar/global altına ayrı yazılır.
+      - name: Raporu al (global kanal)
+        continue-on-error: true
+        env:
+          GUN: ${{ inputs.gun || '28' }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_GLOBAL: ${{ secrets.YT_REFRESH_TOKEN_GLOBAL }}
+          YT_KANAL: global
+        run: |
+          if [[ -z "$YT_REFRESH_TOKEN_GLOBAL" ]]; then echo "Global kanal sırrı yok; atlandı."; exit 0; fi
+          [[ "$GUN" =~ ^[0-9]{1,3}$ ]] || { echo "Geçersiz gün: $GUN"; exit 1; }
+          python3 -m hat rapor --gun "$GUN" --cikti "$RUNNER_TEMP/raporlar/global"
+          { echo; echo "## Global kanal"; cat "$RUNNER_TEMP/raporlar/global/son.md"; } >> "$GITHUB_STEP_SUMMARY"
+
       # V1: izlenme eğrisi analizi ve senaryo kuralları (salt okunur). Hata verirse rapor yine de yazılır.
       - name: İzlenme eğrisi analizi
         continue-on-error: true
@@ -148,7 +163,7 @@ jobs:
             git worktree add -q --detach "$RUNNER_TEMP/dal" HEAD
             (cd "$RUNNER_TEMP/dal" && git checkout -q --orphan raporlar-yeni && git rm -rqf .)
           fi
-          cp "$RUNNER_TEMP"/raporlar/* "$RUNNER_TEMP/dal/"
+          cp -r "$RUNNER_TEMP"/raporlar/* "$RUNNER_TEMP/dal/"
           cd "$RUNNER_TEMP/dal"
           git add -A
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \

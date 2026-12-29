@@ -130,6 +130,7 @@ def publish(client: Client, entries: list[Entry], result_path: Path, synthetic: 
     done = res.setdefault("videolar", {})
     on_channel = recent_uploads(client)
     long_id = next((v["id"] for v in done.values() if v.get("tur") == "long"), None)
+    checked = False
     # Uzun video önce yüklenir ki her Short açıklamasına "Full story" bağlantısı girebilsin (FORMAT-V3 §2).
     for e in sorted(entries, key=lambda e: e.item.kind != "long"):
         it = e.item
@@ -144,6 +145,13 @@ def publish(client: Client, entries: list[Entry], result_path: Path, synthetic: 
                 long_id = vid
             save_results(result_path, res)
             continue
+        if not checked:  # ilk yüklemeden önce: paketin kanalı = token'ın kanalı (uyuşmazsa hiçbir şey yüklenmez)
+            from .kanal import KanalHatasi, dogrula
+            token_kanal = getattr(client.creds, "kanal", "ana")
+            if it.kanal != token_kanal:
+                raise KanalHatasi(f"paket {it.kanal!r} kanalı için, token {token_kanal!r} kanalının: yükleme yapılmadı")
+            log(f"Kanal denetimi: {it.kanal} = {dogrula(client, it.kanal)}")
+            checked = True
         log(f"{it.key}: yükleniyor ({it.video.stat().st_size / 1e6:.1f} MB) …")
         video = resumable_upload(client, it.video, video_body(it, e, synthetic, long_id), log=log)
         vid = video["id"]

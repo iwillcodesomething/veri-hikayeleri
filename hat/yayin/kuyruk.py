@@ -27,6 +27,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .google import ApiError, Client
+from .kanal import KanalHatasi
 from .paket import ISTANBUL, Entry, Item, discover, parse_time, schedule, video_body
 
 SURUM = 1
@@ -180,7 +181,7 @@ def add(q: dict, folder: Path, branch: str, approval: str, start: dt.datetime | 
             "kimlik": kimlik, "dal": branch, "anahtar": it.key, "tur": it.kind, "baslik": it.title,
             "yayin_utc": _iso(en.publish_at), "gizlilik": en.privacy, "onay": approval.strip(),
             "durum": WAITING, "video_id": None, "eksik": steps_for(it), "sonraki_deneme_utc": None,
-            "deneme": 0, "notlar": [], "eklendi_utc": _iso(now),
+            "deneme": 0, "notlar": [], "eklendi_utc": _iso(now), "kanal": it.kanal,
         }
         if rec:
             row.update(durum=UPLOADED, video_id=rec["id"], eksik=_missing_from_warnings(rec),
@@ -300,11 +301,16 @@ class Runner:
 
     def __init__(self, client: Client | None, q: dict, packages: dict[str, Path], save_cb, real: bool = False,
                  budget: int = DEFAULT_BUDGET, now=utcnow, log=print, thumb_wait_min: float = 20.0,
-                 synthetic: bool = False):
+                 synthetic: bool = False, client_for=None):
+        """`client_for(kanal)`: kanal başına istemci (ana/global, ortak kota defteri). Yoksa yalnız `client` (ana)."""
         self.client, self.q, self.packages, self.save_cb = client, q, packages, save_cb
+        self._clients = {"ana": client} if client is not None else {}
+        self._client_for = client_for
+        self._kanal_ok: dict[str, str | None] = {}  # kanal → None (denetlendi) ya da hata metni
         self.real, self.budget, self.now, self.log = real, budget, now, log
         self.thumb_wait_min, self.synthetic = thumb_wait_min, synthetic
         self._channel: dict[str, str] | None = None
+        self._channels: dict[str, dict[str, str]] = {}
         self._items: dict[str, dict[str, Item]] = {}
 
     # --- defter
@@ -372,9 +378,34 @@ class Runner:
 
     def _on_channel(self) -> dict[str, str]:
         from .yukle import recent_uploads
-        if self._channel is None:
-            self._channel = self._call(2 * COST["okuma"], recent_uploads, self.client)
-        return self._channel
+        k = getattr(self, "_kanal", "ana")
+        if k not in self._channels:
+            self._channels[k] = self._call(2 * COST["okuma"], recent_uploads, self.client)
+        return self._channels[k]
+
+    def _use_channel(self, e: dict, item: Item) -> None:
+        """Öğenin kanalının istemcisini seçer; ilk kullanımda token'ın kanal kimliğini denetler."""
+        from .kanal import dogrula
+        k = e.get("kanal") or "ana"
+        if item.kanal != k:
+            raise KanalHatasi(f"kuyruk öğesi {k!r}, paket {item.kanal!r} kanalı için: yükleme yapılmadı")
+        if k not in self._kanal_ok:
+            try:
+                if k not in self._clients:
+                    if not self._client_for:
+                        raise KanalHatasi(f"{k!r} kanalı için istemci yok")
+                    self._clients[k] = self._client_for(k)
+                self.client, self._kanal = self._clients[k], k
+                kimlik = self._call(2 * COST["okuma"], dogrula, self.client, k)
+                self.log(f"Kanal denetimi: {k} = {kimlik}")
+                self._kanal_ok[k] = None
+            except QuotaStop:
+                raise
+            except Exception as err:  # noqa: BLE001 - eksik sır, yanlış token, okuma hatası: o kanala hiçbir şey
+                self._kanal_ok[k] = str(err)
+        if self._kanal_ok[k]:
+            raise KanalHatasi(self._kanal_ok[k])
+        self.client, self._kanal = self._clients[k], k
 
     # --- adımlar
     def _upload_video(self, e: dict, item: Item) -> None:
@@ -446,6 +477,9 @@ class Runner:
             # Video ayrı kovada; uzun videoda en az İngilizce altyazı aynı gün sığmalı.
             if not self._fits(entry_cost(e) if e["tur"] == "short" else COST["video"] + COST["altyazi"]):
                 raise QuotaStop("tahmini bütçe", next_reset(self.now()))
+        if e["eksik"] or e["durum"] == WAITING:
+            self._use_channel(e, item)
+        if e["durum"] == WAITING:
             self._upload_video(e, item)
         while e["eksik"]:
             step = e["eksik"][0]
@@ -491,6 +525,10 @@ class Runner:
             try:
                 self.run_entry(e)
                 summary["islenen"].append(e["anahtar"])
+            except KanalHatasi as err:
+                e["notlar"].append(f"kanal denetimi: {err}")
+                summary["atlanan"].append(e["anahtar"])
+                self.log(f"{e['anahtar']}: atlandı ({err})")
             except QuotaStop as stop:
                 summary["durdu"] = stop.reason
                 for o in due[due.index(e):]:

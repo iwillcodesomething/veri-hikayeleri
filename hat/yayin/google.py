@@ -28,6 +28,8 @@ SCOPES = (
 )
 
 ENV_NAMES = ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")
+# Aynı Google projesinden yönetilen kanallar: kanal adı → refresh token sırrı (istemci kimliği/anahtarı ortak).
+KANAL_TOKENLARI = {"ana": "YT_REFRESH_TOKEN", "global": "YT_REFRESH_TOKEN_GLOBAL"}
 RETRY_STATUSES = {500, 502, 503, 504}
 
 
@@ -81,15 +83,21 @@ class Credentials:
     client_id: str
     client_secret: str
     refresh_token: str
+    kanal: str = "ana"
 
     @classmethod
-    def from_env(cls, env=None) -> "Credentials":
+    def from_env(cls, env=None, kanal: str | None = None) -> "Credentials":
+        """`kanal` (ya da YT_KANAL): "ana" (varsayılan, YT_REFRESH_TOKEN) ya da "global" (YT_REFRESH_TOKEN_GLOBAL)."""
         env = os.environ if env is None else env
-        missing = [n for n in ENV_NAMES if not env.get(n)]
+        kanal = kanal or env.get("YT_KANAL") or "ana"
+        if kanal not in KANAL_TOKENLARI:
+            raise MissingCredentials(f"Bilinmeyen kanal: {kanal!r} ({', '.join(KANAL_TOKENLARI)})")
+        names = ("YT_CLIENT_ID", "YT_CLIENT_SECRET", KANAL_TOKENLARI[kanal])
+        missing = [n for n in names if not env.get(n)]
         if missing:
             raise MissingCredentials("Eksik ortam değişkeni: " + ", ".join(missing)
                                      + " (değerler GitHub'da depo sırları olarak tutulur; bkz. docs/YAYIN-KURULUM.md)")
-        return cls(env["YT_CLIENT_ID"], env["YT_CLIENT_SECRET"], env["YT_REFRESH_TOKEN"])
+        return cls(env["YT_CLIENT_ID"], env["YT_CLIENT_SECRET"], env[names[2]], kanal)
 
     def __repr__(self) -> str:  # sırlar yanlışlıkla günlüğe düşmesin
         return "Credentials(<gizli>)"

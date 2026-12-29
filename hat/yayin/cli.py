@@ -130,7 +130,7 @@ def check_access(client) -> list[str]:
     ch = client.get(f"{API}/channels", {"part": "snippet,statistics", "mine": "true"}, where="channels.list")
     if ch.get("items"):
         it = ch["items"][0]
-        print(f"Kanal: {it['snippet']['title']} (abone {it.get('statistics', {}).get('subscriberCount', '?')}, "
+        print(f"Kanal: {it['snippet']['title']} [{it.get('id', '?')}] (abone {it.get('statistics', {}).get('subscriberCount', '?')}, "
               f"video {it.get('statistics', {}).get('videoCount', '?')})")
     else:
         problems.append("Bu hesapta YouTube kanalı yok (izin yanlış hesapla verilmiş olabilir)")
@@ -365,9 +365,11 @@ def _kuyruk(args) -> int:
         print("HATA:", err)
         return 1
     try:
+        from .google import Client, Credentials
         client = _client() if args.gercek else None
         runner = K.Runner(client, q, packages, lambda: K.save(path, q), real=args.gercek, budget=budget,
-                          thumb_wait_min=args.kucuk_resim_bekle)
+                          thumb_wait_min=args.kucuk_resim_bekle,
+                          client_for=lambda k: Client(Credentials.from_env(kanal=k)))
         summary = runner.run()
     except (ApiError, MissingCredentials, RuntimeError) as err:
         K.save(path, q)

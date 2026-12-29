@@ -1,0 +1,5 @@
+{
+  "_aciklama": "Yüklemeden önce token'ın kanalı denetlenir. 'kimlik' (UC…) ya da o kanalda yayınlanmış bir 'ornek_video' gerekir; ikisi de yoksa o kanala yükleme yapılmaz.",
+  "ana": {"ad": "Curvelore", "kimlik": null, "ornek_video": "IjL1CLgKfI8"},
+  "global": {"ad": "Tell Me Yours", "kimlik": null, "ornek_video": null}
+}

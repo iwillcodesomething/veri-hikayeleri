@@ -58,6 +58,7 @@ class FakeGoogle(google.Transport):
     def __init__(self, existing=None, fail_chunk_once=False, thumb_status=200, token_status=200,
                  scopes=google.SCOPES, analytics_enabled=True):
         self.scopes = scopes
+        self.channel_id = "UCtest"  # tests/conftest.py: data/kanallar.json yerine ana=UCtest, global=UCglobal
         self.analytics_enabled = analytics_enabled
         self.calls = []
         self.uploads = {}  # oturum → {"body", "data", "total"}
@@ -117,7 +118,7 @@ class FakeGoogle(google.Transport):
             self.videos[vid]["caption"] = True
             return self._json(200, {"id": "cap1"})
         if path.endswith("/youtube/v3/channels"):
-            return self._json(200, {"items": [{"snippet": {"title": "Curvelore"},
+            return self._json(200, {"items": [{"id": self.channel_id, "snippet": {"title": "Curvelore"},
                                                "statistics": {"subscriberCount": "12", "viewCount": "3400",
                                                               "videoCount": "9"},
                                                "contentDetails": {"relatedPlaylists": {"uploads": "UUx"}}}]})
