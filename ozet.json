@@ -1,18 +1,18 @@
 {
  "surum": 1,
- "okuma_utc": "2026-12-28T20:50:36Z",
- "okuma_tr": "28.12.2026 23:50",
- "okuma_sayisi": 21,
- "toplam_izlenme": 1214,
+ "okuma_utc": "2026-12-29T06:26:35Z",
+ "okuma_tr": "29.12.2026 09:26",
+ "okuma_sayisi": 22,
+ "toplam_izlenme": 1222,
  "abone": 5,
  "son_7_gun": {
-  "yeni_izlenme": 457,
+  "yeni_izlenme": 397,
   "hedef": 1000,
-  "fark": -543,
+  "fark": -603,
   "yontem": "sayac_farki",
-  "baslangic_utc": "2026-12-21T18:02:20Z",
-  "bitis_utc": "2026-12-28T20:50:36Z",
-  "saat": 170.8,
+  "baslangic_utc": "2026-12-22T09:05:32Z",
+  "bitis_utc": "2026-12-29T06:26:35Z",
+  "saat": 165.4,
   "analytics_kesinlesen": null,
   "sayacla_tamamlanan": null,
   "analytics_son_gun": "2026-12-26"
@@ -75,17 +75,33 @@
  },
  "videolar": [
   {
+   "id": "RC2PuAQ8siE",
+   "baslik": "Germany or all of Africa: who made more solar power? #shorts",
+   "yayin_utc": "2026-12-28T23:00:16Z",
+   "tur": "short",
+   "sure_sn": 15,
+   "izlenme": 4,
+   "konu": "güneş",
+   "ilk_48_saat": {
+    "durum": "suruyor",
+    "saat": 7.4,
+    "izlenme": 4
+   },
+   "kalma_yuzde": null,
+   "etkin_izleme_yuzde": null
+  },
+  {
    "id": "Fn7yMdDpDUI",
    "baslik": "$672 vs $12,434: who lives longer? #shorts",
    "yayin_utc": "2026-12-28T11:00:27Z",
    "tur": "short",
    "sure_sn": 30,
-   "izlenme": 4,
+   "izlenme": 5,
    "konu": "sağlık",
    "ilk_48_saat": {
     "durum": "suruyor",
-    "saat": 9.8,
-    "izlenme": 4
+    "saat": 19.4,
+    "izlenme": 5
    },
    "kalma_yuzde": null,
    "etkin_izleme_yuzde": null
@@ -96,12 +112,12 @@
    "yayin_utc": "2026-12-28T00:00:05Z",
    "tur": "long",
    "sure_sn": 645,
-   "izlenme": 0,
+   "izlenme": 2,
    "konu": "para",
    "ilk_48_saat": {
     "durum": "suruyor",
-    "saat": 20.8,
-    "izlenme": 0
+    "saat": 30.4,
+    "izlenme": 2
    },
    "kalma_yuzde": null,
    "etkin_izleme_yuzde": null
@@ -112,12 +128,12 @@
    "yayin_utc": "2026-12-27T11:00:12Z",
    "tur": "short",
    "sure_sn": 27,
-   "izlenme": 122,
+   "izlenme": 123,
    "konu": "güneş",
    "ilk_48_saat": {
     "durum": "suruyor",
-    "saat": 33.8,
-    "izlenme": 122
+    "saat": 43.4,
+    "izlenme": 123
    },
    "kalma_yuzde": null,
    "etkin_izleme_yuzde": null
@@ -467,8 +483,8 @@
   {
    "id": "B1",
    "ad": "Son 7 günün izlenmesi",
-   "guncel": 457,
-   "guncel_metin": "457",
+   "guncel": 397,
+   "guncel_metin": "397",
    "ornek": null,
    "hedef": "≥ 400",
    "tarih": "2027-01-04",
@@ -478,8 +494,8 @@
   {
    "id": "B2",
    "ad": "Son 7 günün izlenmesi",
-   "guncel": 457,
-   "guncel_metin": "457",
+   "guncel": 397,
+   "guncel_metin": "397",
    "ornek": null,
    "hedef": "≥ 600",
    "tarih": "2027-01-11",
@@ -489,10 +505,10 @@
   {
    "id": "B3",
    "ad": "Son 7 günün izlenmesi",
-   "guncel": 457,
-   "guncel_metin": "457",
+   "guncel": 397,
+   "guncel_metin": "397",
    "ornek": null,
-   "hedef": "≥ 650",
+   "hedef": "≥ 750",
    "tarih": "2027-01-18",
    "durum": "bekliyor",
    "sinyal": "günü gelmedi"
@@ -500,8 +516,8 @@
   {
    "id": "B4",
    "ad": "Son 7 günün izlenmesi",
-   "guncel": 457,
-   "guncel_metin": "457",
+   "guncel": 397,
+   "guncel_metin": "397",
    "ornek": null,
    "hedef": "≥ 900",
    "tarih": "2027-01-25",
@@ -511,8 +527,8 @@
   {
    "id": "B5",
    "ad": "Son 7 günün izlenmesi",
-   "guncel": 457,
-   "guncel_metin": "457",
+   "guncel": 397,
+   "guncel_metin": "397",
    "ornek": null,
    "hedef": "≥ 1000",
    "tarih": "2027-02-01",
@@ -521,7 +537,7 @@
   },
   {
    "id": "A1",
-   "ad": "Haftada 14 Short",
+   "ad": "Haftada 14 Short (12 Ocak'a kadar)",
    "guncel": 11,
    "guncel_metin": "11 Short",
    "ornek": null,
@@ -555,9 +571,9 @@
   {
    "id": "A6",
    "ad": "\"Tahmin et\" denemesi",
-   "guncel": null,
-   "guncel_metin": "yayında değil",
-   "ornek": 0,
+   "guncel": 4,
+   "guncel_metin": "4 izlenme",
+   "ornek": 1,
    "hedef": "Kalma ≥ %55 ve 72 saatte ≥ 30 izlenme",
    "tarih": "2027-01-03",
    "durum": "bekliyor",
@@ -577,8 +593,8 @@
   {
    "id": "A10",
    "ad": "On dilde dublaj ve altyazı",
-   "guncel": 0,
-   "guncel_metin": "0 izlenme",
+   "guncel": 2,
+   "guncel_metin": "2 izlenme",
    "ornek": 1,
    "hedef": "Dublajlı videoda ≥ 10 izlenme",
    "tarih": "2027-01-04",
@@ -593,6 +609,17 @@
    "ornek": 0,
    "hedef": "Yeni uzun videolarda ilk 48 saat ortancası ≥ 10",
    "tarih": "2027-01-18",
+   "durum": "bekliyor",
+   "sinyal": "günü gelmedi"
+  },
+  {
+   "id": "A12",
+   "ad": "Günde 3 Short: 02:00, 14:00, 20:00",
+   "guncel": null,
+   "guncel_metin": "henüz veri yok",
+   "ornek": 0,
+   "hedef": "Short başına ilk 48 saat ≥ 3–12 Ocak ortalamasının %90'ı; haftada 21 Short",
+   "tarih": "2027-01-20",
    "durum": "bekliyor",
    "sinyal": "günü gelmedi"
   }
