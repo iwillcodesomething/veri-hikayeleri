@@ -77,3 +77,20 @@ def test_queue_global_channel_mismatch_uploads_nothing(pkg, tmp_path):
     q["ogeler"][0]["notlar"] = []
     s = _runner(None, q, pkg, Clock(T0), tmp_path / "kuyruk.json", client_for=lambda k: client(right)).run()
     assert s["islenen"] == ["short-1-peak"] and len(right.uploads) == 1
+
+
+def test_cli_dry_run_uses_package_channel(pkg, monkeypatch, capsys):
+    """Global paket: deneme global kanal istemcisiyle erişim ve kanal kimliği denetler."""
+    from hat.yayin import cli as ycli
+    from test_yayin import _cli
+    (pkg / "paket-ayar.json").write_text('{"kanal": "global", "kategori": "komedi"}')
+    asked = []
+    g = FakeGoogle()
+    g.channel_id = "UCglobal"
+    monkeypatch.setattr(ycli, "_client", lambda kanal=None: asked.append(kanal) or client(g))
+    for k, v in {"YT_CLIENT_ID": "i", "YT_CLIENT_SECRET": "s", "YT_REFRESH_TOKEN_GLOBAL": "g"}.items():
+        monkeypatch.setenv(k, v)
+    monkeypatch.delenv("YT_REFRESH_TOKEN", raising=False)
+    _cli(["yayinla", str(pkg)])
+    out = capsys.readouterr().out
+    assert asked == ["global"] and "Kanal kimliği denetimi: global = UCglobal" in out and '"categoryId": "23"' in out
