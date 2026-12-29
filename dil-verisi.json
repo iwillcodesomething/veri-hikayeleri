@@ -1,9 +1,39 @@
 {
  "donem": [
-  "2026-11-29",
-  "2026-12-26"
+  "2026-11-30",
+  "2026-12-27"
  ],
  "videolar": [
+  {
+   "id": "Kfi2h-4wark",
+   "baslik": "7 countries aren't even twice as rich as in 1800 #shorts",
+   "yayin": "2026-12-29",
+   "tur": "short",
+   "diller": [
+    "ar",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "hi",
+    "id",
+    "ja",
+    "pt",
+    "ru",
+    "tr"
+   ],
+   "ulkeler": {}
+  },
+  {
+   "id": "RC2PuAQ8siE",
+   "baslik": "Germany or all of Africa: who made more solar power? #shorts",
+   "yayin": "2026-12-28",
+   "tur": "short",
+   "diller": [
+    "en"
+   ],
+   "ulkeler": {}
+  },
   {
    "id": "Fn7yMdDpDUI",
    "baslik": "$672 vs $12,434: who lives longer? #shorts",
@@ -145,26 +175,6 @@
    "ulkeler": {}
   },
   {
-   "id": "Kfi2h-4wark",
-   "baslik": "7 countries aren't even twice as rich as in 1800 #shorts",
-   "yayin": "2026-12-27",
-   "tur": "short",
-   "diller": [
-    "ar",
-    "de",
-    "en",
-    "es",
-    "fr",
-    "hi",
-    "id",
-    "ja",
-    "pt",
-    "ru",
-    "tr"
-   ],
-   "ulkeler": {}
-  },
-  {
    "id": "rDlVIgDBvTY",
    "baslik": "Hungary's solar power grew 59 times in 10 years #shorts",
    "yayin": "2026-12-27",
@@ -181,16 +191,6 @@
     "pt",
     "ru",
     "tr"
-   ],
-   "ulkeler": {}
-  },
-  {
-   "id": "RC2PuAQ8siE",
-   "baslik": "Germany or all of Africa: who made more solar power? #shorts",
-   "yayin": "2026-12-26",
-   "tur": "short",
-   "diller": [
-    "en"
    ],
    "ulkeler": {}
   },
@@ -212,7 +212,9 @@
     "ru",
     "tr"
    ],
-   "ulkeler": {}
+   "ulkeler": {
+    "US": 0
+   }
   },
   {
    "id": "NAXCqi3tlI8",

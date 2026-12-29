@@ -1,7 +1,7 @@
 {
   "donem": [
-    "2026-11-29",
-    "2026-12-26"
+    "2026-11-30",
+    "2026-12-27"
   ],
   "hedef_yuzde": 50,
   "yeni_baslangic": "2026-12-23",
@@ -10,20 +10,20 @@
     "mean": 50.428333333333335,
     "sd": 26.23819309073448,
     "se": 10.711697474153095,
-    "weighted": 43.21774436090226
+    "weighted": 43.2979125
   },
   "yeni": {
-    "n": 1,
-    "mean": 88.31,
-    "sd": null,
-    "se": null,
-    "weighted": 88.31
+    "n": 2,
+    "mean": 76.73,
+    "sd": 16.376593052280437,
+    "se": 11.579999999999997,
+    "weighted": 79.85744525547446
   },
   "karar": "VERİ YETERSİZ",
-  "gerekce": "Yeni formatta 1 olgun Short var, karar için en az 5 gerekli.",
+  "gerekce": "Yeni formatta 2 olgun Short var, karar için en az 5 gerekli.",
   "notlar": [
-    "18 Short henüz 3 günlük değil ya da yayında değil; sayılmadı.",
-    "4 Short 30 izlenmenin altında; yüzdesi gürültülü olduğu için sayılmadı."
+    "16 Short henüz 3 günlük değil ya da yayında değil; sayılmadı.",
+    "5 Short 30 izlenmenin altında; yüzdesi gürültülü olduğu için sayılmadı."
   ],
   "videolar": {
     "eski": [
@@ -31,17 +31,17 @@
         "id": "y51oNJM8ZTw",
         "baslik": "The day Earth stops growing: 10.29 billion in 2084 #shorts",
         "yayin": "2026-12-21",
-        "izlenme": 65,
-        "ort_izlenme_yuzde": 858.97,
-        "kalma": 0.46153846153846156
+        "izlenme": 66,
+        "ort_izlenme_yuzde": 834.4699999999999,
+        "kalma": 0.4696969696969697
       },
       {
         "id": "cX5itbSLqT8",
         "baslik": "South Korea is disappearing: 100 people, 13 grandchildren #shorts",
         "yayin": "2026-12-20",
-        "izlenme": 49,
+        "izlenme": 50,
         "ort_izlenme_yuzde": 50.57000000000001,
-        "kalma": 0.6530612244897959
+        "kalma": 0.64
       },
       {
         "id": "y1-oC5QJJC0",
@@ -77,6 +77,14 @@
       }
     ],
     "yeni": [
+      {
+        "id": "HAPioYItogY",
+        "baslik": "How did we get to 8 billion so fast? #shorts",
+        "yayin": "2026-12-24",
+        "izlenme": 50,
+        "ort_izlenme_yuzde": 65.15,
+        "kalma": 0.44
+      },
       {
         "id": "NAzfvmraacQ",
         "baslik": "Netherlands or Australia: who gets more power from the sun? #shorts",

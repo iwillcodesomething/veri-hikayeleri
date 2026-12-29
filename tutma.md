@@ -1,10 +1,10 @@
-# İzlenme eğrisi analizi (2026-11-29 – 2026-12-26)
+# İzlenme eğrisi analizi (2026-11-30 – 2026-12-27)
 
 Salt okunur. Eğri: izlenme başına o anda izleyen oranı; göreli = aynı uzunluktaki YouTube videolarına göre (0,5 orta).
 
 ## Bir sonraki senaryo için kurallar
 
-1. Short açılışı kaydırılıyor: 7/8 Short'ta izleyicinin %40'ından fazlası ilk saniyelerde gidiyor (en zayıf "Pakistan's solar jump: 2.8% to 19% in five years #Shorts" %16 kaldı, en iyi "South Korea is disappearing: 100 people, 13 grandchildren #shorts" %65). Yeni Short en iyi kalanın açılış türüyle ya da denenmemiş bir açılışla kurulsun; en zayıfın açılışı tekrarlanmasın.
+1. Short açılışı kaydırılıyor: 8/9 Short'ta izleyicinin %40'ından fazlası ilk saniyelerde gidiyor (en zayıf "US health spending: 2.7x since 2000. Life expectancy: +0.8 years #shorts" %2 kaldı, en iyi "South Korea is disappearing: 100 people, 13 grandchildren #shorts" %64). Yeni Short en iyi kalanın açılış türüyle ya da denenmemiş bir açılışla kurulsun; en zayıfın açılışı tekrarlanmasın.
 2. Uzun video girişi: 1/1 uzun videoda ilk 30 sn'de tutma %65'in altında ("The Day Earth Stops Growing" %62). Girişte vaat (open_loop) ilk 15 sn'ye çekilsin; bağlam ve tanımlar ilk bölümden sonraya alınsın.
 3. 'hook' bölümlerinde tekrar eden düşüş (8 düşüş, 3 video): bu rol kısaltılsın (≤ 3 cümle) ve yeni bir rakamla ya da soruyla açılsın.
 4. 'build' bölümlerinde tekrar eden düşüş (5 düşüş, 3 video): bu rol kısaltılsın (≤ 3 cümle) ve yeni bir rakamla ya da soruyla açılsın.
@@ -69,13 +69,13 @@ Salt okunur. Eğri: izlenme başına o anda izleyen oranı; göreli = aynı uzun
 
 ### Short: The day Earth stops growing: 10.29 billion in 2084 #shorts
 
-- İzlenme: 65 · süre 0:19 · senaryo `v2-earth-peak/short-1-peak`
-- Kalma (kaydırmayanlar): %46
-- İlk 3 sn'de kalan: **%907** · sona (%95) kalan: %837 · göreli tutma ort.: 0.70
+- İzlenme: 66 · süre 0:19 · senaryo `v2-earth-peak/short-1-peak`
+- Kalma (kaydırmayanlar): %47
+- İlk 3 sn'de kalan: **%881** · sona (%95) kalan: %813 · göreli tutma ort.: 0.71
 - 3. sn'de izleyenlerin 8. sn'de kalanı: **%96** · son 3 sn'de kalan: %98
-- Düşüş 0:05: −%7 · build / "": "Every year since 1800, there have been more of us."
-- Düşüş 0:05: −%7 · build / "": "Every year since 1800, there have been more of us."
-- Düşüş 0:17: −%7 · close / "": "Follow Curvelore for the full story."
+- Düşüş 0:05: −%6 · build / "": "Every year since 1800, there have been more of us."
+- Düşüş 0:05: −%6 · build / "": "Every year since 1800, there have been more of us."
+- Düşüş 0:17: −%6 · close / "": "Follow Curvelore for the full story."
 
 ### Uzun: The Day Earth Stops Growing
 
@@ -101,13 +101,17 @@ Salt okunur. Eğri: izlenme başına o anda izleyen oranı; göreli = aynı uzun
 
 ### Short: South Korea is disappearing: 100 people, 13 grandchildren #shorts
 
-- İzlenme: 49 · süre 0:46 · senaryo `v2-korea/short-v2-korea`
-- Kalma (kaydırmayanlar): %65
+- İzlenme: 50 · süre 0:46 · senaryo `v2-korea/short-v2-korea`
+- Kalma (kaydırmayanlar): %64
 - İlk 3 sn'de kalan: **%103** · sona (%95) kalan: %22 · göreli tutma ort.: 0.17
 - 3. sn'de izleyenlerin 8. sn'de kalanı: **%79** · son 3 sn'de kalan: %25
 - Düşüş 0:06: −%6 · build / "": "At today's birth rate, 100 adults have 36 children."
 - Düşüş 0:07: −%6 · build / "": "Those 36 have 13 kids."
 - Düşüş 0:14: −%6 · context / "": "0.72 children per woman."
+
+### Short: US health spending: 2.7x since 2000. Life expectancy: +0.8 years #shorts
+
+Eğri verisi yok (izlenme az ya da veri henüz gelmedi).
 
 ### Short: Nigeria's cities now hold more people than all of Japan #shorts
 
@@ -117,8 +121,4 @@ Eğri verisi yok (izlenme az ya da veri henüz gelmedi).
 
 Eğri verisi yok (izlenme az ya da veri henüz gelmedi).
 
-### Uzun: The Year Humanity Became Urban
-
-Eğri verisi yok (izlenme az ya da veri henüz gelmedi).
-
-_Oluşturma: 2026-12-28T13:45:41Z_
+_Oluşturma: 2026-12-29T14:40:48Z_

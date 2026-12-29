@@ -1,6 +1,6 @@
 # Uzun video tutma (V15)
 
-Dönem: 2026-11-29 – 2026-12-26. Hedef: ortalama izlenme ≥ %25.
+Dönem: 2026-11-30 – 2026-12-27. Hedef: ortalama izlenme ≥ %25.
 
 **Karar: VERİ YETERSİZ** — 0 olgun uzun video var (7+ gün, 50+ izlenme); karar için en az 2 gerekli.
 

@@ -1,12 +1,11 @@
-# Yayın takvimi (14 gün, 9 zamanlanmış video)
+# Yayın takvimi (14 gün, 7 zamanlanmış video)
 
-- ⚠ Short'suz gün: 9 (12-28, 01-03, 01-04, 01-05, 01-06, 01-07, 01-08 …)
-- ⚠ Uzun video yok: 12-28 ile 01-03 arası 7 gün
+- ⚠ Short'suz gün: 10 (12-29, 01-03, 01-04, 01-05, 01-06, 01-07, 01-08 …)
+- ⚠ Uzun video yok: 12-29 ile 01-04 arası 7 gün
 
 | Gün | Short | Uzun | Not | Videolar (TR) |
 |---|---:|---:|---|---|
-| 2026-12-28 | 0 | 0 | boş |  |
-| 2026-12-29 | 2 | 0 |  | 02:00 Short (bilinmeyen, kanal): Germany or all of Africa: who made more solar power? #shorts<br>14:00 Short (bilinmeyen, kanal): 7 countries aren't even twice as rich as in 1800 #shorts |
+| 2026-12-29 | 0 | 0 | boş |  |
 | 2026-12-30 | 1 | 0 | eksik | 14:00 Short (bilinmeyen, kanal): In 2012, coal made 39% of Britain's power. Now it's 0.1% #shorts |
 | 2026-12-31 | 2 | 0 |  | 02:00 Short (bilinmeyen, kanal): China's cities gained 738 million people since 1980 #shorts<br>14:00 Short (bilinmeyen, kanal): 1960: Ghana was richer than South Korea. Now Korea is 7.4x richer #shorts |
 | 2027-01-01 | 2 | 0 |  | 02:00 Short (bilinmeyen, kanal): Denmark gets 58% of its electricity from wind #shorts<br>14:00 Short (bilinmeyen, kanal): India's countryside alone has 938 million people #shorts |
@@ -19,5 +18,6 @@
 | 2027-01-08 | 0 | 0 | boş |  |
 | 2027-01-09 | 0 | 0 | boş |  |
 | 2027-01-10 | 0 | 0 | boş |  |
+| 2027-01-11 | 0 | 0 | boş |  |
 
-Kurallar: arada en az 60 dk, günde 2 Short, aynı aileden art arda en çok 3 Short, 7 günde en az 1 uzun video. Salt okunur.
+Kurallar: arada en az 60 dk, günde 2 Short (13.01.2027'den itibaren 3), aynı aileden art arda en çok 3 Short, 7 günde en az 1 uzun video. Salt okunur.
