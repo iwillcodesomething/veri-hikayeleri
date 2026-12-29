@@ -25,4 +25,4 @@ jobs:
         run: |
           args=()
           [[ "$GERCEK" == "evet" ]] && args+=(--gercek)
-          python3 tools/sil.py "${args[@]}"
+          python3 tools/dogrula_silme.py
