@@ -130,7 +130,7 @@
       "yayin_utc": "2027-01-02T11:00:00Z",
       "gizlilik": "private",
       "onay": "Ekrem, 2026-12-26 19:22 UTC, proje sohbeti (cmsg_01QsmUwM5sNG1oXU3osDgMJgNUYtPkBLaXDtozAdGe3e4u): \"Evet, 10unu da yayınla\" (takvim: cmsg_01QsmUwM5sNG1oXU3osDgMJg8crJAz4L3fAd3w6HM7AjQB)",
-      "durum": "bekliyor",
+      "durum": "iptal",
       "video_id": null,
       "eksik": [
         "altyazi:en",
@@ -138,11 +138,12 @@
         "altyazi:pt",
         "kucuk_resim"
       ],
-      "sonraki_deneme_utc": "2026-12-29T08:10:00Z",
+      "sonraki_deneme_utc": null,
       "deneme": 0,
       "notlar": [
         "yayın saati Ekrem'in onayladığı takvimden tek tek yazıldı",
-        "mp4 28.12'de yeni açılışlı kopyayla değişti (paket dalı ade344b)"
+        "mp4 28.12'de yeni açılışlı kopyayla değişti (paket dalı ade344b)",
+        "29.12.2026: kanal komediye döndü, eski videolar silindi; iptal (yeniden yüklenmez)"
       ],
       "eklendi_utc": "2026-12-26T19:31:21Z"
     },
@@ -155,7 +156,7 @@
       "yayin_utc": "2027-01-01T23:00:00Z",
       "gizlilik": "private",
       "onay": "Ekrem, 2026-12-26 19:22 UTC, proje sohbeti (cmsg_01QsmUwM5sNG1oXU3osDgMJgNUYtPkBLaXDtozAdGe3e4u): \"Evet, 10unu da yayınla\" (takvim: cmsg_01QsmUwM5sNG1oXU3osDgMJg8crJAz4L3fAd3w6HM7AjQB)",
-      "durum": "bekliyor",
+      "durum": "iptal",
       "video_id": null,
       "eksik": [
         "altyazi:en",
@@ -163,11 +164,12 @@
         "altyazi:pt",
         "kucuk_resim"
       ],
-      "sonraki_deneme_utc": "2026-12-29T08:10:00Z",
+      "sonraki_deneme_utc": null,
       "deneme": 1,
       "notlar": [
         "yayın saati Ekrem'in onayladığı takvimden tek tek yazıldı",
-        "mp4 28.12'de yeni açılışlı kopyayla değişti (paket dalı ade344b)"
+        "mp4 28.12'de yeni açılışlı kopyayla değişti (paket dalı ade344b)",
+        "29.12.2026: kanal komediye döndü, eski videolar silindi; iptal (yeniden yüklenmez)"
       ],
       "eklendi_utc": "2026-12-26T19:31:21Z"
     },
@@ -180,7 +182,7 @@
       "yayin_utc": "2026-12-30T11:00:00Z",
       "gizlilik": "private",
       "onay": "Ekrem, 2026-12-26 19:22 UTC, proje sohbeti (cmsg_01QsmUwM5sNG1oXU3osDgMJgNUYtPkBLaXDtozAdGe3e4u): \"Evet, 10unu da yayınla\" (takvim: cmsg_01QsmUwM5sNG1oXU3osDgMJg8crJAz4L3fAd3w6HM7AjQB)",
-      "durum": "yuklendi",
+      "durum": "iptal",
       "video_id": "EwdCbQlxdAU",
       "eksik": [
         "altyazi:ar",
@@ -192,11 +194,12 @@
         "altyazi:ru",
         "altyazi:tr"
       ],
-      "sonraki_deneme_utc": "2026-12-29T08:10:00Z",
+      "sonraki_deneme_utc": null,
       "deneme": 0,
       "oncelik": "dusuk",
       "notlar": [
-        "paketteki kalan çeviri altyazıları; düşük öncelik"
+        "paketteki kalan çeviri altyazıları; düşük öncelik",
+        "29.12.2026: kanal komediye döndü, eski videolar silindi; iptal (yeniden yüklenmez)"
       ],
       "eklendi_utc": "2026-12-28T10:33:47Z"
     },
@@ -239,7 +242,7 @@
       "yayin_utc": "2026-12-29T11:00:00Z",
       "gizlilik": "private",
       "onay": "Ekrem, 2026-12-26 19:22 UTC, proje sohbeti (cmsg_01QsmUwM5sNG1oXU3osDgMJgNUYtPkBLaXDtozAdGe3e4u): \"Evet, 10unu da yayınla\" (takvim: cmsg_01QsmUwM5sNG1oXU3osDgMJg8crJAz4L3fAd3w6HM7AjQB)",
-      "durum": "yuklendi",
+      "durum": "iptal",
       "video_id": "Kfi2h-4wark",
       "eksik": [
         "altyazi:ar",
@@ -251,11 +254,12 @@
         "altyazi:ru",
         "altyazi:tr"
       ],
-      "sonraki_deneme_utc": "2026-12-29T08:10:00Z",
+      "sonraki_deneme_utc": null,
       "deneme": 0,
       "oncelik": "dusuk",
       "notlar": [
-        "paketteki kalan çeviri altyazıları; düşük öncelik"
+        "paketteki kalan çeviri altyazıları; düşük öncelik",
+        "29.12.2026: kanal komediye döndü, eski videolar silindi; iptal (yeniden yüklenmez)"
       ],
       "eklendi_utc": "2026-12-28T10:33:47Z"
     },
@@ -358,7 +362,7 @@
       "yayin_utc": "2026-12-28T11:00:00Z",
       "gizlilik": "private",
       "onay": "Ekrem, 22.12.2026 21:10 TR 'yayınla' (salı paketi)",
-      "durum": "yuklendi",
+      "durum": "iptal",
       "video_id": "Fn7yMdDpDUI",
       "eksik": [
         "altyazi:ar",
@@ -370,11 +374,12 @@
         "altyazi:ru",
         "altyazi:tr"
       ],
-      "sonraki_deneme_utc": "2026-12-29T08:10:00Z",
+      "sonraki_deneme_utc": null,
       "deneme": 0,
       "oncelik": "dusuk",
       "notlar": [
-        "paketteki kalan çeviri altyazıları; düşük öncelik"
+        "paketteki kalan çeviri altyazıları; düşük öncelik",
+        "29.12.2026: kanal komediye döndü, eski videolar silindi; iptal (yeniden yüklenmez)"
       ],
       "eklendi_utc": "2026-12-28T10:33:47Z"
     },
@@ -389,7 +394,7 @@
       "gizlilik": "private",
       "yerine": "8Y0tkpWAszw",
       "onay": "Ekrem, 2026-12-28 14:40 UTC, izlenme görevi (cmsg_01QsmUwM5sNG1oXU3osDgMJg9pNCMefekfZtgNJvpFtAcX): \"Altısını değiştir\" (soru: cmsg_01QsmUwM5sNG1oXU3osDgMJgNahQFzd35igtopG5fpLZUH)",
-      "durum": "bekliyor",
+      "durum": "iptal",
       "video_id": null,
       "eksik": [
         "altyazi:en",
@@ -397,10 +402,11 @@
         "altyazi:pt",
         "kucuk_resim"
       ],
-      "sonraki_deneme_utc": "2026-12-29T08:10:00Z",
+      "sonraki_deneme_utc": null,
       "deneme": 1,
       "notlar": [
-        "8Y0tkpWAszw yerine yeni açılışlı kopya; gizli ve tarihsiz yüklenir, saati ve eskinin silinmesi değişim aracında"
+        "8Y0tkpWAszw yerine yeni açılışlı kopya; gizli ve tarihsiz yüklenir, saati ve eskinin silinmesi değişim aracında",
+        "29.12.2026: kanal komediye döndü, eski videolar silindi; iptal (yeniden yüklenmez)"
       ],
       "eklendi_utc": "2026-12-28T14:47:19Z"
     },
@@ -415,7 +421,7 @@
       "gizlilik": "private",
       "yerine": "8OozAyY9nBk",
       "onay": "Ekrem, 2026-12-28 14:40 UTC, izlenme görevi (cmsg_01QsmUwM5sNG1oXU3osDgMJg9pNCMefekfZtgNJvpFtAcX): \"Altısını değiştir\" (soru: cmsg_01QsmUwM5sNG1oXU3osDgMJgNahQFzd35igtopG5fpLZUH)",
-      "durum": "bekliyor",
+      "durum": "iptal",
       "video_id": null,
       "eksik": [
         "altyazi:en",
@@ -423,10 +429,11 @@
         "altyazi:pt",
         "kucuk_resim"
       ],
-      "sonraki_deneme_utc": "2026-12-29T08:10:00Z",
+      "sonraki_deneme_utc": null,
       "deneme": 0,
       "notlar": [
-        "8OozAyY9nBk yerine yeni açılışlı kopya; gizli ve tarihsiz yüklenir, saati ve eskinin silinmesi değişim aracında"
+        "8OozAyY9nBk yerine yeni açılışlı kopya; gizli ve tarihsiz yüklenir, saati ve eskinin silinmesi değişim aracında",
+        "29.12.2026: kanal komediye döndü, eski videolar silindi; iptal (yeniden yüklenmez)"
       ],
       "eklendi_utc": "2026-12-28T14:47:19Z"
     },
@@ -441,7 +448,7 @@
       "gizlilik": "private",
       "yerine": "oDK7Caq7o10",
       "onay": "Ekrem, 2026-12-28 14:40 UTC, izlenme görevi (cmsg_01QsmUwM5sNG1oXU3osDgMJg9pNCMefekfZtgNJvpFtAcX): \"Altısını değiştir\" (soru: cmsg_01QsmUwM5sNG1oXU3osDgMJgNahQFzd35igtopG5fpLZUH)",
-      "durum": "bekliyor",
+      "durum": "iptal",
       "video_id": null,
       "eksik": [
         "altyazi:en",
@@ -449,10 +456,11 @@
         "altyazi:pt",
         "kucuk_resim"
       ],
-      "sonraki_deneme_utc": "2026-12-29T08:10:00Z",
+      "sonraki_deneme_utc": null,
       "deneme": 0,
       "notlar": [
-        "oDK7Caq7o10 yerine yeni açılışlı kopya; gizli ve tarihsiz yüklenir, saati ve eskinin silinmesi değişim aracında"
+        "oDK7Caq7o10 yerine yeni açılışlı kopya; gizli ve tarihsiz yüklenir, saati ve eskinin silinmesi değişim aracında",
+        "29.12.2026: kanal komediye döndü, eski videolar silindi; iptal (yeniden yüklenmez)"
       ],
       "eklendi_utc": "2026-12-28T14:47:19Z"
     },
@@ -467,7 +475,7 @@
       "gizlilik": "private",
       "yerine": "dhXIW0JmX_o",
       "onay": "Ekrem, 2026-12-28 14:40 UTC, izlenme görevi (cmsg_01QsmUwM5sNG1oXU3osDgMJg9pNCMefekfZtgNJvpFtAcX): \"Altısını değiştir\" (soru: cmsg_01QsmUwM5sNG1oXU3osDgMJgNahQFzd35igtopG5fpLZUH)",
-      "durum": "bekliyor",
+      "durum": "iptal",
       "video_id": null,
       "eksik": [
         "altyazi:en",
@@ -475,10 +483,11 @@
         "altyazi:pt",
         "kucuk_resim"
       ],
-      "sonraki_deneme_utc": "2026-12-29T08:10:00Z",
+      "sonraki_deneme_utc": null,
       "deneme": 0,
       "notlar": [
-        "dhXIW0JmX_o yerine yeni açılışlı kopya; gizli ve tarihsiz yüklenir, saati ve eskinin silinmesi değişim aracında"
+        "dhXIW0JmX_o yerine yeni açılışlı kopya; gizli ve tarihsiz yüklenir, saati ve eskinin silinmesi değişim aracında",
+        "29.12.2026: kanal komediye döndü, eski videolar silindi; iptal (yeniden yüklenmez)"
       ],
       "eklendi_utc": "2026-12-28T14:47:19Z"
     }
