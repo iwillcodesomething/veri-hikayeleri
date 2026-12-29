@@ -1,479 +1,58 @@
 {
  "surum": 1,
- "okuma_utc": "2026-12-29T07:09:41Z",
- "okuma_tr": "29.12.2026 10:09",
- "okuma_sayisi": 23,
- "toplam_izlenme": 1222,
+ "okuma_utc": "2026-12-29T18:04:10Z",
+ "okuma_tr": "29.12.2026 21:04",
+ "okuma_sayisi": 24,
+ "toplam_izlenme": 469,
  "abone": 5,
  "son_7_gun": {
-  "yeni_izlenme": 397,
+  "yeni_izlenme": 258,
   "hedef": 1000,
-  "fark": -603,
-  "yontem": "sayac_farki",
-  "baslangic_utc": "2026-12-22T09:05:32Z",
-  "bitis_utc": "2026-12-29T07:09:41Z",
-  "saat": 166.1,
-  "analytics_kesinlesen": null,
-  "sayacla_tamamlanan": null,
+  "fark": -742,
+  "yontem": "analytics_arti_sayac",
+  "baslangic_utc": "2026-12-22T08:00:00Z",
+  "bitis_utc": "2026-12-29T18:04:10Z",
+  "saat": 178.1,
+  "analytics_kesinlesen": 258,
+  "sayacla_tamamlanan": 0,
   "analytics_son_gun": "2026-12-26"
  },
  "analytics_son_gun": "2026-12-26",
  "analytics_hata": null,
  "kiyas": {
-  "yeterli": true,
-  "olgun_short": 16,
-  "ortanca": 45.0,
-  "tutan": [
-   "R7dnssJPUH0",
-   "y1-oC5QJJC0",
-   "sPCrLSA6uO8",
-   "NAzfvmraacQ",
-   "yrg5y4yE5bc"
-  ],
-  "tutmayan": [
-   "cb_HHomfWcc",
-   "O2FtNdfhGnc",
-   "NAXCqi3tlI8",
-   "j7phGgWIX38",
-   "X5P4Rh_I588",
-   "roYz1rw9BBY",
-   "vZfLz0ZtTf0"
-  ],
-  "akisa_girmeyen": [
-   "NAXCqi3tlI8",
-   "j7phGgWIX38",
-   "X5P4Rh_I588",
-   "roYz1rw9BBY",
-   "vZfLz0ZtTf0"
-  ],
-  "konular": [
-   {
-    "konu": "güneş",
-    "short": 4,
-    "ortanca": 82.0,
-    "az_ornek": true
-   },
-   {
-    "konu": "şehirler",
-    "short": 4,
-    "ortanca": 70.5,
-    "az_ornek": true
-   },
-   {
-    "konu": "nüfus",
-    "short": 6,
-    "ortanca": 25.5,
-    "az_ornek": false
-   },
-   {
-    "konu": "sağlık",
-    "short": 2,
-    "ortanca": 21.0,
-    "az_ornek": true
-   }
-  ]
+  "yeterli": false,
+  "olgun_short": 0,
+  "en_az": 5
  },
  "videolar": [
   {
-   "id": "RC2PuAQ8siE",
-   "baslik": "Germany or all of Africa: who made more solar power? #shorts",
-   "yayin_utc": "2026-12-28T23:00:16Z",
-   "tur": "short",
-   "sure_sn": 15,
-   "izlenme": 4,
-   "konu": "güneş",
-   "ilk_48_saat": {
-    "durum": "suruyor",
-    "saat": 8.2,
-    "izlenme": 4
-   },
-   "kalma_yuzde": null,
-   "etkin_izleme_yuzde": null
-  },
-  {
-   "id": "Fn7yMdDpDUI",
-   "baslik": "$672 vs $12,434: who lives longer? #shorts",
-   "yayin_utc": "2026-12-28T11:00:27Z",
-   "tur": "short",
-   "sure_sn": 30,
-   "izlenme": 5,
-   "konu": "sağlık",
-   "ilk_48_saat": {
-    "durum": "suruyor",
-    "saat": 20.2,
-    "izlenme": 5
-   },
-   "kalma_yuzde": null,
-   "etkin_izleme_yuzde": null
-  },
-  {
-   "id": "IjL1CLgKfI8",
-   "baslik": "You'd Be 16 Times Poorer in 1800",
-   "yayin_utc": "2026-12-28T00:00:05Z",
-   "tur": "long",
-   "sure_sn": 645,
-   "izlenme": 2,
-   "konu": "para",
-   "ilk_48_saat": {
-    "durum": "suruyor",
-    "saat": 31.2,
-    "izlenme": 2
-   },
-   "kalma_yuzde": null,
-   "etkin_izleme_yuzde": null
-  },
-  {
-   "id": "rDlVIgDBvTY",
-   "baslik": "Hungary's solar power grew 59 times in 10 years #shorts",
-   "yayin_utc": "2026-12-27T11:00:12Z",
-   "tur": "short",
-   "sure_sn": 27,
-   "izlenme": 123,
-   "konu": "güneş",
-   "ilk_48_saat": {
-    "durum": "suruyor",
-    "saat": 44.2,
-    "izlenme": 123
-   },
-   "kalma_yuzde": null,
-   "etkin_izleme_yuzde": null
-  },
-  {
-   "id": "z20gJlpp2rM",
-   "baslik": "US health spending: 2.7x since 2000. Life expectancy: +0.8 years #shorts",
-   "yayin_utc": "2026-12-26T11:00:12Z",
-   "tur": "short",
-   "sure_sn": 38,
-   "izlenme": 42,
-   "konu": "sağlık",
-   "ilk_48_saat": {
-    "durum": "tamam",
-    "alt": 42,
-    "ust": 42,
-    "izlenme": 42
-   },
-   "kalma_yuzde": 2,
-   "etkin_izleme_yuzde": 0
-  },
-  {
-   "id": "NAXCqi3tlI8",
-   "baslik": "In 1963, the average woman on Earth had 5.4 children #shorts",
-   "yayin_utc": "2026-12-25T23:00:01Z",
-   "tur": "short",
-   "sure_sn": 31,
-   "izlenme": 3,
-   "konu": "nüfus",
-   "ilk_48_saat": {
-    "durum": "tamam",
-    "alt": 3,
-    "ust": 3,
-    "izlenme": 3
-   },
-   "kalma_yuzde": null,
-   "etkin_izleme_yuzde": null
-  },
-  {
-   "id": "cb_HHomfWcc",
-   "baslik": "Nigeria's cities now hold more people than all of Japan #shorts",
-   "yayin_utc": "2026-12-25T11:00:19Z",
-   "tur": "short",
-   "sure_sn": 23,
-   "izlenme": 20,
-   "konu": "şehirler",
-   "ilk_48_saat": {
-    "durum": "tamam",
-    "alt": 19,
-    "ust": 19,
-    "izlenme": 19
-   },
-   "kalma_yuzde": null,
-   "etkin_izleme_yuzde": null
-  },
-  {
-   "id": "HAPioYItogY",
-   "baslik": "How did we get to 8 billion so fast? #shorts",
-   "yayin_utc": "2026-12-24T23:00:18Z",
-   "tur": "short",
-   "sure_sn": 31,
-   "izlenme": 52,
-   "konu": "nüfus",
-   "ilk_48_saat": {
-    "durum": "tamam",
-    "alt": 50,
-    "ust": 50,
-    "izlenme": 50
-   },
-   "kalma_yuzde": 44,
-   "etkin_izleme_yuzde": 29
-  },
-  {
-   "id": "vZfLz0ZtTf0",
-   "baslik": "Japan pays a third of America's health bill and lives 6.6 years longer #shorts",
-   "yayin_utc": "2026-12-24T11:00:00Z",
+   "id": "TeMyV40MsnM",
+   "baslik": "İki çayın hesabı yüzünden evren patladı",
+   "yayin_utc": "2026-12-29T17:14:49Z",
    "tur": "short",
    "sure_sn": 29,
-   "izlenme": 0,
-   "konu": "sağlık",
+   "izlenme": 18,
+   "konu": "diğer",
    "ilk_48_saat": {
-    "durum": "tamam",
-    "alt": 0,
-    "ust": 0,
-    "izlenme": 0
+    "durum": "suruyor",
+    "saat": 0.8,
+    "izlenme": 18
    },
    "kalma_yuzde": null,
    "etkin_izleme_yuzde": null
   },
   {
-   "id": "Kanu7-hyiiI",
-   "baslik": "45 Countries Outlive America While Spending Less",
-   "yayin_utc": "2026-12-24T00:00:29Z",
-   "tur": "long",
-   "sure_sn": 587,
-   "izlenme": 2,
-   "konu": "sağlık",
-   "ilk_48_saat": {
-    "durum": "tamam",
-    "alt": 1,
-    "ust": 1,
-    "izlenme": 1
-   },
-   "kalma_yuzde": null,
-   "etkin_izleme_yuzde": null
-  },
-  {
-   "id": "j7phGgWIX38",
-   "baslik": "By 2100, more than 1 in 3 people will live in Africa #shorts",
-   "yayin_utc": "2026-12-23T23:00:21Z",
+   "id": "AHnJi_fN2rQ",
+   "baslik": "300 yıldır kargo bekliyordu, apartmanı uzaydan şubeye götürdü",
+   "yayin_utc": "2026-12-29T16:00:46Z",
    "tur": "short",
-   "sure_sn": 21,
-   "izlenme": 1,
-   "konu": "nüfus",
+   "sure_sn": 33,
+   "izlenme": 451,
+   "konu": "diğer",
    "ilk_48_saat": {
-    "durum": "tamam",
-    "alt": 1,
-    "ust": 1,
-    "izlenme": 1
-   },
-   "kalma_yuzde": null,
-   "etkin_izleme_yuzde": null
-  },
-  {
-   "id": "NAzfvmraacQ",
-   "baslik": "Netherlands or Australia: who gets more power from the sun? #shorts",
-   "yayin_utc": "2026-12-23T11:00:04Z",
-   "tur": "short",
-   "sure_sn": 25,
-   "izlenme": 87,
-   "konu": "güneş",
-   "ilk_48_saat": {
-    "durum": "tamam",
-    "alt": 86,
-    "ust": 87,
-    "izlenme": 86
-   },
-   "kalma_yuzde": 38,
-   "etkin_izleme_yuzde": 33
-  },
-  {
-   "id": "X5P4Rh_I588",
-   "baslik": "A billion more people every 12 years, until now #shorts",
-   "yayin_utc": "2026-12-22T23:00:03Z",
-   "tur": "short",
-   "sure_sn": 22,
-   "izlenme": 1,
-   "konu": "nüfus",
-   "ilk_48_saat": {
-    "durum": "tamam",
-    "alt": 1,
-    "ust": 1,
-    "izlenme": 1
-   },
-   "kalma_yuzde": null,
-   "etkin_izleme_yuzde": null
-  },
-  {
-   "id": "y51oNJM8ZTw",
-   "baslik": "The day Earth stops growing: 10.29 billion in 2084 #shorts",
-   "yayin_utc": "2026-12-21T23:00:10Z",
-   "tur": "short",
-   "sure_sn": 19,
-   "izlenme": 66,
-   "konu": "nüfus",
-   "ilk_48_saat": {
-    "durum": "tamam",
-    "alt": 56,
-    "ust": 64,
-    "izlenme": 60
-   },
-   "kalma_yuzde": 47,
-   "etkin_izleme_yuzde": 47
-  },
-  {
-   "id": "FFLgXHLtjtQ",
-   "baslik": "The Day Earth Stops Growing",
-   "yayin_utc": "2026-12-21T00:00:01Z",
-   "tur": "long",
-   "sure_sn": 489,
-   "izlenme": 59,
-   "konu": "nüfus",
-   "ilk_48_saat": {
-    "durum": "tamam",
-    "alt": 18,
-    "ust": 59,
-    "izlenme": 38
-   },
-   "kalma_yuzde": 36,
-   "etkin_izleme_yuzde": 10
-  },
-  {
-   "id": "cX5itbSLqT8",
-   "baslik": "South Korea is disappearing: 100 people, 13 grandchildren #shorts",
-   "yayin_utc": "2026-12-20T23:00:25Z",
-   "tur": "short",
-   "sure_sn": 46,
-   "izlenme": 50,
-   "konu": "nüfus",
-   "ilk_48_saat": {
-    "durum": "tamam",
-    "alt": 48,
-    "ust": 49,
-    "izlenme": 48
-   },
-   "kalma_yuzde": 64,
-   "etkin_izleme_yuzde": 32
-  },
-  {
-   "id": "O2FtNdfhGnc",
-   "baslik": "Cities won, but the countryside is at a record high #Shorts",
-   "yayin_utc": "2026-12-19T23:23:37Z",
-   "tur": "short",
-   "sure_sn": 31,
-   "izlenme": 10,
-   "konu": "şehirler",
-   "ilk_48_saat": {
-    "durum": "tamam",
-    "alt": 8,
-    "ust": 9,
-    "izlenme": 8
-   },
-   "kalma_yuzde": null,
-   "etkin_izleme_yuzde": null
-  },
-  {
-   "id": "y1-oC5QJJC0",
-   "baslik": "Today's cities hold more people than the whole world in 1960 #Shorts",
-   "yayin_utc": "2026-12-19T23:22:52Z",
-   "tur": "short",
-   "sure_sn": 34,
-   "izlenme": 154,
-   "konu": "şehirler",
-   "ilk_48_saat": {
-    "durum": "tamam",
-    "alt": 154,
-    "ust": 155,
-    "izlenme": 154
-   },
-   "kalma_yuzde": 38,
-   "etkin_izleme_yuzde": 15
-  },
-  {
-   "id": "sPCrLSA6uO8",
-   "baslik": "The year most people started living in cities #Shorts",
-   "yayin_utc": "2026-12-19T23:22:30Z",
-   "tur": "short",
-   "sure_sn": 37,
-   "izlenme": 123,
-   "konu": "şehirler",
-   "ilk_48_saat": {
-    "durum": "tamam",
-    "alt": 121,
-    "ust": 123,
-    "izlenme": 122
-   },
-   "kalma_yuzde": 22,
-   "etkin_izleme_yuzde": 12
-  },
-  {
-   "id": "R7dnssJPUH0",
-   "baslik": "42% of the world's solar power comes from one country #Shorts",
-   "yayin_utc": "2026-12-19T23:21:53Z",
-   "tur": "short",
-   "sure_sn": 35,
-   "izlenme": 328,
-   "konu": "güneş",
-   "ilk_48_saat": {
-    "durum": "tamam",
-    "alt": 327,
-    "ust": 328,
-    "izlenme": 328
-   },
-   "kalma_yuzde": 17,
-   "etkin_izleme_yuzde": 6
-  },
-  {
-   "id": "yrg5y4yE5bc",
-   "baslik": "Pakistan's solar jump: 2.8% to 19% in five years #Shorts",
-   "yayin_utc": "2026-12-19T23:21:25Z",
-   "tur": "short",
-   "sure_sn": 35,
-   "izlenme": 79,
-   "konu": "güneş",
-   "ilk_48_saat": {
-    "durum": "tamam",
-    "alt": 78,
-    "ust": 79,
-    "izlenme": 78
-   },
-   "kalma_yuzde": 16,
-   "etkin_izleme_yuzde": 4
-  },
-  {
-   "id": "roYz1rw9BBY",
-   "baslik": "Solar just passed wind for the first time #Shorts",
-   "yayin_utc": "2026-12-19T23:20:45Z",
-   "tur": "short",
-   "sure_sn": 38,
-   "izlenme": 0,
-   "konu": "güneş",
-   "ilk_48_saat": {
-    "durum": "tamam",
-    "alt": 1,
-    "ust": 1,
-    "izlenme": 1
-   },
-   "kalma_yuzde": null,
-   "etkin_izleme_yuzde": null
-  },
-  {
-   "id": "WsGSRIEBJVY",
-   "baslik": "The Year Humanity Became Urban",
-   "yayin_utc": "2026-12-19T23:19:07Z",
-   "tur": "long",
-   "sure_sn": 487,
-   "izlenme": 7,
-   "konu": "şehirler",
-   "ilk_48_saat": {
-    "durum": "tamam",
-    "alt": 7,
-    "ust": 7,
-    "izlenme": 7
-   },
-   "kalma_yuzde": null,
-   "etkin_izleme_yuzde": null
-  },
-  {
-   "id": "IpHkXKfqcAc",
-   "baslik": "Solar Just Passed Wind. Nuclear Is Next.",
-   "yayin_utc": "2026-12-19T23:16:52Z",
-   "tur": "long",
-   "sure_sn": 504,
-   "izlenme": 4,
-   "konu": "güneş",
-   "ilk_48_saat": {
-    "durum": "tamam",
-    "alt": 1,
-    "ust": 1,
-    "izlenme": 1
+    "durum": "suruyor",
+    "saat": 2.1,
+    "izlenme": 451
    },
    "kalma_yuzde": null,
    "etkin_izleme_yuzde": null
@@ -483,8 +62,8 @@
   {
    "id": "B1",
    "ad": "Son 7 günün izlenmesi",
-   "guncel": 397,
-   "guncel_metin": "397",
+   "guncel": 258,
+   "guncel_metin": "258",
    "ornek": null,
    "hedef": "≥ 400",
    "tarih": "2027-01-04",
@@ -494,8 +73,8 @@
   {
    "id": "B2",
    "ad": "Son 7 günün izlenmesi",
-   "guncel": 397,
-   "guncel_metin": "397",
+   "guncel": 258,
+   "guncel_metin": "258",
    "ornek": null,
    "hedef": "≥ 600",
    "tarih": "2027-01-11",
@@ -505,8 +84,8 @@
   {
    "id": "B3",
    "ad": "Son 7 günün izlenmesi",
-   "guncel": 397,
-   "guncel_metin": "397",
+   "guncel": 258,
+   "guncel_metin": "258",
    "ornek": null,
    "hedef": "≥ 750",
    "tarih": "2027-01-18",
@@ -516,8 +95,8 @@
   {
    "id": "B4",
    "ad": "Son 7 günün izlenmesi",
-   "guncel": 397,
-   "guncel_metin": "397",
+   "guncel": 258,
+   "guncel_metin": "258",
    "ornek": null,
    "hedef": "≥ 900",
    "tarih": "2027-01-25",
@@ -527,8 +106,8 @@
   {
    "id": "B5",
    "ad": "Son 7 günün izlenmesi",
-   "guncel": 397,
-   "guncel_metin": "397",
+   "guncel": 258,
+   "guncel_metin": "258",
    "ornek": null,
    "hedef": "≥ 1000",
    "tarih": "2027-02-01",
@@ -538,8 +117,8 @@
   {
    "id": "A1",
    "ad": "Haftada 14 Short (12 Ocak'a kadar)",
-   "guncel": 11,
-   "guncel_metin": "11 Short",
+   "guncel": 2,
+   "guncel_metin": "2 Short",
    "ornek": null,
    "hedef": "14",
    "tarih": "2027-01-11",
@@ -571,9 +150,9 @@
   {
    "id": "A6",
    "ad": "\"Tahmin et\" denemesi",
-   "guncel": 4,
-   "guncel_metin": "4 izlenme",
-   "ornek": 1,
+   "guncel": null,
+   "guncel_metin": "yayında değil",
+   "ornek": 0,
    "hedef": "Kalma ≥ %55 ve 72 saatte ≥ 30 izlenme",
    "tarih": "2027-01-03",
    "durum": "bekliyor",
@@ -593,9 +172,9 @@
   {
    "id": "A10",
    "ad": "On dilde dublaj ve altyazı",
-   "guncel": 2,
-   "guncel_metin": "2 izlenme",
-   "ornek": 1,
+   "guncel": null,
+   "guncel_metin": "yayında değil",
+   "ornek": 0,
    "hedef": "Dublajlı videoda ≥ 10 izlenme",
    "tarih": "2027-01-04",
    "durum": "bekliyor",

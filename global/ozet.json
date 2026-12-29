@@ -1,0 +1,222 @@
+{
+ "surum": 1,
+ "okuma_utc": "2026-12-29T18:04:11Z",
+ "okuma_tr": "29.12.2026 21:04",
+ "okuma_sayisi": 1,
+ "toplam_izlenme": 1681,
+ "abone": 5,
+ "son_7_gun": {
+  "yeni_izlenme": 1681,
+  "hedef": 1000,
+  "fark": 681,
+  "yontem": "analytics_arti_sayac",
+  "baslangic_utc": "2026-12-22T08:00:00Z",
+  "bitis_utc": "2026-12-29T18:04:11Z",
+  "saat": 178.1,
+  "analytics_kesinlesen": 1270,
+  "sayacla_tamamlanan": 411,
+  "analytics_son_gun": "2026-12-26"
+ },
+ "analytics_son_gun": "2026-12-26",
+ "analytics_hata": null,
+ "kiyas": {
+  "yeterli": false,
+  "olgun_short": 0,
+  "en_az": 5
+ },
+ "videolar": [
+  {
+   "id": "k70NaSIpUBQ",
+   "baslik": "His mom heard him order a burger. She was on the Moon.",
+   "yayin_utc": "2026-12-29T17:49:05Z",
+   "tur": "short",
+   "sure_sn": 32,
+   "izlenme": 0,
+   "konu": "diğer",
+   "ilk_48_saat": {
+    "durum": "suruyor",
+    "saat": 0.3,
+    "izlenme": 0
+   },
+   "kalma_yuzde": null,
+   "etkin_izleme_yuzde": null
+  },
+  {
+   "id": "uIoECCl6B8w",
+   "baslik": "They fought over two coffees until the universe exploded",
+   "yayin_utc": "2026-12-29T16:53:53Z",
+   "tur": "short",
+   "sure_sn": 32,
+   "izlenme": 724,
+   "konu": "diğer",
+   "ilk_48_saat": {
+    "durum": "suruyor",
+    "saat": 1.2,
+    "izlenme": 724
+   },
+   "kalma_yuzde": null,
+   "etkin_izleme_yuzde": null
+  },
+  {
+   "id": "cavzpmC-7y4",
+   "baslik": "He waited 300 years for a delivery, so he brought them the building",
+   "yayin_utc": "2026-12-29T16:12:42Z",
+   "tur": "short",
+   "sure_sn": 38,
+   "izlenme": 957,
+   "konu": "diğer",
+   "ilk_48_saat": {
+    "durum": "suruyor",
+    "saat": 1.9,
+    "izlenme": 957
+   },
+   "kalma_yuzde": null,
+   "etkin_izleme_yuzde": null
+  }
+ ],
+ "hedefler": [
+  {
+   "id": "B1",
+   "ad": "Son 7 günün izlenmesi",
+   "guncel": 1681,
+   "guncel_metin": "1681",
+   "ornek": null,
+   "hedef": "≥ 400",
+   "tarih": "2027-01-04",
+   "durum": "bekliyor",
+   "sinyal": "günü gelmedi"
+  },
+  {
+   "id": "B2",
+   "ad": "Son 7 günün izlenmesi",
+   "guncel": 1681,
+   "guncel_metin": "1681",
+   "ornek": null,
+   "hedef": "≥ 600",
+   "tarih": "2027-01-11",
+   "durum": "bekliyor",
+   "sinyal": "günü gelmedi"
+  },
+  {
+   "id": "B3",
+   "ad": "Son 7 günün izlenmesi",
+   "guncel": 1681,
+   "guncel_metin": "1681",
+   "ornek": null,
+   "hedef": "≥ 750",
+   "tarih": "2027-01-18",
+   "durum": "bekliyor",
+   "sinyal": "günü gelmedi"
+  },
+  {
+   "id": "B4",
+   "ad": "Son 7 günün izlenmesi",
+   "guncel": 1681,
+   "guncel_metin": "1681",
+   "ornek": null,
+   "hedef": "≥ 900",
+   "tarih": "2027-01-25",
+   "durum": "bekliyor",
+   "sinyal": "günü gelmedi"
+  },
+  {
+   "id": "B5",
+   "ad": "Son 7 günün izlenmesi",
+   "guncel": 1681,
+   "guncel_metin": "1681",
+   "ornek": null,
+   "hedef": "≥ 1000",
+   "tarih": "2027-02-01",
+   "durum": "bekliyor",
+   "sinyal": "günü gelmedi"
+  },
+  {
+   "id": "A1",
+   "ad": "Haftada 14 Short (12 Ocak'a kadar)",
+   "guncel": 3,
+   "guncel_metin": "3 Short",
+   "ornek": null,
+   "hedef": "14",
+   "tarih": "2027-01-11",
+   "durum": "bekliyor",
+   "sinyal": "günü gelmedi"
+  },
+  {
+   "id": "A2",
+   "ad": "Güneş ağırlığı",
+   "guncel": null,
+   "guncel_metin": "henüz veri yok",
+   "ornek": 0,
+   "hedef": "Güneş ≥ 75 ve sağlığın ≥ 1,5 katı",
+   "tarih": "2027-01-08",
+   "durum": "bekliyor",
+   "sinyal": "günü gelmedi"
+  },
+  {
+   "id": "A3",
+   "ad": "Yeni açılış: soru ilk karede",
+   "guncel": null,
+   "guncel_metin": "henüz veri yok",
+   "ornek": 0,
+   "hedef": "Kalma ≥ %55, en az 5 Short",
+   "tarih": "2027-01-11",
+   "durum": "bekliyor",
+   "sinyal": "günü gelmedi"
+  },
+  {
+   "id": "A6",
+   "ad": "\"Tahmin et\" denemesi",
+   "guncel": null,
+   "guncel_metin": "yayında değil",
+   "ornek": 0,
+   "hedef": "Kalma ≥ %55 ve 72 saatte ≥ 30 izlenme",
+   "tarih": "2027-01-03",
+   "durum": "bekliyor",
+   "sinyal": "günü gelmedi"
+  },
+  {
+   "id": "A7",
+   "ad": "Akışa giren Short payı",
+   "guncel": null,
+   "guncel_metin": "henüz veri yok",
+   "ornek": 0,
+   "hedef": "≥ %75",
+   "tarih": "2027-01-11",
+   "durum": "bekliyor",
+   "sinyal": "günü gelmedi"
+  },
+  {
+   "id": "A10",
+   "ad": "On dilde dublaj ve altyazı",
+   "guncel": null,
+   "guncel_metin": "yayında değil",
+   "ornek": 0,
+   "hedef": "Dublajlı videoda ≥ 10 izlenme",
+   "tarih": "2027-01-04",
+   "durum": "bekliyor",
+   "sinyal": "günü gelmedi"
+  },
+  {
+   "id": "A11",
+   "ad": "Uzun video",
+   "guncel": null,
+   "guncel_metin": "henüz veri yok",
+   "ornek": 0,
+   "hedef": "Yeni uzun videolarda ilk 48 saat ortancası ≥ 10",
+   "tarih": "2027-01-18",
+   "durum": "bekliyor",
+   "sinyal": "günü gelmedi"
+  },
+  {
+   "id": "A12",
+   "ad": "Günde 3 Short: 02:00, 14:00, 20:00",
+   "guncel": null,
+   "guncel_metin": "henüz veri yok",
+   "ornek": 0,
+   "hedef": "Short başına ilk 48 saat ≥ 3–12 Ocak ortalamasının %90'ı; haftada 21 Short",
+   "tarih": "2027-01-20",
+   "durum": "bekliyor",
+   "sinyal": "günü gelmedi"
+  }
+ ]
+}
