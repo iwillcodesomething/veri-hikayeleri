@@ -1,0 +1,35 @@
+{
+  "surum": 1,
+  "dosyalar": [
+    {
+      "ad": "paket-ayar.json",
+      "boyut": 55,
+      "sha256": "e9a8a8f1d432c9cf5b9d5b58524bc9eca82e92f9048bcadf25df4b73e6f031e1",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-food-altyazi.en.srt",
+      "boyut": 758,
+      "sha256": "d071be59a73cc51e74316f0e7d848edb8116e372d7349b05a26ae2804b58524d",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-food-kapak.png",
+      "boyut": 890472,
+      "sha256": "c575d9bd423323a9cac2d3e7cadb97b1de80d0b2f733ebeacc98ddccf2c487c9",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-food-yukleme-metni.txt",
+      "boyut": 360,
+      "sha256": "16f3610bb5aa44256a6de7b40dd0473a24e6f11dd2fcc445e1f09252a05000a3",
+      "parcalar": []
+    },
+    {
+      "ad": "short-3-food.mp4",
+      "boyut": 18243334,
+      "sha256": "40a2f9a7657fccda2509dfa4e8cb47ae73cb4187415fe47cd3d0414d330ce500",
+      "parcalar": []
+    }
+  ]
+}
