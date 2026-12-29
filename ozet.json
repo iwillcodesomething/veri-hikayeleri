@@ -1,8 +1,8 @@
 {
  "surum": 1,
- "okuma_utc": "2026-12-29T06:26:35Z",
- "okuma_tr": "29.12.2026 09:26",
- "okuma_sayisi": 22,
+ "okuma_utc": "2026-12-29T07:09:41Z",
+ "okuma_tr": "29.12.2026 10:09",
+ "okuma_sayisi": 23,
  "toplam_izlenme": 1222,
  "abone": 5,
  "son_7_gun": {
@@ -11,8 +11,8 @@
   "fark": -603,
   "yontem": "sayac_farki",
   "baslangic_utc": "2026-12-22T09:05:32Z",
-  "bitis_utc": "2026-12-29T06:26:35Z",
-  "saat": 165.4,
+  "bitis_utc": "2026-12-29T07:09:41Z",
+  "saat": 166.1,
   "analytics_kesinlesen": null,
   "sayacla_tamamlanan": null,
   "analytics_son_gun": "2026-12-26"
@@ -84,7 +84,7 @@
    "konu": "güneş",
    "ilk_48_saat": {
     "durum": "suruyor",
-    "saat": 7.4,
+    "saat": 8.2,
     "izlenme": 4
    },
    "kalma_yuzde": null,
@@ -100,7 +100,7 @@
    "konu": "sağlık",
    "ilk_48_saat": {
     "durum": "suruyor",
-    "saat": 19.4,
+    "saat": 20.2,
     "izlenme": 5
    },
    "kalma_yuzde": null,
@@ -116,7 +116,7 @@
    "konu": "para",
    "ilk_48_saat": {
     "durum": "suruyor",
-    "saat": 30.4,
+    "saat": 31.2,
     "izlenme": 2
    },
    "kalma_yuzde": null,
@@ -132,7 +132,7 @@
    "konu": "güneş",
    "ilk_48_saat": {
     "durum": "suruyor",
-    "saat": 43.4,
+    "saat": 44.2,
     "izlenme": 123
    },
    "kalma_yuzde": null,

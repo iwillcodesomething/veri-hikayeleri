@@ -1,9 +1,9 @@
 # Curvelore ölçümü
 
-Okuma saati: **29.12.2026 09:26 (TR)**, 2026-12-29T06:26:35Z. 18 saatten eskiyse sayılar güncel sayılmaz.
+Okuma saati: **29.12.2026 10:09 (TR)**, 2026-12-29T07:09:41Z. 18 saatten eskiyse sayılar güncel sayılmaz.
 
 Son 7 gün: **397 / 1000** yeni izlenme (fark -603).
-Dönem: 22.12.2026 12:05 – 29.12.2026 09:26 TR (165.4 saat). Yöntem: iki okumanın sayaç farkı.
+Dönem: 22.12.2026 12:05 – 29.12.2026 10:09 TR (166.1 saat). Yöntem: iki okumanın sayaç farkı.
 
 Toplam izlenme: 1222 · Abone: 5 · Video: 24
 
@@ -64,10 +64,10 @@ Kalma, Analytics'in son gününe kadar (2026-12-26) ve en az 30 izlenmede yazıl
 
 | Yayın (TR) | Tür | Başlık | Konu | Toplam | İlk 48 saat | Kalma | Etkin izleme |
 |---|---|---|---|---:|---:|---:|---:|
-| 29.12.2026 02:00 | Short | Germany or all of Africa: who made more solar power? #shorts | güneş | 4 | 4 (ilk 7 saat) |  |  |
-| 28.12.2026 14:00 | Short | $672 vs $12,434: who lives longer? #shorts | sağlık | 5 | 5 (ilk 19 saat) |  |  |
-| 28.12.2026 03:00 | Uzun | You'd Be 16 Times Poorer in 1800 | para | 2 | 2 (ilk 30 saat) |  |  |
-| 27.12.2026 14:00 | Short | Hungary's solar power grew 59 times in 10 years #shorts | güneş | 123 | 123 (ilk 43 saat) |  |  |
+| 29.12.2026 02:00 | Short | Germany or all of Africa: who made more solar power? #shorts | güneş | 4 | 4 (ilk 8 saat) |  |  |
+| 28.12.2026 14:00 | Short | $672 vs $12,434: who lives longer? #shorts | sağlık | 5 | 5 (ilk 20 saat) |  |  |
+| 28.12.2026 03:00 | Uzun | You'd Be 16 Times Poorer in 1800 | para | 2 | 2 (ilk 31 saat) |  |  |
+| 27.12.2026 14:00 | Short | Hungary's solar power grew 59 times in 10 years #shorts | güneş | 123 | 123 (ilk 44 saat) |  |  |
 | 26.12.2026 14:00 | Short | US health spending: 2.7x since 2000. Life expectancy: +0.8 years #shorts | sağlık | 42 | 42 | %2 | %0 |
 | 26.12.2026 02:00 | Short | In 1963, the average woman on Earth had 5.4 children #shorts | nüfus | 3 | 3 |  |  |
 | 25.12.2026 14:00 | Short | Nigeria's cities now hold more people than all of Japan #shorts | şehirler | 20 | 19 |  |  |
