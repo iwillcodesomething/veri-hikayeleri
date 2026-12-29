@@ -42,10 +42,25 @@ jobs:
           python3 -m hat olcum --dizin "$RUNNER_TEMP/dal"
           cat "$RUNNER_TEMP/dal/ozet.md" >> "$GITHUB_STEP_SUMMARY"
 
+      # İkinci kanal (aynı Google projesi): sır yoksa adım hatasız atlanır; çıktı global/ altına ayrı yazılır.
+      - name: Ölç (global kanal)
+        continue-on-error: true
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_GLOBAL: ${{ secrets.YT_REFRESH_TOKEN_GLOBAL }}
+          YT_KANAL: global
+        run: |
+          if [[ -z "$YT_REFRESH_TOKEN_GLOBAL" ]]; then echo "Global kanal sırrı yok; atlandı."; exit 0; fi
+          mkdir -p "$RUNNER_TEMP/dal/global"
+          python3 -m hat olcum --dizin "$RUNNER_TEMP/dal/global"
+          { echo; echo "## Global kanal"; cat "$RUNNER_TEMP/dal/global/ozet.md"; } >> "$GITHUB_STEP_SUMMARY"
+
       - name: olcumler dalına yaz
         run: |
           cd "$RUNNER_TEMP/dal"
           git add okumalar ozet.json ozet.md
+          [[ -d global ]] && git add global
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -q -m "Ölçüm $(date -u +%FT%H:%MZ)" || exit 0
           git push -q origin HEAD:refs/heads/olcumler

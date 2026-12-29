@@ -58,6 +58,7 @@ class FakeGoogle(google.Transport):
     def __init__(self, existing=None, fail_chunk_once=False, thumb_status=200, token_status=200,
                  scopes=google.SCOPES, analytics_enabled=True):
         self.scopes = scopes
+        self.channel_id = "UCtest"  # tests/conftest.py: data/kanallar.json yerine ana=UCtest, global=UCglobal
         self.analytics_enabled = analytics_enabled
         self.calls = []
         self.uploads = {}  # oturum → {"body", "data", "total"}
@@ -117,7 +118,7 @@ class FakeGoogle(google.Transport):
             self.videos[vid]["caption"] = True
             return self._json(200, {"id": "cap1"})
         if path.endswith("/youtube/v3/channels"):
-            return self._json(200, {"items": [{"snippet": {"title": "Curvelore"},
+            return self._json(200, {"items": [{"id": self.channel_id, "snippet": {"title": "Curvelore"},
                                                "statistics": {"subscriberCount": "12", "viewCount": "3400",
                                                               "videoCount": "9"},
                                                "contentDetails": {"relatedPlaylists": {"uploads": "UUx"}}}]})
@@ -498,3 +499,42 @@ def test_dry_run_reports_missing_scope_and_disabled_analytics(pkg, monkeypatch, 
     monkeypatch.setattr(ycli, "_client", lambda: client(FakeGoogle(scopes=google.SCOPES[1:])))
     assert _cli(["yayinla", str(pkg)]) == 3
     assert "'yükleme/küçük resim/altyazı' izni verilmemiş" in capsys.readouterr().out
+
+
+def test_package_language_and_category(pkg):
+    """paket-ayar.json: Türkçe Short (dil, ses dili, ana altyazı) ve komedi kategorisi; yoksa en + Eğitim."""
+    from hat.yayin import kuyruk
+    items = {i.key: i for i in paket.discover(pkg, use_probe=False)}
+    body = paket.video_body(items["short-1-peak"], paket.Entry(items["short-1-peak"], "private", None))
+    assert body["snippet"]["defaultLanguage"] == "en" and body["snippet"]["categoryId"] == "27"
+
+    (pkg / "paket-ayar.json").write_text('{"dil": "tr", "kategori": "komedi"}')
+    (pkg / "short-1-peak-altyazi.tr.srt").write_text(SRT)
+    items = {i.key: i for i in paket.discover(pkg, use_probe=False)}
+    s = items["short-1-peak"]
+    assert s.lang == "tr" and s.category == "23"
+    assert s.srt.name == "short-1-peak-altyazi.tr.srt" and "en" in s.extra_srts and "tr" not in s.extra_srts
+    body = paket.video_body(s, paket.Entry(s, "private", None), long_video_id="L1")
+    sn = body["snippet"]
+    assert sn["defaultLanguage"] == "tr" and sn["defaultAudioLanguage"] == "tr" and sn["categoryId"] == "23"
+    assert "Videonun tamamı: https://youtu.be/L1" in sn["description"]
+    assert kuyruk.steps_for(s)[0] == "altyazi:tr"
+
+    (pkg / "paket-ayar.json").write_text('{"dil": "xx"}')
+    with pytest.raises(ValueError):
+        paket.discover(pkg, use_probe=False)
+    (pkg / "paket-ayar.json").write_text('{"kategori": "comedy!"}')
+    with pytest.raises(ValueError):
+        paket.discover(pkg, use_probe=False)
+
+
+def test_turkish_main_caption_uploaded_as_turkish(pkg):
+    (pkg / "paket-ayar.json").write_text('{"dil": "tr"}')
+    for k in ("uzun-video", "short-1-peak", "short-2-billions"):
+        (pkg / f"{k}-altyazi.en.srt").rename(pkg / f"{k}-altyazi.tr.srt")
+    fake = FakeGoogle()
+    items = paket.discover(pkg, use_probe=False)
+    yukle.publish(client(fake), paket.schedule(items, None, privacy="private"), pkg / "yayin-sonucu.json",
+                  log=lambda *a: None)
+    caps = [c for c in fake.calls if "/upload/youtube/v3/captions" in c[1]]
+    assert caps and all(b'"language": "tr"' in c[3] and b"T\\u00fcrk\\u00e7e" in c[3] for c in caps)
