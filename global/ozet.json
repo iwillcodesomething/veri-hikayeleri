@@ -1,23 +1,23 @@
 {
  "surum": 1,
- "okuma_utc": "2026-12-30T06:30:50Z",
- "okuma_tr": "30.12.2026 09:30",
- "okuma_sayisi": 2,
- "toplam_izlenme": 3723,
- "abone": 8,
+ "okuma_utc": "2026-12-30T21:41:34Z",
+ "okuma_tr": "31.12.2026 00:41",
+ "okuma_sayisi": 3,
+ "toplam_izlenme": 4189,
+ "abone": 7,
  "son_7_gun": {
-  "yeni_izlenme": 2618,
+  "yeni_izlenme": 2963,
   "hedef": 1000,
-  "fark": 1618,
+  "fark": 1963,
   "yontem": "analytics_arti_sayac",
-  "baslangic_utc": "2026-12-23T08:00:00Z",
-  "bitis_utc": "2026-12-30T06:30:50Z",
-  "saat": 166.5,
-  "analytics_kesinlesen": 165,
-  "sayacla_tamamlanan": 2453,
-  "analytics_son_gun": "2026-12-26"
+  "baslangic_utc": "2026-12-24T08:00:00Z",
+  "bitis_utc": "2026-12-30T21:41:34Z",
+  "saat": 157.7,
+  "analytics_kesinlesen": 52,
+  "sayacla_tamamlanan": 2911,
+  "analytics_son_gun": "2026-12-28"
  },
- "analytics_son_gun": "2026-12-26",
+ "analytics_son_gun": "2026-12-28",
  "analytics_hata": null,
  "kiyas": {
   "yeterli": false,
@@ -26,17 +26,33 @@
  },
  "videolar": [
   {
+   "id": "BNv10n3EUZg",
+   "baslik": "Chicken vs. Egg Goes to Court #animation #funny #story",
+   "yayin_utc": "2026-12-30T07:10:51Z",
+   "tur": "short",
+   "sure_sn": 35,
+   "izlenme": 456,
+   "konu": "diğer",
+   "ilk_48_saat": {
+    "durum": "suruyor",
+    "saat": 14.5,
+    "izlenme": 456
+   },
+   "kalma_yuzde": null,
+   "etkin_izleme_yuzde": null
+  },
+  {
    "id": "k70NaSIpUBQ",
    "baslik": "His mom heard him order a burger. She was on the Moon.",
    "yayin_utc": "2026-12-29T17:49:05Z",
    "tur": "short",
    "sure_sn": 32,
-   "izlenme": 1280,
+   "izlenme": 1294,
    "konu": "diğer",
    "ilk_48_saat": {
     "durum": "suruyor",
-    "saat": 12.7,
-    "izlenme": 1280
+    "saat": 27.9,
+    "izlenme": 1294
    },
    "kalma_yuzde": null,
    "etkin_izleme_yuzde": null
@@ -47,12 +63,12 @@
    "yayin_utc": "2026-12-29T16:53:53Z",
    "tur": "short",
    "sure_sn": 32,
-   "izlenme": 1113,
+   "izlenme": 1112,
    "konu": "diğer",
    "ilk_48_saat": {
     "durum": "suruyor",
-    "saat": 13.6,
-    "izlenme": 1113
+    "saat": 28.8,
+    "izlenme": 1112
    },
    "kalma_yuzde": null,
    "etkin_izleme_yuzde": null
@@ -63,12 +79,12 @@
    "yayin_utc": "2026-12-29T16:12:42Z",
    "tur": "short",
    "sure_sn": 38,
-   "izlenme": 1330,
+   "izlenme": 1327,
    "konu": "diğer",
    "ilk_48_saat": {
     "durum": "suruyor",
-    "saat": 14.3,
-    "izlenme": 1330
+    "saat": 29.5,
+    "izlenme": 1327
    },
    "kalma_yuzde": null,
    "etkin_izleme_yuzde": null
@@ -78,8 +94,8 @@
   {
    "id": "B1",
    "ad": "Son 7 günün izlenmesi",
-   "guncel": 2618,
-   "guncel_metin": "2618",
+   "guncel": 2963,
+   "guncel_metin": "2963",
    "ornek": null,
    "hedef": "≥ 400",
    "tarih": "2027-01-04",
@@ -89,8 +105,8 @@
   {
    "id": "B2",
    "ad": "Son 7 günün izlenmesi",
-   "guncel": 2618,
-   "guncel_metin": "2618",
+   "guncel": 2963,
+   "guncel_metin": "2963",
    "ornek": null,
    "hedef": "≥ 600",
    "tarih": "2027-01-11",
@@ -100,8 +116,8 @@
   {
    "id": "B3",
    "ad": "Son 7 günün izlenmesi",
-   "guncel": 2618,
-   "guncel_metin": "2618",
+   "guncel": 2963,
+   "guncel_metin": "2963",
    "ornek": null,
    "hedef": "≥ 750",
    "tarih": "2027-01-18",
@@ -111,8 +127,8 @@
   {
    "id": "B4",
    "ad": "Son 7 günün izlenmesi",
-   "guncel": 2618,
-   "guncel_metin": "2618",
+   "guncel": 2963,
+   "guncel_metin": "2963",
    "ornek": null,
    "hedef": "≥ 900",
    "tarih": "2027-01-25",
@@ -122,8 +138,8 @@
   {
    "id": "B5",
    "ad": "Son 7 günün izlenmesi",
-   "guncel": 2618,
-   "guncel_metin": "2618",
+   "guncel": 2963,
+   "guncel_metin": "2963",
    "ornek": null,
    "hedef": "≥ 1000",
    "tarih": "2027-02-01",
@@ -133,8 +149,8 @@
   {
    "id": "A1",
    "ad": "Haftada 14 Short (12 Ocak'a kadar)",
-   "guncel": 3,
-   "guncel_metin": "3 Short",
+   "guncel": 4,
+   "guncel_metin": "4 Short",
    "ornek": null,
    "hedef": "14",
    "tarih": "2027-01-11",

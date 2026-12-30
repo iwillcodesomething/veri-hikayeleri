@@ -1,23 +1,23 @@
 {
  "surum": 1,
- "okuma_utc": "2026-12-30T06:30:49Z",
- "okuma_tr": "30.12.2026 09:30",
- "okuma_sayisi": 25,
- "toplam_izlenme": 2405,
- "abone": 5,
+ "okuma_utc": "2026-12-30T21:41:33Z",
+ "okuma_tr": "31.12.2026 00:41",
+ "okuma_sayisi": 26,
+ "toplam_izlenme": 4457,
+ "abone": 6,
  "son_7_gun": {
-  "yeni_izlenme": 1566,
+  "yeni_izlenme": 3500,
   "hedef": 1000,
-  "fark": 566,
+  "fark": 2500,
   "yontem": "analytics_arti_sayac",
-  "baslangic_utc": "2026-12-23T08:00:00Z",
-  "bitis_utc": "2026-12-30T06:30:49Z",
-  "saat": 166.5,
-  "analytics_kesinlesen": 368,
-  "sayacla_tamamlanan": 1198,
-  "analytics_son_gun": "2026-12-27"
+  "baslangic_utc": "2026-12-24T08:00:00Z",
+  "bitis_utc": "2026-12-30T21:41:33Z",
+  "saat": 157.7,
+  "analytics_kesinlesen": 268,
+  "sayacla_tamamlanan": 3232,
+  "analytics_son_gun": "2026-12-28"
  },
- "analytics_son_gun": "2026-12-27",
+ "analytics_son_gun": "2026-12-28",
  "analytics_hata": null,
  "kiyas": {
   "yeterli": false,
@@ -26,17 +26,33 @@
  },
  "videolar": [
   {
+   "id": "i7rrdyKDbtQ",
+   "baslik": "Tavuk ile Yumurta Mahkemelik Oldu #animasyon #komedi",
+   "yayin_utc": "2026-12-30T07:07:09Z",
+   "tur": "short",
+   "sure_sn": 31,
+   "izlenme": 1621,
+   "konu": "diğer",
+   "ilk_48_saat": {
+    "durum": "suruyor",
+    "saat": 14.6,
+    "izlenme": 1621
+   },
+   "kalma_yuzde": null,
+   "etkin_izleme_yuzde": null
+  },
+  {
    "id": "TeMyV40MsnM",
    "baslik": "İki çayın hesabı yüzünden evren patladı",
    "yayin_utc": "2026-12-29T17:14:49Z",
    "tur": "short",
    "sure_sn": 29,
-   "izlenme": 1274,
+   "izlenme": 1294,
    "konu": "diğer",
    "ilk_48_saat": {
     "durum": "suruyor",
-    "saat": 13.3,
-    "izlenme": 1274
+    "saat": 28.4,
+    "izlenme": 1294
    },
    "kalma_yuzde": null,
    "etkin_izleme_yuzde": null
@@ -47,12 +63,12 @@
    "yayin_utc": "2026-12-29T16:00:46Z",
    "tur": "short",
    "sure_sn": 33,
-   "izlenme": 1131,
+   "izlenme": 1542,
    "konu": "diğer",
    "ilk_48_saat": {
     "durum": "suruyor",
-    "saat": 14.5,
-    "izlenme": 1131
+    "saat": 29.7,
+    "izlenme": 1542
    },
    "kalma_yuzde": null,
    "etkin_izleme_yuzde": null
@@ -62,8 +78,8 @@
   {
    "id": "B1",
    "ad": "Son 7 günün izlenmesi",
-   "guncel": 1566,
-   "guncel_metin": "1566",
+   "guncel": 3500,
+   "guncel_metin": "3500",
    "ornek": null,
    "hedef": "≥ 400",
    "tarih": "2027-01-04",
@@ -73,8 +89,8 @@
   {
    "id": "B2",
    "ad": "Son 7 günün izlenmesi",
-   "guncel": 1566,
-   "guncel_metin": "1566",
+   "guncel": 3500,
+   "guncel_metin": "3500",
    "ornek": null,
    "hedef": "≥ 600",
    "tarih": "2027-01-11",
@@ -84,8 +100,8 @@
   {
    "id": "B3",
    "ad": "Son 7 günün izlenmesi",
-   "guncel": 1566,
-   "guncel_metin": "1566",
+   "guncel": 3500,
+   "guncel_metin": "3500",
    "ornek": null,
    "hedef": "≥ 750",
    "tarih": "2027-01-18",
@@ -95,8 +111,8 @@
   {
    "id": "B4",
    "ad": "Son 7 günün izlenmesi",
-   "guncel": 1566,
-   "guncel_metin": "1566",
+   "guncel": 3500,
+   "guncel_metin": "3500",
    "ornek": null,
    "hedef": "≥ 900",
    "tarih": "2027-01-25",
@@ -106,8 +122,8 @@
   {
    "id": "B5",
    "ad": "Son 7 günün izlenmesi",
-   "guncel": 1566,
-   "guncel_metin": "1566",
+   "guncel": 3500,
+   "guncel_metin": "3500",
    "ornek": null,
    "hedef": "≥ 1000",
    "tarih": "2027-02-01",
@@ -117,8 +133,8 @@
   {
    "id": "A1",
    "ad": "Haftada 14 Short (12 Ocak'a kadar)",
-   "guncel": 2,
-   "guncel_metin": "2 Short",
+   "guncel": 3,
+   "guncel_metin": "3 Short",
    "ornek": null,
    "hedef": "14",
    "tarih": "2027-01-11",
