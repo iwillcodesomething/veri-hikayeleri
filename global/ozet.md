@@ -1,11 +1,11 @@
 # Curvelore ölçümü
 
-Okuma saati: **29.12.2026 21:04 (TR)**, 2026-12-29T18:04:11Z. 18 saatten eskiyse sayılar güncel sayılmaz.
+Okuma saati: **30.12.2026 09:30 (TR)**, 2026-12-30T06:30:50Z. 18 saatten eskiyse sayılar güncel sayılmaz.
 
-Son 7 gün: **1681 / 1000** yeni izlenme (fark +681).
-Dönem: 22.12.2026 11:00 – 29.12.2026 21:04 TR (178.1 saat). Yöntem: 1270 Analytics'te kesinleşti (son gün 2026-12-26), 411 sayaçtan tamamlandı.
+Son 7 gün: **2618 / 1000** yeni izlenme (fark +1618).
+Dönem: 23.12.2026 11:00 – 30.12.2026 09:30 TR (166.5 saat). Yöntem: 165 Analytics'te kesinleşti (son gün 2026-12-26), 2453 sayaçtan tamamlandı.
 
-Toplam izlenme: 1681 · Abone: 5 · Video: 3
+Toplam izlenme: 3723 · Abone: 8 · Video: 3
 
 ## Tutan ve tutmayan Short'lar
 
@@ -17,11 +17,11 @@ Tablo ve kurallar: docs/HEDEFLER.md. Sinyal karar değildir; önce neden aranır
 
 | | Adım | Şu an | Hedef | Gün | Sinyal |
 |---|---|---|---|---|---|
-| B1 | Son 7 günün izlenmesi | 1681 | ≥ 400 | 04.01.2027 | günü gelmedi |
-| B2 | Son 7 günün izlenmesi | 1681 | ≥ 600 | 11.01.2027 | günü gelmedi |
-| B3 | Son 7 günün izlenmesi | 1681 | ≥ 750 | 18.01.2027 | günü gelmedi |
-| B4 | Son 7 günün izlenmesi | 1681 | ≥ 900 | 25.01.2027 | günü gelmedi |
-| B5 | Son 7 günün izlenmesi | 1681 | ≥ 1000 | 01.02.2027 | günü gelmedi |
+| B1 | Son 7 günün izlenmesi | 2618 | ≥ 400 | 04.01.2027 | günü gelmedi |
+| B2 | Son 7 günün izlenmesi | 2618 | ≥ 600 | 11.01.2027 | günü gelmedi |
+| B3 | Son 7 günün izlenmesi | 2618 | ≥ 750 | 18.01.2027 | günü gelmedi |
+| B4 | Son 7 günün izlenmesi | 2618 | ≥ 900 | 25.01.2027 | günü gelmedi |
+| B5 | Son 7 günün izlenmesi | 2618 | ≥ 1000 | 01.02.2027 | günü gelmedi |
 | A1 | Haftada 14 Short (12 Ocak'a kadar) | 3 Short | 14 | 11.01.2027 | günü gelmedi |
 | A2 | Güneş ağırlığı | henüz veri yok | Güneş ≥ 75 ve sağlığın ≥ 1,5 katı | 08.01.2027 | günü gelmedi |
 | A3 | Yeni açılış: soru ilk karede | henüz veri yok | Kalma ≥ %55, en az 5 Short | 11.01.2027 | günü gelmedi |
@@ -37,6 +37,6 @@ Kalma, Analytics'in son gününe kadar (2026-12-26) ve en az 30 izlenmede yazıl
 
 | Yayın (TR) | Tür | Başlık | Konu | Toplam | İlk 48 saat | Kalma | Etkin izleme |
 |---|---|---|---|---:|---:|---:|---:|
-| 29.12.2026 20:49 | Short | His mom heard him order a burger. She was on the Moon. | diğer | 0 | 0 (ilk 0 saat) |  |  |
-| 29.12.2026 19:53 | Short | They fought over two coffees until the universe exploded | diğer | 724 | 724 (ilk 1 saat) |  |  |
-| 29.12.2026 19:12 | Short | He waited 300 years for a delivery, so he brought them the building | diğer | 957 | 957 (ilk 2 saat) |  |  |
+| 29.12.2026 20:49 | Short | His mom heard him order a burger. She was on the Moon. | diğer | 1280 | 1280 (ilk 13 saat) |  |  |
+| 29.12.2026 19:53 | Short | They fought over two coffees until the universe exploded | diğer | 1113 | 1113 (ilk 14 saat) |  |  |
+| 29.12.2026 19:12 | Short | He waited 300 years for a delivery, so he brought them the building | diğer | 1330 | 1330 (ilk 14 saat) |  |  |

@@ -1,11 +1,11 @@
 # Curvelore ölçümü
 
-Okuma saati: **29.12.2026 21:04 (TR)**, 2026-12-29T18:04:10Z. 18 saatten eskiyse sayılar güncel sayılmaz.
+Okuma saati: **30.12.2026 09:30 (TR)**, 2026-12-30T06:30:49Z. 18 saatten eskiyse sayılar güncel sayılmaz.
 
-Son 7 gün: **258 / 1000** yeni izlenme (fark -742).
-Dönem: 22.12.2026 11:00 – 29.12.2026 21:04 TR (178.1 saat). Yöntem: 258 Analytics'te kesinleşti (son gün 2026-12-26), 0 sayaçtan tamamlandı.
+Son 7 gün: **1566 / 1000** yeni izlenme (fark +566).
+Dönem: 23.12.2026 11:00 – 30.12.2026 09:30 TR (166.5 saat). Yöntem: 368 Analytics'te kesinleşti (son gün 2026-12-27), 1198 sayaçtan tamamlandı.
 
-Toplam izlenme: 469 · Abone: 5 · Video: 2
+Toplam izlenme: 2405 · Abone: 5 · Video: 2
 
 ## Tutan ve tutmayan Short'lar
 
@@ -17,11 +17,11 @@ Tablo ve kurallar: docs/HEDEFLER.md. Sinyal karar değildir; önce neden aranır
 
 | | Adım | Şu an | Hedef | Gün | Sinyal |
 |---|---|---|---|---|---|
-| B1 | Son 7 günün izlenmesi | 258 | ≥ 400 | 04.01.2027 | günü gelmedi |
-| B2 | Son 7 günün izlenmesi | 258 | ≥ 600 | 11.01.2027 | günü gelmedi |
-| B3 | Son 7 günün izlenmesi | 258 | ≥ 750 | 18.01.2027 | günü gelmedi |
-| B4 | Son 7 günün izlenmesi | 258 | ≥ 900 | 25.01.2027 | günü gelmedi |
-| B5 | Son 7 günün izlenmesi | 258 | ≥ 1000 | 01.02.2027 | günü gelmedi |
+| B1 | Son 7 günün izlenmesi | 1566 | ≥ 400 | 04.01.2027 | günü gelmedi |
+| B2 | Son 7 günün izlenmesi | 1566 | ≥ 600 | 11.01.2027 | günü gelmedi |
+| B3 | Son 7 günün izlenmesi | 1566 | ≥ 750 | 18.01.2027 | günü gelmedi |
+| B4 | Son 7 günün izlenmesi | 1566 | ≥ 900 | 25.01.2027 | günü gelmedi |
+| B5 | Son 7 günün izlenmesi | 1566 | ≥ 1000 | 01.02.2027 | günü gelmedi |
 | A1 | Haftada 14 Short (12 Ocak'a kadar) | 2 Short | 14 | 11.01.2027 | günü gelmedi |
 | A2 | Güneş ağırlığı | henüz veri yok | Güneş ≥ 75 ve sağlığın ≥ 1,5 katı | 08.01.2027 | günü gelmedi |
 | A3 | Yeni açılış: soru ilk karede | henüz veri yok | Kalma ≥ %55, en az 5 Short | 11.01.2027 | günü gelmedi |
@@ -33,9 +33,9 @@ Tablo ve kurallar: docs/HEDEFLER.md. Sinyal karar değildir; önce neden aranır
 
 ## Videolar
 
-Kalma, Analytics'in son gününe kadar (2026-12-26) ve en az 30 izlenmede yazılır; boşsa bilinmiyor.
+Kalma, Analytics'in son gününe kadar (2026-12-27) ve en az 30 izlenmede yazılır; boşsa bilinmiyor.
 
 | Yayın (TR) | Tür | Başlık | Konu | Toplam | İlk 48 saat | Kalma | Etkin izleme |
 |---|---|---|---|---:|---:|---:|---:|
-| 29.12.2026 20:14 | Short | İki çayın hesabı yüzünden evren patladı | diğer | 18 | 18 (ilk 1 saat) |  |  |
-| 29.12.2026 19:00 | Short | 300 yıldır kargo bekliyordu, apartmanı uzaydan şubeye götürdü | diğer | 451 | 451 (ilk 2 saat) |  |  |
+| 29.12.2026 20:14 | Short | İki çayın hesabı yüzünden evren patladı | diğer | 1274 | 1274 (ilk 13 saat) |  |  |
+| 29.12.2026 19:00 | Short | 300 yıldır kargo bekliyordu, apartmanı uzaydan şubeye götürdü | diğer | 1131 | 1131 (ilk 14 saat) |  |  |
