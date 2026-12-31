@@ -1,11 +1,11 @@
 # Curvelore ölçümü
 
-Okuma saati: **31.12.2026 00:41 (TR)**, 2026-12-30T21:41:34Z. 18 saatten eskiyse sayılar güncel sayılmaz.
+Okuma saati: **31.12.2026 09:23 (TR)**, 2026-12-31T06:23:57Z. 18 saatten eskiyse sayılar güncel sayılmaz.
 
-Son 7 gün: **2963 / 1000** yeni izlenme (fark +1963).
-Dönem: 24.12.2026 11:00 – 31.12.2026 00:41 TR (157.7 saat). Yöntem: 52 Analytics'te kesinleşti (son gün 2026-12-28), 2911 sayaçtan tamamlandı.
+Son 7 gün: **2978 / 1000** yeni izlenme (fark +1978).
+Dönem: 24.12.2026 11:00 – 31.12.2026 09:23 TR (166.4 saat). Yöntem: 52 Analytics'te kesinleşti (son gün 2026-12-28), 2926 sayaçtan tamamlandı.
 
-Toplam izlenme: 4189 · Abone: 7 · Video: 4
+Toplam izlenme: 4204 · Abone: 7 · Video: 4
 
 ## Tutan ve tutmayan Short'lar
 
@@ -17,11 +17,11 @@ Tablo ve kurallar: docs/HEDEFLER.md. Sinyal karar değildir; önce neden aranır
 
 | | Adım | Şu an | Hedef | Gün | Sinyal |
 |---|---|---|---|---|---|
-| B1 | Son 7 günün izlenmesi | 2963 | ≥ 400 | 04.01.2027 | günü gelmedi |
-| B2 | Son 7 günün izlenmesi | 2963 | ≥ 600 | 11.01.2027 | günü gelmedi |
-| B3 | Son 7 günün izlenmesi | 2963 | ≥ 750 | 18.01.2027 | günü gelmedi |
-| B4 | Son 7 günün izlenmesi | 2963 | ≥ 900 | 25.01.2027 | günü gelmedi |
-| B5 | Son 7 günün izlenmesi | 2963 | ≥ 1000 | 01.02.2027 | günü gelmedi |
+| B1 | Son 7 günün izlenmesi | 2978 | ≥ 400 | 04.01.2027 | günü gelmedi |
+| B2 | Son 7 günün izlenmesi | 2978 | ≥ 600 | 11.01.2027 | günü gelmedi |
+| B3 | Son 7 günün izlenmesi | 2978 | ≥ 750 | 18.01.2027 | günü gelmedi |
+| B4 | Son 7 günün izlenmesi | 2978 | ≥ 900 | 25.01.2027 | günü gelmedi |
+| B5 | Son 7 günün izlenmesi | 2978 | ≥ 1000 | 01.02.2027 | günü gelmedi |
 | A1 | Haftada 14 Short (12 Ocak'a kadar) | 4 Short | 14 | 11.01.2027 | günü gelmedi |
 | A2 | Güneş ağırlığı | henüz veri yok | Güneş ≥ 75 ve sağlığın ≥ 1,5 katı | 08.01.2027 | günü gelmedi |
 | A3 | Yeni açılış: soru ilk karede | henüz veri yok | Kalma ≥ %55, en az 5 Short | 11.01.2027 | günü gelmedi |
@@ -37,7 +37,7 @@ Kalma, Analytics'in son gününe kadar (2026-12-28) ve en az 30 izlenmede yazıl
 
 | Yayın (TR) | Tür | Başlık | Konu | Toplam | İlk 48 saat | Kalma | Etkin izleme |
 |---|---|---|---|---:|---:|---:|---:|
-| 30.12.2026 10:10 | Short | Chicken vs. Egg Goes to Court #animation #funny #story | diğer | 456 | 456 (ilk 14 saat) |  |  |
-| 29.12.2026 20:49 | Short | His mom heard him order a burger. She was on the Moon. | diğer | 1294 | 1294 (ilk 28 saat) |  |  |
-| 29.12.2026 19:53 | Short | They fought over two coffees until the universe exploded | diğer | 1112 | 1112 (ilk 29 saat) |  |  |
-| 29.12.2026 19:12 | Short | He waited 300 years for a delivery, so he brought them the building | diğer | 1327 | 1327 (ilk 30 saat) |  |  |
+| 30.12.2026 10:10 | Short | Chicken vs. Egg Goes to Court #animation #funny #story | diğer | 456 | 456 (ilk 23 saat) |  |  |
+| 29.12.2026 20:49 | Short | His mom heard him order a burger. She was on the Moon. | diğer | 1308 | 1308 (ilk 37 saat) |  |  |
+| 29.12.2026 19:53 | Short | They fought over two coffees until the universe exploded | diğer | 1113 | 1113 (ilk 38 saat) |  |  |
+| 29.12.2026 19:12 | Short | He waited 300 years for a delivery, so he brought them the building | diğer | 1327 | 1327 (ilk 38 saat) |  |  |

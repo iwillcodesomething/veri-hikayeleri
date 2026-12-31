@@ -1,0 +1,105 @@
+{
+ "surum": 1,
+ "okuma_utc": "2026-12-31T06:23:57Z",
+ "kaynak": "canli",
+ "kanal": {
+  "abone": 7,
+  "sayac": 4195
+ },
+ "videolar": [
+  {
+   "id": "BNv10n3EUZg",
+   "baslik": "Chicken vs. Egg Goes to Court #animation #funny #story",
+   "yayin_utc": "2026-12-30T07:10:51Z",
+   "tur": "short",
+   "sure_sn": 35,
+   "izlenme": 456
+  },
+  {
+   "id": "k70NaSIpUBQ",
+   "baslik": "His mom heard him order a burger. She was on the Moon.",
+   "yayin_utc": "2026-12-29T17:49:05Z",
+   "tur": "short",
+   "sure_sn": 32,
+   "izlenme": 1308
+  },
+  {
+   "id": "uIoECCl6B8w",
+   "baslik": "They fought over two coffees until the universe exploded",
+   "yayin_utc": "2026-12-29T16:53:53Z",
+   "tur": "short",
+   "sure_sn": 32,
+   "izlenme": 1113
+  },
+  {
+   "id": "cavzpmC-7y4",
+   "baslik": "He waited 300 years for a delivery, so he brought them the building",
+   "yayin_utc": "2026-12-29T16:12:42Z",
+   "tur": "short",
+   "sure_sn": 38,
+   "izlenme": 1327
+  }
+ ],
+ "analytics": {
+  "son_gun": "2026-12-28",
+  "gunluk": [
+   {
+    "gun": "2026-12-15",
+    "izlenme": 0
+   },
+   {
+    "gun": "2026-12-16",
+    "izlenme": 0
+   },
+   {
+    "gun": "2026-12-17",
+    "izlenme": 0
+   },
+   {
+    "gun": "2026-12-18",
+    "izlenme": 0
+   },
+   {
+    "gun": "2026-12-19",
+    "izlenme": 0
+   },
+   {
+    "gun": "2026-12-20",
+    "izlenme": 0
+   },
+   {
+    "gun": "2026-12-21",
+    "izlenme": 0
+   },
+   {
+    "gun": "2026-12-22",
+    "izlenme": 1105
+   },
+   {
+    "gun": "2026-12-23",
+    "izlenme": 121
+   },
+   {
+    "gun": "2026-12-24",
+    "izlenme": 13
+   },
+   {
+    "gun": "2026-12-25",
+    "izlenme": 9
+   },
+   {
+    "gun": "2026-12-26",
+    "izlenme": 22
+   },
+   {
+    "gun": "2026-12-27",
+    "izlenme": 0
+   },
+   {
+    "gun": "2026-12-28",
+    "izlenme": 8
+   }
+  ],
+  "videolar": {}
+ }
+}
