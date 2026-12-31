@@ -1,15 +1,15 @@
 # Curvelore ölçümü
 
-Okuma saati: **31.12.2026 09:23 (TR)**, 2026-12-31T06:23:55Z. 18 saatten eskiyse sayılar güncel sayılmaz.
+Okuma saati: **31.12.2026 20:55 (TR)**, 2026-12-31T17:55:25Z. 18 saatten eskiyse sayılar güncel sayılmaz.
 
-Son 7 gün: **3678 / 1000** yeni izlenme (fark +2678).
-Dönem: 24.12.2026 11:00 – 31.12.2026 09:23 TR (166.4 saat). Yöntem: 268 Analytics'te kesinleşti (son gün 2026-12-28), 3410 sayaçtan tamamlandı.
+Son 7 gün: **3923 / 1000** yeni izlenme (fark +2923).
+Dönem: 24.12.2026 21:29 – 31.12.2026 20:55 TR (167.4 saat). Yöntem: iki okumanın sayaç farkı.
 
-Toplam izlenme: 4635 · Abone: 6 · Video: 3
+Toplam izlenme: 4887 · Abone: 6 · Video: 3
 
 ## Tutan ve tutmayan Short'lar
 
-48 saati dolmuş 0 Short var; ayrım için en az 5 gerekli.
+48 saati dolmuş 2 Short var; ayrım için en az 5 gerekli.
 
 ## Hedefler
 
@@ -17,11 +17,11 @@ Tablo ve kurallar: docs/HEDEFLER.md. Sinyal karar değildir; önce neden aranır
 
 | | Adım | Şu an | Hedef | Gün | Sinyal |
 |---|---|---|---|---|---|
-| B1 | Son 7 günün izlenmesi | 3678 | ≥ 400 | 04.01.2027 | günü gelmedi |
-| B2 | Son 7 günün izlenmesi | 3678 | ≥ 600 | 11.01.2027 | günü gelmedi |
-| B3 | Son 7 günün izlenmesi | 3678 | ≥ 750 | 18.01.2027 | günü gelmedi |
-| B4 | Son 7 günün izlenmesi | 3678 | ≥ 900 | 25.01.2027 | günü gelmedi |
-| B5 | Son 7 günün izlenmesi | 3678 | ≥ 1000 | 01.02.2027 | günü gelmedi |
+| B1 | Son 7 günün izlenmesi | 3923 | ≥ 400 | 04.01.2027 | günü gelmedi |
+| B2 | Son 7 günün izlenmesi | 3923 | ≥ 600 | 11.01.2027 | günü gelmedi |
+| B3 | Son 7 günün izlenmesi | 3923 | ≥ 750 | 18.01.2027 | günü gelmedi |
+| B4 | Son 7 günün izlenmesi | 3923 | ≥ 900 | 25.01.2027 | günü gelmedi |
+| B5 | Son 7 günün izlenmesi | 3923 | ≥ 1000 | 01.02.2027 | günü gelmedi |
 | A1 | Haftada 14 Short (12 Ocak'a kadar) | 3 Short | 14 | 11.01.2027 | günü gelmedi |
 | A2 | Güneş ağırlığı | henüz veri yok | Güneş ≥ 75 ve sağlığın ≥ 1,5 katı | 08.01.2027 | günü gelmedi |
 | A3 | Yeni açılış: soru ilk karede | henüz veri yok | Kalma ≥ %55, en az 5 Short | 11.01.2027 | günü gelmedi |
@@ -37,6 +37,6 @@ Kalma, Analytics'in son gününe kadar (2026-12-28) ve en az 30 izlenmede yazıl
 
 | Yayın (TR) | Tür | Başlık | Konu | Toplam | İlk 48 saat | Kalma | Etkin izleme |
 |---|---|---|---|---:|---:|---:|---:|
-| 30.12.2026 10:07 | Short | Tavuk ile Yumurta Mahkemelik Oldu #animasyon #komedi | diğer | 1674 | 1674 (ilk 23 saat) |  |  |
-| 29.12.2026 20:14 | Short | İki çayın hesabı yüzünden evren patladı | diğer | 1294 | 1294 (ilk 37 saat) |  |  |
-| 29.12.2026 19:00 | Short | 300 yıldır kargo bekliyordu, apartmanı uzaydan şubeye götürdü | diğer | 1667 | 1667 (ilk 38 saat) |  |  |
+| 30.12.2026 10:07 | Short | Tavuk ile Yumurta Mahkemelik Oldu #animasyon #komedi | diğer | 1886 | 1886 (ilk 35 saat) |  |  |
+| 29.12.2026 20:14 | Short | İki çayın hesabı yüzünden evren patladı | diğer | 1296 | 1294–1296 |  |  |
+| 29.12.2026 19:00 | Short | 300 yıldır kargo bekliyordu, apartmanı uzaydan şubeye götürdü | diğer | 1705 | 1667–1705 |  |  |

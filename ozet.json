@@ -1,27 +1,27 @@
 {
  "surum": 1,
- "okuma_utc": "2026-12-31T06:23:55Z",
- "okuma_tr": "31.12.2026 09:23",
- "okuma_sayisi": 27,
- "toplam_izlenme": 4635,
+ "okuma_utc": "2026-12-31T17:55:25Z",
+ "okuma_tr": "31.12.2026 20:55",
+ "okuma_sayisi": 28,
+ "toplam_izlenme": 4887,
  "abone": 6,
  "son_7_gun": {
-  "yeni_izlenme": 3678,
+  "yeni_izlenme": 3923,
   "hedef": 1000,
-  "fark": 2678,
-  "yontem": "analytics_arti_sayac",
-  "baslangic_utc": "2026-12-24T08:00:00Z",
-  "bitis_utc": "2026-12-31T06:23:55Z",
-  "saat": 166.4,
-  "analytics_kesinlesen": 268,
-  "sayacla_tamamlanan": 3410,
+  "fark": 2923,
+  "yontem": "sayac_farki",
+  "baslangic_utc": "2026-12-24T18:29:54Z",
+  "bitis_utc": "2026-12-31T17:55:25Z",
+  "saat": 167.4,
+  "analytics_kesinlesen": null,
+  "sayacla_tamamlanan": null,
   "analytics_son_gun": "2026-12-28"
  },
  "analytics_son_gun": "2026-12-28",
  "analytics_hata": null,
  "kiyas": {
   "yeterli": false,
-  "olgun_short": 0,
+  "olgun_short": 2,
   "en_az": 5
  },
  "videolar": [
@@ -31,12 +31,12 @@
    "yayin_utc": "2026-12-30T07:07:09Z",
    "tur": "short",
    "sure_sn": 31,
-   "izlenme": 1674,
+   "izlenme": 1886,
    "konu": "diğer",
    "ilk_48_saat": {
     "durum": "suruyor",
-    "saat": 23.3,
-    "izlenme": 1674
+    "saat": 34.8,
+    "izlenme": 1886
    },
    "kalma_yuzde": null,
    "etkin_izleme_yuzde": null
@@ -47,12 +47,13 @@
    "yayin_utc": "2026-12-29T17:14:49Z",
    "tur": "short",
    "sure_sn": 29,
-   "izlenme": 1294,
+   "izlenme": 1296,
    "konu": "diğer",
    "ilk_48_saat": {
-    "durum": "suruyor",
-    "saat": 37.2,
-    "izlenme": 1294
+    "durum": "tamam",
+    "alt": 1294,
+    "ust": 1296,
+    "izlenme": 1295
    },
    "kalma_yuzde": null,
    "etkin_izleme_yuzde": null
@@ -63,12 +64,13 @@
    "yayin_utc": "2026-12-29T16:00:46Z",
    "tur": "short",
    "sure_sn": 33,
-   "izlenme": 1667,
+   "izlenme": 1705,
    "konu": "diğer",
    "ilk_48_saat": {
-    "durum": "suruyor",
-    "saat": 38.4,
-    "izlenme": 1667
+    "durum": "tamam",
+    "alt": 1667,
+    "ust": 1705,
+    "izlenme": 1686
    },
    "kalma_yuzde": null,
    "etkin_izleme_yuzde": null
@@ -78,8 +80,8 @@
   {
    "id": "B1",
    "ad": "Son 7 günün izlenmesi",
-   "guncel": 3678,
-   "guncel_metin": "3678",
+   "guncel": 3923,
+   "guncel_metin": "3923",
    "ornek": null,
    "hedef": "≥ 400",
    "tarih": "2027-01-04",
@@ -89,8 +91,8 @@
   {
    "id": "B2",
    "ad": "Son 7 günün izlenmesi",
-   "guncel": 3678,
-   "guncel_metin": "3678",
+   "guncel": 3923,
+   "guncel_metin": "3923",
    "ornek": null,
    "hedef": "≥ 600",
    "tarih": "2027-01-11",
@@ -100,8 +102,8 @@
   {
    "id": "B3",
    "ad": "Son 7 günün izlenmesi",
-   "guncel": 3678,
-   "guncel_metin": "3678",
+   "guncel": 3923,
+   "guncel_metin": "3923",
    "ornek": null,
    "hedef": "≥ 750",
    "tarih": "2027-01-18",
@@ -111,8 +113,8 @@
   {
    "id": "B4",
    "ad": "Son 7 günün izlenmesi",
-   "guncel": 3678,
-   "guncel_metin": "3678",
+   "guncel": 3923,
+   "guncel_metin": "3923",
    "ornek": null,
    "hedef": "≥ 900",
    "tarih": "2027-01-25",
@@ -122,8 +124,8 @@
   {
    "id": "B5",
    "ad": "Son 7 günün izlenmesi",
-   "guncel": 3678,
-   "guncel_metin": "3678",
+   "guncel": 3923,
+   "guncel_metin": "3923",
    "ornek": null,
    "hedef": "≥ 1000",
    "tarih": "2027-02-01",
