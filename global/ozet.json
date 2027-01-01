@@ -1,23 +1,23 @@
 {
  "surum": 1,
- "okuma_utc": "2026-12-31T17:55:26Z",
- "okuma_tr": "31.12.2026 20:55",
- "okuma_sayisi": 5,
- "toplam_izlenme": 4454,
+ "okuma_utc": "2027-01-01T06:56:50Z",
+ "okuma_tr": "01.01.2027 09:56",
+ "okuma_sayisi": 6,
+ "toplam_izlenme": 4459,
  "abone": 7,
  "son_7_gun": {
-  "yeni_izlenme": 3228,
+  "yeni_izlenme": 3970,
   "hedef": 1000,
-  "fark": 2228,
+  "fark": 2970,
   "yontem": "analytics_arti_sayac",
-  "baslangic_utc": "2026-12-24T08:00:00Z",
-  "bitis_utc": "2026-12-31T17:55:26Z",
-  "saat": 177.9,
-  "analytics_kesinlesen": 52,
-  "sayacla_tamamlanan": 3176,
-  "analytics_son_gun": "2026-12-28"
+  "baslangic_utc": "2026-12-25T08:00:00Z",
+  "bitis_utc": "2027-01-01T06:56:50Z",
+  "saat": 166.9,
+  "analytics_kesinlesen": 3970,
+  "sayacla_tamamlanan": 0,
+  "analytics_son_gun": "2026-12-29"
  },
- "analytics_son_gun": "2026-12-28",
+ "analytics_son_gun": "2026-12-29",
  "analytics_hata": null,
  "kiyas": {
   "yeterli": false,
@@ -35,11 +35,11 @@
    "konu": "diğer",
    "ilk_48_saat": {
     "durum": "suruyor",
-    "saat": 34.7,
+    "saat": 47.8,
     "izlenme": 456
    },
-   "kalma_yuzde": null,
-   "etkin_izleme_yuzde": null
+   "kalma_yuzde": 13,
+   "etkin_izleme_yuzde": 6
   },
   {
    "id": "k70NaSIpUBQ",
@@ -47,7 +47,7 @@
    "yayin_utc": "2026-12-29T17:49:05Z",
    "tur": "short",
    "sure_sn": 32,
-   "izlenme": 1311,
+   "izlenme": 1315,
    "konu": "diğer",
    "ilk_48_saat": {
     "durum": "tamam",
@@ -55,8 +55,8 @@
     "ust": 1311,
     "izlenme": 1310
    },
-   "kalma_yuzde": null,
-   "etkin_izleme_yuzde": null
+   "kalma_yuzde": 48,
+   "etkin_izleme_yuzde": 48
   },
   {
    "id": "uIoECCl6B8w",
@@ -64,7 +64,7 @@
    "yayin_utc": "2026-12-29T16:53:53Z",
    "tur": "short",
    "sure_sn": 32,
-   "izlenme": 1359,
+   "izlenme": 1360,
    "konu": "diğer",
    "ilk_48_saat": {
     "durum": "tamam",
@@ -72,8 +72,8 @@
     "ust": 1359,
     "izlenme": 1236
    },
-   "kalma_yuzde": null,
-   "etkin_izleme_yuzde": null
+   "kalma_yuzde": 63,
+   "etkin_izleme_yuzde": 39
   },
   {
    "id": "cavzpmC-7y4",
@@ -89,16 +89,16 @@
     "ust": 1328,
     "izlenme": 1328
    },
-   "kalma_yuzde": null,
-   "etkin_izleme_yuzde": null
+   "kalma_yuzde": 61,
+   "etkin_izleme_yuzde": 49
   }
  ],
  "hedefler": [
   {
    "id": "B1",
    "ad": "Son 7 günün izlenmesi",
-   "guncel": 3228,
-   "guncel_metin": "3228",
+   "guncel": 3970,
+   "guncel_metin": "3970",
    "ornek": null,
    "hedef": "≥ 400",
    "tarih": "2027-01-04",
@@ -108,8 +108,8 @@
   {
    "id": "B2",
    "ad": "Son 7 günün izlenmesi",
-   "guncel": 3228,
-   "guncel_metin": "3228",
+   "guncel": 3970,
+   "guncel_metin": "3970",
    "ornek": null,
    "hedef": "≥ 600",
    "tarih": "2027-01-11",
@@ -119,8 +119,8 @@
   {
    "id": "B3",
    "ad": "Son 7 günün izlenmesi",
-   "guncel": 3228,
-   "guncel_metin": "3228",
+   "guncel": 3970,
+   "guncel_metin": "3970",
    "ornek": null,
    "hedef": "≥ 750",
    "tarih": "2027-01-18",
@@ -130,8 +130,8 @@
   {
    "id": "B4",
    "ad": "Son 7 günün izlenmesi",
-   "guncel": 3228,
-   "guncel_metin": "3228",
+   "guncel": 3970,
+   "guncel_metin": "3970",
    "ornek": null,
    "hedef": "≥ 900",
    "tarih": "2027-01-25",
@@ -141,8 +141,8 @@
   {
    "id": "B5",
    "ad": "Son 7 günün izlenmesi",
-   "guncel": 3228,
-   "guncel_metin": "3228",
+   "guncel": 3970,
+   "guncel_metin": "3970",
    "ornek": null,
    "hedef": "≥ 1000",
    "tarih": "2027-02-01",
