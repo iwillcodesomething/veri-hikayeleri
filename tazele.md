@@ -1,15 +1,15 @@
-# Tazeleme raporu (2026-12-28)
+# Tazeleme raporu (2027-01-01)
 
 Rakamlar güncel veri kesitleriyle yeniden hesaplandı (önce `python -m hat veri --zorla`). Videolara dokunulmadı.
 
 ## Veri setlerinin yaşı
 
-- gapminder_digital: 5 gün önce indirildi
-- gapminder_fasttrack: 6 gün önce indirildi
-- gapminder_health: 6 gün önce indirildi
-- gapminder_urban: 9 gün önce indirildi
-- gapminder_work: 5 gün önce indirildi
-- owid_energy: 9 gün önce indirildi
+- gapminder_digital: 9 gün önce indirildi
+- gapminder_fasttrack: 10 gün önce indirildi
+- gapminder_health: 10 gün önce indirildi
+- gapminder_urban: 13 gün önce indirildi
+- gapminder_work: 9 gün önce indirildi
+- owid_energy: 13 gün önce indirildi
 
 ## Projeler
 
