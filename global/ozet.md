@@ -1,15 +1,15 @@
 # Curvelore ölçümü
 
-Okuma saati: **01.01.2027 09:56 (TR)**, 2027-01-01T06:56:50Z. 18 saatten eskiyse sayılar güncel sayılmaz.
+Okuma saati: **01.01.2027 21:15 (TR)**, 2027-01-01T18:15:00Z. 18 saatten eskiyse sayılar güncel sayılmaz.
 
 Son 7 gün: **3970 / 1000** yeni izlenme (fark +2970).
-Dönem: 25.12.2026 11:00 – 01.01.2027 09:56 TR (166.9 saat). Yöntem: 3970 Analytics'te kesinleşti (son gün 2026-12-29), 0 sayaçtan tamamlandı.
+Dönem: 25.12.2026 11:00 – 01.01.2027 21:15 TR (178.2 saat). Yöntem: 3970 Analytics'te kesinleşti (son gün 2026-12-29), 0 sayaçtan tamamlandı.
 
-Toplam izlenme: 4459 · Abone: 7 · Video: 4
+Toplam izlenme: 4460 · Abone: 7 · Video: 4
 
 ## Tutan ve tutmayan Short'lar
 
-48 saati dolmuş 3 Short var; ayrım için en az 5 gerekli.
+48 saati dolmuş 4 Short var; ayrım için en az 5 gerekli.
 
 ## Hedefler
 
@@ -37,7 +37,7 @@ Kalma, Analytics'in son gününe kadar (2026-12-29) ve en az 30 izlenmede yazıl
 
 | Yayın (TR) | Tür | Başlık | Konu | Toplam | İlk 48 saat | Kalma | Etkin izleme |
 |---|---|---|---|---:|---:|---:|---:|
-| 30.12.2026 10:10 | Short | Chicken vs. Egg Goes to Court #animation #funny #story | diğer | 456 | 456 (ilk 48 saat) | %13 | %6 |
+| 30.12.2026 10:10 | Short | Chicken vs. Egg Goes to Court #animation #funny #story | diğer | 456 | 456 | %13 | %6 |
 | 29.12.2026 20:49 | Short | His mom heard him order a burger. She was on the Moon. | diğer | 1315 | 1308–1311 | %48 | %48 |
-| 29.12.2026 19:53 | Short | They fought over two coffees until the universe exploded | diğer | 1360 | 1113–1359 | %63 | %39 |
+| 29.12.2026 19:53 | Short | They fought over two coffees until the universe exploded | diğer | 1361 | 1113–1359 | %63 | %39 |
 | 29.12.2026 19:12 | Short | He waited 300 years for a delivery, so he brought them the building | diğer | 1328 | 1327–1328 | %61 | %49 |
