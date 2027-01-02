@@ -1,0 +1,121 @@
+{
+ "surum": 1,
+ "okuma_utc": "2027-01-02T06:19:09Z",
+ "kaynak": "canli",
+ "kanal": {
+  "abone": 6,
+  "sayac": 5507
+ },
+ "videolar": [
+  {
+   "id": "i7rrdyKDbtQ",
+   "baslik": "Tavuk ile Yumurta Mahkemelik Oldu #animasyon #komedi",
+   "yayin_utc": "2026-12-30T07:07:09Z",
+   "tur": "short",
+   "sure_sn": 31,
+   "izlenme": 2501
+  },
+  {
+   "id": "TeMyV40MsnM",
+   "baslik": "İki çayın hesabı yüzünden evren patladı",
+   "yayin_utc": "2026-12-29T17:14:49Z",
+   "tur": "short",
+   "sure_sn": 29,
+   "izlenme": 1294
+  },
+  {
+   "id": "AHnJi_fN2rQ",
+   "baslik": "300 yıldır kargo bekliyordu, apartmanı uzaydan şubeye götürdü",
+   "yayin_utc": "2026-12-29T16:00:46Z",
+   "tur": "short",
+   "sure_sn": 33,
+   "izlenme": 1731
+  }
+ ],
+ "analytics": {
+  "son_gun": "2026-12-30",
+  "gunluk": [
+   {
+    "gun": "2026-12-15",
+    "izlenme": 0
+   },
+   {
+    "gun": "2026-12-16",
+    "izlenme": 0
+   },
+   {
+    "gun": "2026-12-17",
+    "izlenme": 0
+   },
+   {
+    "gun": "2026-12-18",
+    "izlenme": 0
+   },
+   {
+    "gun": "2026-12-19",
+    "izlenme": 298
+   },
+   {
+    "gun": "2026-12-20",
+    "izlenme": 177
+   },
+   {
+    "gun": "2026-12-21",
+    "izlenme": 351
+   },
+   {
+    "gun": "2026-12-22",
+    "izlenme": 13
+   },
+   {
+    "gun": "2026-12-23",
+    "izlenme": 118
+   },
+   {
+    "gun": "2026-12-24",
+    "izlenme": 56
+   },
+   {
+    "gun": "2026-12-25",
+    "izlenme": 14
+   },
+   {
+    "gun": "2026-12-26",
+    "izlenme": 57
+   },
+   {
+    "gun": "2026-12-27",
+    "izlenme": 123
+   },
+   {
+    "gun": "2026-12-28",
+    "izlenme": 18
+   },
+   {
+    "gun": "2026-12-29",
+    "izlenme": 3510
+   },
+   {
+    "gun": "2026-12-30",
+    "izlenme": 1203
+   }
+  ],
+  "videolar": {
+   "i7rrdyKDbtQ": {
+    "izlenme": 1736,
+    "ort_izleme_yuzde": 63.34000000000001,
+    "ilgilenilen": 772
+   },
+   "AHnJi_fN2rQ": {
+    "izlenme": 1681,
+    "ort_izleme_yuzde": 66.12,
+    "ilgilenilen": 914
+   },
+   "TeMyV40MsnM": {
+    "izlenme": 1294,
+    "ort_izleme_yuzde": 66.57,
+    "ilgilenilen": 644
+   }
+  }
+ }
+}
